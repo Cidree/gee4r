@@ -12,3 +12,7 @@
 * `gee_search_datasets()` searches the Earth Engine and community dataset catalogs by keywords.
 * Maps: `gee_map()`, `gee_add_layer()` and `gee_tile_url()` for mapgl.
 * `gee_get_info()` returns lists with class `gee_info`, which print as a tree (like geemap), and `gee_view_info()` opens them as a collapsible tree in the Viewer (requires listviewer).
+
+## OTHER ENHANCEMENTS
+
+* New vignette `vignette("rgee-comparison")` comparing gee4r with rgee, with a table to translate rgee code.

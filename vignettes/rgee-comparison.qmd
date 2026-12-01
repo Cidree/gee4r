@@ -1,0 +1,253 @@
+---
+title: "gee4r and rgee"
+date: "`r Sys.Date()`"
+vignette: >
+  %\VignetteIndexEntry{gee4r and rgee}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+execute:
+  eval: false
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    out.width: "100%"
+---
+
+[rgee](https://github.com/r-spatial/rgee) has been the way to use Google Earth Engine from R for years. gee4r covers the same ground with a different design. This article compares the two packages and shows how common rgee code translates to gee4r. The code needs Earth Engine credentials, so it is not run when building the article.
+
+## Two designs
+
+rgee is a wrapper around the official Python client (`earthengine-api`), called from R through reticulate. Every `ee$...` call runs Python code, and results are converted from Python to R objects.
+
+gee4r does not use Python. It builds Earth Engine expressions as R objects, serializes them to JSON exactly as the Python client does, and sends them to the [Earth Engine REST API](https://developers.google.com/earth-engine/reference/rest) with httr2. Results are parsed directly into R objects.
+
+Most of the differences below follow from this choice.
+
+| | rgee | gee4r |
+|---|---|---|
+| Backend | Python client through reticulate | REST API through httr2 |
+| Requirements | R, Python, `earthengine-api`, numpy | R packages only |
+| Algorithms | Everything the Python client exposes | ~900 functions generated from the algorithm list, `gee_call()` for anything newer |
+| Code style | `ee$Image(...)$method()` | `gee_image_*()` functions for the pipe, and `$` methods with the same names as rgee |
+| Documentation | Python docstrings (`ee_help()`) | An R help page for every algorithm |
+| Inspecting values | `$getInfo()`, `ee_print()` | `gee_get_info()` (printed as a tree), `gee_view_info()` |
+| Rasters | `ee_as_rast()`, `ee_as_stars()` through `getDownloadURL`, Google Drive or Cloud Storage | `gee_as_terra()`: parallel `computePixels` requests, no intermediate storage |
+| Vectors | `ee_as_sf()` through `getInfo`, Google Drive or Cloud Storage | `gee_as_sf()` and `gee_as_duckspatial()`: paged `computeFeatures` requests |
+| Maps | `Map$addLayer()` (leaflet) | `gee_map()`, `gee_add_layer()` (mapgl) |
+| Export tasks and asset management | `ee_image_to_drive()`, `ee_manage_*()`, ... | Not available yet |
+
+## Installation and authentication
+
+rgee needs a Python environment with the Earth Engine Python client. `ee_install()` creates one, and `ee_check()` diagnoses problems with it:
+
+``` r
+install.packages("rgee")
+library(rgee)
+ee_install()                     # creates a Python environment
+ee_Initialize(project = "my-project")
+```
+
+Python environments are the most common source of rgee issues: conflicting Python versions, reticulate picking the wrong environment, or an `earthengine-api` version that does not match what rgee expects.
+
+gee4r only needs R packages. It reuses credentials you may already have (gcloud application default credentials, the files written by `earthengine authenticate`, or service account keys) or your own OAuth client (see `?gee_auth`):
+
+``` bash
+gcloud auth application-default login --scopes=https://www.googleapis.com/auth/earthengine,https://www.googleapis.com/auth/cloud-platform
+```
+
+```{r}
+install.packages("gee4r")
+library(gee4r)
+gee_initialize(project = "my-project")
+```
+
+## Building computations
+
+Code written for rgee (or for the JavaScript and Python clients) works almost unchanged with gee4r: replace `ee` with `gee`. Both packages use the same method names:
+
+``` r
+# rgee
+ndvi <- ee$ImageCollection("COPERNICUS/S2_SR_HARMONIZED")$
+  filterDate("2024-06-01", "2024-09-01")$
+  filterBounds(ee$Geometry$Point(c(-3.7, 40.4)))$
+  map(function(img) img$normalizedDifference(c("B8", "B4")))$
+  median()
+```
+
+```{r}
+# gee4r
+ndvi <- gee$ImageCollection("COPERNICUS/S2_SR_HARMONIZED")$
+  filterDate("2024-06-01", "2024-09-01")$
+  filterBounds(gee$Geometry$Point(c(-3.7, 40.4)))$
+  map(\(img) img$normalizedDifference(c("B8", "B4")))$
+  median()
+```
+
+gee4r also offers every algorithm as a regular R function, named after the algorithm in snake_case and designed for the native pipe. These functions have their own help pages, argument names and autocompletion:
+
+```{r}
+ndvi <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_date("2024-06-01", "2024-09-01") |>
+  gee_collection_filter_bounds(gee_geometry_point(c(-3.7, 40.4))) |>
+  gee_collection_map(\(img) gee_image_normalized_difference(img, c("B8", "B4"))) |>
+  gee_image_collection_median()
+
+?gee_image_normalized_difference
+```
+
+Both styles can be mixed, and both produce the same expression.
+
+### R functions that run on the server
+
+Functions passed to `map()` or `iterate()` run on the Earth Engine servers, so they must be translated into Earth Engine function definitions. rgee passes R functions to Python through reticulate; in some cases (for example mapping over an `ee$List`, or `iterate()`) they need to be wrapped with `ee_utils_pyfunc()`:
+
+``` r
+# rgee
+ee$List$sequence(1, 5)$map(ee_utils_pyfunc(function(x) ee$Number(x)$multiply(2)))
+```
+
+gee4r translates R functions itself, calling them once with placeholder arguments to record the operations they apply, in the same way as the Python client. No wrapper is needed:
+
+```{r}
+# gee4r
+gee$List$sequence(1, 5)$map(\(x) gee_number(x)$multiply(2))
+```
+
+### Spatial data from R
+
+Both packages accept sf objects. In rgee, `sf_as_ee()` converts them to Earth Engine objects (and can upload large data as assets). In gee4r, sf objects, bounding boxes and terra extents are accepted directly wherever a geometry is expected, and `gee_feature_collection()` converts an sf data frame. The data travel inside the request, so this is meant for small data:
+
+```{r}
+madrid <- sf::st_bbox(c(xmin = -3.9, ymin = 40.3, xmax = -3.5, ymax = 40.6), crs = 4326)
+ndvi |> gee_image_clip(madrid)
+```
+
+## Inspecting values
+
+In rgee, `$getInfo()` returns the value converted from Python, and `ee_print()` prints a summary of image and collection metadata:
+
+``` r
+# rgee
+dem <- ee$Image("USGS/SRTMGL1_003")
+dem$bandNames()$getInfo()
+ee_print(dem)
+```
+
+In gee4r, `gee_get_info()` (or `$getInfo()`) computes any object. Metadata come back as R lists that print as a tree, and `gee_view_info()` opens them as a collapsible tree in the Viewer:
+
+```{r}
+# gee4r
+dem <- gee_image("USGS/SRTMGL1_003")
+dem |> gee_get_info()
+#> Image USGS/SRTMGL1_003 (1 band)
+#> ├─type: "Image"
+#> ├─bands: List (1 element)
+#> │ └─[1]: "elevation", int ∈ [-32768, 32767], EPSG:4326, 1296001x417601 px
+#> │   ├─id: "elevation"
+#> │   ├─data_type: int ∈ [-32768, 32767]
+#> │   ├─dimensions: [1296001, 417601]
+#> │   ├─crs: "EPSG:4326"
+#> │   └─crs_transform: [0.0002777778, 0, -180.0001, 0, -0.0002777778, 60.00014]
+#> ├─version: 1641990767055141
+#> ├─id: "USGS/SRTMGL1_003"
+#> └─properties: ...
+
+gee_view_info(dem)
+```
+
+Printing an Earth Engine object in gee4r never contacts the server: it shows the expression.
+
+## Downloading rasters
+
+rgee downloads images with `ee_as_rast()` (terra) or `ee_as_stars()` (stars). With `via = "getDownloadURL"` the image must fit in a single request (a few tens of MB). Larger images go through an export task to Google Drive or Cloud Storage (`via = "drive"` or `via = "gcs"`), which requires the googledrive or googleCloudStorageR packages and waits for the task to finish:
+
+``` r
+# rgee
+ee_Initialize(project = "my-project", drive = TRUE)
+r <- ee_as_rast(ndvi, region = sf_as_ee(madrid)$geometry(), scale = 20, via = "drive")
+```
+
+gee4r uses the `computePixels` endpoint. `gee_as_terra()` splits the region into tiles that fit in one request, downloads them in parallel and mosaics them into a `SpatRaster`. There are no export tasks and nothing is written to Drive:
+
+```{r}
+# gee4r
+r <- gee_as_terra(ndvi, region = madrid, scale = 20, crs = "EPSG:25830")
+```
+
+For very large outputs (country-wide images at high resolution), an export task is still the right tool. gee4r does not offer export tasks yet.
+
+## Downloading vector data
+
+rgee's `ee_as_sf()` uses `getInfo` by default, limited to a few thousand features, and Drive or Cloud Storage beyond that:
+
+``` r
+# rgee
+countries <- ee$FeatureCollection("USDOS/LSIB_SIMPLE/2017")
+spain <- ee_as_sf(countries$filter(ee$Filter$eq("country_na", "Spain")))
+```
+
+gee4r's `gee_as_sf()` pages through the `computeFeatures` endpoint, so large collections are downloaded without Drive. `gee_as_duckspatial()` writes them to DuckDB and returns a lazy `duckspatial_df`:
+
+```{r}
+# gee4r
+countries <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017")
+spain <- countries |>
+  gee_collection_filter(gee_filter_eq("country_na", "Spain")) |>
+  gee_as_sf()
+
+countries_ddbs <- gee_as_duckspatial(countries)
+```
+
+To extract image values at points or polygons (what `ee_extract()` does in rgee), use `reduceRegions()` and download the result:
+
+```{r}
+# gee4r
+gee_image_reduce_regions(dem, gee_feature_collection(spain), reducer = gee$Reducer$mean(), scale = 90) |>
+  gee_as_sf()
+```
+
+## Maps
+
+rgee draws Earth Engine layers on leaflet maps with the `Map` object:
+
+``` r
+# rgee
+Map$centerObject(dem)
+Map$addLayer(dem, list(min = 0, max = 2500), "dem")
+```
+
+gee4r uses mapgl (MapLibre GL), which renders vector tiles and handles large maps with many layers. `gee_add_layer()` works on any mapgl map, so Earth Engine layers can be combined with the rest of mapgl's features:
+
+```{r}
+# gee4r
+gee_map(dem, vis = list(min = 0, max = 2500), name = "dem") |>
+  gee_add_layer(ndvi, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), name = "ndvi") |>
+  mapgl::add_layers_control()
+```
+
+## Which one should I use?
+
+gee4r is a better fit if you want to avoid managing Python, download data directly into terra, sf or DuckDB, or write Earth Engine code with R conventions (pipes, help pages, autocompletion).
+
+rgee is still the better choice if you depend on export tasks, asset management (`ee_manage_*()`), uploading large local data as assets, or the packages built on top of it, such as rgeeExtra.
+
+## Translation table
+
+| rgee | gee4r |
+|---|---|
+| `ee_Initialize()` | `gee_initialize()` |
+| `ee$Image("id")` | `gee_image("id")` or `gee$Image("id")` |
+| `ee$ImageCollection("id")` | `gee_image_collection("id")` |
+| `ee$FeatureCollection("id")` | `gee_feature_collection("id")` |
+| `ee$Geometry$Point(c(x, y))` | `gee_geometry_point(c(x, y))` |
+| `sf_as_ee(x)` | `gee_feature_collection(x)` or `gee_geometry(x)` |
+| `x$getInfo()` | `gee_get_info(x)` or `x$getInfo()` |
+| `ee_print(x)` | `gee_get_info(x)`, `gee_view_info(x)` |
+| `ee_help(x)` | `?gee_image_normalized_difference`, `gee_algorithms()` |
+| `ee_utils_pyfunc(f)` | not needed |
+| `ee_as_rast()`, `ee_as_stars()` | `gee_as_terra()` |
+| `ee_as_sf()` | `gee_as_sf()`, `gee_as_duckspatial()` |
+| `ee_extract()` | `gee_image_reduce_regions()` + `gee_as_sf()` |
+| `Map$addLayer()` | `gee_map()`, `gee_add_layer()` |
+| `ee_image_to_drive()`, `ee_manage_*()` | not available yet |
