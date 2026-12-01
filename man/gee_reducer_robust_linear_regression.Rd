@@ -4,6 +4,11 @@
 \alias{gee_reducer_robust_linear_regression}
 \title{Creates a reducer that computes a robust least squares regression with numX
 independent variables...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_robust_linear_regression(num_x, num_y = NULL, beta = NULL)
 }

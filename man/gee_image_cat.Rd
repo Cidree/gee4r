@@ -4,6 +4,11 @@
 \alias{gee_image_cat}
 \title{Combines a list of images into a single image which contains all bands from
 all of the images}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_cat(images)
 }

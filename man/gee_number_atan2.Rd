@@ -3,6 +3,11 @@
 \name{gee_number_atan2}
 \alias{gee_number_atan2}
 \title{Calculates the angle formed by the 2D vector [x, y]}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_atan2(left, right)
 }

@@ -3,6 +3,11 @@
 \name{gee_number_format}
 \alias{gee_number_format}
 \title{Convert a number to a string using printf-style formatting}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_format(number, pattern = NULL)
 }

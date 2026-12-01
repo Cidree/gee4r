@@ -4,6 +4,11 @@
 \alias{gee_image_fast_distance_transform}
 \title{Returns the distance, as determined by the specified distance metric, to the
 nearest non-zero val...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_fast_distance_transform(
   image,

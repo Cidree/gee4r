@@ -3,6 +3,11 @@
 \name{gee_image_collection_to_array_per_band}
 \alias{gee_image_collection_to_array_per_band}
 \title{Concatenates multiple images into a single array image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_to_array_per_band(
   collection,

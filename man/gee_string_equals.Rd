@@ -3,6 +3,11 @@
 \name{gee_string_equals}
 \alias{gee_string_equals}
 \title{Checks for string equality with a given object}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_string_equals(reference, target)
 }

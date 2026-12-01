@@ -3,6 +3,11 @@
 \name{gee_feature_buffer}
 \alias{gee_feature_buffer}
 \title{Returns the input buffered by a given distance}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_buffer(feature, distance, max_error = NULL, proj = NULL)
 }

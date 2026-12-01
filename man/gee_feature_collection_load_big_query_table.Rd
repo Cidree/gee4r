@@ -4,6 +4,11 @@
 \alias{gee_feature_collection_load_big_query_table}
 \title{Reads data from a BigQuery table and presents the results as a
 FeatureCollection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_collection_load_big_query_table(table, geometry_column = NULL)
 }

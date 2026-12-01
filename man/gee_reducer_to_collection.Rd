@@ -3,6 +3,11 @@
 \name{gee_reducer_to_collection}
 \alias{gee_reducer_to_collection}
 \title{Returns a reducer that collects its inputs into a FeatureCollection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_to_collection(property_names, num_optional = NULL)
 }

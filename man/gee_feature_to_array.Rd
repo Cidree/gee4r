@@ -4,6 +4,11 @@
 \alias{gee_feature_to_array}
 \title{Creates an array from the given properties of an object, which must all be
 numbers}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_to_array(feature, properties)
 }

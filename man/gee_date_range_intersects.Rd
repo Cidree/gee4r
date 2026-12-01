@@ -4,6 +4,11 @@
 \alias{gee_date_range_intersects}
 \title{Returns true if the given DateRange has at least one point in common with
 this DateRange}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_range_intersects(date_range, other)
 }

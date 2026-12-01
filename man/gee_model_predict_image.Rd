@@ -3,6 +3,11 @@
 \name{gee_model_predict_image}
 \alias{gee_model_predict_image}
 \title{Make predictions from pixel tiles of an image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_model_predict_image(model, image)
 }

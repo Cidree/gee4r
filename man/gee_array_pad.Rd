@@ -3,6 +3,11 @@
 \name{gee_array_pad}
 \alias{gee_array_pad}
 \title{Pad an array to a given length}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_pad(array, lengths, pad = NULL)
 }

@@ -3,6 +3,11 @@
 \name{gee_list_get_string}
 \alias{gee_list_get_string}
 \title{Returns the string at the specified position in list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_get_string(list, index)
 }

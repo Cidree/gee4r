@@ -3,6 +3,11 @@
 \name{gee_kernel_add}
 \alias{gee_kernel_add}
 \title{Adds two kernels (pointwise) after aligning their centers}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_kernel_add(kernel1, kernel2, normalize = NULL)
 }

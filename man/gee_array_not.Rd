@@ -3,6 +3,11 @@
 \name{gee_array_not}
 \alias{gee_array_not}
 \title{On an element-wise basis, returns 0 if the input is non-zero, and 1 otherwise}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_not(input)
 }

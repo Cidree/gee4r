@@ -3,6 +3,11 @@
 \name{gee_reducer_histogram}
 \alias{gee_reducer_histogram}
 \title{Create a reducer that will compute a histogram of the inputs}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_histogram(
   max_buckets = NULL,

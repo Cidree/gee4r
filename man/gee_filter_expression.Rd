@@ -3,6 +3,11 @@
 \name{gee_filter_expression}
 \alias{gee_filter_expression}
 \title{Constructs a filter tree from a string}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_expression(expression)
 }

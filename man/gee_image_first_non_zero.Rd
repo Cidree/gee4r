@@ -4,6 +4,11 @@
 \alias{gee_image_first_non_zero}
 \title{Selects the first value if it is non-zero, and the second value otherwise for
 each matched pair o...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_first_non_zero(image1, image2)
 }

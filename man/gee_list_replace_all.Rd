@@ -3,6 +3,11 @@
 \name{gee_list_replace_all}
 \alias{gee_list_replace_all}
 \title{Replaces all occurrences of oldval in list with newval}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_replace_all(list, oldval, newval)
 }

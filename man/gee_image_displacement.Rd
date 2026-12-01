@@ -4,6 +4,11 @@
 \alias{gee_image_displacement}
 \title{Determines displacements required to register an image to a reference image
 while allowing local,...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_displacement(
   image,

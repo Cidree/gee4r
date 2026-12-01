@@ -4,6 +4,11 @@
 \alias{gee_image_matrix_lu_decomposition}
 \title{Calculates the LU matrix decomposition such that P×input=L×U, where L is
 lower triangular (with u...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_matrix_lu_decomposition(image)
 }

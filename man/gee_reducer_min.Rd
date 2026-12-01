@@ -3,6 +3,11 @@
 \name{gee_reducer_min}
 \alias{gee_reducer_min}
 \title{Creates a reducer that outputs the minimum value of its (first) input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_min(num_inputs = NULL)
 }

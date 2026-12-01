@@ -4,6 +4,11 @@
 \alias{gee_feature_convex_hull}
 \title{Returns the feature with the geometry replaced by the convex hull of the
 original geometry}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_convex_hull(feature, max_error = NULL, proj = NULL)
 }

@@ -3,6 +3,11 @@
 \name{gee_list_repeat}
 \alias{gee_list_repeat}
 \title{Returns a new list containing value repeated count times}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_repeat(value, count)
 }

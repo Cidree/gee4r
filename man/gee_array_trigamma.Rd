@@ -3,6 +3,11 @@
 \name{gee_array_trigamma}
 \alias{gee_array_trigamma}
 \title{On an element-wise basis, computes the trigamma function of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_trigamma(input)
 }

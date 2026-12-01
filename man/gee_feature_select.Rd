@@ -4,6 +4,11 @@
 \alias{gee_feature_select}
 \title{Selects properties from a feature by name or RE2-compatible regex and
 optionally renames them}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_select(
   input,

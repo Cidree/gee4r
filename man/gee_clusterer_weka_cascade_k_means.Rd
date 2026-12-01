@@ -4,6 +4,11 @@
 \alias{gee_clusterer_weka_cascade_k_means}
 \title{Cascade simple k-means selects the best k according to the Calinski-Harabasz
 criterion}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_clusterer_weka_cascade_k_means(
   min_clusters = NULL,

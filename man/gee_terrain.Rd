@@ -3,6 +3,11 @@
 \name{gee_terrain}
 \alias{gee_terrain}
 \title{Calculates slope, aspect, and a simple hillshade from a terrain DEM}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_terrain(input)
 }

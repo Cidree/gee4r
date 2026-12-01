@@ -4,6 +4,11 @@
 \alias{gee_feature_collection_run_big_query}
 \title{Runs a BigQuery query, fetches the results and presents them as a
 FeatureCollection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_collection_run_big_query(
   query,

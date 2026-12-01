@@ -3,6 +3,11 @@
 \name{gee_dictionary_set}
 \alias{gee_dictionary_set}
 \title{Set a value in a dictionary}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_dictionary_set(dictionary, key, value)
 }

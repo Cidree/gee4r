@@ -3,6 +3,11 @@
 \name{gee_date_from_ymd}
 \alias{gee_date_from_ymd}
 \title{Returns a Date given year, month, day}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_from_ymd(year, month, day, time_zone = NULL)
 }

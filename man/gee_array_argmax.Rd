@@ -4,6 +4,11 @@
 \alias{gee_array_argmax}
 \title{Returns the position, as a list of indices in each array axis, of the maximum
 value in an array, ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_argmax(array)
 }

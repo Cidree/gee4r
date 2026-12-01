@@ -4,6 +4,11 @@
 \alias{gee_collection_reduce_columns}
 \title{Apply a reducer to each element of a collection, using the given selectors to
 determine the inputs}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_reduce_columns(
   collection,

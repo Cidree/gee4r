@@ -3,6 +3,11 @@
 \name{gee_collection_style}
 \alias{gee_collection_style}
 \title{Draw a vector collection for visualization using a simple style language}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_style(
   collection,

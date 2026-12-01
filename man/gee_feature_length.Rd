@@ -3,6 +3,11 @@
 \name{gee_feature_length}
 \alias{gee_feature_length}
 \title{Returns the length of the linear parts of the geometry of a given feature}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_length(feature, max_error = NULL, proj = NULL)
 }

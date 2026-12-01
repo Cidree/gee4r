@@ -4,6 +4,11 @@
 \alias{gee_image_lt}
 \title{Returns 1 if and only if the first value is less than the second for each
 matched pair of bands i...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_lt(image1, image2)
 }

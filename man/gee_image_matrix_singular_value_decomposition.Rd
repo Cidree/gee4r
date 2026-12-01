@@ -4,6 +4,11 @@
 \alias{gee_image_matrix_singular_value_decomposition}
 \title{Calculates the Singular Value Decomposition of the input matrix into U×S×V',
 such that U and V ar...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_matrix_singular_value_decomposition(image)
 }

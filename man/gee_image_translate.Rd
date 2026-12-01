@@ -3,6 +3,11 @@
 \name{gee_image_translate}
 \alias{gee_image_translate}
 \title{Translate the input image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_translate(input, x, y, units = NULL, proj = NULL)
 }

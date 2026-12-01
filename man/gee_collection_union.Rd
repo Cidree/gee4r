@@ -4,6 +4,11 @@
 \alias{gee_collection_union}
 \title{Merges all geometries in a given collection into one and returns a collection
 containing a single...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_union(collection, max_error = NULL)
 }

@@ -4,6 +4,11 @@
 \alias{gee_list_index_of}
 \title{Returns the position of the first occurrence of element in list, or -1 if
 list does not contain e...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_index_of(list, element)
 }

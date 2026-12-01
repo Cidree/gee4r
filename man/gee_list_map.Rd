@@ -3,6 +3,11 @@
 \name{gee_list_map}
 \alias{gee_list_map}
 \title{Map an algorithm over a list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_map(list, base_algorithm, drop_nulls = NULL)
 }

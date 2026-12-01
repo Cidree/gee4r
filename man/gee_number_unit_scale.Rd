@@ -3,6 +3,11 @@
 \name{gee_number_unit_scale}
 \alias{gee_number_unit_scale}
 \title{Scales the input so that the range of input values [min, max] becomes [0, 1]}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_unit_scale(number, min, max)
 }

@@ -4,6 +4,11 @@
 \alias{gee_image_and}
 \title{Returns 1 if and only if both values are non-zero for each matched pair of
 bands in image1 and im...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_and(image1, image2)
 }

@@ -3,6 +3,11 @@
 \name{gee_array_multiply}
 \alias{gee_array_multiply}
 \title{On an element-wise basis, multiplies the first value by the second}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_multiply(left, right)
 }

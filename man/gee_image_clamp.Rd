@@ -4,6 +4,11 @@
 \alias{gee_image_clamp}
 \title{Clamps the values in all bands of an image to all lie within the specified
 range}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_clamp(input, low, high)
 }

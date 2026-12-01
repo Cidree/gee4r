@@ -3,6 +3,11 @@
 \name{gee_string_to_upper_case}
 \alias{gee_string_to_upper_case}
 \title{Converts all of the characters in a string to upper case}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_string_to_upper_case(string)
 }

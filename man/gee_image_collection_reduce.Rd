@@ -3,6 +3,11 @@
 \name{gee_image_collection_reduce}
 \alias{gee_image_collection_reduce}
 \title{Applies a reducer across all of the images in a collection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_reduce(collection, reducer, parallel_scale = NULL)
 }

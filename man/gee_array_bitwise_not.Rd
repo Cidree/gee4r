@@ -4,6 +4,11 @@
 \alias{gee_array_bitwise_not}
 \title{On an element-wise basis, calculates the bitwise NOT of the input, in the
 smallest signed integer...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_bitwise_not(input)
 }

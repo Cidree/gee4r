@@ -3,6 +3,11 @@
 \name{gee_number_right_shift}
 \alias{gee_number_right_shift}
 \title{Calculates the signed right shift of the `left` value by `right` bits}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_right_shift(left, right)
 }

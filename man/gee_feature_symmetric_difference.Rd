@@ -4,6 +4,11 @@
 \alias{gee_feature_symmetric_difference}
 \title{Returns a feature containing the symmetric difference between geometries of
 two features}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_symmetric_difference(left, right, max_error = NULL, proj = NULL)
 }

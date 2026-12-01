@@ -3,6 +3,11 @@
 \name{gee_image_metadata}
 \alias{gee_image_metadata}
 \title{Generates a constant image of type double from a metadata property}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_metadata(image, property, name = NULL)
 }

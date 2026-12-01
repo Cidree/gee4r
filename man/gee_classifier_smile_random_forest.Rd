@@ -3,6 +3,11 @@
 \name{gee_classifier_smile_random_forest}
 \alias{gee_classifier_smile_random_forest}
 \title{Creates an empty Random Forest classifier}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_smile_random_forest(
   number_of_trees,

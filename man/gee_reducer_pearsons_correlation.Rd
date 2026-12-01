@@ -4,6 +4,11 @@
 \alias{gee_reducer_pearsons_correlation}
 \title{Creates a two-input reducer that computes Pearson's product-moment
 correlation coefficient and th...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_pearsons_correlation()
 }

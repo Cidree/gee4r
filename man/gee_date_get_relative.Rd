@@ -4,6 +4,11 @@
 \alias{gee_date_get_relative}
 \title{Returns the specified (0-based) unit of this date relative to a larger unit,
 e.g., getRelative('d...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_get_relative(date, unit, in_unit, time_zone = NULL)
 }

@@ -3,6 +3,11 @@
 \name{gee_image_cluster}
 \alias{gee_image_cluster}
 \title{Applies a clusterer to an image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_cluster(image, clusterer, output_name = NULL)
 }

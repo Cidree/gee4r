@@ -4,6 +4,11 @@
 \alias{gee_feature_closest_points}
 \title{Returns a dictionary containing up to two entries representing a point on
 each input feature's ge...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_closest_points(left, right, max_error = NULL, proj = NULL)
 }

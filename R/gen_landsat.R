@@ -17,6 +17,9 @@
 #' @param input (\code{Image<unknown bands>}) The Landsat image to process.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Landsat algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_landsat_toa <- function(input) {
@@ -39,6 +42,9 @@ gee_landsat_toa <- function(input) {
 #' @param image (\code{Image<unknown bands>}) The input Landsat image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Landsat algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_landsat_calibrated_radiance <- function(image) {
@@ -73,6 +79,9 @@ gee_landsat_calibrated_radiance <- function(image) {
 #'   per request total. Optional. Server default: \code{100}.
 #' @return A lazy Earth Engine object of type \code{ImageCollection}.
 #' @concept Landsat algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_landsat_path_row_limit <- function(collection, max_scenes_per_path_row = NULL, max_scenes_total = NULL) {
@@ -98,6 +107,9 @@ gee_landsat_path_row_limit <- function(collection, max_scenes_per_path_row = NUL
 #' @param image (\code{Image<unknown bands>}) The Landsat TOA image to process.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Landsat algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_landsat_simple_cloud_score <- function(image) {
@@ -135,6 +147,9 @@ gee_landsat_simple_cloud_score <- function(image) {
 #'   \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Landsat algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_landsat_simple_composite <- function(collection, percentile = NULL, cloud_score_range = NULL, max_depth = NULL, as_float = NULL) {

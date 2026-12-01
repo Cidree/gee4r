@@ -17,6 +17,9 @@
 #'   meters. Optional.
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_area <- function(geometry, max_error = NULL, proj = NULL) {
@@ -42,6 +45,9 @@ gee_geometry_area <- function(geometry, max_error = NULL, proj = NULL) {
 #'   projection. Otherwise it will be in EPSG:4326. Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_bounds <- function(geometry, max_error = NULL, proj = NULL) {
@@ -76,6 +82,9 @@ gee_geometry_bounds <- function(geometry, max_error = NULL, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_buffer <- function(geometry, distance, max_error = NULL, proj = NULL) {
@@ -107,6 +116,9 @@ gee_geometry_buffer <- function(geometry, distance, max_error = NULL, proj = NUL
 #'   projection. Otherwise it will be in EPSG:4326. Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_centroid <- function(geometry, max_error = NULL, proj = NULL) {
@@ -140,6 +152,9 @@ gee_geometry_centroid <- function(geometry, max_error = NULL, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_closest_point <- function(left, right, max_error = NULL, proj = NULL) {
@@ -178,6 +193,9 @@ gee_geometry_closest_point <- function(left, right, max_error = NULL, proj = NUL
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_closest_points <- function(left, right, max_error = NULL, proj = NULL) {
@@ -210,6 +228,9 @@ gee_geometry_closest_points <- function(left, right, max_error = NULL, proj = NU
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_contained_in <- function(left, right, max_error = NULL, proj = NULL) {
@@ -242,6 +263,9 @@ gee_geometry_contained_in <- function(left, right, max_error = NULL, proj = NULL
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_contains <- function(left, right, max_error = NULL, proj = NULL) {
@@ -275,6 +299,9 @@ gee_geometry_contains <- function(left, right, max_error = NULL, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_convex_hull <- function(geometry, max_error = NULL, proj = NULL) {
@@ -296,6 +323,9 @@ gee_geometry_convex_hull <- function(geometry, max_error = NULL, proj = NULL) {
 #' @param geometry (\code{Geometry})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_coordinates <- function(geometry) {
@@ -325,6 +355,9 @@ gee_geometry_coordinates <- function(geometry) {
 #'   provided. May be required if the projection isn't already scaled. Optional.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_covering_grid <- function(geometry, proj, scale = NULL) {
@@ -358,6 +391,9 @@ gee_geometry_covering_grid <- function(geometry, proj, scale = NULL) {
 #'   measurements, or EPSG:4326 if unspecified. Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_cut_lines <- function(geometry, distances, max_error = NULL, proj = NULL) {
@@ -392,6 +428,9 @@ gee_geometry_cut_lines <- function(geometry, distances, max_error = NULL, proj =
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_difference <- function(left, right, max_error = NULL, proj = NULL) {
@@ -424,6 +463,9 @@ gee_geometry_difference <- function(left, right, max_error = NULL, proj = NULL) 
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_disjoint <- function(left, right, max_error = NULL, proj = NULL) {
@@ -453,6 +495,9 @@ gee_geometry_disjoint <- function(left, right, max_error = NULL, proj = NULL) {
 #'   system. Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_dissolve <- function(geometry, max_error = NULL, proj = NULL) {
@@ -487,6 +532,9 @@ gee_geometry_dissolve <- function(geometry, max_error = NULL, proj = NULL) {
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_distance <- function(left, right, max_error = NULL, proj = NULL, spherical = NULL) {
@@ -513,6 +561,9 @@ gee_geometry_distance <- function(left, right, max_error = NULL, proj = NULL, sp
 #' @param geometry (\code{Geometry})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_edges_are_geodesics <- function(geometry) {
@@ -534,6 +585,9 @@ gee_geometry_edges_are_geodesics <- function(geometry) {
 #'   fromS2CellToken instead.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_from_s2_cell_id <- function(cell_id) {
@@ -555,6 +609,9 @@ gee_geometry_from_s2_cell_id <- function(cell_id) {
 #'   0xb000000000000000.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_from_s2_cell_token <- function(cell_token) {
@@ -575,6 +632,9 @@ gee_geometry_from_s2_cell_token <- function(cell_token) {
 #' @param geometry (\code{Geometry})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_geodesic <- function(geometry) {
@@ -596,6 +656,9 @@ gee_geometry_geodesic <- function(geometry) {
 #' @param geometry (\code{Geometry})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_geometries <- function(geometry) {
@@ -624,6 +687,9 @@ gee_geometry_geometries <- function(geometry) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_intersection <- function(left, right, max_error = NULL, proj = NULL) {
@@ -656,6 +722,9 @@ gee_geometry_intersection <- function(left, right, max_error = NULL, proj = NULL
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_intersects <- function(left, right, max_error = NULL, proj = NULL) {
@@ -679,6 +748,9 @@ gee_geometry_intersects <- function(left, right, max_error = NULL, proj = NULL) 
 #' @param geometry (\code{Geometry})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_is_unbounded <- function(geometry) {
@@ -705,6 +777,9 @@ gee_geometry_is_unbounded <- function(geometry) {
 #'   meters. Optional.
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_length <- function(geometry, max_error = NULL, proj = NULL) {
@@ -733,6 +808,9 @@ gee_geometry_length <- function(geometry, max_error = NULL, proj = NULL) {
 #'   meters. Optional.
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_perimeter <- function(geometry, max_error = NULL, proj = NULL) {
@@ -754,6 +832,9 @@ gee_geometry_perimeter <- function(geometry, max_error = NULL, proj = NULL) {
 #' @param geometry (\code{Geometry})
 #' @return A lazy Earth Engine object of type \code{Projection}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_projection <- function(geometry) {
@@ -775,6 +856,9 @@ gee_geometry_projection <- function(geometry) {
 #'   fromS2CellToken instead.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_s2_cell <- function(cell_id) {
@@ -808,6 +892,9 @@ gee_geometry_s2_cell <- function(cell_id) {
 #'   units of this projection. Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_simplify <- function(geometry, max_error, proj = NULL) {
@@ -839,6 +926,9 @@ gee_geometry_simplify <- function(geometry, max_error, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_symmetric_difference <- function(left, right, max_error = NULL, proj = NULL) {
@@ -874,6 +964,9 @@ gee_geometry_symmetric_difference <- function(left, right, max_error = NULL, pro
 #'   otherwise. Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_transform <- function(geometry, proj = NULL, max_error = NULL, geodesic = NULL) {
@@ -896,6 +989,9 @@ gee_geometry_transform <- function(geometry, proj = NULL, max_error = NULL, geod
 #' @param geometry (\code{Geometry})
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_type <- function(geometry) {
@@ -924,6 +1020,9 @@ gee_geometry_type <- function(geometry) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_union <- function(left, right, max_error = NULL, proj = NULL) {
@@ -959,6 +1058,9 @@ gee_geometry_union <- function(left, right, max_error = NULL, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Geometry algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_within_distance <- function(left, right, distance, max_error = NULL, proj = NULL) {

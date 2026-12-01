@@ -17,6 +17,9 @@
 #'   copying all properties. Must not be specified if properties is. Optional.
 #' @return A lazy Earth Engine object of type \code{Element}.
 #' @concept Element algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_element_copy_properties <- function(destination = NULL, source = NULL, properties = NULL, exclude = NULL) {
@@ -39,6 +42,9 @@ gee_element_copy_properties <- function(destination = NULL, source = NULL, prope
 #' @param property (\code{String}) The property to extract.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Element algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_element_get <- function(object, property) {
@@ -61,6 +67,9 @@ gee_element_get <- function(object, property) {
 #' @param property (\code{String}) The property to extract.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Element algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_element_get_array <- function(object, property) {
@@ -83,6 +92,9 @@ gee_element_get_array <- function(object, property) {
 #' @param property (\code{String}) The property to extract.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Element algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_element_get_number <- function(object, property) {
@@ -105,6 +117,9 @@ gee_element_get_number <- function(object, property) {
 #' @param property (\code{String}) The property to extract.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Element algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_element_get_string <- function(object, property) {
@@ -126,6 +141,9 @@ gee_element_get_string <- function(object, property) {
 #' @param element (\code{Element})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Element algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_element_property_names <- function(element) {
@@ -147,6 +165,9 @@ gee_element_property_names <- function(element) {
 #' @param value (\code{Object}) The new value of the property. Optional.
 #' @return A lazy Earth Engine object of type \code{Element}.
 #' @concept Element algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_element_set <- function(object, key, value = NULL) {
@@ -171,6 +192,9 @@ gee_element_set <- function(object, key, value = NULL) {
 #'   Defaults to all non-system properties. Optional.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Element algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_element_to_dictionary <- function(element, properties = NULL) {

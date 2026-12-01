@@ -15,6 +15,9 @@
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_array <- function(collection, property) {
@@ -41,6 +44,9 @@ gee_collection_aggregate_array <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_count <- function(collection, property) {
@@ -68,6 +74,9 @@ gee_collection_aggregate_count <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_count_distinct <- function(collection, property) {
@@ -94,6 +103,9 @@ gee_collection_aggregate_count_distinct <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_first <- function(collection, property) {
@@ -120,6 +132,9 @@ gee_collection_aggregate_first <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_histogram <- function(collection, property) {
@@ -146,6 +161,9 @@ gee_collection_aggregate_histogram <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_max <- function(collection, property) {
@@ -172,6 +190,9 @@ gee_collection_aggregate_max <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_mean <- function(collection, property) {
@@ -198,6 +219,9 @@ gee_collection_aggregate_mean <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_min <- function(collection, property) {
@@ -224,6 +248,9 @@ gee_collection_aggregate_min <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_product <- function(collection, property) {
@@ -250,6 +277,9 @@ gee_collection_aggregate_product <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_sample_sd <- function(collection, property) {
@@ -277,6 +307,9 @@ gee_collection_aggregate_sample_sd <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_sample_var <- function(collection, property) {
@@ -304,6 +337,9 @@ gee_collection_aggregate_sample_var <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_stats <- function(collection, property) {
@@ -330,6 +366,9 @@ gee_collection_aggregate_stats <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_sum <- function(collection, property) {
@@ -356,6 +395,9 @@ gee_collection_aggregate_sum <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_total_sd <- function(collection, property) {
@@ -382,6 +424,9 @@ gee_collection_aggregate_total_sd <- function(collection, property) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_aggregate_total_var <- function(collection, property) {
@@ -410,6 +455,9 @@ gee_collection_aggregate_total_var <- function(collection, property) {
 #'   \code{\{"type":"Projection","crs":"EPSG:4326","transform":[1,0,0,0,1,0]\}}.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_bounds <- function(collection, max_error = NULL, proj = NULL) {
@@ -446,6 +494,9 @@ gee_collection_bounds <- function(collection, max_error = NULL, proj = NULL) {
 #'   default: \code{100}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_distance <- function(features, search_radius = NULL, max_error = NULL) {
@@ -472,6 +523,9 @@ gee_collection_distance <- function(features, search_radius = NULL, max_error = 
 #'   object geometries.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_distinct <- function(collection, properties) {
@@ -500,6 +554,9 @@ gee_collection_distinct <- function(collection, properties) {
 #'   borders. Optional. Server default: \code{2}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_draw <- function(collection, color, point_radius = NULL, stroke_width = NULL) {
@@ -537,6 +594,9 @@ gee_collection_draw <- function(collection, color, point_radius = NULL, stroke_w
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{ConfusionMatrix}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_error_matrix <- function(collection, actual, predicted, order = NULL) {
@@ -565,6 +625,9 @@ gee_collection_error_matrix <- function(collection, actual, predicted, order = N
 #'   !, &&, ||, as well as 'and', 'or', 'not', and 'in' for inList.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_filter <- function(collection, filter) {
@@ -587,6 +650,9 @@ gee_collection_filter <- function(collection, filter) {
 #'   collections.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_flatten <- function(collection) {
@@ -616,6 +682,9 @@ gee_collection_flatten <- function(collection) {
 #'   \code{\{"type":"ErrorMargin","unit":"meters","value":0\}}.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_geometry <- function(collection, max_error = NULL) {
@@ -643,6 +712,9 @@ gee_collection_geometry <- function(collection, max_error = NULL) {
 #'   than descending. Optional. Server default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_limit <- function(collection, limit = NULL, key = NULL, ascending = NULL) {
@@ -670,6 +742,9 @@ gee_collection_limit <- function(collection, limit = NULL, key = NULL, ascending
 #'   default: \code{-1}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_load_table <- function(table_id, geometry_column = NULL, version = NULL) {
@@ -698,6 +773,9 @@ gee_collection_load_table <- function(table_id, geometry_column = NULL, version 
 #' @param collection2 (\code{FeatureCollection}) The second collection to merge.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_merge <- function(collection1, collection2) {
@@ -734,6 +812,9 @@ gee_collection_merge <- function(collection1, collection2) {
 #'   default: \code{["system:index"]}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_random_column <- function(collection, column_name = NULL, seed = NULL, distribution = NULL, row_keys = NULL) {
@@ -766,6 +847,9 @@ gee_collection_random_column <- function(collection, column_name = NULL, seed = 
 #'   input of the reducer. Optional.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_reduce_columns <- function(collection, reducer, selectors, weight_selectors = NULL) {
@@ -797,6 +881,9 @@ gee_collection_reduce_columns <- function(collection, reducer, selectors, weight
 #'   intersecting feature into a final result to store in the pixel.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_reduce_to_image <- function(collection, properties, reducer) {
@@ -828,6 +915,9 @@ gee_collection_reduce_to_image <- function(collection, properties, reducer) {
 #' @param column_name (\code{String}) The name of the property to remap.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_remap <- function(collection, lookup_in, lookup_out, column_name) {
@@ -853,6 +943,9 @@ gee_collection_remap <- function(collection, lookup_in, lookup_out, column_name)
 #' @param collection (\code{FeatureCollection}) The collection to count.
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_size <- function(collection) {
@@ -899,6 +992,9 @@ gee_collection_size <- function(collection) {
 #'   dotted, dashed. Optional. Server default: \code{"solid"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_style <- function(collection, color = NULL, point_size = NULL, point_shape = NULL, width = NULL, fill_color = NULL, style_property = NULL, neighborhood = NULL, line_type = NULL) {
@@ -930,6 +1026,9 @@ gee_collection_style <- function(collection, color = NULL, point_size = NULL, po
 #'   offset elements will be discarded. Optional. Server default: \code{0}.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_to_list <- function(collection, count, offset = NULL) {
@@ -957,6 +1056,9 @@ gee_collection_to_list <- function(collection, count, offset = NULL) {
 #'   error margin requested from the output. Optional.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Collection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection_union <- function(collection, max_error = NULL) {

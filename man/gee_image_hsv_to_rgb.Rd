@@ -3,6 +3,11 @@
 \name{gee_image_hsv_to_rgb}
 \alias{gee_image_hsv_to_rgb}
 \title{Transforms the image from the HSV color space to the RGB color space}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_hsv_to_rgb(image)
 }

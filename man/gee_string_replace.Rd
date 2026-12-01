@@ -3,6 +3,11 @@
 \name{gee_string_replace}
 \alias{gee_string_replace}
 \title{Returns a new string with some or all matches of a pattern replaced}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_string_replace(input, regex, replacement, flags = NULL)
 }

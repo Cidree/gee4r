@@ -11,6 +11,9 @@
 #' @param other (\code{Object})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept DateRange algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_range_contains <- function(date_range, other) {
@@ -32,6 +35,9 @@ gee_date_range_contains <- function(date_range, other) {
 #' @param date_range (\code{DateRange})
 #' @return A lazy Earth Engine object of type \code{Date}.
 #' @concept DateRange algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_range_end <- function(date_range) {
@@ -54,6 +60,9 @@ gee_date_range_end <- function(date_range) {
 #' @param other (\code{DateRange})
 #' @return A lazy Earth Engine object of type \code{DateRange}.
 #' @concept DateRange algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_range_intersection <- function(date_range, other) {
@@ -78,6 +87,9 @@ gee_date_range_intersection <- function(date_range, other) {
 #' @param other (\code{DateRange})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept DateRange algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_range_intersects <- function(date_range, other) {
@@ -99,6 +111,9 @@ gee_date_range_intersects <- function(date_range, other) {
 #' @param date_range (\code{DateRange})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept DateRange algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_range_is_empty <- function(date_range) {
@@ -118,6 +133,9 @@ gee_date_range_is_empty <- function(date_range) {
 #' @param date_range (\code{DateRange})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept DateRange algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_range_is_unbounded <- function(date_range) {
@@ -137,6 +155,9 @@ gee_date_range_is_unbounded <- function(date_range) {
 #' @param date_range (\code{DateRange})
 #' @return A lazy Earth Engine object of type \code{Date}.
 #' @concept DateRange algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_range_start <- function(date_range) {
@@ -155,6 +176,9 @@ gee_date_range_start <- function(date_range) {
 #'
 #' @return A lazy Earth Engine object of type \code{DateRange}.
 #' @concept DateRange algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_range_unbounded <- function() {
@@ -173,6 +197,9 @@ gee_date_range_unbounded <- function() {
 #' @param other (\code{DateRange})
 #' @return A lazy Earth Engine object of type \code{DateRange}.
 #' @concept DateRange algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_range_union <- function(date_range, other) {

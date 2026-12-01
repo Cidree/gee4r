@@ -3,6 +3,11 @@
 \name{gee_geometry_intersection}
 \alias{gee_geometry_intersection}
 \title{Returns the intersection of the two geometries}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_intersection(left, right, max_error = NULL, proj = NULL)
 }

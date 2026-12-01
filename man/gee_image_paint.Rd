@@ -4,6 +4,11 @@
 \alias{gee_image_paint}
 \title{Paints the geometries of a collection onto an image, using the given 'color'
 value to replace eac...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_paint(image, feature_collection, color = NULL, width = NULL)
 }

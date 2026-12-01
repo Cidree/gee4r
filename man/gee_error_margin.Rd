@@ -3,6 +3,11 @@
 \name{gee_error_margin}
 \alias{gee_error_margin}
 \title{Returns an ErrorMargin of the given type with the given value}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_error_margin(value = NULL, unit = NULL)
 }

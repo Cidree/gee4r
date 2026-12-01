@@ -3,6 +3,11 @@
 \name{gee_image_array_length}
 \alias{gee_image_array_length}
 \title{Returns the length of each pixel's array along the given axis}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_array_length(input, axis)
 }

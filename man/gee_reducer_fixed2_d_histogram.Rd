@@ -4,6 +4,11 @@
 \alias{gee_reducer_fixed2_d_histogram}
 \title{Creates a reducer that will compute a 2D histogram of the inputs using a
 fixed number of fixed-wi...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_fixed2_d_histogram(x_min, x_max, x_steps, y_min, y_max, y_steps)
 }

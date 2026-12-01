@@ -4,6 +4,11 @@
 \alias{gee_reducer_to_list}
 \title{Creates a reducer that collects its inputs into a list, optionally grouped
 into tuples}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_to_list(tuple_size = NULL, num_optional = NULL)
 }

@@ -4,6 +4,11 @@
 \alias{gee_filter_max_difference}
 \title{Creates a unary or binary filter that passes if the left and right operands,
 both numbers, are wi...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_max_difference(
   difference,

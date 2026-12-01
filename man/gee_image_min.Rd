@@ -4,6 +4,11 @@
 \alias{gee_image_min}
 \title{Selects the minimum of the first and second values for each matched pair of
 bands in image1 and i...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_min(image1, image2)
 }

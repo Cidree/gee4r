@@ -3,6 +3,11 @@
 \name{gee_image_segmentation_snic}
 \alias{gee_image_segmentation_snic}
 \title{Superpixel clustering based on SNIC (Simple Non-Iterative Clustering)}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_segmentation_snic(
   image,

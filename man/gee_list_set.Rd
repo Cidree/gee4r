@@ -3,6 +3,11 @@
 \name{gee_list_set}
 \alias{gee_list_set}
 \title{Replaces the value at the specified position in list with element}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_set(list, index, element)
 }

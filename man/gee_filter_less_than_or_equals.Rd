@@ -4,6 +4,11 @@
 \alias{gee_filter_less_than_or_equals}
 \title{Creates a unary or binary filter that passes unless the left operand is
 greater than the right op...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_less_than_or_equals(
   left_field = NULL,

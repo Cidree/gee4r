@@ -3,6 +3,11 @@
 \name{gee_list_swap}
 \alias{gee_list_swap}
 \title{Swaps the elements at the specified positions}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_swap(list, pos1, pos2)
 }

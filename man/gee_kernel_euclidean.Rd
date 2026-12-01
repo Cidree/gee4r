@@ -3,6 +3,11 @@
 \name{gee_kernel_euclidean}
 \alias{gee_kernel_euclidean}
 \title{Generates a distance kernel based on Euclidean (straight-line) distance}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_kernel_euclidean(radius, units = NULL, normalize = NULL, magnitude = NULL)
 }

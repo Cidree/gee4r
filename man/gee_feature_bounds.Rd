@@ -4,6 +4,11 @@
 \alias{gee_feature_bounds}
 \title{Returns a feature containing the bounding box of the geometry of a given
 feature}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_bounds(feature, max_error = NULL, proj = NULL)
 }

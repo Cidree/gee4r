@@ -17,6 +17,9 @@
 #'   must be provided. Optional.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array <- function(values, pixel_type = NULL) {
@@ -42,6 +45,9 @@ gee_array <- function(values, pixel_type = NULL) {
 #'   US-CENTRAL1, or the US-CENTRAL1 region.
 #' @return A lazy Earth Engine object of type \code{Blob}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_blob <- function(url) {
@@ -70,6 +76,9 @@ gee_blob <- function(url) {
 #'   \code{1}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_algorithms_canny_edge_detector <- function(image, threshold, sigma = NULL) {
@@ -93,6 +102,9 @@ gee_algorithms_canny_edge_detector <- function(image, threshold, sigma = NULL) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_collection <- function(features) {
@@ -117,6 +129,9 @@ gee_collection <- function(features) {
 #'   non-contiguous or non-zero based matrices. Optional.
 #' @return A lazy Earth Engine object of type \code{ConfusionMatrix}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_confusion_matrix <- function(array, order = NULL) {
@@ -158,6 +173,9 @@ gee_confusion_matrix <- function(array, order = NULL) {
 #'   default: \code{0}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_algorithms_cross_correlation <- function(image_a, image_b, max_gap, window_size, max_masked_frac = NULL) {
@@ -191,6 +209,9 @@ gee_algorithms_cross_correlation <- function(image_a, image_b, max_gap, window_s
 #'   the time zone in which to interpret them; defaults to UTC. Optional.
 #' @return A lazy Earth Engine object of type \code{DateRange}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_range <- function(start, end = NULL, time_zone = NULL) {
@@ -212,6 +233,9 @@ gee_date_range <- function(start, end = NULL, time_zone = NULL) {
 #' @param input (\code{Object}) The object to describe.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_algorithms_describe <- function(input) {
@@ -234,6 +258,9 @@ gee_algorithms_describe <- function(input) {
 #'   'infinite'. Optional. Server default: \code{"meters"}.
 #' @return A lazy Earth Engine object of type \code{ErrorMargin}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_error_margin <- function(value = NULL, unit = NULL) {
@@ -266,6 +293,9 @@ gee_error_margin <- function(value = NULL, unit = NULL) {
 #'   but may generate better images. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_algorithms_hill_shadow <- function(image, azimuth, zenith, neighborhood_size = NULL, hysteresis = NULL) {
@@ -306,6 +336,9 @@ gee_algorithms_hill_shadow <- function(image, azimuth, zenith, neighborhood_size
 #'   line detection. Optional. Server default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_algorithms_hough_transform <- function(image, grid_size = NULL, input_threshold = NULL, line_threshold = NULL, smooth = NULL) {
@@ -339,6 +372,9 @@ gee_algorithms_hough_transform <- function(image, grid_size = NULL, input_thresh
 #'   false. Optional.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_algorithms_if <- function(condition = NULL, true_case = NULL, false_case = NULL) {
@@ -360,6 +396,9 @@ gee_algorithms_if <- function(condition = NULL, true_case = NULL, false_case = N
 #' @param right (\code{Object}) Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_algorithms_is_equal <- function(left = NULL, right = NULL) {
@@ -379,6 +418,9 @@ gee_algorithms_is_equal <- function(left = NULL, right = NULL) {
 #' @param value (\code{Object}) The object to get the type of. Optional.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_algorithms_object_type <- function(value = NULL) {
@@ -409,6 +451,9 @@ gee_algorithms_object_type <- function(value = NULL) {
 #'   Optional. Server default: \code{0}.
 #' @return A lazy Earth Engine object of type \code{PixelType}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type <- function(precision, min_value = NULL, max_value = NULL, dimensions = NULL) {
@@ -446,6 +491,9 @@ gee_pixel_type <- function(precision, min_value = NULL, max_value = NULL, dimens
 #'   not specify both this and 'transform'. Optional.
 #' @return A lazy Earth Engine object of type \code{Projection}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_algorithms_proj <- function(crs, transform = NULL, transform_wkt = NULL) {
@@ -480,6 +528,9 @@ gee_algorithms_proj <- function(crs, transform = NULL, transform_wkt = NULL) {
 #'   not specify both this and 'transform'. Optional.
 #' @return A lazy Earth Engine object of type \code{Projection}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_projection <- function(crs, transform = NULL, transform_wkt = NULL) {
@@ -514,6 +565,9 @@ gee_projection <- function(crs, transform = NULL, transform_wkt = NULL) {
 #'   otherwise. Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_algorithms_projection_transform <- function(feature, proj = NULL, max_error = NULL, geodesic = NULL) {
@@ -543,6 +597,9 @@ gee_algorithms_projection_transform <- function(feature, proj = NULL, max_error 
 #' @param input (\code{Image<unknown bands>}) An elevation image, in meters.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Other algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_terrain <- function(input) {

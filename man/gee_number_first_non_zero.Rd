@@ -3,6 +3,11 @@
 \name{gee_number_first_non_zero}
 \alias{gee_number_first_non_zero}
 \title{Selects the first value if it is non-zero, and the second value otherwise}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_first_non_zero(left, right)
 }

@@ -3,6 +3,11 @@
 \name{gee_geometry_is_unbounded}
 \alias{gee_geometry_is_unbounded}
 \title{Returns whether the geometry is unbounded}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_is_unbounded(geometry)
 }

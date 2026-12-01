@@ -3,6 +3,11 @@
 \name{gee_image_link_collection}
 \alias{gee_image_link_collection}
 \title{Links the source image to a matching image from an image collection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_link_collection(
   input,

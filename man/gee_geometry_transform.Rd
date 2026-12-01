@@ -3,6 +3,11 @@
 \name{gee_geometry_transform}
 \alias{gee_geometry_transform}
 \title{Transforms the geometry to a specific projection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_transform(
   geometry,

@@ -4,6 +4,11 @@
 \alias{gee_projection_at_scale}
 \title{Returns the projection scaled such that its units have the given scale in
 linear meters, as measu...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_projection_at_scale(projection, meters)
 }

@@ -3,6 +3,11 @@
 \name{gee_array_sinh}
 \alias{gee_array_sinh}
 \title{On an element-wise basis, computes the hyperbolic sine of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_sinh(input)
 }

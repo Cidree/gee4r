@@ -4,6 +4,11 @@
 \alias{gee_array_signum}
 \title{On an element-wise basis, computes the signum function (sign) of the input; 0
 if the input is 0, ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_signum(input)
 }

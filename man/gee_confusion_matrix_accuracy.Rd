@@ -4,6 +4,11 @@
 \alias{gee_confusion_matrix_accuracy}
 \title{Computes the overall accuracy of a confusion matrix defined as correct /
 total}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_confusion_matrix_accuracy(confusion_matrix)
 }

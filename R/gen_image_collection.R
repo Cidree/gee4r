@@ -21,6 +21,9 @@
 #'   bands in the result. Must match the keys of bandTypes.
 #' @return A lazy Earth Engine object of type \code{ImageCollection}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_cast <- function(collection, band_types, band_order) {
@@ -54,6 +57,9 @@ gee_image_collection_cast <- function(collection, band_types, band_order) {
 #'   Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{ImageCollection}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_combine <- function(primary, secondary, overwrite = NULL) {
@@ -90,6 +96,9 @@ gee_image_collection_combine <- function(primary, secondary, overwrite = NULL) {
 #'   images. Optional. Server default: \code{6}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_forma_trend <- function(time_series, covariates = NULL, window_size = NULL) {
@@ -112,6 +121,9 @@ gee_image_collection_forma_trend <- function(time_series, covariates = NULL, win
 #'   the collection.
 #' @return A lazy Earth Engine object of type \code{ImageCollection}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_from_images <- function(images) {
@@ -147,6 +159,9 @@ gee_image_collection_from_images <- function(images) {
 #'   already set on the given projection. Optional.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_get_region <- function(collection, geometry, scale = NULL, crs = NULL, crs_transform = NULL) {
@@ -173,6 +188,9 @@ gee_image_collection_get_region <- function(collection, geometry, scale = NULL, 
 #'   latest version. Optional.
 #' @return A lazy Earth Engine object of type \code{ImageCollection}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_load <- function(id, version = NULL) {
@@ -233,6 +251,9 @@ gee_image_collection_load <- function(id, version = NULL) {
 #'   dimension (e.g., -1 is the last element). Optional.
 #' @return A lazy Earth Engine object of type \code{ImageCollection}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_load_zarr_v2_array <- function(uri, proj, axis = NULL, starts = NULL, ends = NULL) {
@@ -259,6 +280,9 @@ gee_image_collection_load_zarr_v2_array <- function(uri, proj, axis = NULL, star
 #' @param collection2 (\code{ImageCollection}) The second collection to merge.
 #' @return A lazy Earth Engine object of type \code{ImageCollection}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_merge <- function(collection1, collection2) {
@@ -280,6 +304,9 @@ gee_image_collection_merge <- function(collection1, collection2) {
 #' @param collection (\code{ImageCollection}) The collection to mosaic.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_mosaic <- function(collection) {
@@ -303,6 +330,9 @@ gee_image_collection_mosaic <- function(collection) {
 #'   collection.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_quality_mosaic <- function(collection, quality_band) {
@@ -336,6 +366,9 @@ gee_image_collection_quality_mosaic <- function(collection, quality_band) {
 #'   \code{1}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_reduce <- function(collection, reducer, parallel_scale = NULL) {
@@ -364,6 +397,9 @@ gee_image_collection_reduce <- function(collection, reducer, parallel_scale = NU
 #'   array image. Bands must have scalar values, not array values.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_to_array <- function(collection) {
@@ -399,6 +435,9 @@ gee_image_collection_to_array <- function(collection) {
 #'   \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_to_array_per_band <- function(collection, axis = NULL, drop_masked = NULL) {
@@ -424,6 +463,9 @@ gee_image_collection_to_array_per_band <- function(collection, axis = NULL, drop
 #' @param collection (\code{ImageCollection}) The input collection.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_to_bands <- function(collection) {
@@ -446,6 +488,9 @@ gee_image_collection_to_bands <- function(collection) {
 #' @param collection (\code{ImageCollection}) The image collection to reduce.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_and <- function(collection) {
@@ -468,6 +513,9 @@ gee_image_collection_and <- function(collection) {
 #' @param collection (\code{ImageCollection}) The image collection to reduce.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_count <- function(collection) {
@@ -489,6 +537,9 @@ gee_image_collection_count <- function(collection) {
 #' @param collection (\code{ImageCollection}) The image collection to reduce.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_max <- function(collection) {
@@ -510,6 +561,9 @@ gee_image_collection_max <- function(collection) {
 #' @param collection (\code{ImageCollection}) The image collection to reduce.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_mean <- function(collection) {
@@ -531,6 +585,9 @@ gee_image_collection_mean <- function(collection) {
 #' @param collection (\code{ImageCollection}) The image collection to reduce.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_median <- function(collection) {
@@ -552,6 +609,9 @@ gee_image_collection_median <- function(collection) {
 #' @param collection (\code{ImageCollection}) The image collection to reduce.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_min <- function(collection) {
@@ -573,6 +633,9 @@ gee_image_collection_min <- function(collection) {
 #' @param collection (\code{ImageCollection}) The image collection to reduce.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_mode <- function(collection) {
@@ -595,6 +658,9 @@ gee_image_collection_mode <- function(collection) {
 #' @param collection (\code{ImageCollection}) The image collection to reduce.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_or <- function(collection) {
@@ -616,6 +682,9 @@ gee_image_collection_or <- function(collection) {
 #' @param collection (\code{ImageCollection}) The image collection to reduce.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_product <- function(collection) {
@@ -637,6 +706,9 @@ gee_image_collection_product <- function(collection) {
 #' @param collection (\code{ImageCollection}) The image collection to reduce.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_collection_sum <- function(collection) {

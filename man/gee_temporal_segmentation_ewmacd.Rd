@@ -3,6 +3,11 @@
 \name{gee_temporal_segmentation_ewmacd}
 \alias{gee_temporal_segmentation_ewmacd}
 \title{Exponentially Weighted Moving Average Change Detection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_temporal_segmentation_ewmacd(
   time_series,

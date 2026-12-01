@@ -3,6 +3,11 @@
 \name{gee_array_subtract}
 \alias{gee_array_subtract}
 \title{On an element-wise basis, subtracts the second value from the first}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_subtract(left, right)
 }

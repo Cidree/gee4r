@@ -3,6 +3,11 @@
 \name{gee_image_collection_mosaic}
 \alias{gee_image_collection_mosaic}
 \title{Composites all the images in a collection, using the mask}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_mosaic(collection)
 }

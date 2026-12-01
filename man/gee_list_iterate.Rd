@@ -3,6 +3,11 @@
 \name{gee_list_iterate}
 \alias{gee_list_iterate}
 \title{Iterate an algorithm over a list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_iterate(list, function_, first)
 }

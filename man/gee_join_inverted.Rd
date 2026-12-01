@@ -4,6 +4,11 @@
 \alias{gee_join_inverted}
 \title{Returns a join that produces the elements of the primary collection that
 match no elements of the...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_join_inverted()
 }

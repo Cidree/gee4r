@@ -4,6 +4,11 @@
 \alias{gee_collection_aggregate_product}
 \title{Aggregates over a given property of the objects in a collection, calculating
 the product of the v...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_aggregate_product(collection, property)
 }

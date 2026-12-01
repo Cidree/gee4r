@@ -3,6 +3,11 @@
 \name{gee_kernel_square}
 \alias{gee_kernel_square}
 \title{Generates a square-shaped boolean kernel}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_kernel_square(radius, units = NULL, normalize = NULL, magnitude = NULL)
 }

@@ -3,6 +3,11 @@
 \name{gee_image_sld_style}
 \alias{gee_image_sld_style}
 \title{Styles a raster input with the provided OGC SLD styling}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_sld_style(input, sld_xml)
 }

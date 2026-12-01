@@ -4,6 +4,11 @@
 \alias{gee_reducer_circular_mean}
 \title{Returns a Reducer that computes the (weighted) circular mean of its inputs,
 which are expected to...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_circular_mean()
 }

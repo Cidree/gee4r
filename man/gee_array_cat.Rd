@@ -3,6 +3,11 @@
 \name{gee_array_cat}
 \alias{gee_array_cat}
 \title{Concatenates multiple arrays into a single array along the given axis}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_cat(arrays, axis = NULL)
 }

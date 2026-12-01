@@ -4,6 +4,11 @@
 \alias{gee_image_collection_cast}
 \title{Casts some or all bands of each image in an ImageCollection to the specified
 types}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_cast(collection, band_types, band_order)
 }

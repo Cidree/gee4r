@@ -4,6 +4,11 @@
 \alias{gee_collection_error_matrix}
 \title{Computes a 2D error matrix for a collection by comparing two columns of a
 collection: one contain...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_error_matrix(collection, actual, predicted, order = NULL)
 }

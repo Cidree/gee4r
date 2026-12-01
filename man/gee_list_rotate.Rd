@@ -3,6 +3,11 @@
 \name{gee_list_rotate}
 \alias{gee_list_rotate}
 \title{Rotates the elements of the list by the specified distance}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_rotate(list, distance)
 }

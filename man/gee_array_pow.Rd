@@ -3,6 +3,11 @@
 \name{gee_array_pow}
 \alias{gee_array_pow}
 \title{On an element-wise basis, raises the first value to the power of the second}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_pow(left, right)
 }

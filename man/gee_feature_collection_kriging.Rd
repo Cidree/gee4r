@@ -3,6 +3,11 @@
 \name{gee_feature_collection_kriging}
 \alias{gee_feature_collection_kriging}
 \title{Returns the results of sampling a Kriging estimator at each pixel}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_collection_kriging(
   collection,

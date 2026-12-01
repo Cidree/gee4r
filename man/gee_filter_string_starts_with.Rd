@@ -4,6 +4,11 @@
 \alias{gee_filter_string_starts_with}
 \title{Creates a unary or binary filter that passes if the left operand, a string,
 starts with the right...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_string_starts_with(
   left_field = NULL,

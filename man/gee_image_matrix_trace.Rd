@@ -3,6 +3,11 @@
 \name{gee_image_matrix_trace}
 \alias{gee_image_matrix_trace}
 \title{Computes the trace of the matrix}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_matrix_trace(value)
 }

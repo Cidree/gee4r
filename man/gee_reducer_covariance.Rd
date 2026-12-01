@@ -4,6 +4,11 @@
 \alias{gee_reducer_covariance}
 \title{Creates a reducer that reduces some number of 1-D arrays of the same length N
 to a covariance mat...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_covariance()
 }

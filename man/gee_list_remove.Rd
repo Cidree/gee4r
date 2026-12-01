@@ -4,6 +4,11 @@
 \alias{gee_list_remove}
 \title{Removes the first occurrence of the specified element from list, if it is
 present}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_remove(list, element)
 }

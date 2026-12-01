@@ -3,6 +3,11 @@
 \name{gee_collection_remap}
 \alias{gee_collection_remap}
 \title{Remaps the value of a specific property in a collection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_remap(collection, lookup_in, lookup_out, column_name)
 }

@@ -14,6 +14,9 @@
 #' @param overwrite (\code{Boolean}) Optional. Server default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_combine <- function(first, second, overwrite = NULL) {
@@ -37,6 +40,9 @@ gee_dictionary_combine <- function(first, second, overwrite = NULL) {
 #' @param key (\code{String})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_contains <- function(dictionary, key) {
@@ -59,6 +65,9 @@ gee_dictionary_contains <- function(dictionary, key) {
 #' @param values (\code{List<Object>}) A list of values.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_from_lists <- function(keys, values) {
@@ -83,6 +92,9 @@ gee_dictionary_from_lists <- function(keys, values) {
 #' @param default_value (\code{Object}) Optional.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_get <- function(dictionary, key, default_value = NULL) {
@@ -106,6 +118,9 @@ gee_dictionary_get <- function(dictionary, key, default_value = NULL) {
 #' @param key (\code{String})
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_get_array <- function(dictionary, key) {
@@ -128,6 +143,9 @@ gee_dictionary_get_array <- function(dictionary, key) {
 #' @param key (\code{String})
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_get_geometry <- function(dictionary, key) {
@@ -150,6 +168,9 @@ gee_dictionary_get_geometry <- function(dictionary, key) {
 #' @param key (\code{String})
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_get_number <- function(dictionary, key) {
@@ -172,6 +193,9 @@ gee_dictionary_get_number <- function(dictionary, key) {
 #' @param key (\code{String})
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_get_string <- function(dictionary, key) {
@@ -194,6 +218,9 @@ gee_dictionary_get_string <- function(dictionary, key) {
 #' @param dictionary (\code{Dictionary<Object>})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_keys <- function(dictionary) {
@@ -217,6 +244,9 @@ gee_dictionary_keys <- function(dictionary) {
 #' @param base_algorithm (\code{Algorithm})
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_map <- function(dictionary, base_algorithm) {
@@ -242,6 +272,9 @@ gee_dictionary_map <- function(dictionary, base_algorithm) {
 #'   least 1 key. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_remove <- function(dictionary, selectors, ignore_missing = NULL) {
@@ -269,6 +302,9 @@ gee_dictionary_remove <- function(dictionary, selectors, ignore_missing = NULL) 
 #'   the same name. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_rename <- function(dictionary, from, to, overwrite = NULL) {
@@ -297,6 +333,9 @@ gee_dictionary_rename <- function(dictionary, from, to, overwrite = NULL) {
 #'   least 1 key. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_select <- function(dictionary, selectors, ignore_missing = NULL) {
@@ -321,6 +360,9 @@ gee_dictionary_select <- function(dictionary, selectors, ignore_missing = NULL) 
 #' @param value (\code{Object})
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_set <- function(dictionary, key, value) {
@@ -344,6 +386,9 @@ gee_dictionary_set <- function(dictionary, key, value) {
 #' @param dictionary (\code{Dictionary<Object>})
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_size <- function(dictionary) {
@@ -367,6 +412,9 @@ gee_dictionary_size <- function(dictionary) {
 #' @param axis (\code{Integer}) Optional. Server default: \code{0}.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_to_array <- function(dictionary, keys = NULL, axis = NULL) {
@@ -391,6 +439,9 @@ gee_dictionary_to_array <- function(dictionary, keys = NULL, axis = NULL) {
 #' @param names (\code{List<String>}) The order of the output bands. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_to_image <- function(dictionary, names = NULL) {
@@ -413,6 +464,9 @@ gee_dictionary_to_image <- function(dictionary, names = NULL) {
 #' @param keys (\code{List<String>}) Optional.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Dictionary algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_dictionary_values <- function(dictionary, keys = NULL) {

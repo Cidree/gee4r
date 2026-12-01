@@ -10,6 +10,9 @@
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_abs <- function(input) {
@@ -29,6 +32,9 @@ gee_number_abs <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_acos <- function(input) {
@@ -49,6 +55,9 @@ gee_number_acos <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_add <- function(left, right) {
@@ -71,6 +80,9 @@ gee_number_add <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_and <- function(left, right) {
@@ -92,6 +104,9 @@ gee_number_and <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_asin <- function(input) {
@@ -111,6 +126,9 @@ gee_number_asin <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_atan <- function(input) {
@@ -131,6 +149,9 @@ gee_number_atan <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_atan2 <- function(left, right) {
@@ -154,6 +175,9 @@ gee_number_atan2 <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_bit_count <- function(input) {
@@ -174,6 +198,9 @@ gee_number_bit_count <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_bitwise_and <- function(left, right) {
@@ -197,6 +224,9 @@ gee_number_bitwise_and <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_bitwise_not <- function(input) {
@@ -217,6 +247,9 @@ gee_number_bitwise_not <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_bitwise_or <- function(left, right) {
@@ -239,6 +272,9 @@ gee_number_bitwise_or <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_bitwise_xor <- function(left, right) {
@@ -260,6 +296,9 @@ gee_number_bitwise_xor <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_byte <- function(input) {
@@ -279,6 +318,9 @@ gee_number_byte <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_cbrt <- function(input) {
@@ -298,6 +340,9 @@ gee_number_cbrt <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_ceil <- function(input) {
@@ -319,6 +364,9 @@ gee_number_ceil <- function(input) {
 #' @param max (\code{Float}) The maximum value to clamp to.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_clamp <- function(number, min, max) {
@@ -342,6 +390,9 @@ gee_number_clamp <- function(number, min, max) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_cos <- function(input) {
@@ -361,6 +412,9 @@ gee_number_cos <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_cosh <- function(input) {
@@ -380,6 +434,9 @@ gee_number_cosh <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_digamma <- function(input) {
@@ -400,6 +457,9 @@ gee_number_digamma <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_divide <- function(left, right) {
@@ -421,6 +481,9 @@ gee_number_divide <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_double <- function(input) {
@@ -441,6 +504,9 @@ gee_number_double <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_eq <- function(left, right) {
@@ -462,6 +528,9 @@ gee_number_eq <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_erf <- function(input) {
@@ -481,6 +550,9 @@ gee_number_erf <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_erf_inv <- function(input) {
@@ -500,6 +572,9 @@ gee_number_erf_inv <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_erfc <- function(input) {
@@ -519,6 +594,9 @@ gee_number_erfc <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_erfc_inv <- function(input) {
@@ -538,6 +616,9 @@ gee_number_erfc_inv <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_exp <- function(input) {
@@ -563,6 +644,9 @@ gee_number_exp <- function(input) {
 #'   be used in the expression. Optional.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_expression <- function(expression, vars = NULL) {
@@ -584,6 +668,9 @@ gee_number_expression <- function(expression, vars = NULL) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_first <- function(left, right) {
@@ -606,6 +693,9 @@ gee_number_first <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_first_non_zero <- function(left, right) {
@@ -627,6 +717,9 @@ gee_number_first_non_zero <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_float <- function(input) {
@@ -646,6 +739,9 @@ gee_number_float <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_floor <- function(input) {
@@ -676,6 +772,9 @@ gee_number_floor <- function(input) {
 #'   Optional. Server default: \code{"\%s"}.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_format <- function(number, pattern = NULL) {
@@ -696,6 +795,9 @@ gee_number_format <- function(number, pattern = NULL) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_gamma <- function(input) {
@@ -716,6 +818,9 @@ gee_number_gamma <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_gammainc <- function(left, right) {
@@ -738,6 +843,9 @@ gee_number_gammainc <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_gt <- function(left, right) {
@@ -762,6 +870,9 @@ gee_number_gt <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_gte <- function(left, right) {
@@ -784,6 +895,9 @@ gee_number_gte <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_hypot <- function(left, right) {
@@ -805,6 +919,9 @@ gee_number_hypot <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_int <- function(input) {
@@ -824,6 +941,9 @@ gee_number_int <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_int16 <- function(input) {
@@ -843,6 +963,9 @@ gee_number_int16 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_int32 <- function(input) {
@@ -862,6 +985,9 @@ gee_number_int32 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_int64 <- function(input) {
@@ -881,6 +1007,9 @@ gee_number_int64 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_int8 <- function(input) {
@@ -900,6 +1029,9 @@ gee_number_int8 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_lanczos <- function(input) {
@@ -920,6 +1052,9 @@ gee_number_lanczos <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_left_shift <- function(left, right) {
@@ -941,6 +1076,9 @@ gee_number_left_shift <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_log <- function(input) {
@@ -960,6 +1098,9 @@ gee_number_log <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_log10 <- function(input) {
@@ -979,6 +1120,9 @@ gee_number_log10 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_long <- function(input) {
@@ -999,6 +1143,9 @@ gee_number_long <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_lt <- function(left, right) {
@@ -1021,6 +1168,9 @@ gee_number_lt <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_lte <- function(left, right) {
@@ -1043,6 +1193,9 @@ gee_number_lte <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_max <- function(left, right) {
@@ -1065,6 +1218,9 @@ gee_number_max <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_min <- function(left, right) {
@@ -1087,6 +1243,9 @@ gee_number_min <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_mod <- function(left, right) {
@@ -1109,6 +1268,9 @@ gee_number_mod <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_multiply <- function(left, right) {
@@ -1131,6 +1293,9 @@ gee_number_multiply <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_neq <- function(left, right) {
@@ -1152,6 +1317,9 @@ gee_number_neq <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_not <- function(input) {
@@ -1172,6 +1340,9 @@ gee_number_not <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_or <- function(left, right) {
@@ -1196,6 +1367,9 @@ gee_number_or <- function(left, right) {
 #'   not be specified. Optional. Server default: \code{10}.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_parse <- function(input, radix = NULL) {
@@ -1217,6 +1391,9 @@ gee_number_parse <- function(input, radix = NULL) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_pow <- function(left, right) {
@@ -1239,6 +1416,9 @@ gee_number_pow <- function(left, right) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_right_shift <- function(left, right) {
@@ -1260,6 +1440,9 @@ gee_number_right_shift <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_round <- function(input) {
@@ -1279,6 +1462,9 @@ gee_number_round <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_short <- function(input) {
@@ -1300,6 +1486,9 @@ gee_number_short <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_signum <- function(input) {
@@ -1319,6 +1508,9 @@ gee_number_signum <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_sin <- function(input) {
@@ -1338,6 +1530,9 @@ gee_number_sin <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_sinh <- function(input) {
@@ -1357,6 +1552,9 @@ gee_number_sinh <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_sqrt <- function(input) {
@@ -1377,6 +1575,9 @@ gee_number_sqrt <- function(input) {
 #' @param right (\code{Number}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_subtract <- function(left, right) {
@@ -1398,6 +1599,9 @@ gee_number_subtract <- function(left, right) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_tan <- function(input) {
@@ -1417,6 +1621,9 @@ gee_number_tan <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_tanh <- function(input) {
@@ -1436,6 +1643,9 @@ gee_number_tanh <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_byte <- function(input) {
@@ -1455,6 +1665,9 @@ gee_number_to_byte <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_double <- function(input) {
@@ -1474,6 +1687,9 @@ gee_number_to_double <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_float <- function(input) {
@@ -1493,6 +1709,9 @@ gee_number_to_float <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_int <- function(input) {
@@ -1512,6 +1731,9 @@ gee_number_to_int <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_int16 <- function(input) {
@@ -1531,6 +1753,9 @@ gee_number_to_int16 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_int32 <- function(input) {
@@ -1550,6 +1775,9 @@ gee_number_to_int32 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_int64 <- function(input) {
@@ -1569,6 +1797,9 @@ gee_number_to_int64 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_int8 <- function(input) {
@@ -1588,6 +1819,9 @@ gee_number_to_int8 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_long <- function(input) {
@@ -1607,6 +1841,9 @@ gee_number_to_long <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_short <- function(input) {
@@ -1626,6 +1863,9 @@ gee_number_to_short <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_uint16 <- function(input) {
@@ -1645,6 +1885,9 @@ gee_number_to_uint16 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_uint32 <- function(input) {
@@ -1664,6 +1907,9 @@ gee_number_to_uint32 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_to_uint8 <- function(input) {
@@ -1683,6 +1929,9 @@ gee_number_to_uint8 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_trigamma <- function(input) {
@@ -1702,6 +1951,9 @@ gee_number_trigamma <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_uint16 <- function(input) {
@@ -1721,6 +1973,9 @@ gee_number_uint16 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_uint32 <- function(input) {
@@ -1740,6 +1995,9 @@ gee_number_uint32 <- function(input) {
 #' @param input (\code{Number}) The input value.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_uint8 <- function(input) {
@@ -1762,6 +2020,9 @@ gee_number_uint8 <- function(input) {
 #' @param max (\code{Float})
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Number algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_number_unit_scale <- function(number, min, max) {

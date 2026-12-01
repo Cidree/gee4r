@@ -4,6 +4,11 @@
 \alias{gee_image_collection_mode}
 \title{Reduces an image collection by calculating the most common value at each
 pixel across the stack o...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_mode(collection)
 }

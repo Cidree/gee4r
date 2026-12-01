@@ -4,6 +4,11 @@
 \alias{gee_image_first}
 \title{Selects the value of the first value for each matched pair of bands in image1
 and image2}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_first(image1, image2)
 }

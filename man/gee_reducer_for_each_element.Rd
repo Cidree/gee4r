@@ -4,6 +4,11 @@
 \alias{gee_reducer_for_each_element}
 \title{Separately reduces each position in array inputs of equal shape, producing an
 array output of the...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_for_each_element(reducer)
 }

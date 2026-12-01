@@ -3,6 +3,11 @@
 \name{gee_number_cosh}
 \alias{gee_number_cosh}
 \title{Computes the hyperbolic cosine of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_cosh(input)
 }

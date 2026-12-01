@@ -4,6 +4,11 @@
 \alias{gee_algorithms_if}
 \title{Selects one of its inputs based on a condition, similar to an if-then-else
 construct}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_algorithms_if(condition = NULL, true_case = NULL, false_case = NULL)
 }

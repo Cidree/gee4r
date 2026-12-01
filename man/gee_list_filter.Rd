@@ -3,6 +3,11 @@
 \name{gee_list_filter}
 \alias{gee_list_filter}
 \title{Filters a list to only the elements that match the given filter}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_filter(list, filter)
 }

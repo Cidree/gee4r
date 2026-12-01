@@ -4,6 +4,11 @@
 \alias{gee_array_first_non_zero}
 \title{On an element-wise basis, selects the first value if it is non-zero, and the
 second value otherwise}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_first_non_zero(left, right)
 }

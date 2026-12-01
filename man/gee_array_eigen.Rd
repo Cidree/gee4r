@@ -4,6 +4,11 @@
 \alias{gee_array_eigen}
 \title{Computes the real eigenvectors and eigenvalues of a square 2D array of A rows
 and A columns}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_eigen(input)
 }

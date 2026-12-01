@@ -4,6 +4,11 @@
 \alias{gee_image_collection_quality_mosaic}
 \title{Composites all the images in a collection, using a quality band as a
 per-pixel ordering function}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_quality_mosaic(collection, quality_band)
 }

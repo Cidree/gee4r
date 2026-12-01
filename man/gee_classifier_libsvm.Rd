@@ -3,6 +3,11 @@
 \name{gee_classifier_libsvm}
 \alias{gee_classifier_libsvm}
 \title{Creates an empty Support Vector Machine classifier}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_libsvm(
   decision_procedure = NULL,

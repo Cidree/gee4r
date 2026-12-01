@@ -3,6 +3,11 @@
 \name{gee_number_ceil}
 \alias{gee_number_ceil}
 \title{Computes the smallest integer greater than or equal to the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_ceil(input)
 }

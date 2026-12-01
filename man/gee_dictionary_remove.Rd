@@ -3,6 +3,11 @@
 \name{gee_dictionary_remove}
 \alias{gee_dictionary_remove}
 \title{Returns a dictionary with the specified keys removed}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_dictionary_remove(dictionary, selectors, ignore_missing = NULL)
 }

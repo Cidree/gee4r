@@ -4,6 +4,11 @@
 \alias{gee_landsat_simple_cloud_score}
 \title{Computes a simple cloud-likelihood score in the range [0,100] using a
 combination of brightness, ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_landsat_simple_cloud_score(image)
 }

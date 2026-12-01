@@ -4,6 +4,11 @@
 \alias{gee_image_spectral_erosion}
 \title{Computes the spectral/spatial erosion of an image by computing the spectral
 distance of each pixe...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_spectral_erosion(
   image,

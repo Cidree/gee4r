@@ -4,6 +4,11 @@
 \alias{gee_reducer_spearmans_correlation}
 \title{Creates a two-input reducer that computes the Spearman's rank-moment
 correlation}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_spearmans_correlation()
 }

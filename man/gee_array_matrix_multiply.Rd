@@ -3,6 +3,11 @@
 \name{gee_array_matrix_multiply}
 \alias{gee_array_matrix_multiply}
 \title{Returns the matrix multiplication A * B}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_matrix_multiply(left, right)
 }

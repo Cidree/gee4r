@@ -4,6 +4,11 @@
 \alias{gee_image_reduce_neighborhood}
 \title{Applies the given reducer to the neighborhood around each pixel, as
 determined by the given kernel}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_reduce_neighborhood(
   image,

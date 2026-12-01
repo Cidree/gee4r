@@ -3,6 +3,11 @@
 \name{gee_array_first}
 \alias{gee_array_first}
 \title{On an element-wise basis, selects the value of the first value}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_first(left, right)
 }

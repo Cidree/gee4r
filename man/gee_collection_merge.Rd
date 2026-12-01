@@ -3,6 +3,11 @@
 \name{gee_collection_merge}
 \alias{gee_collection_merge}
 \title{Merges two collections into one}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_merge(collection1, collection2)
 }

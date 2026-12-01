@@ -4,6 +4,11 @@
 \alias{gee_reducer_interval_mean}
 \title{Creates a Reducer to compute the mean of all inputs in the specified
 percentile range}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_interval_mean(
   min_percentile,

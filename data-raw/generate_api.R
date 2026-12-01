@@ -249,6 +249,9 @@ gen_function <- function(name) {
     doc,
     paste0("#' @return A lazy Earth Engine object of type \\code{", ret, "}."),
     paste0("#' @concept ", concept_of(i)),
+    "#' @source Earth Engine API reference",
+    "#'   (\\url{https://developers.google.com/earth-engine/apidocs}),",
+    "#'   (c) Google LLC, licensed under CC BY 4.0.",
     "#' @noMd",
     "#' @export"
   )

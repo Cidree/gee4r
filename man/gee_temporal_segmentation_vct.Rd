@@ -4,6 +4,11 @@
 \alias{gee_temporal_segmentation_vct}
 \title{Vegetation Change Tracker, an automated approach for reconstructing recent
 forest disturbance his...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_temporal_segmentation_vct(
   time_series,

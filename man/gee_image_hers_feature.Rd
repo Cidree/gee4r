@@ -4,6 +4,11 @@
 \alias{gee_image_hers_feature}
 \title{Computes the Histogram Error Ring Statistic (HERS) for each pixel in each
 band matching the keys ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_hers_feature(image, reference, peak_width_scale = NULL)
 }

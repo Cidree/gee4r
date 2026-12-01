@@ -4,6 +4,11 @@
 \alias{gee_feature_collection_cluster}
 \title{Clusters each feature in a collection, adding a new column to each feature
 containing the cluster...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_collection_cluster(features, clusterer, output_name = NULL)
 }

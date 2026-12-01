@@ -4,6 +4,11 @@
 \alias{gee_classifier_smile_knn}
 \title{Creates an empty k-NN classifier.<p>The k-nearest neighbor algorithm (k-NN)
 is a method for class...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_smile_knn(k = NULL, search_method = NULL, metric = NULL)
 }

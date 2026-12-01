@@ -4,6 +4,11 @@
 \alias{gee_image_unmask}
 \title{Replaces mask and value of the input image with the mask and value of another
 image at all positi...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_unmask(input, value = NULL, same_footprint = NULL)
 }

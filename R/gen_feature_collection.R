@@ -16,6 +16,9 @@
 #'   Optional. Server default: \code{"classification"}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept FeatureCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_collection_classify <- function(features, classifier, output_name = NULL) {
@@ -45,6 +48,9 @@ gee_feature_collection_classify <- function(features, classifier, output_name = 
 #'   added. Optional. Server default: \code{"cluster"}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept FeatureCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_collection_cluster <- function(features, clusterer, output_name = NULL) {
@@ -77,6 +83,9 @@ gee_feature_collection_cluster <- function(features, clusterer, output_name = NU
 #'   value of overlapping points into a single value. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept FeatureCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_collection_inverse_distance <- function(collection, range, property_name, mean, std_dev, gamma = NULL, reducer = NULL) {
@@ -119,6 +128,9 @@ gee_feature_collection_inverse_distance <- function(collection, range, property_
 #'   value of overlapping points into a single value. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept FeatureCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_collection_kriging <- function(collection, property_name, shape, range, sill, nugget, max_distance = NULL, reducer = NULL) {
@@ -156,6 +168,9 @@ gee_feature_collection_kriging <- function(collection, property_name, shape, ran
 #'   type will be used. Optional.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept FeatureCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_collection_load_big_query_table <- function(table, geometry_column = NULL) {
@@ -185,6 +200,9 @@ gee_feature_collection_load_big_query_table <- function(table, geometry_column =
 #'   Server default: \code{"array"}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept FeatureCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_collection_make_array <- function(collection, properties, name = NULL) {
@@ -221,6 +239,9 @@ gee_feature_collection_make_array <- function(collection, properties, name = NUL
 #'   \code{\{"type":"ErrorMargin","unit":"meters","value":100\}}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept FeatureCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_collection_random_points <- function(region, points = NULL, seed = NULL, max_error = NULL) {
@@ -252,6 +273,9 @@ gee_feature_collection_random_points <- function(region, points = NULL, seed = N
 #'   and won't be billed. Optional. Server default: \code{100000000000}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept FeatureCollection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_collection_run_big_query <- function(query, geometry_column = NULL, max_bytes_billed = NULL) {

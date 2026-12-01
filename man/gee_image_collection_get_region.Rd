@@ -4,6 +4,11 @@
 \alias{gee_image_collection_get_region}
 \title{Output an array of values for each [pixel, band, image] tuple in an
 ImageCollection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_get_region(
   collection,

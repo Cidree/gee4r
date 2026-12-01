@@ -4,6 +4,11 @@
 \alias{gee_feature_within_distance}
 \title{Returns true if and only if the geometries of two features are within a
 specified distance}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_within_distance(
   left,

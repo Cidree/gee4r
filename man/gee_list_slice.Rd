@@ -4,6 +4,11 @@
 \alias{gee_list_slice}
 \title{Returns a portion of list between the start index, inclusive, and end index,
 exclusive}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_slice(list, start, end = NULL, step = NULL)
 }

@@ -4,6 +4,11 @@
 \alias{gee_feature_hers_descriptor}
 \title{Creates a dictionary of Histogram Error Ring Statistic (HERS) descriptor
 arrays from square array...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_hers_descriptor(
   element,

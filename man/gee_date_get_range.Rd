@@ -4,6 +4,11 @@
 \alias{gee_date_get_range}
 \title{Returns a DateRange covering the unit of the specified type that contains
 this date, e.g., Date('...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_get_range(date, unit, time_zone = NULL)
 }

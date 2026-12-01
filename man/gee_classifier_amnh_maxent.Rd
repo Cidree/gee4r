@@ -3,6 +3,11 @@
 \name{gee_classifier_amnh_maxent}
 \alias{gee_classifier_amnh_maxent}
 \title{Creates a Maximum Entropy classifier}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_amnh_maxent(
   categorical_names = NULL,

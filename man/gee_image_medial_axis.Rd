@@ -4,6 +4,11 @@
 \alias{gee_image_medial_axis}
 \title{Computes the discrete medial axis of the zero valued pixels of the first band
 of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_medial_axis(image, neighborhood = NULL, units = NULL)
 }

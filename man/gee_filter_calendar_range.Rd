@@ -4,6 +4,11 @@
 \alias{gee_filter_calendar_range}
 \title{Returns a filter that passes if the object's timestamp falls within the given
 range of a calendar...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_calendar_range(start, end = NULL, field = NULL)
 }

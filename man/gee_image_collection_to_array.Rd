@@ -3,6 +3,11 @@
 \name{gee_image_collection_to_array}
 \alias{gee_image_collection_to_array}
 \title{Converts an image collection into an image of 2D arrays}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_to_array(collection)
 }

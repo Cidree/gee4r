@@ -3,6 +3,11 @@
 \name{gee_image_spectral_distance}
 \alias{gee_image_spectral_distance}
 \title{Computes the per-pixel spectral distance between two images}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_spectral_distance(image1, image2, metric = NULL)
 }

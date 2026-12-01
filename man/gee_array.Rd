@@ -3,6 +3,11 @@
 \name{gee_array}
 \alias{gee_array}
 \title{Returns an array with the given coordinates}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array(values, pixel_type = NULL)
 }

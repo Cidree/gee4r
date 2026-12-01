@@ -4,6 +4,11 @@
 \alias{gee_image_unmix}
 \title{Unmix each pixel with the given endmembers, by computing the pseudo-inverse
 and multiplying it th...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_unmix(image, endmembers, sum_to_one = NULL, non_negative = NULL)
 }

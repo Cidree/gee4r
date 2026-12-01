@@ -3,6 +3,11 @@
 \name{gee_element_copy_properties}
 \alias{gee_element_copy_properties}
 \title{Copies metadata properties from one element to another}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_element_copy_properties(
   destination = NULL,

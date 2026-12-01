@@ -95,6 +95,9 @@
 #'   default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept TemporalSegmentation algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_temporal_segmentation_c2c <- function(collection, date_format = NULL, max_error_list = NULL, spikes_tolerance_list = NULL, spike_removal_magnitude_list = NULL, max_error = NULL, max_segments = NULL, infill = NULL, spikes_tolerance = NULL, spike_removal_magnitude = NULL, include_post_metrics = NULL, include_regrowth = NULL, interpolate_regrowth = NULL, use_relative_regrowth = NULL, negative_magnitude_only = NULL) {
@@ -160,6 +163,9 @@ gee_temporal_segmentation_c2c <- function(collection, date_format = NULL, max_er
 #'   Optional. Server default: \code{25000}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept TemporalSegmentation algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_temporal_segmentation_ccdc <- function(collection, breakpoint_bands = NULL, tmask_bands = NULL, min_observations = NULL, chi_square_probability = NULL, min_num_of_years_scaler = NULL, date_format = NULL, lambda = NULL, max_iterations = NULL) {
@@ -225,6 +231,9 @@ gee_temporal_segmentation_ccdc <- function(collection, breakpoint_bands = NULL, 
 #'   consider a change. Optional. Server default: \code{3}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept TemporalSegmentation algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_temporal_segmentation_ewmacd <- function(time_series, vegetation_threshold, training_start_year, training_end_year, harmonic_count = NULL, x_bar_limit1 = NULL, x_bar_limit2 = NULL, lambda = NULL, lambdasigs = NULL, rounding = NULL, persistence = NULL) {
@@ -294,6 +303,9 @@ gee_temporal_segmentation_ewmacd <- function(time_series, vegetation_threshold, 
 #'   perform output fitting. Optional. Server default: \code{6}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept TemporalSegmentation algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_temporal_segmentation_land_trendr <- function(time_series, max_segments, spike_threshold = NULL, vertex_count_overshoot = NULL, prevent_one_year_recovery = NULL, recovery_threshold = NULL, pval_threshold = NULL, best_model_proportion = NULL, min_observations_needed = NULL) {
@@ -332,6 +344,9 @@ gee_temporal_segmentation_land_trendr <- function(time_series, max_segments, spi
 #'   Optional. Server default: \code{6}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept TemporalSegmentation algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_temporal_segmentation_land_trendr_fit <- function(time_series, vertices, spike_threshold = NULL, min_observations_needed = NULL) {
@@ -393,6 +408,9 @@ gee_temporal_segmentation_land_trendr_fit <- function(time_series, vertices, spi
 #'   Optional. Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept TemporalSegmentation algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_temporal_segmentation_structural_change_breakpoints <- function(collection, breakpoint_band = NULL, seasonal_model_order = NULL, min_spacing = NULL, max_breaks = NULL, date_format = NULL) {
@@ -440,6 +458,9 @@ gee_temporal_segmentation_structural_change_breakpoints <- function(collection, 
 #'   default: \code{30}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept TemporalSegmentation algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_temporal_segmentation_vct <- function(time_series, land_cover, max_ud = NULL, min_ndvi = NULL, for_thr_max = NULL, n_years = NULL) {
@@ -485,6 +506,9 @@ gee_temporal_segmentation_vct <- function(time_series, land_cover, max_ud = NULL
 #'   Optional. Server default: \code{100}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept TemporalSegmentation algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_temporal_segmentation_verdet <- function(time_series, tolerance = NULL, alpha = NULL, n_runs = NULL) {

@@ -4,6 +4,11 @@
 \alias{gee_collection_reduce_to_image}
 \title{Creates an image from a feature collection by applying a reducer over the
 selected properties of ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_reduce_to_image(collection, properties, reducer)
 }

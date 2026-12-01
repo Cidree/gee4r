@@ -12,6 +12,9 @@
 #' @param clusterer (\code{Clusterer})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Clusterer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_clusterer_schema <- function(clusterer) {
@@ -44,6 +47,9 @@ gee_clusterer_schema <- function(clusterer) {
 #'   subsampling. Optional. Server default: \code{0}.
 #' @return A lazy Earth Engine object of type \code{Clusterer}.
 #' @concept Clusterer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_clusterer_train <- function(clusterer, features, input_properties = NULL, subsampling = NULL, subsampling_seed = NULL) {
@@ -87,6 +93,9 @@ gee_clusterer_train <- function(clusterer, features, input_properties = NULL, su
 #'   k-means. Optional.
 #' @return A lazy Earth Engine object of type \code{Clusterer}.
 #' @concept Clusterer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_clusterer_weka_cascade_k_means <- function(min_clusters = NULL, max_clusters = NULL, restarts = NULL, manual = NULL, init = NULL, distance_function = NULL, max_iterations = NULL) {
@@ -120,6 +129,9 @@ gee_clusterer_weka_cascade_k_means <- function(min_clusters = NULL, max_clusters
 #'   \code{42}.
 #' @return A lazy Earth Engine object of type \code{Clusterer}.
 #' @concept Clusterer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_clusterer_weka_cobweb <- function(acuity = NULL, cutoff = NULL, seed = NULL) {
@@ -181,6 +193,9 @@ gee_clusterer_weka_cobweb <- function(acuity = NULL, cutoff = NULL, seed = NULL)
 #'   default: \code{10}.
 #' @return A lazy Earth Engine object of type \code{Clusterer}.
 #' @concept Clusterer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_clusterer_weka_k_means <- function(n_clusters, init = NULL, canopies = NULL, max_candidates = NULL, periodic_pruning = NULL, min_density = NULL, t1 = NULL, t2 = NULL, distance_function = NULL, max_iterations = NULL, preserve_order = NULL, fast = NULL, seed = NULL) {
@@ -223,6 +238,9 @@ gee_clusterer_weka_k_means <- function(n_clusters, init = NULL, canopies = NULL,
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Clusterer}.
 #' @concept Clusterer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_clusterer_weka_lvq <- function(num_clusters = NULL, learning_rate = NULL, epochs = NULL, normalize_input = NULL) {
@@ -267,6 +285,9 @@ gee_clusterer_weka_lvq <- function(num_clusters = NULL, learning_rate = NULL, ep
 #'   default: \code{10}.
 #' @return A lazy Earth Engine object of type \code{Clusterer}.
 #' @concept Clusterer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_clusterer_weka_x_means <- function(min_clusters = NULL, max_clusters = NULL, max_iterations = NULL, max_k_means = NULL, max_for_children = NULL, use_kd = NULL, cutoff_factor = NULL, distance_function = NULL, seed = NULL) {

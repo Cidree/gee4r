@@ -4,6 +4,11 @@
 \alias{gee_confusion_matrix_producers_accuracy}
 \title{Computes the producer's accuracy of a confusion matrix defined as (correct /
 total) for each column}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_confusion_matrix_producers_accuracy(confusion_matrix)
 }

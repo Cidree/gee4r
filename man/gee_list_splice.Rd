@@ -4,6 +4,11 @@
 \alias{gee_list_splice}
 \title{Starting at the start index, removes count elements from list and inserts the
 contents of other a...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_splice(list, start, count, other = NULL)
 }

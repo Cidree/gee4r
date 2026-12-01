@@ -3,6 +3,11 @@
 \name{gee_reducer_max}
 \alias{gee_reducer_max}
 \title{Creates a reducer that outputs the maximum value of its (first) input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_max(num_inputs = NULL)
 }

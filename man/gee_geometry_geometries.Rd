@@ -4,6 +4,11 @@
 \alias{gee_geometry_geometries}
 \title{Returns the list of geometries in a GeometryCollection, or a singleton list
 of the geometry for s...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_geometries(geometry)
 }

@@ -11,6 +11,9 @@
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_all_non_zero <- function() {
@@ -29,6 +32,9 @@ gee_reducer_all_non_zero <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_and <- function() {
@@ -45,6 +51,9 @@ gee_reducer_and <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_any_non_zero <- function() {
@@ -68,6 +77,9 @@ gee_reducer_any_non_zero <- function() {
 #' @param cumulative (\code{Boolean}) Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_auto_histogram <- function(max_buckets = NULL, min_bucket_width = NULL, max_raw = NULL, cumulative = NULL) {
@@ -89,6 +101,9 @@ gee_reducer_auto_histogram <- function(max_buckets = NULL, min_bucket_width = NU
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_bitwise_and <- function() {
@@ -104,6 +119,9 @@ gee_reducer_bitwise_and <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_bitwise_or <- function() {
@@ -121,6 +139,9 @@ gee_reducer_bitwise_or <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_centered_covariance <- function() {
@@ -138,6 +159,9 @@ gee_reducer_centered_covariance <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_circular_mean <- function() {
@@ -155,6 +179,9 @@ gee_reducer_circular_mean <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_circular_stddev <- function() {
@@ -172,6 +199,9 @@ gee_reducer_circular_stddev <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_circular_variance <- function() {
@@ -197,6 +227,9 @@ gee_reducer_circular_variance <- function() {
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_combine <- function(reducer1, reducer2, output_prefix = NULL, shared_inputs = NULL) {
@@ -220,6 +253,9 @@ gee_reducer_combine <- function(reducer1, reducer2, output_prefix = NULL, shared
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_count <- function() {
@@ -235,6 +271,9 @@ gee_reducer_count <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_count_distinct <- function() {
@@ -250,6 +289,9 @@ gee_reducer_count_distinct <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_count_distinct_non_null <- function() {
@@ -265,6 +307,9 @@ gee_reducer_count_distinct_non_null <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_count_every <- function() {
@@ -281,6 +326,9 @@ gee_reducer_count_every <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_count_runs <- function() {
@@ -299,6 +347,9 @@ gee_reducer_count_runs <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_covariance <- function() {
@@ -321,6 +372,9 @@ gee_reducer_covariance <- function() {
 #'   disaggregated. Ignored for non-array types. Optional.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_disaggregate <- function(reducer, axis = NULL) {
@@ -341,6 +395,9 @@ gee_reducer_disaggregate <- function(reducer, axis = NULL) {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_first <- function() {
@@ -356,6 +413,9 @@ gee_reducer_first <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_first_non_null <- function() {
@@ -386,6 +446,9 @@ gee_reducer_first_non_null <- function() {
 #' @param y_steps (\code{Integer}) The number of buckets to use on the Y axis.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_fixed2_d_histogram <- function(x_min, x_max, x_steps, y_min, y_max, y_steps) {
@@ -423,6 +486,9 @@ gee_reducer_fixed2_d_histogram <- function(x_min, x_max, x_steps, y_min, y_max, 
 #'   histogram. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_fixed_histogram <- function(min, max, steps, cumulative = NULL) {
@@ -451,6 +517,9 @@ gee_reducer_fixed_histogram <- function(min, max, steps, cumulative = NULL) {
 #' @param output_names (\code{List<String>})
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_for_each <- function(reducer, output_names) {
@@ -475,6 +544,9 @@ gee_reducer_for_each <- function(reducer, output_names) {
 #' @param image (\code{Image<unknown bands>})
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_for_each_band <- function(reducer, image) {
@@ -500,6 +572,9 @@ gee_reducer_for_each_band <- function(reducer, image) {
 #' @param reducer (\code{Reducer}) The reducer to apply to each array element.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_for_each_element <- function(reducer) {
@@ -519,6 +594,9 @@ gee_reducer_for_each_element <- function(reducer) {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_frequency_histogram <- function() {
@@ -538,6 +616,9 @@ gee_reducer_frequency_histogram <- function() {
 #'   solver. Optional. Server default: \code{10}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_geometric_median <- function(num_x, eta = NULL, initial_step_size = NULL) {
@@ -559,6 +640,9 @@ gee_reducer_geometric_median <- function(num_x, eta = NULL, initial_step_size = 
 #' @param reducer (\code{Reducer})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_get_outputs <- function(reducer) {
@@ -585,6 +669,9 @@ gee_reducer_get_outputs <- function(reducer) {
 #'   Defaults to 'group'. Optional. Server default: \code{"group"}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_group <- function(reducer, group_field = NULL, group_name = NULL) {
@@ -611,6 +698,9 @@ gee_reducer_group <- function(reducer, group_field = NULL, group_name = NULL) {
 #'   building the initial histogram. Optional.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_histogram <- function(max_buckets = NULL, min_bucket_width = NULL, max_raw = NULL) {
@@ -642,6 +732,9 @@ gee_reducer_histogram <- function(max_buckets = NULL, min_bucket_width = NULL, m
 #'   building the initial histogram. Optional.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_interval_mean <- function(min_percentile, max_percentile, max_buckets = NULL, min_bucket_width = NULL, max_raw = NULL) {
@@ -672,6 +765,9 @@ gee_reducer_interval_mean <- function(min_percentile, max_percentile, max_bucket
 #'   (meaning there can be no ties). Optional. Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_kendalls_correlation <- function(num_inputs = NULL) {
@@ -690,6 +786,9 @@ gee_reducer_kendalls_correlation <- function(num_inputs = NULL) {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_kurtosis <- function() {
@@ -705,6 +804,9 @@ gee_reducer_kurtosis <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_last <- function() {
@@ -720,6 +822,9 @@ gee_reducer_last <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_last_non_null <- function() {
@@ -737,6 +842,9 @@ gee_reducer_last_non_null <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_linear_fit <- function() {
@@ -762,6 +870,9 @@ gee_reducer_linear_fit <- function() {
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_linear_regression <- function(num_x, num_y = NULL) {
@@ -785,6 +896,9 @@ gee_reducer_linear_regression <- function(num_x, num_y = NULL) {
 #'   default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_max <- function(num_inputs = NULL) {
@@ -803,6 +917,9 @@ gee_reducer_max <- function(num_inputs = NULL) {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_mean <- function() {
@@ -825,6 +942,9 @@ gee_reducer_mean <- function() {
 #'   building the initial histogram. Optional.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_median <- function(max_buckets = NULL, min_bucket_width = NULL, max_raw = NULL) {
@@ -848,6 +968,9 @@ gee_reducer_median <- function(max_buckets = NULL, min_bucket_width = NULL, max_
 #'   default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_min <- function(num_inputs = NULL) {
@@ -866,6 +989,9 @@ gee_reducer_min <- function(num_inputs = NULL) {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_min_max <- function() {
@@ -888,6 +1014,9 @@ gee_reducer_min_max <- function() {
 #'   building the initial histogram. Optional.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_mode <- function(max_buckets = NULL, min_bucket_width = NULL, max_raw = NULL) {
@@ -911,6 +1040,9 @@ gee_reducer_mode <- function(max_buckets = NULL, min_bucket_width = NULL, max_ra
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_or <- function() {
@@ -927,6 +1059,9 @@ gee_reducer_or <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_pearsons_correlation <- function() {
@@ -954,6 +1089,9 @@ gee_reducer_pearsons_correlation <- function() {
 #'   building the initial histogram. Optional.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_percentile <- function(percentiles, output_names = NULL, max_buckets = NULL, min_bucket_width = NULL, max_raw = NULL) {
@@ -977,6 +1115,9 @@ gee_reducer_percentile <- function(percentiles, output_names = NULL, max_buckets
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_product <- function() {
@@ -996,6 +1137,9 @@ gee_reducer_product <- function() {
 #' @param count (\code{Integer}) The number of copies of the reducer to combine.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_repeat <- function(reducer, count) {
@@ -1035,6 +1179,9 @@ gee_reducer_repeat <- function(reducer, count) {
 #'   default: \code{0.1}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_ridge_regression <- function(num_x, num_y = NULL, lambda = NULL) {
@@ -1071,6 +1218,9 @@ gee_reducer_ridge_regression <- function(num_x, num_y = NULL, lambda = NULL) {
 #'   value will be computed. Optional.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_robust_linear_regression <- function(num_x, num_y = NULL, beta = NULL) {
@@ -1092,6 +1242,9 @@ gee_reducer_robust_linear_regression <- function(num_x, num_y = NULL, beta = NUL
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_sample_std_dev <- function() {
@@ -1107,6 +1260,9 @@ gee_reducer_sample_std_dev <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_sample_variance <- function() {
@@ -1123,6 +1279,9 @@ gee_reducer_sample_variance <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_sens_slope <- function() {
@@ -1142,6 +1301,9 @@ gee_reducer_sens_slope <- function() {
 #'   name is null or empty will be dropped.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_set_outputs <- function(reducer, outputs) {
@@ -1163,6 +1325,9 @@ gee_reducer_set_outputs <- function(reducer, outputs) {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_skew <- function() {
@@ -1181,6 +1346,9 @@ gee_reducer_skew <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_spearmans_correlation <- function() {
@@ -1198,6 +1366,9 @@ gee_reducer_spearmans_correlation <- function() {
 #' @param reducer (\code{Reducer})
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_split_weights <- function(reducer) {
@@ -1217,6 +1388,9 @@ gee_reducer_split_weights <- function(reducer) {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_std_dev <- function() {
@@ -1232,6 +1406,9 @@ gee_reducer_std_dev <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_sum <- function() {
@@ -1251,6 +1428,9 @@ gee_reducer_sum <- function() {
 #'   will be dropped. Optional. Server default: \code{0}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_to_collection <- function(property_names, num_optional = NULL) {
@@ -1278,6 +1458,9 @@ gee_reducer_to_collection <- function(property_names, num_optional = NULL) {
 #'   will be dropped. Optional. Server default: \code{0}.
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_to_list <- function(tuple_size = NULL, num_optional = NULL) {
@@ -1299,6 +1482,9 @@ gee_reducer_to_list <- function(tuple_size = NULL, num_optional = NULL) {
 #' @param reducer (\code{Reducer})
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_unweighted <- function(reducer) {
@@ -1318,6 +1504,9 @@ gee_reducer_unweighted <- function(reducer) {
 #'
 #' @return A lazy Earth Engine object of type \code{Reducer}.
 #' @concept Reducer algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_reducer_variance <- function() {

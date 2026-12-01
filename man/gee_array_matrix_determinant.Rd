@@ -3,6 +3,11 @@
 \name{gee_array_matrix_determinant}
 \alias{gee_array_matrix_determinant}
 \title{Computes the determinant of the matrix}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_matrix_determinant(input)
 }

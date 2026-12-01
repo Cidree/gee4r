@@ -3,6 +3,11 @@
 \name{gee_geometry_coordinates}
 \alias{gee_geometry_coordinates}
 \title{Returns a GeoJSON-style list of the geometry's coordinates}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_coordinates(geometry)
 }

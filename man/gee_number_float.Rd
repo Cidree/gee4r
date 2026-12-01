@@ -3,6 +3,11 @@
 \name{gee_number_float}
 \alias{gee_number_float}
 \title{Casts the input value to a 32-bit float}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_float(input)
 }

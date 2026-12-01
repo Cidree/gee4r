@@ -3,6 +3,11 @@
 \name{gee_element_to_dictionary}
 \alias{gee_element_to_dictionary}
 \title{Extract properties from a feature as a dictionary}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_element_to_dictionary(element, properties = NULL)
 }

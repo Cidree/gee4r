@@ -4,6 +4,11 @@
 \alias{gee_filter_area}
 \title{Returns a filter that passes if the specified geometry has an area within the
 given range (inclus...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_area(min, max, max_error = NULL, geometry_selector = NULL)
 }

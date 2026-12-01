@@ -20,6 +20,9 @@
 #'   than +90 (north pole), will be treated as +90.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept GeometryConstructors algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_constructors_b_box <- function(west, south, east, north) {
@@ -56,6 +59,9 @@ gee_geometry_constructors_b_box <- function(west, south, east, north) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept GeometryConstructors algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_constructors_line_string <- function(coordinates, crs = NULL, geodesic = NULL, max_error = NULL) {
@@ -91,6 +97,9 @@ gee_geometry_constructors_line_string <- function(coordinates, crs = NULL, geode
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept GeometryConstructors algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_constructors_linear_ring <- function(coordinates, crs = NULL, geodesic = NULL, max_error = NULL) {
@@ -124,6 +133,9 @@ gee_geometry_constructors_linear_ring <- function(coordinates, crs = NULL, geode
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept GeometryConstructors algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_constructors_multi_geometry <- function(geometries, crs = NULL, geodesic = NULL, max_error = NULL) {
@@ -157,6 +169,9 @@ gee_geometry_constructors_multi_geometry <- function(geometries, crs = NULL, geo
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept GeometryConstructors algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_constructors_multi_line_string <- function(coordinates, crs = NULL, geodesic = NULL, max_error = NULL) {
@@ -183,6 +198,9 @@ gee_geometry_constructors_multi_line_string <- function(coordinates, crs = NULL,
 #'   assumed to be EPSG:4326. Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept GeometryConstructors algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_constructors_multi_point <- function(coordinates, crs = NULL) {
@@ -220,6 +238,9 @@ gee_geometry_constructors_multi_point <- function(coordinates, crs = NULL) {
 #'   default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept GeometryConstructors algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_constructors_multi_polygon <- function(coordinates, crs = NULL, geodesic = NULL, max_error = NULL, even_odd = NULL) {
@@ -247,6 +268,9 @@ gee_geometry_constructors_multi_polygon <- function(coordinates, crs = NULL, geo
 #'   assumed to be EPSG:4326. Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept GeometryConstructors algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_constructors_point <- function(coordinates, crs = NULL) {
@@ -285,6 +309,9 @@ gee_geometry_constructors_point <- function(coordinates, crs = NULL) {
 #'   default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept GeometryConstructors algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_constructors_polygon <- function(coordinates, crs = NULL, geodesic = NULL, max_error = NULL, even_odd = NULL) {
@@ -322,6 +349,9 @@ gee_geometry_constructors_polygon <- function(coordinates, crs = NULL, geodesic 
 #'   default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept GeometryConstructors algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_geometry_constructors_rectangle <- function(coordinates, crs = NULL, geodesic = NULL, even_odd = NULL) {

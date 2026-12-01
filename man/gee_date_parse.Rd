@@ -3,6 +3,11 @@
 \name{gee_date_parse}
 \alias{gee_date_parse}
 \title{Parse a date string, given a string describing its format}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_parse(format, date, time_zone = NULL)
 }

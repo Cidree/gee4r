@@ -3,6 +3,11 @@
 \name{gee_image_floor}
 \alias{gee_image_floor}
 \title{Computes the largest integer less than or equal to the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_floor(value)
 }

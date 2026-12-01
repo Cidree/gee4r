@@ -4,6 +4,11 @@
 \alias{gee_image_sample_regions}
 \title{Converts each pixel of an image (at a given scale) that intersects one or
 more regions to a Featu...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_sample_regions(
   image,

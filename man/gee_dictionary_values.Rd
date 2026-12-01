@@ -3,6 +3,11 @@
 \name{gee_dictionary_values}
 \alias{gee_dictionary_values}
 \title{Returns the values of a dictionary as a list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_dictionary_values(dictionary, keys = NULL)
 }

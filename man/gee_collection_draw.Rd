@@ -3,6 +3,11 @@
 \name{gee_collection_draw}
 \alias{gee_collection_draw}
 \title{Paints a vector collection for visualization}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_draw(
   collection,

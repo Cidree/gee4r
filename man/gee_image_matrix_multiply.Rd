@@ -4,6 +4,11 @@
 \alias{gee_image_matrix_multiply}
 \title{Returns the matrix multiplication A * B for each matched pair of bands in
 image1 and image2}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_matrix_multiply(image1, image2)
 }

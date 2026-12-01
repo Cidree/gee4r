@@ -3,6 +3,11 @@
 \name{gee_pixel_type_precision}
 \alias{gee_pixel_type_precision}
 \title{Returns the precision of the PixelType}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_pixel_type_precision(pixel_type)
 }

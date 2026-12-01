@@ -4,6 +4,11 @@
 \alias{gee_image_glcm_texture}
 \title{Computes texture metrics from the Gray Level Co-occurrence Matrix around each
 pixel of every band}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_glcm_texture(image, size = NULL, kernel = NULL, average = NULL)
 }

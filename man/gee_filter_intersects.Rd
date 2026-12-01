@@ -4,6 +4,11 @@
 \alias{gee_filter_intersects}
 \title{Creates a unary or binary filter that passes if the left geometry intersects
 the right geometry}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_intersects(
   left_field = NULL,

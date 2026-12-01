@@ -3,6 +3,11 @@
 \name{gee_string_to_lower_case}
 \alias{gee_string_to_lower_case}
 \title{Converts all of the characters in a string to lower case}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_string_to_lower_case(string)
 }

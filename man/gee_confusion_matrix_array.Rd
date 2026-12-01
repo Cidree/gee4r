@@ -3,6 +3,11 @@
 \name{gee_confusion_matrix_array}
 \alias{gee_confusion_matrix_array}
 \title{Returns a confusion matrix as an Array}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_confusion_matrix_array(confusion_matrix)
 }

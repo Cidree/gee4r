@@ -4,6 +4,11 @@
 \alias{gee_projection_nominal_scale}
 \title{Returns the linear scale in meters of the units of this projection, as
 measured at the point of t...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_projection_nominal_scale(proj)
 }

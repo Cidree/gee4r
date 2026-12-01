@@ -3,6 +3,11 @@
 \name{gee_reducer_median}
 \alias{gee_reducer_median}
 \title{Create a reducer that will compute the median of the inputs}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_median(max_buckets = NULL, min_bucket_width = NULL, max_raw = NULL)
 }

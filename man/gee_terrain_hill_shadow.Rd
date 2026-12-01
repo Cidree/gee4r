@@ -4,6 +4,11 @@
 \alias{gee_terrain_hill_shadow}
 \title{Creates a shadow band, with output 1 where pixels are illuminated and 0 where
 they are shadowed}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_terrain_hill_shadow(
   image,

@@ -3,6 +3,11 @@
 \name{gee_image_segmentation_g_means}
 \alias{gee_image_segmentation_g_means}
 \title{Performs G-Means clustering on the input image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_segmentation_g_means(
   image,

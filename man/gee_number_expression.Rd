@@ -3,6 +3,11 @@
 \name{gee_number_expression}
 \alias{gee_number_expression}
 \title{Computes a numeric expression}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_expression(expression, vars = NULL)
 }

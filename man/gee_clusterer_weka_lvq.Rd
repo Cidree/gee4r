@@ -3,6 +3,11 @@
 \name{gee_clusterer_weka_lvq}
 \alias{gee_clusterer_weka_lvq}
 \title{A Clusterer that implements the Learning Vector Quantization algorithm}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_clusterer_weka_lvq(
   num_clusters = NULL,

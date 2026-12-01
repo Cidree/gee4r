@@ -4,6 +4,11 @@
 \alias{gee_reducer_for_each}
 \title{Creates a Reducer by combining a copy of the given reducer for each output
 name in the given list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_for_each(reducer, output_names)
 }

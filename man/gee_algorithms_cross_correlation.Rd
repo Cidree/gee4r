@@ -4,6 +4,11 @@
 \alias{gee_algorithms_cross_correlation}
 \title{Gives information on the quality of image registration between two
 (theoretically) co-registered ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_algorithms_cross_correlation(
   image_a,

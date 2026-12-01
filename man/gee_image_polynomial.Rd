@@ -3,6 +3,11 @@
 \name{gee_image_polynomial}
 \alias{gee_image_polynomial}
 \title{Compute a polynomial at each pixel using the given coefficients}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_polynomial(image, coefficients)
 }

@@ -3,6 +3,11 @@
 \name{gee_list_sort}
 \alias{gee_list_sort}
 \title{Sorts the list into ascending order}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_sort(list, keys = NULL)
 }

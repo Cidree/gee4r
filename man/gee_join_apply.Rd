@@ -3,6 +3,11 @@
 \name{gee_join_apply}
 \alias{gee_join_apply}
 \title{Joins two collections}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_join_apply(join, primary, secondary, condition)
 }

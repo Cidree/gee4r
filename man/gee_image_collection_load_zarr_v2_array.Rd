@@ -4,6 +4,11 @@
 \alias{gee_image_collection_load_zarr_v2_array}
 \title{Loads a Zarr v2 array with 3 or more dimensions (i.e., 1 or more non-spatial
 dimensions) as an Im...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_load_zarr_v2_array(
   uri,

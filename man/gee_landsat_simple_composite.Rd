@@ -3,6 +3,11 @@
 \name{gee_landsat_simple_composite}
 \alias{gee_landsat_simple_composite}
 \title{Computes a Landsat TOA composite from a collection of raw Landsat scenes}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_landsat_simple_composite(
   collection,

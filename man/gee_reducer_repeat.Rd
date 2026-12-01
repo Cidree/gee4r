@@ -4,6 +4,11 @@
 \alias{gee_reducer_repeat}
 \title{Creates a Reducer by combining the specified number of copies of the given
 reducer}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_repeat(reducer, count)
 }

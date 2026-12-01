@@ -4,6 +4,11 @@
 \alias{gee_image_gammainc}
 \title{Calculates the regularized lower incomplete Gamma function γ(x,a) for each
 matched pair of bands ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_gammainc(image1, image2)
 }

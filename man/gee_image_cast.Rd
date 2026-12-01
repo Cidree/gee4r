@@ -3,6 +3,11 @@
 \name{gee_image_cast}
 \alias{gee_image_cast}
 \title{Casts some or all bands of an image to the specified types}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_cast(image, band_types, band_order = NULL)
 }

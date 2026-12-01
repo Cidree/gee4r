@@ -3,6 +3,11 @@
 \name{gee_list_remove_all}
 \alias{gee_list_remove_all}
 \title{Removes from list all of the elements that are contained in other list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_remove_all(list, other)
 }

@@ -3,6 +3,11 @@
 \name{gee_feature_disjoint}
 \alias{gee_feature_disjoint}
 \title{Returns true if and only if the feature geometries are disjoint}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_disjoint(left, right, max_error = NULL, proj = NULL)
 }

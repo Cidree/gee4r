@@ -4,6 +4,11 @@
 \alias{gee_array_mask}
 \title{Creates a subarray by slicing out each position in an input array that is
 parallel to a non-zero ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_mask(input, mask)
 }

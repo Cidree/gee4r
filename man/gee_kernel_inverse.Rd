@@ -3,6 +3,11 @@
 \name{gee_kernel_inverse}
 \alias{gee_kernel_inverse}
 \title{Returns a kernel which has each of its weights multiplicatively inverted}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_kernel_inverse(kernel)
 }

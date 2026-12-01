@@ -4,6 +4,11 @@
 \alias{gee_image_distance}
 \title{Computes the distance to the nearest non-zero pixel in each band, using the
 specified distance ke...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_distance(image, kernel = NULL, skip_masked = NULL)
 }

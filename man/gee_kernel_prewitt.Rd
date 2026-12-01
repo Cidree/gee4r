@@ -3,6 +3,11 @@
 \name{gee_kernel_prewitt}
 \alias{gee_kernel_prewitt}
 \title{Generates a 3x3 Prewitt edge-detection kernel}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_kernel_prewitt(magnitude = NULL, normalize = NULL)
 }

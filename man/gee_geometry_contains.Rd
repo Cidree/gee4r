@@ -3,6 +3,11 @@
 \name{gee_geometry_contains}
 \alias{gee_geometry_contains}
 \title{Returns true if and only if one geometry contains the other}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_contains(left, right, max_error = NULL, proj = NULL)
 }

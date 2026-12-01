@@ -3,6 +3,11 @@
 \name{gee_kernel_laplacian4}
 \alias{gee_kernel_laplacian4}
 \title{Generates a 3x3 Laplacian-4 edge-detection kernel}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_kernel_laplacian4(magnitude = NULL, normalize = NULL)
 }

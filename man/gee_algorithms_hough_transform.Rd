@@ -3,6 +3,11 @@
 \name{gee_algorithms_hough_transform}
 \alias{gee_algorithms_hough_transform}
 \title{Applies the Hough transform to an image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_algorithms_hough_transform(
   image,

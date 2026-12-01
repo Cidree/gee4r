@@ -4,6 +4,11 @@
 \alias{gee_image_self_mask}
 \title{Updates an image's mask at all positions where the existing mask is not zero
 using the value of t...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_self_mask(image)
 }

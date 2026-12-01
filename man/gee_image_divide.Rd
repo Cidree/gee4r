@@ -4,6 +4,11 @@
 \alias{gee_image_divide}
 \title{Divides the first value by the second, returning 0 for division by 0 for each
 matched pair of ban...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_divide(image1, image2)
 }

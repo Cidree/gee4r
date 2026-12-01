@@ -3,6 +3,11 @@
 \name{gee_dictionary_keys}
 \alias{gee_dictionary_keys}
 \title{Retrieve the keys of a dictionary as a list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_dictionary_keys(dictionary)
 }

@@ -3,6 +3,11 @@
 \name{gee_reducer_geometric_median}
 \alias{gee_reducer_geometric_median}
 \title{Creates a reducer that computes the geometric median across a set of inputs}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_geometric_median(num_x, eta = NULL, initial_step_size = NULL)
 }

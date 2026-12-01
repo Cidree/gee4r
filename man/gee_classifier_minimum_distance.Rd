@@ -3,6 +3,11 @@
 \name{gee_classifier_minimum_distance}
 \alias{gee_classifier_minimum_distance}
 \title{Creates a minimum distance classifier for the given distance metric}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_minimum_distance(metric = NULL, k_nearest = NULL)
 }

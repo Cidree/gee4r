@@ -15,6 +15,9 @@
 #'   matches from the two collections.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Join algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_join_apply <- function(join, primary, secondary, condition) {
@@ -51,6 +54,9 @@ gee_join_apply <- function(join, primary, secondary, condition) {
 #'   measure of the join condition. Optional.
 #' @return A lazy Earth Engine object of type \code{Join}.
 #' @concept Join algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_join_inner <- function(primary_key = NULL, secondary_key = NULL, measure_key = NULL) {
@@ -73,6 +79,9 @@ gee_join_inner <- function(primary_key = NULL, secondary_key = NULL, measure_key
 #'
 #' @return A lazy Earth Engine object of type \code{Join}.
 #' @concept Join algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_join_inverted <- function() {
@@ -103,6 +112,9 @@ gee_join_inverted <- function() {
 #'   included in the result. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Join}.
 #' @concept Join algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_join_save_all <- function(matches_key, ordering = NULL, ascending = NULL, measure_key = NULL, outer = NULL) {
@@ -135,6 +147,9 @@ gee_join_save_all <- function(matches_key, ordering = NULL, ascending = NULL, me
 #'   included in the result. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Join}.
 #' @concept Join algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_join_save_best <- function(match_key, measure_key, outer = NULL) {
@@ -168,6 +183,9 @@ gee_join_save_best <- function(match_key, measure_key, outer = NULL) {
 #'   included in the result. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Join}.
 #' @concept Join algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_join_save_first <- function(match_key, ordering = NULL, ascending = NULL, measure_key = NULL, outer = NULL) {
@@ -193,6 +211,9 @@ gee_join_save_first <- function(match_key, ordering = NULL, ascending = NULL, me
 #'
 #' @return A lazy Earth Engine object of type \code{Join}.
 #' @concept Join algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_join_simple <- function() {

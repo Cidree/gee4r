@@ -3,6 +3,11 @@
 \name{gee_list_equals}
 \alias{gee_list_equals}
 \title{Returns true if list contains the same elements as other, in the same order}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_equals(list, other)
 }

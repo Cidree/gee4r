@@ -13,6 +13,9 @@
 #'   default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_add <- function(kernel1, kernel2, normalize = NULL) {
@@ -45,6 +48,9 @@ gee_kernel_add <- function(kernel1, kernel2, normalize = NULL) {
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_chebyshev <- function(radius, units = NULL, normalize = NULL, magnitude = NULL) {
@@ -75,6 +81,9 @@ gee_kernel_chebyshev <- function(radius, units = NULL, normalize = NULL, magnitu
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_circle <- function(radius, units = NULL, normalize = NULL, magnitude = NULL) {
@@ -100,6 +109,9 @@ gee_kernel_circle <- function(radius, units = NULL, normalize = NULL, magnitude 
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_compass <- function(magnitude = NULL, normalize = NULL) {
@@ -127,6 +139,9 @@ gee_kernel_compass <- function(magnitude = NULL, normalize = NULL) {
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_cross <- function(radius, units = NULL, normalize = NULL, magnitude = NULL) {
@@ -157,6 +172,9 @@ gee_kernel_cross <- function(radius, units = NULL, normalize = NULL, magnitude =
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_diamond <- function(radius, units = NULL, normalize = NULL, magnitude = NULL) {
@@ -187,6 +205,9 @@ gee_kernel_diamond <- function(radius, units = NULL, normalize = NULL, magnitude
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_euclidean <- function(radius, units = NULL, normalize = NULL, magnitude = NULL) {
@@ -220,6 +241,9 @@ gee_kernel_euclidean <- function(radius, units = NULL, normalize = NULL, magnitu
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_fixed <- function(width = NULL, height = NULL, weights, x = NULL, y = NULL, normalize = NULL) {
@@ -254,6 +278,9 @@ gee_kernel_fixed <- function(width = NULL, height = NULL, weights, x = NULL, y =
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_gaussian <- function(radius, sigma = NULL, units = NULL, normalize = NULL, magnitude = NULL) {
@@ -278,6 +305,9 @@ gee_kernel_gaussian <- function(radius, sigma = NULL, units = NULL, normalize = 
 #' @param kernel (\code{Kernel}) The kernel to have its entries inverted.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_inverse <- function(kernel) {
@@ -300,6 +330,9 @@ gee_kernel_inverse <- function(kernel) {
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_kirsch <- function(magnitude = NULL, normalize = NULL) {
@@ -322,6 +355,9 @@ gee_kernel_kirsch <- function(magnitude = NULL, normalize = NULL) {
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_laplacian4 <- function(magnitude = NULL, normalize = NULL) {
@@ -344,6 +380,9 @@ gee_kernel_laplacian4 <- function(magnitude = NULL, normalize = NULL) {
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_laplacian8 <- function(magnitude = NULL, normalize = NULL) {
@@ -371,6 +410,9 @@ gee_kernel_laplacian8 <- function(magnitude = NULL, normalize = NULL) {
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_manhattan <- function(radius, units = NULL, normalize = NULL, magnitude = NULL) {
@@ -401,6 +443,9 @@ gee_kernel_manhattan <- function(radius, units = NULL, normalize = NULL, magnitu
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_octagon <- function(radius, units = NULL, normalize = NULL, magnitude = NULL) {
@@ -431,6 +476,9 @@ gee_kernel_octagon <- function(radius, units = NULL, normalize = NULL, magnitude
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_plus <- function(radius, units = NULL, normalize = NULL, magnitude = NULL) {
@@ -456,6 +504,9 @@ gee_kernel_plus <- function(radius, units = NULL, normalize = NULL, magnitude = 
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_prewitt <- function(magnitude = NULL, normalize = NULL) {
@@ -485,6 +536,9 @@ gee_kernel_prewitt <- function(magnitude = NULL, normalize = NULL) {
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_rectangle <- function(x_radius, y_radius, units = NULL, normalize = NULL, magnitude = NULL) {
@@ -512,6 +566,9 @@ gee_kernel_rectangle <- function(x_radius, y_radius, units = NULL, normalize = N
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_roberts <- function(magnitude = NULL, normalize = NULL) {
@@ -533,6 +590,9 @@ gee_kernel_roberts <- function(magnitude = NULL, normalize = NULL) {
 #'   Negative numbers rotate counterclockwise.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_rotate <- function(kernel, rotations) {
@@ -557,6 +617,9 @@ gee_kernel_rotate <- function(kernel, rotations) {
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_sobel <- function(magnitude = NULL, normalize = NULL) {
@@ -584,6 +647,9 @@ gee_kernel_sobel <- function(magnitude = NULL, normalize = NULL) {
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Kernel}.
 #' @concept Kernel algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_kernel_square <- function(radius, units = NULL, normalize = NULL, magnitude = NULL) {

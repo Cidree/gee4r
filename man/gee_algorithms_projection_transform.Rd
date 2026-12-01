@@ -3,6 +3,11 @@
 \name{gee_algorithms_projection_transform}
 \alias{gee_algorithms_projection_transform}
 \title{Transforms the geometry of a feature to a specific projection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_algorithms_projection_transform(
   feature,

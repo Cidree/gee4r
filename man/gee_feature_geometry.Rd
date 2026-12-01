@@ -3,6 +3,11 @@
 \name{gee_feature_geometry}
 \alias{gee_feature_geometry}
 \title{Returns the geometry of a given feature in a given projection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_geometry(feature, max_error = NULL, proj = NULL, geodesics = NULL)
 }

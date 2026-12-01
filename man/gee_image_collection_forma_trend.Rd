@@ -4,6 +4,11 @@
 \alias{gee_image_collection_forma_trend}
 \title{Computes the long and short term trends of a time series or optionally, the
 trends of the ratio o...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_forma_trend(
   time_series,

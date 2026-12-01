@@ -3,6 +3,11 @@
 \name{gee_projection_translate}
 \alias{gee_projection_translate}
 \title{Returns the projection translated by the given amount in each axis}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_projection_translate(projection, x, y)
 }

@@ -3,6 +3,11 @@
 \name{gee_number_mod}
 \alias{gee_number_mod}
 \title{Calculates the remainder of the first value divided by the second}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_mod(left, right)
 }

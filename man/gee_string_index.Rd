@@ -3,6 +3,11 @@
 \name{gee_string_index}
 \alias{gee_string_index}
 \title{Searches a string for the first occurrence of a substring}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_string_index(target, pattern)
 }

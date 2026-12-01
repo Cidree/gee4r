@@ -3,6 +3,11 @@
 \name{gee_image_array_argmax}
 \alias{gee_image_array_argmax}
 \title{Computes the positional indices of the maximum value in image of array values}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_array_argmax(image)
 }

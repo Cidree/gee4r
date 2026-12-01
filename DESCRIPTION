@@ -8,6 +8,10 @@ Authors@R: c(
         email = "adrian.cidre@gmail.com",
         role = c("aut", "cre"),
         comment = c(ORCID = "0000-0002-3310-3052")
+    ),
+    person(
+        "Google LLC", role = "cph",
+        comment = "Earth Engine Python client code ported to R; see inst/COPYRIGHTS"
     ))
 Description: A native R client for 'Google Earth Engine'
             (<https://earthengine.google.com>) that talks directly to its REST
@@ -20,6 +24,7 @@ Description: A native R client for 'Google Earth Engine'
 URL: https://cidree.github.io/gee4r/, https://github.com/Cidree/gee4r
 BugReports: https://github.com/Cidree/gee4r/issues
 License: GPL (>= 3)
+Copyright: See file inst/COPYRIGHTS.
 Depends:
     R (>= 4.1.0)
 Imports:

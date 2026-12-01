@@ -3,6 +3,11 @@
 \name{gee_date_format}
 \alias{gee_date_format}
 \title{Convert a date to string}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_format(date, format = NULL, time_zone = NULL)
 }

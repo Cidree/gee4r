@@ -4,6 +4,11 @@
 \alias{gee_image_interpolate}
 \title{Interpolates each point in the first band of the input image into the
 piecewise-linear function s...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_interpolate(image, x, y, behavior = NULL)
 }

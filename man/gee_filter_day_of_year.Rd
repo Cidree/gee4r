@@ -4,6 +4,11 @@
 \alias{gee_filter_day_of_year}
 \title{Returns a filter that passes if the object's timestamp falls within the given
 day-of-year range}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_day_of_year(start, end)
 }

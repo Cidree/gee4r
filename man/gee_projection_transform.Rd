@@ -3,6 +3,11 @@
 \name{gee_projection_transform}
 \alias{gee_projection_transform}
 \title{Returns a WKT representation of the transform of this Projection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_projection_transform(projection)
 }

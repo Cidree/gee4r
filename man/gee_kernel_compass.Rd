@@ -3,6 +3,11 @@
 \name{gee_kernel_compass}
 \alias{gee_kernel_compass}
 \title{Generates a 3x3 Prewitt's Compass edge-detection kernel}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_kernel_compass(magnitude = NULL, normalize = NULL)
 }

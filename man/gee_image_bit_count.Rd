@@ -4,6 +4,11 @@
 \alias{gee_image_bit_count}
 \title{Calculates the number of one-bits in the 64-bit two's complement binary
 representation of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_bit_count(value)
 }

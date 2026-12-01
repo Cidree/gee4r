@@ -4,6 +4,11 @@
 \alias{gee_reducer_ridge_regression}
 \title{Creates a reducer that computes a ridge regression with numX independent
 variables (not including...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_ridge_regression(num_x, num_y = NULL, lambda = NULL)
 }

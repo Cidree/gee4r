@@ -3,6 +3,11 @@
 \name{gee_reducer_percentile}
 \alias{gee_reducer_percentile}
 \title{Create a reducer that will compute the specified percentiles, e.g}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_percentile(
   percentiles,

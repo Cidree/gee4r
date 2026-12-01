@@ -3,6 +3,11 @@
 \name{gee_array_bitwise_xor}
 \alias{gee_array_bitwise_xor}
 \title{On an element-wise basis, calculates the bitwise XOR of the input values}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_bitwise_xor(left, right)
 }

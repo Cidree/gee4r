@@ -4,6 +4,11 @@
 \alias{gee_date_range}
 \title{Creates a DateRange with the given start (inclusive) and end (exclusive),
 which may be Dates, num...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_range(start, end = NULL, time_zone = NULL)
 }

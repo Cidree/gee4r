@@ -3,6 +3,11 @@
 \name{gee_f_mask_fill_minima}
 \alias{gee_f_mask_fill_minima}
 \title{Fills local minima}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_f_mask_fill_minima(image, border_value = NULL, neighborhood = NULL)
 }

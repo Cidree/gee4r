@@ -4,6 +4,11 @@
 \alias{gee_list_join}
 \title{Returns a string containing the elements of the list joined together with the
 specified separator...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_join(list, separator = NULL)
 }

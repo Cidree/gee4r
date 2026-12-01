@@ -4,6 +4,11 @@
 \alias{gee_image_spectral_gradient}
 \title{Computes the spectral gradient over all bands of an image (or the first band
 if the image is Arra...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_spectral_gradient(
   image,

@@ -3,6 +3,11 @@
 \name{gee_geometry_from_s2_cell_token}
 \alias{gee_geometry_from_s2_cell_token}
 \title{Constructs the Polygon corresponding to an S2 cell id as a hex string}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_from_s2_cell_token(cell_token)
 }

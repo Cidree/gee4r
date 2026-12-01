@@ -4,6 +4,11 @@
 \alias{gee_image_matrix_solve}
 \title{Solves for x in the matrix equation A * x = B, finding a least-squares
 solution if A is overdeter...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_matrix_solve(image1, image2)
 }

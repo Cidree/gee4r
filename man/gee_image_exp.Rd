@@ -3,6 +3,11 @@
 \name{gee_image_exp}
 \alias{gee_image_exp}
 \title{Computes the Euler's number e raised to the power of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_exp(value)
 }

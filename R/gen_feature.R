@@ -17,6 +17,9 @@
 #'   meters. Optional.
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_area <- function(feature, max_error = NULL, proj = NULL) {
@@ -45,6 +48,9 @@ gee_feature_area <- function(feature, max_error = NULL, proj = NULL) {
 #'   projection. Otherwise it will be in EPSG:4326. Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_bounds <- function(feature, max_error = NULL, proj = NULL) {
@@ -80,6 +86,9 @@ gee_feature_bounds <- function(feature, max_error = NULL, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_buffer <- function(feature, distance, max_error = NULL, proj = NULL) {
@@ -113,6 +122,9 @@ gee_feature_buffer <- function(feature, distance, max_error = NULL, proj = NULL)
 #'   projection. Otherwise it will be in EPSG:4326. Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_centroid <- function(feature, max_error = NULL, proj = NULL) {
@@ -146,6 +158,9 @@ gee_feature_centroid <- function(feature, max_error = NULL, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_closest_point <- function(left, right, max_error = NULL, proj = NULL) {
@@ -185,6 +200,9 @@ gee_feature_closest_point <- function(left, right, max_error = NULL, proj = NULL
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_closest_points <- function(left, right, max_error = NULL, proj = NULL) {
@@ -219,6 +237,9 @@ gee_feature_closest_points <- function(left, right, max_error = NULL, proj = NUL
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_contained_in <- function(left, right, max_error = NULL, proj = NULL) {
@@ -253,6 +274,9 @@ gee_feature_contained_in <- function(left, right, max_error = NULL, proj = NULL)
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_contains <- function(left, right, max_error = NULL, proj = NULL) {
@@ -288,6 +312,9 @@ gee_feature_contains <- function(left, right, max_error = NULL, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_convex_hull <- function(feature, max_error = NULL, proj = NULL) {
@@ -321,6 +348,9 @@ gee_feature_convex_hull <- function(feature, max_error = NULL, proj = NULL) {
 #'   measurements, or EPSG:4326 if unspecified. Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_cut_lines <- function(feature, distances, max_error = NULL, proj = NULL) {
@@ -356,6 +386,9 @@ gee_feature_cut_lines <- function(feature, distances, max_error = NULL, proj = N
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_difference <- function(left, right, max_error = NULL, proj = NULL) {
@@ -388,6 +421,9 @@ gee_feature_difference <- function(left, right, max_error = NULL, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_disjoint <- function(left, right, max_error = NULL, proj = NULL) {
@@ -418,6 +454,9 @@ gee_feature_disjoint <- function(left, right, max_error = NULL, proj = NULL) {
 #'   system. Optional.
 #' @return A lazy Earth Engine object of type \code{Element}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_dissolve <- function(feature, max_error = NULL, proj = NULL) {
@@ -452,6 +491,9 @@ gee_feature_dissolve <- function(feature, max_error = NULL, proj = NULL) {
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_distance <- function(left, right, max_error = NULL, proj = NULL, spherical = NULL) {
@@ -486,6 +528,9 @@ gee_feature_distance <- function(left, right, max_error = NULL, proj = NULL, sph
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_geometry <- function(feature, max_error = NULL, proj = NULL, geodesics = NULL) {
@@ -518,6 +563,9 @@ gee_feature_geometry <- function(feature, max_error = NULL, proj = NULL, geodesi
 #'   1.0. Optional. Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_hers_descriptor <- function(element, selectors = NULL, buckets = NULL, peak_width_scale = NULL) {
@@ -541,6 +589,9 @@ gee_feature_hers_descriptor <- function(element, selectors = NULL, buckets = NUL
 #' @param element (\code{Element}) The element from which the ID is taken.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_id <- function(element) {
@@ -572,6 +623,9 @@ gee_feature_id <- function(element) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_intersection <- function(left, right, max_error = NULL, proj = NULL) {
@@ -604,6 +658,9 @@ gee_feature_intersection <- function(left, right, max_error = NULL, proj = NULL)
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_intersects <- function(left, right, max_error = NULL, proj = NULL) {
@@ -634,6 +691,9 @@ gee_feature_intersects <- function(left, right, max_error = NULL, proj = NULL) {
 #'   meters. Optional.
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_length <- function(feature, max_error = NULL, proj = NULL) {
@@ -663,6 +723,9 @@ gee_feature_length <- function(feature, max_error = NULL, proj = NULL) {
 #'   meters. Optional.
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_perimeter <- function(feature, max_error = NULL, proj = NULL) {
@@ -692,6 +755,9 @@ gee_feature_perimeter <- function(feature, max_error = NULL, proj = NULL) {
 #'   NULL geometry. Optional. Server default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Element}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_select <- function(input, property_selectors, new_properties = NULL, retain_geometry = NULL) {
@@ -716,6 +782,9 @@ gee_feature_select <- function(input, property_selectors, new_properties = NULL,
 #' @param geometry (\code{Geometry}) The geometry to set. Optional.
 #' @return A lazy Earth Engine object of type \code{Element}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_set_geometry <- function(feature, geometry = NULL) {
@@ -751,6 +820,9 @@ gee_feature_set_geometry <- function(feature, geometry = NULL) {
 #'   units of this projection. Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_simplify <- function(feature, max_error, proj = NULL) {
@@ -785,6 +857,9 @@ gee_feature_simplify <- function(feature, max_error, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_symmetric_difference <- function(left, right, max_error = NULL, proj = NULL) {
@@ -813,6 +888,9 @@ gee_feature_symmetric_difference <- function(left, right, max_error = NULL, proj
 #'   element.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_to_array <- function(feature, properties) {
@@ -847,6 +925,9 @@ gee_feature_to_array <- function(feature, properties) {
 #'   otherwise. Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_transform <- function(feature, proj = NULL, max_error = NULL, geodesic = NULL) {
@@ -879,6 +960,9 @@ gee_feature_transform <- function(feature, proj = NULL, max_error = NULL, geodes
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_union <- function(left, right, max_error = NULL, proj = NULL) {
@@ -916,6 +1000,9 @@ gee_feature_union <- function(left, right, max_error = NULL, proj = NULL) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept Feature algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_feature_within_distance <- function(left, right, distance, max_error = NULL, proj = NULL) {

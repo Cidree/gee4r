@@ -4,6 +4,11 @@
 \alias{gee_join_save_first}
 \title{Returns a join that pairs each element from the first collection with a
 matching element from the...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_join_save_first(
   match_key,

@@ -4,6 +4,11 @@
 \alias{gee_join_inner}
 \title{Returns a join that pairs elements from the primary collection with matching
 elements from the se...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_join_inner(primary_key = NULL, secondary_key = NULL, measure_key = NULL)
 }

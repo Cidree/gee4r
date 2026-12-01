@@ -18,6 +18,9 @@
 #'   geometry. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_area <- function(min, max, max_error = NULL, geometry_selector = NULL) {
@@ -52,6 +55,9 @@ gee_filter_area <- function(min, max, max_error = NULL, geometry_selector = NULL
 #'   `day_of_week`. Optional. Server default: \code{"day_of_year"}.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_calendar_range <- function(start, end = NULL, field = NULL) {
@@ -85,6 +91,9 @@ gee_filter_calendar_range <- function(start, end = NULL, field = NULL) {
 #'   \code{\{"type":"ErrorMargin","unit":"meters","value":0.1\}}.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_contains <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL, max_error = NULL) {
@@ -116,6 +125,9 @@ gee_filter_contains <- function(left_field = NULL, right_value = NULL, right_fie
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_date_range_contains <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -140,6 +152,9 @@ gee_filter_date_range_contains <- function(left_field = NULL, right_value = NULL
 #' @param end (\code{Integer}) The end of the desired day range, inclusive.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_day_of_year <- function(start, end) {
@@ -173,6 +188,9 @@ gee_filter_day_of_year <- function(start, end) {
 #'   \code{\{"type":"ErrorMargin","unit":"meters","value":0.1\}}.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_disjoint <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL, max_error = NULL) {
@@ -202,6 +220,9 @@ gee_filter_disjoint <- function(left_field = NULL, right_value = NULL, right_fie
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_equals <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -225,6 +246,9 @@ gee_filter_equals <- function(left_field = NULL, right_value = NULL, right_field
 #'   !=, (), !, &&, and ||.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_expression <- function(expression) {
@@ -253,6 +277,9 @@ gee_filter_expression <- function(expression) {
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_greater_than <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -283,6 +310,9 @@ gee_filter_greater_than <- function(left_field = NULL, right_value = NULL, right
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_greater_than_or_equals <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -313,6 +343,9 @@ gee_filter_greater_than_or_equals <- function(left_field = NULL, right_value = N
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_has_type <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -346,6 +379,9 @@ gee_filter_has_type <- function(left_field = NULL, right_value = NULL, right_fie
 #'   \code{\{"type":"ErrorMargin","unit":"meters","value":0.1\}}.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_intersects <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL, max_error = NULL) {
@@ -380,6 +416,9 @@ gee_filter_intersects <- function(left_field = NULL, right_value = NULL, right_f
 #'   \code{\{"type":"ErrorMargin","unit":"meters","value":0.1\}}.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_is_contained <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL, max_error = NULL) {
@@ -411,6 +450,9 @@ gee_filter_is_contained <- function(left_field = NULL, right_value = NULL, right
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_less_than <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -441,6 +483,9 @@ gee_filter_less_than <- function(left_field = NULL, right_value = NULL, right_fi
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_less_than_or_equals <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -471,6 +516,9 @@ gee_filter_less_than_or_equals <- function(left_field = NULL, right_value = NULL
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_list_contains <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -504,6 +552,9 @@ gee_filter_list_contains <- function(left_field = NULL, right_value = NULL, righ
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_max_difference <- function(difference, left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -527,6 +578,9 @@ gee_filter_max_difference <- function(difference, left_field = NULL, right_value
 #' @param filter (\code{Filter}) The filter to negate.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_not <- function(filter) {
@@ -553,6 +607,9 @@ gee_filter_not <- function(filter) {
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_not_equals <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -574,6 +631,9 @@ gee_filter_not_equals <- function(left_field = NULL, right_value = NULL, right_f
 #' @param properties (\code{List<String>})
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_not_null <- function(properties) {
@@ -597,6 +657,9 @@ gee_filter_not_null <- function(properties) {
 #' @param max_value (\code{Object}) The upper bound of the range.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_range_contains <- function(field, min_value, max_value) {
@@ -629,6 +692,9 @@ gee_filter_range_contains <- function(field, min_value, max_value) {
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_string_contains <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -659,6 +725,9 @@ gee_filter_string_contains <- function(left_field = NULL, right_value = NULL, ri
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_string_ends_with <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -689,6 +758,9 @@ gee_filter_string_ends_with <- function(left_field = NULL, right_value = NULL, r
 #'   be specified if leftField is specified. Optional.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_string_starts_with <- function(left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL) {
@@ -725,6 +797,9 @@ gee_filter_string_starts_with <- function(left_field = NULL, right_value = NULL,
 #'   \code{\{"type":"ErrorMargin","unit":"meters","value":0.1\}}.
 #' @return A lazy Earth Engine object of type \code{Filter}.
 #' @concept Filter algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_filter_within_distance <- function(distance, left_field = NULL, right_value = NULL, right_field = NULL, left_value = NULL, max_error = NULL) {

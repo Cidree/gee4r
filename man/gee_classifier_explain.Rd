@@ -3,6 +3,11 @@
 \name{gee_classifier_explain}
 \alias{gee_classifier_explain}
 \title{Describe the results of a trained classifier}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_explain(classifier)
 }

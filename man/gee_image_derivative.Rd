@@ -4,6 +4,11 @@
 \alias{gee_image_derivative}
 \title{Computes the X and Y discrete derivatives for each band in the input image,
 in pixel coordinates}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_derivative(image)
 }

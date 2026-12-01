@@ -3,6 +3,11 @@
 \name{gee_date_range_end}
 \alias{gee_date_range_end}
 \title{Returns the (exclusive) end of this DateRange}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_range_end(date_range)
 }

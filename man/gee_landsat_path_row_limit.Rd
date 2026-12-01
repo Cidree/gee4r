@@ -4,6 +4,11 @@
 \alias{gee_landsat_path_row_limit}
 \title{Limits requests to an ImageCollection of Landsat scenes to return a
 controllable number of the be...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_landsat_path_row_limit(
   collection,

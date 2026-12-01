@@ -3,6 +3,11 @@
 \name{gee_image_reduce_connected_components}
 \alias{gee_image_reduce_connected_components}
 \title{Applies a reducer to all of the pixels inside of each 'object'}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_reduce_connected_components(
   image,

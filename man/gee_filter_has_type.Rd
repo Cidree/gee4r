@@ -4,6 +4,11 @@
 \alias{gee_filter_has_type}
 \title{Creates a unary or binary filter that passes if the left operand has the
 type, or is a subtype of...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_has_type(
   left_field = NULL,

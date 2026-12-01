@@ -4,6 +4,11 @@
 \alias{gee_date_range_union}
 \title{Returns a DateRange that contains all points in the union of this DateRange
 and another}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_range_union(date_range, other)
 }

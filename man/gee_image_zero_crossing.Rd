@@ -3,6 +3,11 @@
 \name{gee_image_zero_crossing}
 \alias{gee_image_zero_crossing}
 \title{Finds zero-crossings on each band of an image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_zero_crossing(image)
 }

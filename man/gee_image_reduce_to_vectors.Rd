@@ -3,6 +3,11 @@
 \name{gee_image_reduce_to_vectors}
 \alias{gee_image_reduce_to_vectors}
 \title{Convert an image to a feature collection by reducing homogeneous regions}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_reduce_to_vectors(
   image,

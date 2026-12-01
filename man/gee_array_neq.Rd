@@ -4,6 +4,11 @@
 \alias{gee_array_neq}
 \title{On an element-wise basis, returns 1 if and only if the first value is not
 equal to the second}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_neq(left, right)
 }

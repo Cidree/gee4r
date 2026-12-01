@@ -4,6 +4,11 @@
 \alias{gee_image_array_mask}
 \title{Creates an array image where each array-valued pixel is masked with another
 array-valued pixel, r...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_array_mask(input, mask)
 }

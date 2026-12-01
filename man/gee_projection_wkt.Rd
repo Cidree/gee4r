@@ -3,6 +3,11 @@
 \name{gee_projection_wkt}
 \alias{gee_projection_wkt}
 \title{Returns a WKT representation of the base coordinate system of this Projection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_projection_wkt(projection)
 }

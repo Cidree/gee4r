@@ -3,6 +3,11 @@
 \name{gee_image_reduce_regions}
 \alias{gee_image_reduce_regions}
 \title{Apply a reducer over the area of each feature in the given collection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_reduce_regions(
   image,

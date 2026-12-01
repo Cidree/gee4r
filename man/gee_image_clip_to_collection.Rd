@@ -3,6 +3,11 @@
 \name{gee_image_clip_to_collection}
 \alias{gee_image_clip_to_collection}
 \title{Clips an image to a FeatureCollection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_clip_to_collection(input, collection)
 }

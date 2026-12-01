@@ -4,6 +4,11 @@
 \alias{gee_image_connected_components}
 \title{Finds connected components with the same value of the first band of the input
 and labels them wit...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_connected_components(image, connectedness, max_size)
 }

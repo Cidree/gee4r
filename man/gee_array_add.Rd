@@ -3,6 +3,11 @@
 \name{gee_array_add}
 \alias{gee_array_add}
 \title{On an element-wise basis, adds the first value to the second}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_add(left, right)
 }

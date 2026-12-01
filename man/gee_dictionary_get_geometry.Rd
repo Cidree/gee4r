@@ -3,6 +3,11 @@
 \name{gee_dictionary_get_geometry}
 \alias{gee_dictionary_get_geometry}
 \title{Extracts a named geometry value from a dictionary}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_dictionary_get_geometry(dictionary, key)
 }

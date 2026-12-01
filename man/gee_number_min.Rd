@@ -3,6 +3,11 @@
 \name{gee_number_min}
 \alias{gee_number_min}
 \title{Selects the minimum of the first and second values}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_min(left, right)
 }

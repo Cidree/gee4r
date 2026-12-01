@@ -3,6 +3,11 @@
 \name{gee_classifier_smile_gradient_tree_boost}
 \alias{gee_classifier_smile_gradient_tree_boost}
 \title{Creates an empty Gradient Tree Boost classifier}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_smile_gradient_tree_boost(
   number_of_trees,

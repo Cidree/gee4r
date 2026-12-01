@@ -3,6 +3,11 @@
 \name{gee_number_tan}
 \alias{gee_number_tan}
 \title{Computes the tangent of the input in radians}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_tan(input)
 }

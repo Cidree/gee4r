@@ -4,6 +4,11 @@
 \alias{gee_reducer_group}
 \title{Groups reducer records by the value of a given input and reduces each group
 with the given reducer}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_group(reducer, group_field = NULL, group_name = NULL)
 }

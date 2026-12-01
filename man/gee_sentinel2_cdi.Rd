@@ -3,6 +3,11 @@
 \name{gee_sentinel2_cdi}
 \alias{gee_sentinel2_cdi}
 \title{Computes the Cloud Displacement Index (CDI) from a Sentinel-2 Level 1C image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_sentinel2_cdi(source)
 }

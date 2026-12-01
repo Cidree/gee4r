@@ -3,6 +3,11 @@
 \name{gee_filter_not}
 \alias{gee_filter_not}
 \title{Returns a filter that passes if the provided filter fails}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_not(filter)
 }

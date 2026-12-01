@@ -3,6 +3,11 @@
 \name{gee_collection_to_list}
 \alias{gee_collection_to_list}
 \title{Returns the elements of a collection as a list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_to_list(collection, count, offset = NULL)
 }

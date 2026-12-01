@@ -4,6 +4,11 @@
 \alias{gee_image_array_accum}
 \title{Accumulates elements of each array pixel along the given axis, by setting
 each element of the res...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_array_accum(input, axis, reducer = NULL)
 }

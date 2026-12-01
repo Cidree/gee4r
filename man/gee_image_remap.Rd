@@ -3,6 +3,11 @@
 \name{gee_image_remap}
 \alias{gee_image_remap}
 \title{Maps from input values to output values, represented by two parallel lists}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_remap(image, from, to, default_value = NULL, band_name = NULL)
 }

@@ -4,6 +4,11 @@
 \alias{gee_array_right_shift}
 \title{On an element-wise basis, calculates the signed right shift of the `left`
 value by `right` bits}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_right_shift(left, right)
 }

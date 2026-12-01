@@ -4,6 +4,11 @@
 \alias{gee_date_difference}
 \title{Returns the difference between two Dates in the specified units; the result
 is floating-point and...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_difference(date, start, unit)
 }

@@ -4,6 +4,11 @@
 \alias{gee_feature_centroid}
 \title{Returns a feature containing the point at the center of the highest-dimension
 components of the g...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_centroid(feature, max_error = NULL, proj = NULL)
 }

@@ -3,6 +3,11 @@
 \name{gee_element_get_number}
 \alias{gee_element_get_number}
 \title{Extract a property from a feature}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_element_get_number(object, property)
 }

@@ -4,6 +4,11 @@
 \alias{gee_list_sequence}
 \title{Generate a sequence of numbers from start to end (inclusive) in increments of
 step, or in count e...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_sequence(start, end = NULL, step = NULL, count = NULL)
 }

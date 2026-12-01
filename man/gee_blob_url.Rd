@@ -3,6 +3,11 @@
 \name{gee_blob_url}
 \alias{gee_blob_url}
 \title{Returns the Blob's Google Cloud Storage URL}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_blob_url(blob)
 }

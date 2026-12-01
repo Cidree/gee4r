@@ -4,6 +4,11 @@
 \alias{gee_image_rsed_transform}
 \title{Reverse Squared Euclidean Distance (RSED) computes the 2D maximal height
 surface created by placi...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_rsed_transform(image, neighborhood = NULL, units = NULL)
 }

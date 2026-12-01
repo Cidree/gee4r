@@ -3,6 +3,11 @@
 \name{gee_array_max}
 \alias{gee_array_max}
 \title{On an element-wise basis, selects the maximum of the first and second values}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_max(left, right)
 }

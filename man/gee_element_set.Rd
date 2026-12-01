@@ -3,6 +3,11 @@
 \name{gee_element_set}
 \alias{gee_element_set}
 \title{Overrides a metadata property of an object}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_element_set(object, key, value = NULL)
 }

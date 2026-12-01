@@ -4,6 +4,11 @@
 \alias{gee_image_gt}
 \title{Returns 1 if and only if the first value is greater than the second for each
 matched pair of band...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_gt(image1, image2)
 }

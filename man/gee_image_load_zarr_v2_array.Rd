@@ -3,6 +3,11 @@
 \name{gee_image_load_zarr_v2_array}
 \alias{gee_image_load_zarr_v2_array}
 \title{Loads a Zarr v2 array as an Image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_load_zarr_v2_array(uri, proj, starts = NULL, ends = NULL)
 }

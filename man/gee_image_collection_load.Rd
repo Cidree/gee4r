@@ -3,6 +3,11 @@
 \name{gee_image_collection_load}
 \alias{gee_image_collection_load}
 \title{Returns the image collection given its ID}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_load(id, version = NULL)
 }

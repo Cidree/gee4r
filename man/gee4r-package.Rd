@@ -25,5 +25,10 @@ Authors:
   \item Adrián Cidre González \email{adrian.cidre@gmail.com} (\href{https://orcid.org/0000-0002-3310-3052}{ORCID})
 }
 
+Other contributors:
+\itemize{
+  \item Google LLC (Earth Engine Python client code ported to R; see inst/COPYRIGHTS) [copyright holder]
+}
+
 }
 \keyword{internal}

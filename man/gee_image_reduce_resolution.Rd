@@ -4,6 +4,11 @@
 \alias{gee_image_reduce_resolution}
 \title{Enables reprojection using the given reducer to combine all input pixels
 corresponding to each ou...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_reduce_resolution(
   image,

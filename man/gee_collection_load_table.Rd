@@ -3,6 +3,11 @@
 \name{gee_collection_load_table}
 \alias{gee_collection_load_table}
 \title{Returns a Collection of features from a specified table}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_load_table(table_id, geometry_column = NULL, version = NULL)
 }

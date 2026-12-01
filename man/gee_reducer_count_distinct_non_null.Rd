@@ -3,6 +3,11 @@
 \name{gee_reducer_count_distinct_non_null}
 \alias{gee_reducer_count_distinct_non_null}
 \title{Returns a Reducer that computes the number of distinct inputs, ignoring nulls}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_count_distinct_non_null()
 }

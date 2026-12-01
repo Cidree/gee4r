@@ -3,6 +3,11 @@
 \name{gee_number_lt}
 \alias{gee_number_lt}
 \title{Returns 1 if and only if the first value is less than the second}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_lt(left, right)
 }

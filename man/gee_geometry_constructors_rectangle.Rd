@@ -3,6 +3,11 @@
 \name{gee_geometry_constructors_rectangle}
 \alias{gee_geometry_constructors_rectangle}
 \title{Constructs a rectangular polygon from the given corner points}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_constructors_rectangle(
   coordinates,

@@ -3,6 +3,11 @@
 \name{gee_geometry_symmetric_difference}
 \alias{gee_geometry_symmetric_difference}
 \title{Returns the symmetric difference between two geometries}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_symmetric_difference(left, right, max_error = NULL, proj = NULL)
 }

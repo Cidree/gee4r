@@ -10,6 +10,9 @@
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_abs <- function(input) {
@@ -37,6 +40,9 @@ gee_array_abs <- function(input) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_accum <- function(array, axis, reducer = NULL) {
@@ -59,6 +65,9 @@ gee_array_accum <- function(array, axis, reducer = NULL) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_acos <- function(input) {
@@ -79,6 +88,9 @@ gee_array_acos <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_add <- function(left, right) {
@@ -101,6 +113,9 @@ gee_array_add <- function(left, right) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_and <- function(left, right) {
@@ -125,6 +140,9 @@ gee_array_and <- function(left, right) {
 #' @param array (\code{Array})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_argmax <- function(array) {
@@ -144,6 +162,9 @@ gee_array_argmax <- function(array) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_asin <- function(input) {
@@ -163,6 +184,9 @@ gee_array_asin <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_atan <- function(input) {
@@ -184,6 +208,9 @@ gee_array_atan <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_atan2 <- function(left, right) {
@@ -207,6 +234,9 @@ gee_array_atan2 <- function(left, right) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_bit_count <- function(input) {
@@ -227,6 +257,9 @@ gee_array_bit_count <- function(input) {
 #' @param input (\code{Number}) The integer to transform.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_bits_to_array <- function(input) {
@@ -247,6 +280,9 @@ gee_array_bits_to_array <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_bitwise_and <- function(left, right) {
@@ -270,6 +306,9 @@ gee_array_bitwise_and <- function(left, right) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_bitwise_not <- function(input) {
@@ -290,6 +329,9 @@ gee_array_bitwise_not <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_bitwise_or <- function(left, right) {
@@ -312,6 +354,9 @@ gee_array_bitwise_or <- function(left, right) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_bitwise_xor <- function(left, right) {
@@ -333,6 +378,9 @@ gee_array_bitwise_xor <- function(left, right) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_byte <- function(input) {
@@ -356,6 +404,9 @@ gee_array_byte <- function(input) {
 #'   default: \code{0}.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_cat <- function(arrays, axis = NULL) {
@@ -376,6 +427,9 @@ gee_array_cat <- function(arrays, axis = NULL) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_cbrt <- function(input) {
@@ -397,6 +451,9 @@ gee_array_cbrt <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_ceil <- function(input) {
@@ -416,6 +473,9 @@ gee_array_ceil <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_cos <- function(input) {
@@ -435,6 +495,9 @@ gee_array_cos <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_cosh <- function(input) {
@@ -459,6 +522,9 @@ gee_array_cosh <- function(input) {
 #'   was not -1 in the positions array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_cut <- function(array, position) {
@@ -480,6 +546,9 @@ gee_array_cut <- function(array, position) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_digamma <- function(input) {
@@ -502,6 +571,9 @@ gee_array_digamma <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_divide <- function(left, right) {
@@ -524,6 +596,9 @@ gee_array_divide <- function(left, right) {
 #' @param array2 (\code{Array}) The second 1-D array.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_dot_product <- function(array1, array2) {
@@ -545,6 +620,9 @@ gee_array_dot_product <- function(array1, array2) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_double <- function(input) {
@@ -571,6 +649,9 @@ gee_array_double <- function(input) {
 #'   eigenvalue decomposition.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_eigen <- function(input) {
@@ -593,6 +674,9 @@ gee_array_eigen <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_eq <- function(left, right) {
@@ -614,6 +698,9 @@ gee_array_eq <- function(left, right) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_erf <- function(input) {
@@ -633,6 +720,9 @@ gee_array_erf <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_erf_inv <- function(input) {
@@ -654,6 +744,9 @@ gee_array_erf_inv <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_erfc <- function(input) {
@@ -675,6 +768,9 @@ gee_array_erfc <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_erfc_inv <- function(input) {
@@ -696,6 +792,9 @@ gee_array_erfc_inv <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_exp <- function(input) {
@@ -716,6 +815,9 @@ gee_array_exp <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_first <- function(left, right) {
@@ -740,6 +842,9 @@ gee_array_first <- function(left, right) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_first_non_zero <- function(left, right) {
@@ -761,6 +866,9 @@ gee_array_first_non_zero <- function(left, right) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_float <- function(input) {
@@ -782,6 +890,9 @@ gee_array_float <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_floor <- function(input) {
@@ -801,6 +912,9 @@ gee_array_floor <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_gamma <- function(input) {
@@ -823,6 +937,9 @@ gee_array_gamma <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_gammainc <- function(left, right) {
@@ -845,6 +962,9 @@ gee_array_gammainc <- function(left, right) {
 #' @param position (\code{List<Integer>}) The coordinates of the element to get.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_get <- function(array, position) {
@@ -869,6 +989,9 @@ gee_array_get <- function(array, position) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_gt <- function(left, right) {
@@ -893,6 +1016,9 @@ gee_array_gt <- function(left, right) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_gte <- function(left, right) {
@@ -915,6 +1041,9 @@ gee_array_gte <- function(left, right) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_hypot <- function(left, right) {
@@ -936,6 +1065,9 @@ gee_array_hypot <- function(left, right) {
 #' @param size (\code{Integer}) The length of each axis.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_identity <- function(size) {
@@ -955,6 +1087,9 @@ gee_array_identity <- function(size) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_int <- function(input) {
@@ -974,6 +1109,9 @@ gee_array_int <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_int16 <- function(input) {
@@ -993,6 +1131,9 @@ gee_array_int16 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_int32 <- function(input) {
@@ -1012,6 +1153,9 @@ gee_array_int32 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_int64 <- function(input) {
@@ -1031,6 +1175,9 @@ gee_array_int64 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_int8 <- function(input) {
@@ -1050,6 +1197,9 @@ gee_array_int8 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_lanczos <- function(input) {
@@ -1070,6 +1220,9 @@ gee_array_lanczos <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_left_shift <- function(left, right) {
@@ -1093,6 +1246,9 @@ gee_array_left_shift <- function(left, right) {
 #' @param array (\code{Array}) The array from which to extract the axis lengths.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_length <- function(array) {
@@ -1112,6 +1268,9 @@ gee_array_length <- function(array) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_log <- function(input) {
@@ -1131,6 +1290,9 @@ gee_array_log <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_log10 <- function(input) {
@@ -1150,6 +1312,9 @@ gee_array_log10 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_long <- function(input) {
@@ -1172,6 +1337,9 @@ gee_array_long <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_lt <- function(left, right) {
@@ -1196,6 +1364,9 @@ gee_array_lt <- function(left, right) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_lte <- function(left, right) {
@@ -1220,6 +1391,9 @@ gee_array_lte <- function(left, right) {
 #' @param mask (\code{Array}) Mask array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_mask <- function(input, mask) {
@@ -1244,6 +1418,9 @@ gee_array_mask <- function(input, mask) {
 #' @param array (\code{Array}) The array to decompose.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_cholesky_decomposition <- function(array) {
@@ -1263,6 +1440,9 @@ gee_array_matrix_cholesky_decomposition <- function(array) {
 #' @param input (\code{Array}) The array to compute on.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_determinant <- function(input) {
@@ -1282,6 +1462,9 @@ gee_array_matrix_determinant <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_diagonal <- function(input) {
@@ -1301,6 +1484,9 @@ gee_array_matrix_diagonal <- function(input) {
 #' @param input (\code{Array}) The array to compute on.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_fnorm <- function(input) {
@@ -1320,6 +1506,9 @@ gee_array_matrix_fnorm <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_inverse <- function(input) {
@@ -1343,6 +1532,9 @@ gee_array_matrix_inverse <- function(input) {
 #' @param array (\code{Array}) The array to decompose.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_lu_decomposition <- function(array) {
@@ -1363,6 +1555,9 @@ gee_array_matrix_lu_decomposition <- function(array) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_multiply <- function(left, right) {
@@ -1384,6 +1579,9 @@ gee_array_matrix_multiply <- function(left, right) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_pseudo_inverse <- function(input) {
@@ -1406,6 +1604,9 @@ gee_array_matrix_pseudo_inverse <- function(input) {
 #' @param array (\code{Array}) The array to decompose.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_qr_decomposition <- function(array) {
@@ -1429,6 +1630,9 @@ gee_array_matrix_qr_decomposition <- function(array) {
 #' @param array (\code{Array}) The array to decompose.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_singular_value_decomposition <- function(array) {
@@ -1451,6 +1655,9 @@ gee_array_matrix_singular_value_decomposition <- function(array) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_solve <- function(left, right) {
@@ -1472,6 +1679,9 @@ gee_array_matrix_solve <- function(left, right) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_to_diag <- function(input) {
@@ -1491,6 +1701,9 @@ gee_array_matrix_to_diag <- function(input) {
 #' @param input (\code{Array}) The array to compute on.
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_trace <- function(input) {
@@ -1514,6 +1727,9 @@ gee_array_matrix_trace <- function(input) {
 #'   \code{1}.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_matrix_transpose <- function(array, axis1 = NULL, axis2 = NULL) {
@@ -1536,6 +1752,9 @@ gee_array_matrix_transpose <- function(array, axis1 = NULL, axis2 = NULL) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_max <- function(left, right) {
@@ -1558,6 +1777,9 @@ gee_array_max <- function(left, right) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_min <- function(left, right) {
@@ -1582,6 +1804,9 @@ gee_array_min <- function(left, right) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_mod <- function(left, right) {
@@ -1604,6 +1829,9 @@ gee_array_mod <- function(left, right) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_multiply <- function(left, right) {
@@ -1628,6 +1856,9 @@ gee_array_multiply <- function(left, right) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_neq <- function(left, right) {
@@ -1650,6 +1881,9 @@ gee_array_neq <- function(left, right) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_not <- function(input) {
@@ -1672,6 +1906,9 @@ gee_array_not <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_or <- function(left, right) {
@@ -1699,6 +1936,9 @@ gee_array_or <- function(left, right) {
 #'   Server default: \code{0}.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_pad <- function(array, lengths, pad = NULL) {
@@ -1722,6 +1962,9 @@ gee_array_pad <- function(array, lengths, pad = NULL) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_pow <- function(left, right) {
@@ -1747,6 +1990,9 @@ gee_array_pow <- function(left, right) {
 #'   be discarded, and must be at most length 1.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_project <- function(array, axes) {
@@ -1786,6 +2032,9 @@ gee_array_project <- function(array, axes) {
 #'   of reducer outputs. Optional.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_reduce <- function(array, reducer, axes, field_axis = NULL) {
@@ -1816,6 +2065,9 @@ gee_array_reduce <- function(array, reducer, axes, field_axis = NULL) {
 #'   concatenate along the given axis. Optional. Server default: \code{2}.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_repeat <- function(array, axis = NULL, copies = NULL) {
@@ -1841,6 +2093,9 @@ gee_array_repeat <- function(array, axis = NULL, copies = NULL) {
 #'   of [-1] flattens into 1-D. At most one component of shape can be -1.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_reshape <- function(array, shape) {
@@ -1865,6 +2120,9 @@ gee_array_reshape <- function(array, shape) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_right_shift <- function(left, right) {
@@ -1886,6 +2144,9 @@ gee_array_right_shift <- function(left, right) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_round <- function(input) {
@@ -1905,6 +2166,9 @@ gee_array_round <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_short <- function(input) {
@@ -1927,6 +2191,9 @@ gee_array_short <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_signum <- function(input) {
@@ -1946,6 +2213,9 @@ gee_array_signum <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_sin <- function(input) {
@@ -1965,6 +2235,9 @@ gee_array_sin <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_sinh <- function(input) {
@@ -2008,6 +2281,9 @@ gee_array_sinh <- function(input) {
 #'   default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_slice <- function(array, axis = NULL, start = NULL, end = NULL, step = NULL) {
@@ -2034,6 +2310,9 @@ gee_array_slice <- function(array, axis = NULL, start = NULL, end = NULL, step =
 #'   one axis, which determines the direction to sort in. Optional.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_sort <- function(array, keys = NULL) {
@@ -2054,6 +2333,9 @@ gee_array_sort <- function(array, keys = NULL) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_sqrt <- function(input) {
@@ -2074,6 +2356,9 @@ gee_array_sqrt <- function(input) {
 #' @param right (\code{Array}) The right-hand value.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_subtract <- function(left, right) {
@@ -2095,6 +2380,9 @@ gee_array_subtract <- function(left, right) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_tan <- function(input) {
@@ -2114,6 +2402,9 @@ gee_array_tan <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_tanh <- function(input) {
@@ -2133,6 +2424,9 @@ gee_array_tanh <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_byte <- function(input) {
@@ -2152,6 +2446,9 @@ gee_array_to_byte <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_double <- function(input) {
@@ -2171,6 +2468,9 @@ gee_array_to_double <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_float <- function(input) {
@@ -2190,6 +2490,9 @@ gee_array_to_float <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_int <- function(input) {
@@ -2209,6 +2512,9 @@ gee_array_to_int <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_int16 <- function(input) {
@@ -2228,6 +2534,9 @@ gee_array_to_int16 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_int32 <- function(input) {
@@ -2247,6 +2556,9 @@ gee_array_to_int32 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_int64 <- function(input) {
@@ -2266,6 +2578,9 @@ gee_array_to_int64 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_int8 <- function(input) {
@@ -2285,6 +2600,9 @@ gee_array_to_int8 <- function(input) {
 #' @param array (\code{Array}) Array to convert.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_list <- function(array) {
@@ -2304,6 +2622,9 @@ gee_array_to_list <- function(array) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_long <- function(input) {
@@ -2323,6 +2644,9 @@ gee_array_to_long <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_short <- function(input) {
@@ -2343,6 +2667,9 @@ gee_array_to_short <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_uint16 <- function(input) {
@@ -2363,6 +2690,9 @@ gee_array_to_uint16 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_uint32 <- function(input) {
@@ -2382,6 +2712,9 @@ gee_array_to_uint32 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_to_uint8 <- function(input) {
@@ -2405,6 +2738,9 @@ gee_array_to_uint8 <- function(input) {
 #'   \code{1}.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_transpose <- function(array, axis1 = NULL, axis2 = NULL) {
@@ -2426,6 +2762,9 @@ gee_array_transpose <- function(array, axis1 = NULL, axis2 = NULL) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_trigamma <- function(input) {
@@ -2446,6 +2785,9 @@ gee_array_trigamma <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_uint16 <- function(input) {
@@ -2466,6 +2808,9 @@ gee_array_uint16 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_uint32 <- function(input) {
@@ -2485,6 +2830,9 @@ gee_array_uint32 <- function(input) {
 #' @param input (\code{Array}) The input array.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept Array algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_array_uint8 <- function(input) {

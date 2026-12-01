@@ -4,6 +4,11 @@
 \alias{gee_clusterer_train}
 \title{Trains the Clusterer on a collection of features using the specified numeric
 properties of each f...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_clusterer_train(
   clusterer,

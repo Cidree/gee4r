@@ -3,6 +3,11 @@
 \name{gee_reducer_sens_slope}
 \alias{gee_reducer_sens_slope}
 \title{Creates a two-input reducer that computes the Sen's slope estimator}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_sens_slope()
 }

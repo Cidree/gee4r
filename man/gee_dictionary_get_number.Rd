@@ -3,6 +3,11 @@
 \name{gee_dictionary_get_number}
 \alias{gee_dictionary_get_number}
 \title{Extracts a named number value from a dictionary}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_dictionary_get_number(dictionary, key)
 }

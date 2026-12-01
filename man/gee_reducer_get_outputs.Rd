@@ -3,6 +3,11 @@
 \name{gee_reducer_get_outputs}
 \alias{gee_reducer_get_outputs}
 \title{Returns a list of the output names of the given reducer}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_get_outputs(reducer)
 }

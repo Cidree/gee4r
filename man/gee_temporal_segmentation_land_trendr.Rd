@@ -4,6 +4,11 @@
 \alias{gee_temporal_segmentation_land_trendr}
 \title{Landsat-based detection of Trends in Disturbance and Recovery: temporally
 segments a time-series ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_temporal_segmentation_land_trendr(
   time_series,

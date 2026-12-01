@@ -4,6 +4,11 @@
 \alias{gee_filter_range_contains}
 \title{Returns a filter that passes if the value of the selected field is in the
 specified range (inclus...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_range_contains(field, min_value, max_value)
 }

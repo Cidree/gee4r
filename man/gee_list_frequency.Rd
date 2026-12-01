@@ -3,6 +3,11 @@
 \name{gee_list_frequency}
 \alias{gee_list_frequency}
 \title{Returns the number of elements in list equal to element}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_frequency(list, element)
 }

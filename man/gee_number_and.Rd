@@ -3,6 +3,11 @@
 \name{gee_number_and}
 \alias{gee_number_and}
 \title{Returns 1 if and only if both values are non-zero}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_and(left, right)
 }

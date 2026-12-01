@@ -3,6 +3,11 @@
 \name{gee_image_segmentation_seed_grid}
 \alias{gee_image_segmentation_seed_grid}
 \title{Selects seed pixels for clustering}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_segmentation_seed_grid(size = NULL, grid_type = NULL)
 }

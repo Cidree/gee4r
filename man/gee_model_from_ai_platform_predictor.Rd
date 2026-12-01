@@ -3,6 +3,11 @@
 \name{gee_model_from_ai_platform_predictor}
 \alias{gee_model_from_ai_platform_predictor}
 \title{Returns an ee.Model from a description of an AI Platform prediction model}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_model_from_ai_platform_predictor(
   project_name = NULL,

@@ -4,6 +4,11 @@
 \alias{gee_classifier_train}
 \title{Trains the classifier on a collection of features, using the specified
 numeric properties of each...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_train(
   classifier,

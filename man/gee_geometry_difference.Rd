@@ -4,6 +4,11 @@
 \alias{gee_geometry_difference}
 \title{Returns the result of subtracting the 'right' geometry from the 'left'
 geometry}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_difference(left, right, max_error = NULL, proj = NULL)
 }

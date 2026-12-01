@@ -4,6 +4,11 @@
 \alias{gee_image_connected_pixel_count}
 \title{Generate an image where each pixel contains the number of 4- or 8-connected
 neighbors (including ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_connected_pixel_count(input, max_size = NULL, eight_connected = NULL)
 }

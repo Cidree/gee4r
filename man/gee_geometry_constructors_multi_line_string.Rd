@@ -3,6 +3,11 @@
 \name{gee_geometry_constructors_multi_line_string}
 \alias{gee_geometry_constructors_multi_line_string}
 \title{Constructs a MultiLineString from the given coordinates}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_constructors_multi_line_string(
   coordinates,

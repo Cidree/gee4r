@@ -3,6 +3,11 @@
 \name{gee_dictionary_to_array}
 \alias{gee_dictionary_to_array}
 \title{Returns numeric values of a dictionary as an array}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_dictionary_to_array(dictionary, keys = NULL, axis = NULL)
 }

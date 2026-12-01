@@ -4,6 +4,11 @@
 \alias{gee_reducer_linear_fit}
 \title{Returns a Reducer that computes the slope and offset for a (weighted) linear
 regression of 2 inputs}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_linear_fit()
 }

@@ -3,6 +3,11 @@
 \name{gee_array_acos}
 \alias{gee_array_acos}
 \title{On an element-wise basis, computes the arccosine in radians of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_acos(input)
 }

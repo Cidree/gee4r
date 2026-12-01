@@ -4,6 +4,11 @@
 \alias{gee_filter_date_range_contains}
 \title{Creates a unary or binary filter that passes if the left operand, a date
 range, contains the righ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_date_range_contains(
   left_field = NULL,

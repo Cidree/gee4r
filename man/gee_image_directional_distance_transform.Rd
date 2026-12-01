@@ -4,6 +4,11 @@
 \alias{gee_image_directional_distance_transform}
 \title{For each zero-valued pixel in the source, get the distance to the nearest
 non-zero pixels in the ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_directional_distance_transform(
   source,

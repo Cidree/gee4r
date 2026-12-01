@@ -3,6 +3,11 @@
 \name{gee_list_add}
 \alias{gee_list_add}
 \title{Appends the element to the end of list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_add(list, element)
 }

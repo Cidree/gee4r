@@ -4,6 +4,11 @@
 \alias{gee_list_unzip}
 \title{Transposes a list of lists, extracting the first element of each inner list
 into one list, the se...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_unzip(list)
 }

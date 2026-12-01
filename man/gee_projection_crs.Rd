@@ -4,6 +4,11 @@
 \alias{gee_projection_crs}
 \title{Returns the authority code (e.g., 'EPSG:4326') for the base coordinate system
 of this projection,...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_projection_crs(projection)
 }

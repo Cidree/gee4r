@@ -3,6 +3,11 @@
 \name{gee_date_range_is_unbounded}
 \alias{gee_date_range_is_unbounded}
 \title{Returns true if this DateRange contains all dates}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_range_is_unbounded(date_range)
 }

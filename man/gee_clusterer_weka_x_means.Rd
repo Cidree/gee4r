@@ -3,6 +3,11 @@
 \name{gee_clusterer_weka_x_means}
 \alias{gee_clusterer_weka_x_means}
 \title{X-Means is K-Means with an efficient estimation of the number of clusters}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_clusterer_weka_x_means(
   min_clusters = NULL,

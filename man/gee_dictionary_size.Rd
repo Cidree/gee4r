@@ -3,6 +3,11 @@
 \name{gee_dictionary_size}
 \alias{gee_dictionary_size}
 \title{Returns the number of entries in a dictionary}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_dictionary_size(dictionary)
 }

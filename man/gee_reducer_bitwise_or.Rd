@@ -3,6 +3,11 @@
 \name{gee_reducer_bitwise_or}
 \alias{gee_reducer_bitwise_or}
 \title{Returns a Reducer that computes the bitwise-or summation of its inputs}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_bitwise_or()
 }

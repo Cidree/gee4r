@@ -3,6 +3,11 @@
 \name{gee_image_slice}
 \alias{gee_image_slice}
 \title{Selects a contiguous group of bands from an image by position}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_slice(image, start, end = NULL)
 }

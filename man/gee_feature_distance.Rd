@@ -3,6 +3,11 @@
 \name{gee_feature_distance}
 \alias{gee_feature_distance}
 \title{Returns the minimum distance between the geometries of two features}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_distance(
   left,

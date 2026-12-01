@@ -3,6 +3,11 @@
 \name{gee_number_long}
 \alias{gee_number_long}
 \title{Casts the input value to a signed 64-bit integer}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_long(input)
 }

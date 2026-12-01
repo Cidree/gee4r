@@ -4,6 +4,11 @@
 \alias{gee_reducer_fixed_histogram}
 \title{Creates a reducer that will compute a histogram of the inputs using a fixed
 number of fixed width...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_fixed_histogram(min, max, steps, cumulative = NULL)
 }

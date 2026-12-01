@@ -3,6 +3,11 @@
 \name{gee_number_tanh}
 \alias{gee_number_tanh}
 \title{Computes the hyperbolic tangent of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_tanh(input)
 }

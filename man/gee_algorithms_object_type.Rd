@@ -3,6 +3,11 @@
 \name{gee_algorithms_object_type}
 \alias{gee_algorithms_object_type}
 \title{Returns a string representing the type of the given object}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_algorithms_object_type(value = NULL)
 }

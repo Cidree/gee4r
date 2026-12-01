@@ -13,6 +13,9 @@
 #'   <p><ul><li>`US-ASCII`<li>`UTF-8`<li>`UTF-16`</ul> Optional.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Blob algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_blob_string <- function(blob, encoding = NULL) {
@@ -38,6 +41,9 @@ gee_blob_string <- function(blob, encoding = NULL) {
 #' @param blob (\code{Blob})
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Blob algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_blob_url <- function(blob) {

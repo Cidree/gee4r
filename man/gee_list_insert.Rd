@@ -3,6 +3,11 @@
 \name{gee_list_insert}
 \alias{gee_list_insert}
 \title{Inserts element at the specified position in list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_insert(list, index, element)
 }

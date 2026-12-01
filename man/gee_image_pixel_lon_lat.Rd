@@ -4,6 +4,11 @@
 \alias{gee_image_pixel_lon_lat}
 \title{Creates an image with two bands named 'longitude' and 'latitude', containing
 the longitude and la...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_pixel_lon_lat()
 }

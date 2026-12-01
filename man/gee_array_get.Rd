@@ -3,6 +3,11 @@
 \name{gee_array_get}
 \alias{gee_array_get}
 \title{Extracts the value at the given position from the input array}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_get(array, position)
 }

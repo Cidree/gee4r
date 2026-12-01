@@ -3,6 +3,11 @@
 \name{gee_image_digamma}
 \alias{gee_image_digamma}
 \title{Computes the digamma function of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_digamma(value)
 }

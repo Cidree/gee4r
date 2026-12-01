@@ -4,6 +4,11 @@
 \alias{gee_image_clip_to_bounds_and_scale}
 \title{Clips an image to the bounds of a Geometry, and scales the clipped image to a
 particular size or ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_clip_to_bounds_and_scale(
   input,

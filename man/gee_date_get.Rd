@@ -3,6 +3,11 @@
 \name{gee_date_get}
 \alias{gee_date_get}
 \title{Returns the specified unit of this date}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_get(date, unit, time_zone = NULL)
 }

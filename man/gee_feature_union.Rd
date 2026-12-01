@@ -3,6 +3,11 @@
 \name{gee_feature_union}
 \alias{gee_feature_union}
 \title{Returns a feature containing the union of the geometries of two features}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_union(left, right, max_error = NULL, proj = NULL)
 }

@@ -3,6 +3,11 @@
 \name{gee_model_from_vertex_ai}
 \alias{gee_model_from_vertex_ai}
 \title{Returns an ee.Model from a description of a Vertex AI model endpoint}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_model_from_vertex_ai(
   endpoint,

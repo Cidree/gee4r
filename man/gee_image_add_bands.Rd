@@ -4,6 +4,11 @@
 \alias{gee_image_add_bands}
 \title{Returns an image containing all bands copied from the first input and
 selected bands from the sec...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_add_bands(dst_img, src_img, names = NULL, overwrite = NULL)
 }

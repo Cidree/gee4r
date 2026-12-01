@@ -4,6 +4,11 @@
 \alias{gee_array_bit_count}
 \title{On an element-wise basis, calculates the number of one-bits in the 64-bit
 two's complement binary...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_bit_count(input)
 }

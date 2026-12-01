@@ -4,6 +4,11 @@
 \alias{gee_temporal_segmentation_verdet}
 \title{Vegetation Regeneration and Disturbance Estimates through Time, forest change
 detection algorithm}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_temporal_segmentation_verdet(
   time_series,

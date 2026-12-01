@@ -3,6 +3,11 @@
 \name{gee_classifier_load}
 \alias{gee_classifier_load}
 \title{Creates a Classifier}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_load(id, version = NULL)
 }

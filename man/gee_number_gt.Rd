@@ -3,6 +3,11 @@
 \name{gee_number_gt}
 \alias{gee_number_gt}
 \title{Returns 1 if and only if the first value is greater than the second}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_gt(left, right)
 }

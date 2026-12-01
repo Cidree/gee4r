@@ -3,6 +3,11 @@
 \name{gee_f_mask_match_clouds}
 \alias{gee_f_mask_match_clouds}
 \title{Runs the FMask cloud and shadow matching}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_f_mask_match_clouds(
   input,

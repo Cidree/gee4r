@@ -4,6 +4,11 @@
 \alias{gee_date_unit_ratio}
 \title{Returns the ratio of the length of one unit to the length of another, e.g.,
 unitRatio('day', 'min...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_unit_ratio(numerator, denominator)
 }

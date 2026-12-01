@@ -3,6 +3,11 @@
 \name{gee_algorithms_is_equal}
 \alias{gee_algorithms_is_equal}
 \title{Returns whether two objects are equal}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_algorithms_is_equal(left = NULL, right = NULL)
 }

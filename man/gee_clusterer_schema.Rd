@@ -4,6 +4,11 @@
 \alias{gee_clusterer_schema}
 \title{Returns the names of the inputs used by this Clusterer, or null if this
 Clusterer has not had any...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_clusterer_schema(clusterer)
 }

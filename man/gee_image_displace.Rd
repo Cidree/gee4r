@@ -3,6 +3,11 @@
 \name{gee_image_displace}
 \alias{gee_image_displace}
 \title{Warps an image using an image of displacements}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_displace(image, displacement, mode = NULL, max_offset = NULL)
 }

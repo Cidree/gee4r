@@ -3,6 +3,11 @@
 \name{gee_image_update_mask}
 \alias{gee_image_update_mask}
 \title{Updates an image's mask at all positions where the existing mask is not zero}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_update_mask(image, mask)
 }

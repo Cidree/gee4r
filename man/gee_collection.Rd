@@ -3,6 +3,11 @@
 \name{gee_collection}
 \alias{gee_collection}
 \title{Returns a Collection containing the specified features}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection(features)
 }

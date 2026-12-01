@@ -4,6 +4,11 @@
 \alias{gee_reducer_count_runs}
 \title{Returns a Reducer that computes the number of runs of distinct, non-null
 inputs}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_count_runs()
 }

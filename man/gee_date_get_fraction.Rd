@@ -3,6 +3,11 @@
 \name{gee_date_get_fraction}
 \alias{gee_date_get_fraction}
 \title{Returns this date's elapsed fraction of the specified unit (between 0 and 1)}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_get_fraction(date, unit, time_zone = NULL)
 }

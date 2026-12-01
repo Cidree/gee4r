@@ -3,6 +3,11 @@
 \name{gee_dictionary_select}
 \alias{gee_dictionary_select}
 \title{Returns a dictionary with only the specified keys}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_dictionary_select(dictionary, selectors, ignore_missing = NULL)
 }

@@ -13,6 +13,9 @@
 #' @param meters (\code{Float}) The scale in linear meters.
 #' @return A lazy Earth Engine object of type \code{Projection}.
 #' @concept Projection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_projection_at_scale <- function(projection, meters) {
@@ -37,6 +40,9 @@ gee_projection_at_scale <- function(projection, meters) {
 #' @param projection (\code{Projection})
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Projection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_projection_crs <- function(projection) {
@@ -58,6 +64,9 @@ gee_projection_crs <- function(projection) {
 #' @param proj (\code{Projection})
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Projection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_projection_nominal_scale <- function(proj) {
@@ -79,6 +88,9 @@ gee_projection_nominal_scale <- function(proj) {
 #' @param y (\code{Float}) The amount to scale by in the y axis.
 #' @return A lazy Earth Engine object of type \code{Projection}.
 #' @concept Projection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_projection_scale <- function(projection, x, y) {
@@ -104,6 +116,9 @@ gee_projection_scale <- function(projection, x, y) {
 #' @param projection (\code{Projection})
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Projection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_projection_transform <- function(projection) {
@@ -125,6 +140,9 @@ gee_projection_transform <- function(projection) {
 #' @param y (\code{Float}) The amount to translate by in the y axis.
 #' @return A lazy Earth Engine object of type \code{Projection}.
 #' @concept Projection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_projection_translate <- function(projection, x, y) {
@@ -149,6 +167,9 @@ gee_projection_translate <- function(projection, x, y) {
 #' @param projection (\code{Projection})
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Projection algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_projection_wkt <- function(projection) {

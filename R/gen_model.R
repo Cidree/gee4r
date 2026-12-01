@@ -67,6 +67,9 @@
 #'   pixel. Optional.
 #' @return A lazy Earth Engine object of type \code{Model}.
 #' @concept Model algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_model_from_ai_platform_predictor <- function(project_name = NULL, project_id = NULL, model_name = NULL, version = NULL, region = NULL, input_properties = NULL, input_type_override = NULL, input_shapes = NULL, proj = NULL, fix_input_proj = NULL, input_tile_size = NULL, input_overlap_size = NULL, output_tile_size = NULL, output_bands = NULL, output_properties = NULL, output_multiplier = NULL) {
@@ -152,6 +155,9 @@ gee_model_from_ai_platform_predictor <- function(project_name = NULL, project_id
 #'   'GRPC_TF_EXAMPLES']. Defaults to 'SERIALIZED_TF_TENSORS'. Optional.
 #' @return A lazy Earth Engine object of type \code{Model}.
 #' @concept Model algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_model_from_vertex_ai <- function(endpoint, input_properties = NULL, input_type_override = NULL, input_shapes = NULL, proj = NULL, fix_input_proj = NULL, input_tile_size = NULL, input_overlap_size = NULL, output_tile_size = NULL, output_bands = NULL, output_properties = NULL, output_multiplier = NULL, max_payload_bytes = NULL, payload_format = NULL) {
@@ -188,6 +194,9 @@ gee_model_from_vertex_ai <- function(endpoint, input_properties = NULL, input_ty
 #' @param image (\code{Image<unknown bands>}) The input image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Model algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_model_predict_image <- function(model, image) {
@@ -211,6 +220,9 @@ gee_model_predict_image <- function(model, image) {
 #' @param collection (\code{FeatureCollection}) The input collection.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Model algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_model_predict_properties <- function(model, collection) {

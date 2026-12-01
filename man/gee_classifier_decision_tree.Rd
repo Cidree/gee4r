@@ -3,6 +3,11 @@
 \name{gee_classifier_decision_tree}
 \alias{gee_classifier_decision_tree}
 \title{Creates a classifier that applies the given decision tree}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_decision_tree(tree_string)
 }

@@ -3,6 +3,11 @@
 \name{gee_number_bitwise_or}
 \alias{gee_number_bitwise_or}
 \title{Calculates the bitwise OR of the input values}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_bitwise_or(left, right)
 }

@@ -3,6 +3,11 @@
 \name{gee_array_identity}
 \alias{gee_array_identity}
 \title{Creates a 2D identity matrix of the given size}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_identity(size)
 }

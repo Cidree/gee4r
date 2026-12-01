@@ -3,6 +3,11 @@
 \name{gee_image_to_array}
 \alias{gee_image_to_array}
 \title{Concatenates pixels from each band into a single array per pixel}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_to_array(image, axis = NULL)
 }

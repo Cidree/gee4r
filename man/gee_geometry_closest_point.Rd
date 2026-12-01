@@ -3,6 +3,11 @@
 \name{gee_geometry_closest_point}
 \alias{gee_geometry_closest_point}
 \title{Returns the point on the right input that is nearest to the left input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_closest_point(left, right, max_error = NULL, proj = NULL)
 }

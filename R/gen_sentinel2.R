@@ -15,6 +15,9 @@
 #' @param source (\code{Image<unknown bands>}) The source image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Sentinel2 algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_sentinel2_cdi <- function(source) {

@@ -3,6 +3,11 @@
 \name{gee_feature_area}
 \alias{gee_feature_area}
 \title{Returns the area of the feature's default geometry}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_area(feature, max_error = NULL, proj = NULL)
 }

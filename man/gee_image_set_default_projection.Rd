@@ -3,6 +3,11 @@
 \name{gee_image_set_default_projection}
 \alias{gee_image_set_default_projection}
 \title{Set a default projection to be applied to this image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_set_default_projection(
   image,

@@ -3,6 +3,11 @@
 \name{gee_list_shuffle}
 \alias{gee_list_shuffle}
 \title{Randomly permute the specified list}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_shuffle(list, seed = NULL)
 }

@@ -4,6 +4,11 @@
 \alias{gee_array_matrix_qr_decomposition}
 \title{Calculates the QR-decomposition of a matrix into two matrices Q and R such
 that input = QR, where...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_matrix_qr_decomposition(array)
 }

@@ -3,6 +3,11 @@
 \name{gee_collection_size}
 \alias{gee_collection_size}
 \title{Returns the number of elements in the collection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_size(collection)
 }

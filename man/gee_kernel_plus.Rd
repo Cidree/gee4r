@@ -3,6 +3,11 @@
 \name{gee_kernel_plus}
 \alias{gee_kernel_plus}
 \title{Generates a plus-shaped boolean kernel}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_kernel_plus(radius, units = NULL, normalize = NULL, magnitude = NULL)
 }

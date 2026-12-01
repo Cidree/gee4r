@@ -3,6 +3,11 @@
 \name{gee_image_erfc_inv}
 \alias{gee_image_erfc_inv}
 \title{Computes the inverse complementary error function of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_erfc_inv(value)
 }

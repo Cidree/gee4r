@@ -3,6 +3,11 @@
 \name{gee_string_cat}
 \alias{gee_string_cat}
 \title{Concatenates two strings}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_string_cat(string1, string2)
 }

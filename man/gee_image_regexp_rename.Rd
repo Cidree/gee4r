@@ -4,6 +4,11 @@
 \alias{gee_image_regexp_rename}
 \title{Renames the bands of an image by applying a regular expression replacement to
 the current band names}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_regexp_rename(input, regex, replacement, all = NULL)
 }

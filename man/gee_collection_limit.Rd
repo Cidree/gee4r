@@ -3,6 +3,11 @@
 \name{gee_collection_limit}
 \alias{gee_collection_limit}
 \title{Applies an ordering and limit to a given collection}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_limit(collection, limit = NULL, key = NULL, ascending = NULL)
 }

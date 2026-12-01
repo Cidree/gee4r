@@ -3,6 +3,11 @@
 \name{gee_reducer_kendalls_correlation}
 \alias{gee_reducer_kendalls_correlation}
 \title{Creates a reducer that computes the Kendall's Tau-b rank correlation}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_kendalls_correlation(num_inputs = NULL)
 }

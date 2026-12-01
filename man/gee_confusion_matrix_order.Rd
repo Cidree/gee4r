@@ -3,6 +3,11 @@
 \name{gee_confusion_matrix_order}
 \alias{gee_confusion_matrix_order}
 \title{Returns the name and order of the rows and columns of the matrix}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_confusion_matrix_order(confusion_matrix)
 }

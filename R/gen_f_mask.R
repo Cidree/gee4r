@@ -13,6 +13,9 @@
 #'   over. Optional. Server default: \code{50}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept FMask algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_f_mask_fill_minima <- function(image, border_value = NULL, neighborhood = NULL) {
@@ -48,6 +51,9 @@ gee_f_mask_fill_minima <- function(image, border_value = NULL, neighborhood = NU
 #'   tile. Optional. Server default: \code{50}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept FMask algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_f_mask_match_clouds <- function(input, cloud, shadow, btemp, scene_low, scene_high, neighborhood = NULL) {

@@ -4,6 +4,11 @@
 \alias{gee_image_lte}
 \title{Returns 1 if and only if the first value is less than or equal to the second
 for each matched pai...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_lte(image1, image2)
 }

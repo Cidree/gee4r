@@ -4,6 +4,11 @@
 \alias{gee_feature_contained_in}
 \title{Returns true if and only if the geometry of one feature is contained in the
 geometry of another}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_contained_in(left, right, max_error = NULL, proj = NULL)
 }

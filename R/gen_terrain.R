@@ -12,6 +12,9 @@
 #' @param input (\code{Image<unknown bands>}) An elevation image, in meters.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Terrain algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_terrain_aspect <- function(input) {
@@ -34,6 +37,9 @@ gee_terrain_aspect <- function(input) {
 #'   over. Optional. Server default: \code{50}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Terrain algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_terrain_fill_minima <- function(image, border_value = NULL, neighborhood = NULL) {
@@ -68,6 +74,9 @@ gee_terrain_fill_minima <- function(image, border_value = NULL, neighborhood = N
 #'   but may generate better images. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Terrain algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_terrain_hill_shadow <- function(image, azimuth, zenith, neighborhood_size = NULL, hysteresis = NULL) {
@@ -97,6 +106,9 @@ gee_terrain_hill_shadow <- function(image, azimuth, zenith, neighborhood_size = 
 #'   Optional. Server default: \code{45}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Terrain algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_terrain_hillshade <- function(input, azimuth = NULL, elevation = NULL) {
@@ -125,6 +137,9 @@ gee_terrain_hillshade <- function(input, azimuth = NULL, elevation = NULL) {
 #' @param input (\code{Image<unknown bands>}) An elevation image, in meters.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Terrain algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_terrain_products <- function(input) {
@@ -146,6 +161,9 @@ gee_terrain_products <- function(input) {
 #' @param input (\code{Image<unknown bands>}) An elevation image, in meters.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Terrain algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_terrain_slope <- function(input) {

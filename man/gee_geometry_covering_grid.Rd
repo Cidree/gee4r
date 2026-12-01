@@ -4,6 +4,11 @@
 \alias{gee_geometry_covering_grid}
 \title{Returns a collection of features that cover this geometry, where each feature
 is a rectangle in t...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_covering_grid(geometry, proj, scale = NULL)
 }

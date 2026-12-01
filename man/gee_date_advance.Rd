@@ -3,6 +3,11 @@
 \name{gee_date_advance}
 \alias{gee_date_advance}
 \title{Create a new Date by adding the specified units to the given Date}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_advance(date, delta, unit, time_zone = NULL)
 }

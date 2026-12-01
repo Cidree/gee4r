@@ -4,6 +4,11 @@
 \alias{gee_pixel_type}
 \title{Returns a PixelType of the given precision with the given limits per element,
 and an optional dim...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_pixel_type(
   precision,

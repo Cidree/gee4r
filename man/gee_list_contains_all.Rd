@@ -4,6 +4,11 @@
 \alias{gee_list_contains_all}
 \title{Returns true if list contains all of the elements of other, regardless of
 order}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_contains_all(list, other)
 }

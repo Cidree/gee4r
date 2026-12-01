@@ -3,6 +3,11 @@
 \name{gee_array_long}
 \alias{gee_array_long}
 \title{On an element-wise basis, casts the input value to a signed 64-bit integer}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_long(input)
 }

@@ -4,6 +4,11 @@
 \alias{gee_array_accum}
 \title{Accumulates elements of an array along the given axis, by setting each
 element of the result to t...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_accum(array, axis, reducer = NULL)
 }

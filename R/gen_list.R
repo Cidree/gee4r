@@ -11,6 +11,9 @@
 #' @param element (\code{Object})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_add <- function(list, element) {
@@ -33,6 +36,9 @@ gee_list_add <- function(list, element) {
 #' @param other (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_cat <- function(list, other) {
@@ -55,6 +61,9 @@ gee_list_cat <- function(list, other) {
 #' @param element (\code{Object})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_contains <- function(list, element) {
@@ -79,6 +88,9 @@ gee_list_contains <- function(list, element) {
 #' @param other (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_contains_all <- function(list, other) {
@@ -100,6 +112,9 @@ gee_list_contains_all <- function(list, other) {
 #' @param list (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_distinct <- function(list) {
@@ -120,6 +135,9 @@ gee_list_distinct <- function(list) {
 #' @param other (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_equals <- function(list, other) {
@@ -144,6 +162,9 @@ gee_list_equals <- function(list, other) {
 #' @param filter (\code{Filter})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_filter <- function(list, filter) {
@@ -165,6 +186,9 @@ gee_list_filter <- function(list, filter) {
 #' @param list (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_flatten <- function(list) {
@@ -185,6 +209,9 @@ gee_list_flatten <- function(list) {
 #' @param element (\code{Object})
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_frequency <- function(list, element) {
@@ -208,6 +235,9 @@ gee_list_frequency <- function(list, element) {
 #' @param index (\code{Integer})
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_get <- function(list, index) {
@@ -232,6 +262,9 @@ gee_list_get <- function(list, index) {
 #' @param index (\code{Integer})
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_get_array <- function(list, index) {
@@ -256,6 +289,9 @@ gee_list_get_array <- function(list, index) {
 #' @param index (\code{Integer})
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_get_geometry <- function(list, index) {
@@ -280,6 +316,9 @@ gee_list_get_geometry <- function(list, index) {
 #' @param index (\code{Integer})
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_get_number <- function(list, index) {
@@ -304,6 +343,9 @@ gee_list_get_number <- function(list, index) {
 #' @param index (\code{Integer})
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_get_string <- function(list, index) {
@@ -328,6 +370,9 @@ gee_list_get_string <- function(list, index) {
 #' @param element (\code{Object})
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_index_of <- function(list, element) {
@@ -352,6 +397,9 @@ gee_list_index_of <- function(list, element) {
 #' @param target (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_index_of_sublist <- function(list, target) {
@@ -376,6 +424,9 @@ gee_list_index_of_sublist <- function(list, target) {
 #' @param element (\code{Object})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_insert <- function(list, index, element) {
@@ -403,6 +454,9 @@ gee_list_insert <- function(list, index, element) {
 #' @param first (\code{Object})
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_iterate <- function(list, function_, first) {
@@ -431,6 +485,9 @@ gee_list_iterate <- function(list, function_, first) {
 #' @param separator (\code{String}) Optional. Server default: \code{""}.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_join <- function(list, separator = NULL) {
@@ -454,6 +511,9 @@ gee_list_join <- function(list, separator = NULL) {
 #' @param target (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_last_index_of_sub_list <- function(list, target) {
@@ -475,6 +535,9 @@ gee_list_last_index_of_sub_list <- function(list, target) {
 #' @param list (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_length <- function(list) {
@@ -499,6 +562,9 @@ gee_list_length <- function(list) {
 #'   dropped. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_map <- function(list, base_algorithm, drop_nulls = NULL) {
@@ -525,6 +591,9 @@ gee_list_map <- function(list, base_algorithm, drop_nulls = NULL) {
 #' @param reducer (\code{Reducer})
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_reduce <- function(list, reducer) {
@@ -549,6 +618,9 @@ gee_list_reduce <- function(list, reducer) {
 #' @param element (\code{Object})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_remove <- function(list, element) {
@@ -571,6 +643,9 @@ gee_list_remove <- function(list, element) {
 #' @param other (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_remove_all <- function(list, other) {
@@ -593,6 +668,9 @@ gee_list_remove_all <- function(list, other) {
 #' @param count (\code{Integer}) The number of times to repeat.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_repeat <- function(value, count) {
@@ -616,6 +694,9 @@ gee_list_repeat <- function(value, count) {
 #' @param newval (\code{Object})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_replace <- function(list, oldval, newval) {
@@ -641,6 +722,9 @@ gee_list_replace <- function(list, oldval, newval) {
 #' @param newval (\code{Object})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_replace_all <- function(list, oldval, newval) {
@@ -664,6 +748,9 @@ gee_list_replace_all <- function(list, oldval, newval) {
 #' @param list (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_reverse <- function(list) {
@@ -684,6 +771,9 @@ gee_list_reverse <- function(list) {
 #' @param distance (\code{Integer})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_rotate <- function(list, distance) {
@@ -713,6 +803,9 @@ gee_list_rotate <- function(list, distance) {
 #' @param count (\code{Integer}) The number of increments. Optional.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_sequence <- function(start, end = NULL, step = NULL, count = NULL) {
@@ -738,6 +831,9 @@ gee_list_sequence <- function(start, end = NULL, step = NULL, count = NULL) {
 #' @param element (\code{Object})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_set <- function(list, index, element) {
@@ -765,6 +861,9 @@ gee_list_set <- function(list, index, element) {
 #'   random and unreproducible order will be generated. Optional.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_shuffle <- function(list, seed = NULL) {
@@ -785,6 +884,9 @@ gee_list_shuffle <- function(list, seed = NULL) {
 #' @param list (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_size <- function(list) {
@@ -811,6 +913,9 @@ gee_list_size <- function(list) {
 #' @param step (\code{Integer}) Optional.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_slice <- function(list, start, end = NULL, step = NULL) {
@@ -837,6 +942,9 @@ gee_list_slice <- function(list, start, end = NULL, step = NULL) {
 #'   provided, it must have the same length as 'list'. Optional.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_sort <- function(list, keys = NULL) {
@@ -863,6 +971,9 @@ gee_list_sort <- function(list, keys = NULL) {
 #' @param other (\code{List<Object>}) Optional.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_splice <- function(list, start, count, other = NULL) {
@@ -890,6 +1001,9 @@ gee_list_splice <- function(list, start, count, other = NULL) {
 #' @param pos2 (\code{Integer})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_swap <- function(list, pos1, pos2) {
@@ -917,6 +1031,9 @@ gee_list_swap <- function(list, pos1, pos2) {
 #' @param list (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_unzip <- function(list) {
@@ -939,6 +1056,9 @@ gee_list_unzip <- function(list) {
 #' @param other (\code{List<Object>})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept List algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_list_zip <- function(list, other) {

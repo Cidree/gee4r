@@ -3,6 +3,11 @@
 \name{gee_classifier_smile_naive_bayes}
 \alias{gee_classifier_smile_naive_bayes}
 \title{Creates an empty Naive Bayes classifier}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_classifier_smile_naive_bayes(lambda = NULL)
 }

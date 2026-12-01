@@ -3,6 +3,11 @@
 \name{gee_temporal_segmentation_structural_change_breakpoints}
 \alias{gee_temporal_segmentation_structural_change_breakpoints}
 \title{Runs breakpoint detection, similar to R's strucchange::breakpoints function}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_temporal_segmentation_structural_change_breakpoints(
   collection,

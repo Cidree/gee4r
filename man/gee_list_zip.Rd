@@ -3,6 +3,11 @@
 \name{gee_list_zip}
 \alias{gee_list_zip}
 \title{Pairs the elements of two lists to create a list of two-element lists}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_list_zip(list, other)
 }

@@ -3,6 +3,11 @@
 \name{gee_date_range_start}
 \alias{gee_date_range_start}
 \title{Returns the (inclusive) start of this DateRange}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_date_range_start(date_range)
 }

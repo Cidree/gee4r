@@ -3,6 +3,11 @@
 \name{gee_array_dot_product}
 \alias{gee_array_dot_product}
 \title{Compute the dot product between two 1-D arrays}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_dot_product(array1, array2)
 }

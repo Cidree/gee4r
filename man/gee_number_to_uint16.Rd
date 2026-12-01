@@ -3,6 +3,11 @@
 \name{gee_number_to_uint16}
 \alias{gee_number_to_uint16}
 \title{Casts the input value to an unsigned 16-bit integer}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_to_uint16(input)
 }

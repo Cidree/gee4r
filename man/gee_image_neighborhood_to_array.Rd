@@ -3,6 +3,11 @@
 \name{gee_image_neighborhood_to_array}
 \alias{gee_image_neighborhood_to_array}
 \title{Turns the neighborhood of each pixel in a scalar image into a 2D array}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_neighborhood_to_array(image, kernel, default_value = NULL)
 }

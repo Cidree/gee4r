@@ -4,6 +4,11 @@
 \alias{gee_array_project}
 \title{Projects an array to a lower dimensional space by specifying the axes to
 retain}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_project(array, axes)
 }

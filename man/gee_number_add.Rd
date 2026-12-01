@@ -3,6 +3,11 @@
 \name{gee_number_add}
 \alias{gee_number_add}
 \title{Adds the first value to the second}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_add(left, right)
 }

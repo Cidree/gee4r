@@ -3,6 +3,11 @@
 \name{gee_image_random}
 \alias{gee_image_random}
 \title{Generates a random number at each pixel location}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_random(seed = NULL, distribution = NULL)
 }

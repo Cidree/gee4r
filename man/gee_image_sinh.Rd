@@ -3,6 +3,11 @@
 \name{gee_image_sinh}
 \alias{gee_image_sinh}
 \title{Computes the hyperbolic sine of the input}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_sinh(value)
 }

@@ -11,6 +11,9 @@
 #' @param string2 (\code{String}) The second string.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_cat <- function(string1, string2) {
@@ -35,6 +38,9 @@ gee_string_cat <- function(string1, string2) {
 #' @param string2 (\code{String}) The string to be compared.
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_compare_to <- function(string1, string2) {
@@ -56,6 +62,9 @@ gee_string_compare_to <- function(string1, string2) {
 #' @param string (\code{String}) The string to decode.
 #' @return A lazy Earth Engine object of type \code{Object}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_decode_json <- function(string) {
@@ -75,6 +84,9 @@ gee_string_decode_json <- function(string) {
 #' @param object (\code{Object}) The object to encode.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_encode_json <- function(object) {
@@ -96,6 +108,9 @@ gee_string_encode_json <- function(object) {
 #' @param target (\code{Object}) The second object to check for equality.
 #' @return A lazy Earth Engine object of type \code{Boolean}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_equals <- function(reference, target) {
@@ -119,6 +134,9 @@ gee_string_equals <- function(reference, target) {
 #' @param pattern (\code{String}) The string to find.
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_index <- function(target, pattern) {
@@ -140,6 +158,9 @@ gee_string_index <- function(target, pattern) {
 #' @param string (\code{String}) The string from which to get the length.
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_length <- function(string) {
@@ -164,6 +185,9 @@ gee_string_length <- function(string) {
 #'   (ignore case). Optional. Server default: \code{""}.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_match <- function(input, regex, flags = NULL) {
@@ -192,6 +216,9 @@ gee_string_match <- function(input, regex, flags = NULL) {
 #'   (ignore case) Optional. Server default: \code{""}.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_replace <- function(input, regex, replacement, flags = NULL) {
@@ -218,6 +245,9 @@ gee_string_replace <- function(input, regex, replacement, flags = NULL) {
 #' @param pattern (\code{String}) The string to find.
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_rindex <- function(target, pattern) {
@@ -245,6 +275,9 @@ gee_string_rindex <- function(target, pattern) {
 #'   string. Optional.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_slice <- function(string, start, end = NULL) {
@@ -272,6 +305,9 @@ gee_string_slice <- function(string, start, end = NULL) {
 #'   'i' (ignore case). Optional. Server default: \code{""}.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_split <- function(string, regex, flags = NULL) {
@@ -294,6 +330,9 @@ gee_string_split <- function(string, regex, flags = NULL) {
 #' @param string (\code{String}) The string to convert to lower case.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_to_lower_case <- function(string) {
@@ -313,6 +352,9 @@ gee_string_to_lower_case <- function(string) {
 #' @param string (\code{String}) The string to convert to upper case.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_to_upper_case <- function(string) {
@@ -334,6 +376,9 @@ gee_string_to_upper_case <- function(string) {
 #' @param string (\code{String}) The string to trim.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept String algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_string_trim <- function(string) {

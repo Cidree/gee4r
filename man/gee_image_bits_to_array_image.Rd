@@ -3,6 +3,11 @@
 \name{gee_image_bits_to_array_image}
 \alias{gee_image_bits_to_array_image}
 \title{Turns the bits of an integer into a 1-D array}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_bits_to_array_image(input)
 }

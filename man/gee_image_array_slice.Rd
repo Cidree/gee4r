@@ -4,6 +4,11 @@
 \alias{gee_image_array_slice}
 \title{Creates a subarray by slicing out each position along the given axis from the
 'start' (inclusive)...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_array_slice(
   input,

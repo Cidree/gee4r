@@ -3,6 +3,11 @@
 \name{gee_pixel_type_uint32}
 \alias{gee_pixel_type_uint32}
 \title{Returns the 32-bit unsigned integer pixel type}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_pixel_type_uint32()
 }

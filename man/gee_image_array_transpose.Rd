@@ -3,6 +3,11 @@
 \name{gee_image_array_transpose}
 \alias{gee_image_array_transpose}
 \title{Transposes two dimensions of each array pixel}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_array_transpose(input, axis1 = NULL, axis2 = NULL)
 }

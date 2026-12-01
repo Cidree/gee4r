@@ -35,6 +35,9 @@
 #'   default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_segmentation_g_means <- function(image, num_iterations = NULL, p_value = NULL, neighborhood_size = NULL, grid_size = NULL, unique_labels = NULL) {
@@ -83,6 +86,9 @@ gee_image_segmentation_g_means <- function(image, num_iterations = NULL, p_value
 #'   default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_segmentation_k_means <- function(image, num_clusters = NULL, num_iterations = NULL, neighborhood_size = NULL, grid_size = NULL, force_convergence = NULL, unique_labels = NULL) {
@@ -126,6 +132,9 @@ gee_image_segmentation_k_means <- function(image, num_clusters = NULL, num_itera
 #'   'connectivity') are considered to belong to the same cluster. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_segmentation_snic <- function(image, size = NULL, compactness = NULL, connectivity = NULL, neighborhood_size = NULL, seeds = NULL) {
@@ -153,6 +162,9 @@ gee_image_segmentation_snic <- function(image, size = NULL, compactness = NULL, 
 #'   Optional. Server default: \code{"square"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_segmentation_seed_grid <- function(size = NULL, grid_type = NULL) {
@@ -173,6 +185,9 @@ gee_image_segmentation_seed_grid <- function(size = NULL, grid_type = NULL) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_abs <- function(value) {
@@ -193,6 +208,9 @@ gee_image_abs <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_acos <- function(value) {
@@ -222,6 +240,9 @@ gee_image_acos <- function(value) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_add <- function(image1, image2) {
@@ -257,6 +278,9 @@ gee_image_add <- function(image1, image2) {
 #'   \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_add_bands <- function(dst_img, src_img, names = NULL, overwrite = NULL) {
@@ -290,6 +314,9 @@ gee_image_add_bands <- function(dst_img, src_img, names = NULL, overwrite = NULL
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_and <- function(image1, image2) {
@@ -320,6 +347,9 @@ gee_image_and <- function(image1, image2) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_accum <- function(input, axis, reducer = NULL) {
@@ -344,6 +374,9 @@ gee_image_array_accum <- function(input, axis, reducer = NULL) {
 #' @param image (\code{Image<unknown bands>}) The input image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_argmax <- function(image) {
@@ -368,6 +401,9 @@ gee_image_array_argmax <- function(image) {
 #' @param axis (\code{Integer}) Axis to concatenate along.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_cat <- function(image1, image2, axis) {
@@ -393,6 +429,9 @@ gee_image_array_cat <- function(image1, image2, axis) {
 #' @param input (\code{Image<unknown bands>}) Input image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_dimensions <- function(input) {
@@ -416,6 +455,9 @@ gee_image_array_dimensions <- function(input) {
 #'   vectors.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_dot_product <- function(image1, image2) {
@@ -447,6 +489,9 @@ gee_image_array_dot_product <- function(image1, image2) {
 #'   name. Optional. Server default: \code{"_"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_flatten <- function(image, coordinate_labels, separator = NULL) {
@@ -475,6 +520,9 @@ gee_image_array_flatten <- function(image, coordinate_labels, separator = NULL) 
 #'   input image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_get <- function(image, position) {
@@ -497,6 +545,9 @@ gee_image_array_get <- function(image, position) {
 #' @param axis (\code{Integer}) The axis along which to take the length.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_length <- function(input, axis) {
@@ -518,6 +569,9 @@ gee_image_array_length <- function(input, axis) {
 #' @param input (\code{Image<unknown bands>}) Input image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_lengths <- function(input) {
@@ -542,6 +596,9 @@ gee_image_array_lengths <- function(input) {
 #' @param mask (\code{Image<unknown bands>}) Array image to mask with.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_mask <- function(input, mask) {
@@ -570,6 +627,9 @@ gee_image_array_mask <- function(input, mask) {
 #'   \code{0}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_pad <- function(image, lengths, pad = NULL) {
@@ -596,6 +656,9 @@ gee_image_array_pad <- function(image, lengths, pad = NULL) {
 #'   discarded and must be at most length 1.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_project <- function(input, axes) {
@@ -623,6 +686,9 @@ gee_image_array_project <- function(input, axes) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_reduce <- function(input, reducer, axes, field_axis = NULL) {
@@ -652,6 +718,9 @@ gee_image_array_reduce <- function(input, reducer, axes, field_axis = NULL) {
 #' @param copies (\code{Image<unknown bands>}) Number of copies of each pixel.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_repeat <- function(input, axis, copies) {
@@ -686,6 +755,9 @@ gee_image_array_repeat <- function(input, axis, copies) {
 #'   output array pixels.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_reshape <- function(image, lengths, dimensions) {
@@ -738,6 +810,9 @@ gee_image_array_reshape <- function(image, lengths, dimensions) {
 #'   default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_slice <- function(input, axis = NULL, start = NULL, end = NULL, step = NULL) {
@@ -765,6 +840,9 @@ gee_image_array_slice <- function(input, axis = NULL, start = NULL, end = NULL, 
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_sort <- function(image, keys = NULL) {
@@ -789,6 +867,9 @@ gee_image_array_sort <- function(image, keys = NULL) {
 #'   \code{1}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_array_transpose <- function(input, axis1 = NULL, axis2 = NULL) {
@@ -811,6 +892,9 @@ gee_image_array_transpose <- function(input, axis1 = NULL, axis2 = NULL) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_asin <- function(value) {
@@ -831,6 +915,9 @@ gee_image_asin <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_atan <- function(value) {
@@ -860,6 +947,9 @@ gee_image_atan <- function(value) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_atan2 <- function(image1, image2) {
@@ -882,6 +972,9 @@ gee_image_atan2 <- function(image1, image2) {
 #'   names.
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_band_names <- function(image) {
@@ -902,6 +995,9 @@ gee_image_band_names <- function(image) {
 #'   types.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_band_types <- function(image) {
@@ -924,6 +1020,9 @@ gee_image_band_types <- function(image) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_bit_count <- function(value) {
@@ -944,6 +1043,9 @@ gee_image_bit_count <- function(value) {
 #' @param input (\code{Image<unknown bands>}) Input image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_bits_to_array_image <- function(input) {
@@ -973,6 +1075,9 @@ gee_image_bits_to_array_image <- function(input) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_bitwise_and <- function(image1, image2) {
@@ -997,6 +1102,9 @@ gee_image_bitwise_and <- function(image1, image2) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_bitwise_not <- function(value) {
@@ -1026,6 +1134,9 @@ gee_image_bitwise_not <- function(value) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_bitwise_or <- function(image1, image2) {
@@ -1057,6 +1168,9 @@ gee_image_bitwise_or <- function(image1, image2) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_bitwise_xor <- function(image1, image2) {
@@ -1081,6 +1195,9 @@ gee_image_bitwise_xor <- function(image1, image2) {
 #' @param top (\code{Image<unknown bands>}) The top image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_blend <- function(bottom, top) {
@@ -1103,6 +1220,9 @@ gee_image_blend <- function(bottom, top) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_byte <- function(value) {
@@ -1132,6 +1252,9 @@ gee_image_byte <- function(value) {
 #'   result. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_cast <- function(image, band_types, band_order = NULL) {
@@ -1159,6 +1282,9 @@ gee_image_cast <- function(image, band_types, band_order = NULL) {
 #' @param images (\code{List<Object>}) The list of images to combine.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_cat <- function(images) {
@@ -1179,6 +1305,9 @@ gee_image_cat <- function(images) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_cbrt <- function(value) {
@@ -1199,6 +1328,9 @@ gee_image_cbrt <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_ceil <- function(value) {
@@ -1222,6 +1354,9 @@ gee_image_ceil <- function(value) {
 #' @param dst_proj (\code{Projection}) The new projection.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_change_proj <- function(input, src_proj, dst_proj) {
@@ -1249,6 +1384,9 @@ gee_image_change_proj <- function(input, src_proj, dst_proj) {
 #' @param high (\code{Float}) The maximum allowed value in the range.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_clamp <- function(input, low, high) {
@@ -1278,6 +1416,9 @@ gee_image_clamp <- function(input, low, high) {
 #'   Server default: \code{"classification"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_classify <- function(image, classifier, output_name = NULL) {
@@ -1305,6 +1446,9 @@ gee_image_classify <- function(image, classifier, output_name = NULL) {
 #' @param geometry (\code{Object}) The Geometry or Feature to clip to.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_clip <- function(input, geometry) {
@@ -1348,6 +1492,9 @@ gee_image_clip <- function(input, geometry) {
 #'   "maxDimension". Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_clip_to_bounds_and_scale <- function(input, geometry = NULL, width = NULL, height = NULL, max_dimension = NULL, scale = NULL) {
@@ -1376,6 +1523,9 @@ gee_image_clip_to_bounds_and_scale <- function(input, geometry = NULL, width = N
 #' @param collection (\code{Object}) The FeatureCollection to clip to.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_clip_to_collection <- function(input, collection) {
@@ -1403,6 +1553,9 @@ gee_image_clip_to_collection <- function(input, collection) {
 #'   Server default: \code{"cluster"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_cluster <- function(image, clusterer, output_name = NULL) {
@@ -1431,6 +1584,9 @@ gee_image_cluster <- function(image, clusterer, output_name = NULL) {
 #' @param max_size (\code{Integer}) Maximum size of objects to be labeled.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_connected_components <- function(image, connectedness, max_size) {
@@ -1460,6 +1616,9 @@ gee_image_connected_components <- function(image, connectedness, max_size) {
 #'   than 4-connected rules. Optional. Server default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_connected_pixel_count <- function(input, max_size = NULL, eight_connected = NULL) {
@@ -1482,6 +1641,9 @@ gee_image_connected_pixel_count <- function(input, max_size = NULL, eight_connec
 #'   Must be a number or an Array or a list of numbers or Arrays.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_constant <- function(value) {
@@ -1502,6 +1664,9 @@ gee_image_constant <- function(value) {
 #' @param kernel (\code{Kernel}) The kernel to convolve with.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_convolve <- function(image, kernel) {
@@ -1530,6 +1695,9 @@ gee_image_convolve <- function(image, kernel) {
 #'   copying all properties. Must not be specified if properties is. Optional.
 #' @return A lazy Earth Engine object of type \code{Element}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_copy_properties <- function(destination = NULL, source = NULL, properties = NULL, exclude = NULL) {
@@ -1552,6 +1720,9 @@ gee_image_copy_properties <- function(destination = NULL, source = NULL, propert
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_cos <- function(value) {
@@ -1572,6 +1743,9 @@ gee_image_cos <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_cosh <- function(value) {
@@ -1605,6 +1779,9 @@ gee_image_cosh <- function(value) {
 #'   (faster, but less accurate). Optional. Server default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_cumulative_cost <- function(cost, source, max_distance, geodetic_distance = NULL) {
@@ -1631,6 +1808,9 @@ gee_image_cumulative_cost <- function(cost, source, max_distance, geodetic_dista
 #'   to return.
 #' @return A lazy Earth Engine object of type \code{Date}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_date <- function(image) {
@@ -1654,6 +1834,9 @@ gee_image_date <- function(image) {
 #' @param image (\code{Image<unknown bands>}) The input image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_derivative <- function(image) {
@@ -1674,6 +1857,9 @@ gee_image_derivative <- function(image) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_digamma <- function(value) {
@@ -1704,6 +1890,9 @@ gee_image_digamma <- function(value) {
 #'   non-zero pixels in the label band. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_directional_distance_transform <- function(source, angle, max_distance, label_band = NULL) {
@@ -1740,6 +1929,9 @@ gee_image_directional_distance_transform <- function(source, angle, max_distance
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_displace <- function(image, displacement, mode = NULL, max_offset = NULL) {
@@ -1789,6 +1981,9 @@ gee_image_displace <- function(image, displacement, mode = NULL, max_offset = NU
 #'   Optional. Server default: \code{5}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_displacement <- function(image, reference_image, max_offset, projection = NULL, patch_width = NULL, stiffness = NULL) {
@@ -1821,6 +2016,9 @@ gee_image_displacement <- function(image, reference_image, max_offset, projectio
 #'   input pixel is masked. Optional. Server default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_distance <- function(image, kernel = NULL, skip_masked = NULL) {
@@ -1852,6 +2050,9 @@ gee_image_distance <- function(image, kernel = NULL, skip_masked = NULL) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_divide <- function(image1, image2) {
@@ -1874,6 +2075,9 @@ gee_image_divide <- function(image1, image2) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_double <- function(value) {
@@ -1900,6 +2104,9 @@ gee_image_double <- function(value) {
 #'   compute.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_entropy <- function(image, kernel) {
@@ -1931,6 +2138,9 @@ gee_image_entropy <- function(image, kernel) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_eq <- function(image1, image2) {
@@ -1953,6 +2163,9 @@ gee_image_eq <- function(image1, image2) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_erf <- function(value) {
@@ -1973,6 +2186,9 @@ gee_image_erf <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_erf_inv <- function(value) {
@@ -1993,6 +2209,9 @@ gee_image_erf_inv <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_erfc <- function(value) {
@@ -2013,6 +2232,9 @@ gee_image_erfc <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_erfc_inv <- function(value) {
@@ -2033,6 +2255,9 @@ gee_image_erfc_inv <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_exp <- function(value) {
@@ -2063,6 +2288,9 @@ gee_image_exp <- function(value) {
 #'   \code{"squared_euclidean"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_fast_distance_transform <- function(image, neighborhood = NULL, units = NULL, metric = NULL) {
@@ -2095,6 +2323,9 @@ gee_image_fast_distance_transform <- function(image, neighborhood = NULL, units 
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_first <- function(image1, image2) {
@@ -2126,6 +2357,9 @@ gee_image_first <- function(image1, image2) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_first_non_zero <- function(image1, image2) {
@@ -2148,6 +2382,9 @@ gee_image_first_non_zero <- function(image1, image2) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_float <- function(value) {
@@ -2168,6 +2405,9 @@ gee_image_float <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_floor <- function(value) {
@@ -2202,6 +2442,9 @@ gee_image_floor <- function(value) {
 #'   are ignored. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_focal_max <- function(image, radius = NULL, kernel_type = NULL, units = NULL, iterations = NULL, kernel = NULL) {
@@ -2241,6 +2484,9 @@ gee_image_focal_max <- function(image, radius = NULL, kernel_type = NULL, units 
 #'   are ignored. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_focal_mean <- function(image, radius = NULL, kernel_type = NULL, units = NULL, iterations = NULL, kernel = NULL) {
@@ -2280,6 +2526,9 @@ gee_image_focal_mean <- function(image, radius = NULL, kernel_type = NULL, units
 #'   are ignored. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_focal_median <- function(image, radius = NULL, kernel_type = NULL, units = NULL, iterations = NULL, kernel = NULL) {
@@ -2319,6 +2568,9 @@ gee_image_focal_median <- function(image, radius = NULL, kernel_type = NULL, uni
 #'   are ignored. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_focal_min <- function(image, radius = NULL, kernel_type = NULL, units = NULL, iterations = NULL, kernel = NULL) {
@@ -2358,6 +2610,9 @@ gee_image_focal_min <- function(image, radius = NULL, kernel_type = NULL, units 
 #'   are ignored. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_focal_mode <- function(image, radius = NULL, kernel_type = NULL, units = NULL, iterations = NULL, kernel = NULL) {
@@ -2383,6 +2638,9 @@ gee_image_focal_mode <- function(image, radius = NULL, kernel_type = NULL, units
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_gamma <- function(value) {
@@ -2412,6 +2670,9 @@ gee_image_gamma <- function(value) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_gammainc <- function(image1, image2) {
@@ -2443,6 +2704,9 @@ gee_image_gammainc <- function(image1, image2) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Geometry}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_geometry <- function(feature, max_error = NULL, proj = NULL, geodesics = NULL) {
@@ -2509,6 +2773,9 @@ gee_image_geometry <- function(feature, max_error = NULL, proj = NULL, geodesics
 #'   metric are averaged. Optional. Server default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_glcm_texture <- function(image, size = NULL, kernel = NULL, average = NULL) {
@@ -2531,6 +2798,9 @@ gee_image_glcm_texture <- function(image, size = NULL, kernel = NULL, average = 
 #' @param input (\code{Image<unknown bands>}) The input image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_gradient <- function(input) {
@@ -2560,6 +2830,9 @@ gee_image_gradient <- function(input) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_gt <- function(image1, image2) {
@@ -2591,6 +2864,9 @@ gee_image_gt <- function(image1, image2) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_gte <- function(image1, image2) {
@@ -2622,6 +2898,9 @@ gee_image_gte <- function(image1, image2) {
 #'   1.0. Optional. Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_hers_descriptor <- function(element, selectors = NULL, buckets = NULL, peak_width_scale = NULL) {
@@ -2651,6 +2930,9 @@ gee_image_hers_descriptor <- function(element, selectors = NULL, buckets = NULL,
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_hers_feature <- function(image, reference, peak_width_scale = NULL) {
@@ -2682,6 +2964,9 @@ gee_image_hers_feature <- function(image, reference, peak_width_scale = NULL) {
 #'   Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_hers_image <- function(image, image2, radius, buckets = NULL, peak_width_scale = NULL) {
@@ -2709,6 +2994,9 @@ gee_image_hers_image <- function(image, image2, radius, buckets = NULL, peak_wid
 #' @param image (\code{Image<unknown bands>}) The image to transform.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_hsv_to_rgb <- function(image) {
@@ -2738,6 +3026,9 @@ gee_image_hsv_to_rgb <- function(image) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_hypot <- function(image1, image2) {
@@ -2760,6 +3051,9 @@ gee_image_hypot <- function(image1, image2) {
 #' @param element (\code{Element}) The element from which the ID is taken.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_id <- function(element) {
@@ -2780,6 +3074,9 @@ gee_image_id <- function(element) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_int <- function(value) {
@@ -2800,6 +3097,9 @@ gee_image_int <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_int16 <- function(value) {
@@ -2820,6 +3120,9 @@ gee_image_int16 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_int32 <- function(value) {
@@ -2840,6 +3143,9 @@ gee_image_int32 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_int64 <- function(value) {
@@ -2860,6 +3166,9 @@ gee_image_int64 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_int8 <- function(value) {
@@ -2895,6 +3204,9 @@ gee_image_int8 <- function(value) {
 #'   'mask', or 'input'. Optional. Server default: \code{"extrapolate"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_interpolate <- function(image, x, y, behavior = NULL) {
@@ -2920,6 +3232,9 @@ gee_image_interpolate <- function(image, x, y, behavior = NULL) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_lanczos <- function(value) {
@@ -2949,6 +3264,9 @@ gee_image_lanczos <- function(value) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_left_shift <- function(image1, image2) {
@@ -2993,6 +3311,9 @@ gee_image_left_shift <- function(image1, image2) {
 #'   as a match criteria. Optional. Server default: \code{"system:index"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_link_collection <- function(input, image_collection, linked_bands = NULL, linked_properties = NULL, match_property_name = NULL) {
@@ -3019,6 +3340,9 @@ gee_image_link_collection <- function(input, image_collection, linked_bands = NU
 #'   latest version. Optional. Server default: \code{-1}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_load <- function(id, version = NULL) {
@@ -3045,6 +3369,9 @@ gee_image_load <- function(id, version = NULL) {
 #'   US-CENTRAL1, or the US-CENTRAL1 region.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_load_geo_tiff <- function(uri) {
@@ -3094,6 +3421,9 @@ gee_image_load_geo_tiff <- function(uri) {
 #'   dimension (e.g., -1 is the last element). Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_load_zarr_v2_array <- function(uri, proj, starts = NULL, ends = NULL) {
@@ -3118,6 +3448,9 @@ gee_image_load_zarr_v2_array <- function(uri, proj, starts = NULL, ends = NULL) 
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_log <- function(value) {
@@ -3138,6 +3471,9 @@ gee_image_log <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_log10 <- function(value) {
@@ -3158,6 +3494,9 @@ gee_image_log10 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_long <- function(value) {
@@ -3187,6 +3526,9 @@ gee_image_long <- function(value) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_lt <- function(image1, image2) {
@@ -3218,6 +3560,9 @@ gee_image_lt <- function(image1, image2) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_lte <- function(image1, image2) {
@@ -3250,6 +3595,9 @@ gee_image_lte <- function(image1, image2) {
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_mask <- function(image, mask = NULL) {
@@ -3274,6 +3622,9 @@ gee_image_mask <- function(image, mask = NULL) {
 #'   decomposed.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_cholesky_decomposition <- function(image) {
@@ -3294,6 +3645,9 @@ gee_image_matrix_cholesky_decomposition <- function(image) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_determinant <- function(value) {
@@ -3314,6 +3668,9 @@ gee_image_matrix_determinant <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_diagonal <- function(value) {
@@ -3334,6 +3691,9 @@ gee_image_matrix_diagonal <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_fnorm <- function(value) {
@@ -3353,6 +3713,9 @@ gee_image_matrix_fnorm <- function(value) {
 #' @param size (\code{Integer}) The length of each axis.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_identity <- function(size) {
@@ -3373,6 +3736,9 @@ gee_image_matrix_identity <- function(size) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_inverse <- function(value) {
@@ -3397,6 +3763,9 @@ gee_image_matrix_inverse <- function(value) {
 #'   decomposed.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_lu_decomposition <- function(image) {
@@ -3426,6 +3795,9 @@ gee_image_matrix_lu_decomposition <- function(image) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_multiply <- function(image1, image2) {
@@ -3448,6 +3820,9 @@ gee_image_matrix_multiply <- function(image1, image2) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_pseudo_inverse <- function(value) {
@@ -3471,6 +3846,9 @@ gee_image_matrix_pseudo_inverse <- function(value) {
 #'   decomposed.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_qr_decomposition <- function(image) {
@@ -3495,6 +3873,9 @@ gee_image_matrix_qr_decomposition <- function(image) {
 #'   decomposed.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_singular_value_decomposition <- function(image) {
@@ -3525,6 +3906,9 @@ gee_image_matrix_singular_value_decomposition <- function(image) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_solve <- function(image1, image2) {
@@ -3547,6 +3931,9 @@ gee_image_matrix_solve <- function(image1, image2) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_to_diag <- function(value) {
@@ -3567,6 +3954,9 @@ gee_image_matrix_to_diag <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_trace <- function(value) {
@@ -3590,6 +3980,9 @@ gee_image_matrix_trace <- function(value) {
 #'   \code{1}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_matrix_transpose <- function(input, axis1 = NULL, axis2 = NULL) {
@@ -3621,6 +4014,9 @@ gee_image_matrix_transpose <- function(input, axis1 = NULL, axis2 = NULL) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_max <- function(image1, image2) {
@@ -3652,6 +4048,9 @@ gee_image_max <- function(image1, image2) {
 #'   'pixels' are supported. Optional. Server default: \code{"pixels"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_medial_axis <- function(image, neighborhood = NULL, units = NULL) {
@@ -3677,6 +4076,9 @@ gee_image_medial_axis <- function(image, neighborhood = NULL, units = NULL) {
 #'   will be the same as the property name. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_metadata <- function(image, property, name = NULL) {
@@ -3709,6 +4111,9 @@ gee_image_metadata <- function(image, property, name = NULL) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_min <- function(image1, image2) {
@@ -3740,6 +4145,9 @@ gee_image_min <- function(image1, image2) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_mod <- function(image1, image2) {
@@ -3771,6 +4179,9 @@ gee_image_mod <- function(image1, image2) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_multiply <- function(image1, image2) {
@@ -3805,6 +4216,9 @@ gee_image_multiply <- function(image1, image2) {
 #'   \code{0}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_neighborhood_to_array <- function(image, kernel, default_value = NULL) {
@@ -3834,6 +4248,9 @@ gee_image_neighborhood_to_array <- function(image, kernel, default_value = NULL)
 #'   Zero-weight values are ignored.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_neighborhood_to_bands <- function(image, kernel) {
@@ -3865,6 +4282,9 @@ gee_image_neighborhood_to_bands <- function(image, kernel) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_neq <- function(image1, image2) {
@@ -3894,6 +4314,9 @@ gee_image_neq <- function(image1, image2) {
 #'   to use. If not specified, the first and second bands are used. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_normalized_difference <- function(input, band_names = NULL) {
@@ -3915,6 +4338,9 @@ gee_image_normalized_difference <- function(input, band_names = NULL) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_not <- function(value) {
@@ -3944,6 +4370,9 @@ gee_image_not <- function(value) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_or <- function(image1, image2) {
@@ -3983,6 +4412,9 @@ gee_image_or <- function(image1, image2) {
 #'   filled instead of outlined. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_paint <- function(image, feature_collection, color = NULL, width = NULL) {
@@ -4007,6 +4439,9 @@ gee_image_paint <- function(image, feature_collection, color = NULL, width = NUL
 #'
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_pixel_area <- function() {
@@ -4025,6 +4460,9 @@ gee_image_pixel_area <- function() {
 #'   pixels.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_pixel_coordinates <- function(projection) {
@@ -4045,6 +4483,9 @@ gee_image_pixel_coordinates <- function(projection) {
 #'
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_pixel_lon_lat <- function() {
@@ -4062,6 +4503,9 @@ gee_image_pixel_lon_lat <- function() {
 #'   increasing order of degree starting with the constant term.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_polynomial <- function(image, coefficients) {
@@ -4093,6 +4537,9 @@ gee_image_polynomial <- function(image, coefficients) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_pow <- function(image1, image2) {
@@ -4116,6 +4563,9 @@ gee_image_pow <- function(image1, image2) {
 #'   projection.
 #' @return A lazy Earth Engine object of type \code{Projection}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_projection <- function(image) {
@@ -4141,6 +4591,9 @@ gee_image_projection <- function(image) {
 #'   \code{"uniform"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_random <- function(seed = NULL, distribution = NULL) {
@@ -4164,6 +4617,9 @@ gee_image_random <- function(seed = NULL, distribution = NULL) {
 #' @param image (\code{Image<unknown bands>}) Image with at least one band.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_random_visualizer <- function(image) {
@@ -4186,6 +4642,9 @@ gee_image_random_visualizer <- function(image) {
 #' @param reducer (\code{Reducer}) The reducer to apply to the given image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_reduce <- function(image, reducer) {
@@ -4219,6 +4678,9 @@ gee_image_reduce <- function(image, reducer) {
 #'   \code{256}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_reduce_connected_components <- function(image, reducer, label_band = NULL, max_size = NULL) {
@@ -4266,6 +4728,9 @@ gee_image_reduce_connected_components <- function(image, reducer, label_band = N
 #'   Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_reduce_neighborhood <- function(image, reducer, kernel, input_weight = NULL, skip_masked = NULL, optimization = NULL) {
@@ -4316,6 +4781,9 @@ gee_image_reduce_neighborhood <- function(image, reducer, kernel, input_weight =
 #'   the default. Optional. Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Dictionary}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_reduce_region <- function(image, reducer, geometry = NULL, scale = NULL, crs = NULL, crs_transform = NULL, best_effort = NULL, max_pixels = NULL, tile_scale = NULL) {
@@ -4364,6 +4832,9 @@ gee_image_reduce_region <- function(image, reducer, geometry = NULL, scale = NUL
 #'   reduce per region. Optional.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_reduce_regions <- function(image, collection, reducer, scale = NULL, crs = NULL, crs_transform = NULL, tile_scale = NULL, max_pixels_per_region = NULL) {
@@ -4412,6 +4883,9 @@ gee_image_reduce_regions <- function(image, collection, reducer, scale = NULL, c
 #'   out-of-memory problems. Optional. Server default: \code{64}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_reduce_resolution <- function(image, reducer, best_effort = NULL, max_pixels = NULL) {
@@ -4478,6 +4952,9 @@ gee_image_reduce_resolution <- function(image, reducer, best_effort = NULL, max_
 #'   \code{false}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_reduce_to_vectors <- function(image, reducer = NULL, geometry = NULL, scale = NULL, geometry_type = NULL, eight_connected = NULL, label_property = NULL, crs = NULL, crs_transform = NULL, best_effort = NULL, max_pixels = NULL, tile_scale = NULL, geometry_in_native_projection = NULL) {
@@ -4519,6 +4996,9 @@ gee_image_reduce_to_vectors <- function(image, reducer = NULL, geometry = NULL, 
 #'   Optional. Server default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_regexp_rename <- function(input, regex, replacement, all = NULL) {
@@ -4566,6 +5046,9 @@ gee_image_regexp_rename <- function(input, regex, replacement, all = NULL) {
 #'   Optional. Server default: \code{5}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_register <- function(image, reference_image, max_offset, patch_width = NULL, stiffness = NULL) {
@@ -4606,6 +5089,9 @@ gee_image_register <- function(image, reference_image, max_offset, patch_width =
 #'   specified, the first band in the image is used. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_remap <- function(image, from, to, default_value = NULL, band_name = NULL) {
@@ -4640,6 +5126,9 @@ gee_image_remap <- function(image, from, to, default_value = NULL, band_name = N
 #'   the given projection will be used. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_reproject <- function(image, crs, crs_transform = NULL, scale = NULL) {
@@ -4672,6 +5161,9 @@ gee_image_reproject <- function(image, crs, crs_transform = NULL, scale = NULL) 
 #'   or 'bicubic'. Optional. Server default: \code{"bilinear"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_resample <- function(image, mode = NULL) {
@@ -4694,6 +5186,9 @@ gee_image_resample <- function(image, mode = NULL) {
 #' @param image (\code{Image<unknown bands>}) The image to transform.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_rgb_to_hsv <- function(image) {
@@ -4723,6 +5218,9 @@ gee_image_rgb_to_hsv <- function(image) {
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_right_shift <- function(image1, image2) {
@@ -4745,6 +5243,9 @@ gee_image_right_shift <- function(image1, image2) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_round <- function(value) {
@@ -4773,6 +5274,9 @@ gee_image_round <- function(value) {
 #'   'pixels' are supported. Optional. Server default: \code{"pixels"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_rsed_transform <- function(image, neighborhood = NULL, units = NULL) {
@@ -4820,6 +5324,9 @@ gee_image_rsed_transform <- function(image, neighborhood = NULL, units = NULL) {
 #'   will be omitted (saving memory). Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_sample <- function(image, region = NULL, scale = NULL, projection = NULL, factor = NULL, num_pixels = NULL, seed = NULL, drop_nulls = NULL, tile_scale = NULL, geometries = NULL) {
@@ -4866,6 +5373,9 @@ gee_image_sample <- function(image, region = NULL, scale = NULL, projection = NU
 #'   array pixel is masked or outside a band's footprint. Optional.
 #' @return A lazy Earth Engine object of type \code{Feature}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_sample_rectangle <- function(image, region = NULL, properties = NULL, default_value = NULL, default_array_value = NULL) {
@@ -4910,6 +5420,9 @@ gee_image_sample_rectangle <- function(image, region = NULL, properties = NULL, 
 #'   memory). Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_sample_regions <- function(image, collection, properties = NULL, scale = NULL, projection = NULL, tile_scale = NULL, geometries = NULL) {
@@ -4939,6 +5452,9 @@ gee_image_sample_regions <- function(image, collection, properties = NULL, scale
 #' @param image (\code{Image<unknown bands>}) The image to mask with itself.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_self_mask <- function(image) {
@@ -4968,6 +5484,9 @@ gee_image_self_mask <- function(image) {
 #'   the given projection will be used. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_set_default_projection <- function(image, crs, crs_transform = NULL, scale = NULL) {
@@ -4992,6 +5511,9 @@ gee_image_set_default_projection <- function(image, crs, crs_transform = NULL, s
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_short <- function(value) {
@@ -5014,6 +5536,9 @@ gee_image_short <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_signum <- function(value) {
@@ -5034,6 +5559,9 @@ gee_image_signum <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_sin <- function(value) {
@@ -5054,6 +5582,9 @@ gee_image_sin <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_sinh <- function(value) {
@@ -5089,6 +5620,9 @@ gee_image_sinh <- function(value) {
 #' @param sld_xml (\code{String}) The OGC SLD 1.0 or 1.1 document (or fragment).
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_sld_style <- function(input, sld_xml) {
@@ -5115,6 +5649,9 @@ gee_image_sld_style <- function(input, sld_xml) {
 #'   all bands from the start position to the end. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_slice <- function(image, start, end = NULL) {
@@ -5152,6 +5689,9 @@ gee_image_slice <- function(image, start, end = NULL) {
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_spectral_dilation <- function(image, metric = NULL, kernel = NULL, use_centroid = NULL) {
@@ -5183,6 +5723,9 @@ gee_image_spectral_dilation <- function(image, metric = NULL, kernel = NULL, use
 #'   Optional. Server default: \code{"sam"}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_spectral_distance <- function(image1, image2, metric = NULL) {
@@ -5220,6 +5763,9 @@ gee_image_spectral_distance <- function(image1, image2, metric = NULL) {
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_spectral_erosion <- function(image, metric = NULL, kernel = NULL, use_centroid = NULL) {
@@ -5257,6 +5803,9 @@ gee_image_spectral_erosion <- function(image, metric = NULL, kernel = NULL, use_
 #'   Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_spectral_gradient <- function(image, metric = NULL, kernel = NULL, use_centroid = NULL) {
@@ -5280,6 +5829,9 @@ gee_image_spectral_gradient <- function(image, metric = NULL, kernel = NULL, use
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_sqrt <- function(value) {
@@ -5336,6 +5888,9 @@ gee_image_sqrt <- function(value) {
 #'   memory). Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{FeatureCollection}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_stratified_sample <- function(image, num_points, class_band = NULL, region = NULL, scale = NULL, projection = NULL, seed = NULL, class_values = NULL, class_points = NULL, drop_nulls = NULL, tile_scale = NULL, geometries = NULL) {
@@ -5377,6 +5932,9 @@ gee_image_stratified_sample <- function(image, num_points, class_band = NULL, re
 #'   operand bands are taken.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_subtract <- function(image1, image2) {
@@ -5399,6 +5957,9 @@ gee_image_subtract <- function(image1, image2) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_tan <- function(value) {
@@ -5419,6 +5980,9 @@ gee_image_tan <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_tanh <- function(value) {
@@ -5445,6 +6009,9 @@ gee_image_tanh <- function(value) {
 #'   Optional. Server default: \code{0}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_array <- function(image, axis = NULL) {
@@ -5466,6 +6033,9 @@ gee_image_to_array <- function(image, axis = NULL) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_byte <- function(value) {
@@ -5486,6 +6056,9 @@ gee_image_to_byte <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_double <- function(value) {
@@ -5506,6 +6079,9 @@ gee_image_to_double <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_float <- function(value) {
@@ -5526,6 +6102,9 @@ gee_image_to_float <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_int <- function(value) {
@@ -5546,6 +6125,9 @@ gee_image_to_int <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_int16 <- function(value) {
@@ -5566,6 +6148,9 @@ gee_image_to_int16 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_int32 <- function(value) {
@@ -5586,6 +6171,9 @@ gee_image_to_int32 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_int64 <- function(value) {
@@ -5606,6 +6194,9 @@ gee_image_to_int64 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_int8 <- function(value) {
@@ -5626,6 +6217,9 @@ gee_image_to_int8 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_long <- function(value) {
@@ -5646,6 +6240,9 @@ gee_image_to_long <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_short <- function(value) {
@@ -5666,6 +6263,9 @@ gee_image_to_short <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_uint16 <- function(value) {
@@ -5686,6 +6286,9 @@ gee_image_to_uint16 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_uint32 <- function(value) {
@@ -5706,6 +6309,9 @@ gee_image_to_uint32 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_to_uint8 <- function(value) {
@@ -5731,6 +6337,9 @@ gee_image_to_uint8 <- function(value) {
 #'   image; defaults to the projection of the first band. Optional.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_translate <- function(input, x, y, units = NULL, proj = NULL) {
@@ -5757,6 +6366,9 @@ gee_image_translate <- function(input, x, y, units = NULL, proj = NULL) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_trigamma <- function(value) {
@@ -5777,6 +6389,9 @@ gee_image_trigamma <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_uint16 <- function(value) {
@@ -5797,6 +6412,9 @@ gee_image_uint16 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_uint32 <- function(value) {
@@ -5817,6 +6435,9 @@ gee_image_uint32 <- function(value) {
 #'   is applied.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_uint8 <- function(value) {
@@ -5840,6 +6461,9 @@ gee_image_uint8 <- function(value) {
 #' @param high (\code{Float}) The value mapped to 1.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_unit_scale <- function(input, low, high) {
@@ -5875,6 +6499,9 @@ gee_image_unit_scale <- function(input, low, high) {
 #'   image. Optional. Server default: \code{true}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_unmask <- function(input, value = NULL, same_footprint = NULL) {
@@ -5904,6 +6531,9 @@ gee_image_unmask <- function(input, value = NULL, same_footprint = NULL) {
 #'   non-negative. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_unmix <- function(image, endmembers, sum_to_one = NULL, non_negative = NULL) {
@@ -5932,6 +6562,9 @@ gee_image_unmix <- function(image, endmembers, sum_to_one = NULL, non_negative =
 #'   otherwise, must have the same number of bands as the input image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_update_mask <- function(image, mask) {
@@ -5968,6 +6601,9 @@ gee_image_update_mask <- function(image, mask) {
 #'   for single-band inputs. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_visualize <- function(image, bands = NULL, gain = NULL, bias = NULL, min = NULL, max = NULL, gamma = NULL, opacity = NULL, palette = NULL, force_rgb_output = NULL) {
@@ -6010,6 +6646,9 @@ gee_image_visualize <- function(image, bands = NULL, gain = NULL, bias = NULL, m
 #'   input image.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_where <- function(input, test, value) {
@@ -6034,6 +6673,9 @@ gee_image_where <- function(input, test, value) {
 #'   zero crossings.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept Image algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_image_zero_crossing <- function(image) {

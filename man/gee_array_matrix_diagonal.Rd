@@ -3,6 +3,11 @@
 \name{gee_array_matrix_diagonal}
 \alias{gee_array_matrix_diagonal}
 \title{Computes the diagonal of the matrix in a single column}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_matrix_diagonal(input)
 }

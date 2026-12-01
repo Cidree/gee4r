@@ -4,6 +4,11 @@
 \alias{gee_image_collection_or}
 \title{Reduces an image collection by setting each pixel to 1 if and only if any of
 the non-masked value...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_or(collection)
 }

@@ -12,6 +12,9 @@
 #' @param confusion_matrix (\code{ConfusionMatrix})
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept ConfusionMatrix algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_confusion_matrix_accuracy <- function(confusion_matrix) {
@@ -31,6 +34,9 @@ gee_confusion_matrix_accuracy <- function(confusion_matrix) {
 #' @param confusion_matrix (\code{ConfusionMatrix})
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept ConfusionMatrix algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_confusion_matrix_array <- function(confusion_matrix) {
@@ -52,6 +58,9 @@ gee_confusion_matrix_array <- function(confusion_matrix) {
 #' @param confusion_matrix (\code{ConfusionMatrix})
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept ConfusionMatrix algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_confusion_matrix_consumers_accuracy <- function(confusion_matrix) {
@@ -74,6 +83,9 @@ gee_confusion_matrix_consumers_accuracy <- function(confusion_matrix) {
 #'   Optional. Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept ConfusionMatrix algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_confusion_matrix_fscore <- function(confusion_matrix, beta = NULL) {
@@ -94,6 +106,9 @@ gee_confusion_matrix_fscore <- function(confusion_matrix, beta = NULL) {
 #' @param confusion_matrix (\code{ConfusionMatrix})
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept ConfusionMatrix algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_confusion_matrix_kappa <- function(confusion_matrix) {
@@ -113,6 +128,9 @@ gee_confusion_matrix_kappa <- function(confusion_matrix) {
 #' @param confusion_matrix (\code{ConfusionMatrix})
 #' @return A lazy Earth Engine object of type \code{List}.
 #' @concept ConfusionMatrix algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_confusion_matrix_order <- function(confusion_matrix) {
@@ -134,6 +152,9 @@ gee_confusion_matrix_order <- function(confusion_matrix) {
 #' @param confusion_matrix (\code{ConfusionMatrix})
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept ConfusionMatrix algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_confusion_matrix_producers_accuracy <- function(confusion_matrix) {

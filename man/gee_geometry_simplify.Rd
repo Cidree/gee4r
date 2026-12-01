@@ -3,6 +3,11 @@
 \name{gee_geometry_simplify}
 \alias{gee_geometry_simplify}
 \title{Simplifies the geometry to within a given error margin}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_simplify(geometry, max_error, proj = NULL)
 }

@@ -4,6 +4,11 @@
 \alias{gee_image_collection_combine}
 \title{Makes a new collection that is a copy of the images in primary, adding all
 the bands from the ima...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_collection_combine(primary, secondary, overwrite = NULL)
 }

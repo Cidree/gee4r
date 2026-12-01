@@ -4,6 +4,11 @@
 \alias{gee_collection_aggregate_first}
 \title{Aggregates over a given property of the objects in a collection, calculating
 the property value o...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_collection_aggregate_first(collection, property)
 }

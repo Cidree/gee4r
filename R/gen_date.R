@@ -15,6 +15,9 @@
 #'   defaults to UTC. Optional.
 #' @return A lazy Earth Engine object of type \code{Date}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_advance <- function(date, delta, unit, time_zone = NULL) {
@@ -44,6 +47,9 @@ gee_date_advance <- function(date, delta, unit, time_zone = NULL) {
 #'   'minute', or 'second'.
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_difference <- function(date, start, unit) {
@@ -72,6 +78,9 @@ gee_date_difference <- function(date, start, unit) {
 #'   defaults to UTC. Optional.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_format <- function(date, format = NULL, time_zone = NULL) {
@@ -97,6 +106,9 @@ gee_date_format <- function(date, format = NULL, time_zone = NULL) {
 #'   defaults to UTC. Optional.
 #' @return A lazy Earth Engine object of type \code{Date}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_from_ymd <- function(year, month, day, time_zone = NULL) {
@@ -125,6 +137,9 @@ gee_date_from_ymd <- function(year, month, day, time_zone = NULL) {
 #'   defaults to UTC. Optional.
 #' @return A lazy Earth Engine object of type \code{Long}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_get <- function(date, unit, time_zone = NULL) {
@@ -151,6 +166,9 @@ gee_date_get <- function(date, unit, time_zone = NULL) {
 #'   defaults to UTC. Optional.
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_get_fraction <- function(date, unit, time_zone = NULL) {
@@ -180,6 +198,9 @@ gee_date_get_fraction <- function(date, unit, time_zone = NULL) {
 #'   defaults to UTC. Optional.
 #' @return A lazy Earth Engine object of type \code{DateRange}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_get_range <- function(date, unit, time_zone = NULL) {
@@ -210,6 +231,9 @@ gee_date_get_range <- function(date, unit, time_zone = NULL) {
 #'   defaults to UTC. Optional.
 #' @return A lazy Earth Engine object of type \code{Long}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_get_relative <- function(date, unit, in_unit, time_zone = NULL) {
@@ -234,6 +258,9 @@ gee_date_get_relative <- function(date, unit, in_unit, time_zone = NULL) {
 #' @param date (\code{Date})
 #' @return A lazy Earth Engine object of type \code{Long}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_millis <- function(date) {
@@ -257,6 +284,9 @@ gee_date_millis <- function(date) {
 #'   defaults to UTC. Optional.
 #' @return A lazy Earth Engine object of type \code{Date}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_parse <- function(format, date, time_zone = NULL) {
@@ -283,6 +313,9 @@ gee_date_parse <- function(format, date, time_zone = NULL) {
 #' @param denominator (\code{String})
 #' @return A lazy Earth Engine object of type \code{Float}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_unit_ratio <- function(numerator, denominator) {
@@ -315,6 +348,9 @@ gee_date_unit_ratio <- function(numerator, denominator) {
 #'   defaults to UTC. Optional.
 #' @return A lazy Earth Engine object of type \code{Date}.
 #' @concept Date algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_date_update <- function(date, year = NULL, month = NULL, day = NULL, hour = NULL, minute = NULL, second = NULL, time_zone = NULL) {

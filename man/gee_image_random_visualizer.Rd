@@ -4,6 +4,11 @@
 \alias{gee_image_random_visualizer}
 \title{Creates a visualization image by assigning a random color to each unique
 value of the pixels of t...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_random_visualizer(image)
 }

@@ -3,6 +3,11 @@
 \name{gee_filter_not_null}
 \alias{gee_filter_not_null}
 \title{Returns a filter that passes if all the named properties are not null}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_not_null(properties)
 }

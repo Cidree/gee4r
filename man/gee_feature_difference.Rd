@@ -4,6 +4,11 @@
 \alias{gee_feature_difference}
 \title{Returns a feature with the properties of the 'left' feature, and the geometry
 that results from s...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_difference(left, right, max_error = NULL, proj = NULL)
 }

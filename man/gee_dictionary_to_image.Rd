@@ -3,6 +3,11 @@
 \name{gee_dictionary_to_image}
 \alias{gee_dictionary_to_image}
 \title{Creates an image of constants from values in a dictionary}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_dictionary_to_image(dictionary, names = NULL)
 }

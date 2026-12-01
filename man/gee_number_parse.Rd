@@ -3,6 +3,11 @@
 \name{gee_number_parse}
 \alias{gee_number_parse}
 \title{Convert a string to a number}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_parse(input, radix = NULL)
 }

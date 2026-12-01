@@ -3,6 +3,11 @@
 \name{gee_filter_not_equals}
 \alias{gee_filter_not_equals}
 \title{Creates a unary or binary filter that passes unless the operands are equal}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_filter_not_equals(
   left_field = NULL,

@@ -4,6 +4,11 @@
 \alias{gee_reducer_set_outputs}
 \title{Returns a Reducer with the same inputs as the given Reducer, but with outputs
 renamed and/or removed}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_set_outputs(reducer, outputs)
 }

@@ -3,6 +3,11 @@
 \name{gee_reducer_last}
 \alias{gee_reducer_last}
 \title{Returns a Reducer that returns the last of its inputs}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_reducer_last()
 }

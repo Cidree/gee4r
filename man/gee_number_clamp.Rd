@@ -3,6 +3,11 @@
 \name{gee_number_clamp}
 \alias{gee_number_clamp}
 \title{Clamps the value to lie within the range of min to max}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_number_clamp(number, min, max)
 }

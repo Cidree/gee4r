@@ -4,6 +4,11 @@
 \alias{gee_image_pixel_area}
 \title{Generate an image in which the value of each pixel is the area of that pixel
 in square meters}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_pixel_area()
 }

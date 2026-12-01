@@ -3,6 +3,11 @@
 \name{gee_pixel_type_int64}
 \alias{gee_pixel_type_int64}
 \title{Returns the 64-bit signed integer pixel type}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_pixel_type_int64()
 }

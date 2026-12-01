@@ -11,6 +11,9 @@
 #' @param pixel_type (\code{PixelType})
 #' @return A lazy Earth Engine object of type \code{Integer}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_dimensions <- function(pixel_type) {
@@ -29,6 +32,9 @@ gee_pixel_type_dimensions <- function(pixel_type) {
 #'
 #' @return A lazy Earth Engine object of type \code{PixelType}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_double <- function() {
@@ -43,6 +49,9 @@ gee_pixel_type_double <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{PixelType}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_float <- function() {
@@ -57,6 +66,9 @@ gee_pixel_type_float <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{PixelType}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_int16 <- function() {
@@ -71,6 +83,9 @@ gee_pixel_type_int16 <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{PixelType}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_int32 <- function() {
@@ -85,6 +100,9 @@ gee_pixel_type_int32 <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{PixelType}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_int64 <- function() {
@@ -99,6 +117,9 @@ gee_pixel_type_int64 <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{PixelType}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_int8 <- function() {
@@ -114,6 +135,9 @@ gee_pixel_type_int8 <- function() {
 #' @param pixel_type (\code{PixelType})
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_max_value <- function(pixel_type) {
@@ -133,6 +157,9 @@ gee_pixel_type_max_value <- function(pixel_type) {
 #' @param pixel_type (\code{PixelType})
 #' @return A lazy Earth Engine object of type \code{Number}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_min_value <- function(pixel_type) {
@@ -152,6 +179,9 @@ gee_pixel_type_min_value <- function(pixel_type) {
 #' @param pixel_type (\code{PixelType})
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_precision <- function(pixel_type) {
@@ -170,6 +200,9 @@ gee_pixel_type_precision <- function(pixel_type) {
 #'
 #' @return A lazy Earth Engine object of type \code{PixelType}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_uint16 <- function() {
@@ -184,6 +217,9 @@ gee_pixel_type_uint16 <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{PixelType}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_uint32 <- function() {
@@ -198,6 +234,9 @@ gee_pixel_type_uint32 <- function() {
 #'
 #' @return A lazy Earth Engine object of type \code{PixelType}.
 #' @concept PixelType algorithms
+#' @source Earth Engine API reference
+#'   (\url{https://developers.google.com/earth-engine/apidocs}),
+#'   (c) Google LLC, licensed under CC BY 4.0.
 #' @noMd
 #' @export
 gee_pixel_type_uint8 <- function() {

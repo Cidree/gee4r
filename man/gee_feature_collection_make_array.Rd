@@ -4,6 +4,11 @@
 \alias{gee_feature_collection_make_array}
 \title{Add a 1-D Array to each feature in a collection by combining a list of
 properties for each featur...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_collection_make_array(collection, properties, name = NULL)
 }

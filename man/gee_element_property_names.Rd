@@ -3,6 +3,11 @@
 \name{gee_element_property_names}
 \alias{gee_element_property_names}
 \title{Returns the names of properties on this element}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_element_property_names(element)
 }

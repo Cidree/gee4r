@@ -3,6 +3,11 @@
 \name{gee_geometry_within_distance}
 \alias{gee_geometry_within_distance}
 \title{Returns true if and only if the geometries are within a specified distance}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_within_distance(
   left,

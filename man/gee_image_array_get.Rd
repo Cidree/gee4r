@@ -4,6 +4,11 @@
 \alias{gee_image_array_get}
 \title{For each band, an output band of the same name is created with the value at
 the given position ex...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_array_get(image, position)
 }

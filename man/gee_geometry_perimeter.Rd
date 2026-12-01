@@ -3,6 +3,11 @@
 \name{gee_geometry_perimeter}
 \alias{gee_geometry_perimeter}
 \title{Returns the length of the perimeter of the polygonal parts of the geometry}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_geometry_perimeter(geometry, max_error = NULL, proj = NULL)
 }

@@ -4,6 +4,11 @@
 \alias{gee_feature_intersection}
 \title{Returns a feature containing the intersection of the geometries of two
 features, with the propert...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_intersection(left, right, max_error = NULL, proj = NULL)
 }

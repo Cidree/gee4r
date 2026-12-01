@@ -3,6 +3,11 @@
 \name{gee_image_array_pad}
 \alias{gee_image_array_pad}
 \title{Pads the array values in each pixel to be a fixed length}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_array_pad(image, lengths, pad = NULL)
 }

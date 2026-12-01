@@ -3,6 +3,11 @@
 \name{gee_feature_intersects}
 \alias{gee_feature_intersects}
 \title{Returns true if and only if the feature geometries intersect}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_feature_intersects(left, right, max_error = NULL, proj = NULL)
 }

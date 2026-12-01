@@ -3,6 +3,11 @@
 \name{gee_blob_string}
 \alias{gee_blob_string}
 \title{Returns the contents of the blob as a String}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_blob_string(blob, encoding = NULL)
 }

@@ -3,6 +3,11 @@
 \name{gee_image_not}
 \alias{gee_image_not}
 \title{Returns 0 if the input is non-zero, and 1 otherwise}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_not(value)
 }

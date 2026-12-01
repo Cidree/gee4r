@@ -4,6 +4,11 @@
 \alias{gee_image_clip}
 \title{Clips an image to a Geometry or Feature (use clipToCollection to clip an
 image to a FeatureCollec...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_clip(input, geometry)
 }

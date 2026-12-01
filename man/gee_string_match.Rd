@@ -3,6 +3,11 @@
 \name{gee_string_match}
 \alias{gee_string_match}
 \title{Matches a string against a regular expression}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_string_match(input, regex, flags = NULL)
 }

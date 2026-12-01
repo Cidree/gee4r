@@ -3,6 +3,11 @@
 \name{gee_pixel_type_dimensions}
 \alias{gee_pixel_type_dimensions}
 \title{Returns the number of dimensions for this type}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_pixel_type_dimensions(pixel_type)
 }

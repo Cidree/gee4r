@@ -4,6 +4,11 @@
 \alias{gee_image_cumulative_cost}
 \title{Computes a cumulative cost map based on an image containing costs to traverse
 each pixel and an i...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_cumulative_cost(cost, source, max_distance, geodetic_distance = NULL)
 }

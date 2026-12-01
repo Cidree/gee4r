@@ -3,6 +3,11 @@
 \name{gee_string_compare_to}
 \alias{gee_string_compare_to}
 \title{Compares two strings lexicographically}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_string_compare_to(string1, string2)
 }

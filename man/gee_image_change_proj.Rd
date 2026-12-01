@@ -4,6 +4,11 @@
 \alias{gee_image_change_proj}
 \title{Tweaks the projection of the input image, moving each pixel from its location
 in srcProj to the s...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_change_proj(input, src_proj, dst_proj)
 }

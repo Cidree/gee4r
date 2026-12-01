@@ -3,6 +3,11 @@
 \name{gee_array_and}
 \alias{gee_array_and}
 \title{On an element-wise basis, returns 1 if and only if both values are non-zero}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_array_and(left, right)
 }

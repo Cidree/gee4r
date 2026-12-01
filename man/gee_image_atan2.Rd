@@ -4,6 +4,11 @@
 \alias{gee_image_atan2}
 \title{Calculates the angle formed by the 2D vector [x, y] for each matched pair of
 bands in image1 and ...}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_atan2(image1, image2)
 }

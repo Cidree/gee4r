@@ -3,6 +3,11 @@
 \name{gee_confusion_matrix_fscore}
 \alias{gee_confusion_matrix_fscore}
 \title{Computes the Fβ-score for the confusion matrix}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_confusion_matrix_fscore(confusion_matrix, beta = NULL)
 }

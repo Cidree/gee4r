@@ -3,6 +3,11 @@
 \name{gee_image_stratified_sample}
 \alias{gee_image_stratified_sample}
 \title{Extracts a stratified random sample of points from an image}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_stratified_sample(
   image,

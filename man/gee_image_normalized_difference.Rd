@@ -3,6 +3,11 @@
 \name{gee_image_normalized_difference}
 \alias{gee_image_normalized_difference}
 \title{Computes the normalized difference between two bands}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_image_normalized_difference(input, band_names = NULL)
 }

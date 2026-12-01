@@ -3,6 +3,11 @@
 \name{gee_terrain_slope}
 \alias{gee_terrain_slope}
 \title{Calculates slope in degrees from a terrain DEM}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_terrain_slope(input)
 }

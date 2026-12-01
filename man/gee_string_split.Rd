@@ -3,6 +3,11 @@
 \name{gee_string_split}
 \alias{gee_string_split}
 \title{Splits a string on a regular expression, returning a list of strings}
+\source{
+Earth Engine API reference
+  (\url{https://developers.google.com/earth-engine/apidocs}),
+  (c) Google LLC, licensed under CC BY 4.0.
+}
 \usage{
 gee_string_split(string, regex, flags = NULL)
 }
