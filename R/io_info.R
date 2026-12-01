@@ -18,12 +18,21 @@
 #' @param simplify Logical. Simplify JSON arrays to R vectors (and matrices
 #'   where possible)? If `FALSE`, arrays are returned as lists.
 #'
-#' @returns An R value.
+#' @returns An R value. Lists (dictionaries, arrays of objects and the
+#'   metadata of images, collections and features) have class `gee_info`:
+#'   they behave as normal lists, but print as a tree (see [print.gee_info()]).
+#'   Use [gee_view_info()] to browse them interactively and `unclass()` to
+#'   get the plain list.
 #' @family download
 #' @export
 #' @examplesIf gee_is_initialized()
 #' gee_number(1)$add(2) |> gee_get_info()
 #' gee_image("USGS/SRTMGL1_003") |> gee_image_band_names() |> gee_get_info()
+#'
+#' # Metadata prints as a tree
+#' info <- gee_image("USGS/SRTMGL1_003") |> gee_get_info()
+#' info
+#' info$bands[[1]]$crs
 gee_get_info <- function(x, simplify = TRUE) {
   assert_flag(simplify)
   resp <- gee_request("value:compute", body = list(expression = gee_encode(x))) |>
@@ -35,5 +44,5 @@ gee_get_info <- function(x, simplify = TRUE) {
     simplifyDataFrame = FALSE,
     simplifyMatrix = simplify
   )
-  out$result
+  new_gee_info(out$result)
 }

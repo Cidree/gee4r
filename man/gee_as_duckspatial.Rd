@@ -34,6 +34,7 @@ countries <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017") |>
 Other download:
 \code{\link[=gee_as_sf]{gee_as_sf()}},
 \code{\link[=gee_as_terra]{gee_as_terra()}},
-\code{\link[=gee_get_info]{gee_get_info()}}
+\code{\link[=gee_get_info]{gee_get_info()}},
+\code{\link[=gee_view_info]{gee_view_info()}}
 }
 \concept{download}

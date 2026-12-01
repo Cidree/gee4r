@@ -37,6 +37,7 @@ Suggests:
     duckspatial (>= 1.4.0),
     httpuv,
     knitr,
+    listviewer,
     mapgl (>= 0.5.0),
     quarto,
     sf,

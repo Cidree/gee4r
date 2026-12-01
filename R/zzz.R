@@ -5,6 +5,8 @@
   defaults <- list(
     gee4r.base_url = "https://earthengine.googleapis.com",
     gee4r.max_active = 4L,
+    gee4r.info_max_depth = 4,
+    gee4r.info_max_items = 10,
     gee4r.max_request_mb = 32,
     gee4r.quiet = FALSE
   )

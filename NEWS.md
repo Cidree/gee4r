@@ -11,3 +11,4 @@
 * Downloads: `gee_get_info()`, `gee_as_terra()` (chunked, parallel `computePixels`), `gee_as_sf()` and `gee_as_duckspatial()` (paged `computeFeatures`).
 * `gee_search_datasets()` searches the Earth Engine and community dataset catalogs by keywords.
 * Maps: `gee_map()`, `gee_add_layer()` and `gee_tile_url()` for mapgl.
+* `gee_get_info()` returns lists with class `gee_info`, which print as a tree (like geemap), and `gee_view_info()` opens them as a collapsible tree in the Viewer (requires listviewer).

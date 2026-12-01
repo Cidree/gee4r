@@ -13,7 +13,11 @@ gee_get_info(x, simplify = TRUE)
 where possible)? If \code{FALSE}, arrays are returned as lists.}
 }
 \value{
-An R value.
+An R value. Lists (dictionaries, arrays of objects and the
+metadata of images, collections and features) have class \code{gee_info}:
+they behave as normal lists, but print as a tree (see \code{\link[=print.gee_info]{print.gee_info()}}).
+Use \code{\link[=gee_view_info]{gee_view_info()}} to browse them interactively and \code{unclass()} to
+get the plain list.
 }
 \description{
 Evaluates the expression on the Earth Engine servers and returns the
@@ -31,12 +35,18 @@ a few minutes and responses cannot be larger than a few MB). Use
 \dontshow{if (gee_is_initialized()) withAutoprint(\{ # examplesIf}
 gee_number(1)$add(2) |> gee_get_info()
 gee_image("USGS/SRTMGL1_003") |> gee_image_band_names() |> gee_get_info()
+
+# Metadata prints as a tree
+info <- gee_image("USGS/SRTMGL1_003") |> gee_get_info()
+info
+info$bands[[1]]$crs
 \dontshow{\}) # examplesIf}
 }
 \seealso{
 Other download:
 \code{\link[=gee_as_duckspatial]{gee_as_duckspatial()}},
 \code{\link[=gee_as_sf]{gee_as_sf()}},
-\code{\link[=gee_as_terra]{gee_as_terra()}}
+\code{\link[=gee_as_terra]{gee_as_terra()}},
+\code{\link[=gee_view_info]{gee_view_info()}}
 }
 \concept{download}

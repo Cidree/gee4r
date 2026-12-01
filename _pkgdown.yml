@@ -48,6 +48,7 @@ reference:
 - title: Download
   contents:
   - gee_get_info
+  - gee_view_info
   - gee_as_terra
   - gee_as_sf
   - gee_as_duckspatial

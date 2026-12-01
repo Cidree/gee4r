@@ -17,6 +17,9 @@ describe("live: values", {
     skip_if_no_gee()
     expect_equal(gee_get_info(gee_number(1)$add(2)), 3)
     expect_equal(gee_get_info(gee_image("USGS/SRTMGL1_003")$bandNames()), "elevation")
+    info <- gee_get_info(gee_image("USGS/SRTMGL1_003"))
+    expect_s3_class(info, "gee_info")
+    expect_match(format(info)[1], "Image USGS/SRTMGL1_003", fixed = TRUE)
   })
 
   it("maps R functions over collections", {

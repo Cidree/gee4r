@@ -88,7 +88,8 @@ gee_as_terra <- function(x, region, scale = NULL, resolution = NULL, crs = NULL,
   meta <- gee_get_info(gee_dictionary(list(
     names = gee_image_band_names(x),
     types = gee_image_band_types(x)
-  )), simplify = FALSE)
+  )), simplify = FALSE) |>
+    unclass()
   band_names <- unlist(meta$names)
   if (length(band_names) == 0) {
     cli::cli_abort("The image has no bands.", call = NULL)
@@ -335,7 +336,8 @@ gee_bounds <- function(x, max_error = 1000) {
   } else {
     cli::cli_abort("Cannot compute the bounds of {.cls {gee_type(x)}}.", call = NULL)
   }
-  info <- gee_get_info(gee_geometry_bounds(geom, max_error = max_error), simplify = FALSE)
+  info <- gee_get_info(gee_geometry_bounds(geom, max_error = max_error), simplify = FALSE) |>
+    unclass()
   coords <- unlist(info$coordinates)
   if (length(coords) == 0) {
     cli::cli_abort("The object has an empty geometry.", call = NULL)
