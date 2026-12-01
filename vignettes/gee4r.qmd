@@ -148,3 +148,10 @@ gee_map(dem, vis = list(min = 0, max = 2500, palette = c("darkgreen", "khaki", "
   gee_add_layer(ndvi_median, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), name = "ndvi") |>
   mapgl::add_layers_control()
 ```
+
+`gee_map(engine = "mapbox")` creates a Mapbox map instead (it needs a Mapbox access token in the `MAPBOX_PUBLIC_TOKEN` environment variable). Layers can also be added to any map created with mapgl, and `fit = TRUE` zooms to them:
+
+```{r}
+mapgl::mapboxgl(style = mapgl::mapbox_style("satellite")) |>
+  gee_add_layer(ndvi_median, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), fit = TRUE)
+```

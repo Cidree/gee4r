@@ -82,4 +82,50 @@ describe("gee_add_layer() and gee_map()", {
     m3 <- gee_map(center = FALSE)
     expect_length(m3$x$layers, 0)
   })
+
+  it("zooms to sf objects and terra extents in degrees", {
+    local_gee_session()
+    bb <- sf::st_bbox(c(xmin = 440000, ymin = 4470000, xmax = 450000, ymax = 4480000), crs = 25830)
+    m <- gee_map(center = bb)
+    bounds <- unlist(m$x$fitBounds$bounds)
+    expect_true(all(abs(bounds - c(-3.7, 40.4, -3.6, 40.5)) < 0.1))
+    m2 <- gee_map(center = sf::st_bbox(c(xmin = 0, ymin = 0, xmax = 1, ymax = 1)))
+    expect_equal(unlist(m2$x$fitBounds$bounds), c(0, 0, 1, 1))
+    skip_if_not_installed("terra")
+    m3 <- gee_map(center = terra::ext(0, 2, 1, 3))
+    expect_equal(unlist(m3$x$fitBounds$bounds), c(0, 1, 2, 3))
+  })
+
+  it("creates Mapbox maps", {
+    local_gee_session()
+    withr::local_envvar(MAPBOX_PUBLIC_TOKEN = "pk.test")
+    httr2::local_mocked_responses(mock_maps)
+    m <- gee_map(gee_image("X"), engine = "mapbox", center = FALSE)
+    expect_s3_class(m, "mapboxgl")
+    expect_length(m$x$layers, 1)
+    expect_null(m$x$fitBounds)
+  })
+
+  it("zooms any mapgl map to the layer with fit = TRUE", {
+    local_gee_session()
+    httr2::local_mocked_responses(mock_maps)
+    m <- mapgl::maplibre() |> gee_add_layer(gee_image("X"), fit = TRUE)
+    expect_equal(unlist(m$x$fitBounds$bounds), c(-4, 40, -3, 41))
+
+    # fit = FALSE (default) makes no bounds request
+    httr2::local_mocked_responses(function(req) {
+      if (endpoint_of(req) == "value:compute") stop("unexpected bounds request")
+      mock_maps(req)
+    })
+    m2 <- mapgl::maplibre() |> gee_add_layer(gee_image("X"))
+    expect_null(m2$x$fitBounds)
+  })
+
+  it("validates engine, center and fit", {
+    local_gee_session()
+    expect_error(gee_map(engine = "leaflet"), "engine")
+    expect_error(gee_map(center = "Madrid"), "center")
+    expect_error(gee_map(center = c(1, 2)), "center")
+    expect_error(mapgl::maplibre() |> gee_add_layer(gee_image("X"), fit = NA), "fit")
+  })
 })

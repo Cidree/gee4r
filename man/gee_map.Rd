@@ -4,7 +4,15 @@
 \alias{gee_map}
 \title{Map Earth Engine objects with mapgl}
 \usage{
-gee_map(x = NULL, vis = list(), name = NULL, center = TRUE, style = NULL, ...)
+gee_map(
+  x = NULL,
+  vis = list(),
+  name = NULL,
+  center = TRUE,
+  style = NULL,
+  engine = c("maplibre", "mapbox"),
+  ...
+)
 }
 \arguments{
 \item{x}{Optional Earth Engine object to add (see \code{\link[=gee_tile_url]{gee_tile_url()}}).}
@@ -18,25 +26,38 @@ gee_map(x = NULL, vis = list(), name = NULL, center = TRUE, style = NULL, ...)
 \item{name}{Layer id (shown in layer controls). Generated when \code{NULL}.}
 
 \item{center}{Zoom to \code{x}? \code{TRUE} computes the bounds of \code{x} on the server
-(one extra request); \code{FALSE} shows the whole world. Can also be a
-spatial object or a bounding box \code{c(xmin, ymin, xmax, ymax)} to zoom to.}
+(one extra request); \code{FALSE} shows the whole world. Can also be an sf
+object or bbox, or a bounding box \code{c(xmin, ymin, xmax, ymax)} (or terra
+\code{SpatExtent}) in degrees, to zoom to.}
 
-\item{style}{Map style passed to \code{\link[mapgl:maplibre]{mapgl::maplibre()}}. Defaults to mapgl's
-default style.}
+\item{style}{Map style passed to \code{\link[mapgl:maplibre]{mapgl::maplibre()}} or
+\code{\link[mapgl:mapboxgl]{mapgl::mapboxgl()}}, e.g. \code{mapgl::carto_style("positron")} or
+\code{mapgl::mapbox_style("satellite")}. Defaults to mapgl's default style.}
 
-\item{...}{Further arguments passed to \code{\link[mapgl:maplibre]{mapgl::maplibre()}}.}
+\item{engine}{Map library: \code{"maplibre"} (MapLibre GL, no account needed)
+or \code{"mapbox"} (Mapbox GL JS, needs a Mapbox access token in the
+\code{MAPBOX_PUBLIC_TOKEN} environment variable or the \code{access_token}
+argument).}
+
+\item{...}{Further arguments passed to \code{\link[mapgl:maplibre]{mapgl::maplibre()}} or
+\code{\link[mapgl:mapboxgl]{mapgl::mapboxgl()}}.}
 }
 \value{
 A mapgl map (htmlwidget).
 }
 \description{
-Creates a \code{\link[mapgl:maplibre]{mapgl::maplibre()}} map, adds \code{x} as a layer and zooms to it.
-More layers can be added with \code{\link[=gee_add_layer]{gee_add_layer()}} and any mapgl function.
+Creates a \code{\link[mapgl:maplibre]{mapgl::maplibre()}} or \code{\link[mapgl:mapboxgl]{mapgl::mapboxgl()}} map, adds \code{x} as a
+layer and zooms to it. More layers can be added with \code{\link[=gee_add_layer]{gee_add_layer()}} and
+any mapgl function.
 }
 \examples{
 \dontshow{if (gee_is_initialized() && rlang::is_installed("mapgl")) withAutoprint(\{ # examplesIf}
-gee_image("USGS/SRTMGL1_003") |>
-  gee_map(vis = list(min = 0, max = 3000, palette = c("darkgreen", "khaki", "brown")))
+dem <- gee_image("USGS/SRTMGL1_003")
+gee_map(dem, vis = list(min = 0, max = 3000, palette = c("darkgreen", "khaki", "brown")))
+
+if (nzchar(Sys.getenv("MAPBOX_PUBLIC_TOKEN"))) {
+  gee_map(dem, vis = list(min = 0, max = 3000), engine = "mapbox")
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{
