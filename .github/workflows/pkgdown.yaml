@@ -53,10 +53,19 @@ jobs:
             chmod 600 "$key_file"
             echo "GOOGLE_APPLICATION_CREDENTIALS=$key_file" >> "$GITHUB_ENV"
             echo "EARTHENGINE_PROJECT=$GEE_PROJECT" >> "$GITHUB_ENV"
+            echo "GEE4R_DOCS_EVAL=true" >> "$GITHUB_ENV"
             echo "Earth Engine credentials configured."
           else
             echo "No Earth Engine credentials: articles are built without outputs."
           fi
+
+      - name: Check Earth Engine login
+        if: env.GEE4R_DOCS_EVAL == 'true'
+        run: |
+          gee4r::gee_initialize(quiet = TRUE)
+          stopifnot(gee4r::gee_get_info(gee4r::gee_number(1)$add(1)) == 2)
+          cat("Earth Engine login works.\n")
+        shell: Rscript {0}
 
       - name: Build site
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
