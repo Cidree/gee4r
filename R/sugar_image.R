@@ -56,3 +56,33 @@ gee_image_rename <- function(x, ...) {
   }
   gee_invoke("Image.rename", input = x, names = names)
 }
+
+#' Clip an image to a geometry
+#'
+#' Masks the pixels of an image outside a geometry. The output image keeps the
+#' bands and metadata of the input. As in the Python client, `geometry` is
+#' converted with [gee_geometry()], so sf objects and bounding boxes can be
+#' used directly. To clip to a `FeatureCollection`, use
+#' [gee_image_clip_to_collection()].
+#'
+#' @param x An `Image`.
+#' @param geometry A `Geometry` or `Feature`, or any value accepted by
+#'   [gee_geometry()]: an sf/sfc/sfg object, an `sf::st_bbox()`, a
+#'   `terra::SpatExtent`, a bounding box `c(xmin, ymin, xmax, ymax)` in
+#'   degrees, or a GeoJSON geometry.
+#'
+#' @returns A lazy `Image`.
+#' @family image helpers
+#' @export
+#' @examples
+#' dem <- gee_image("USGS/SRTMGL1_003")
+#' gee_image_clip(dem, c(-3.9, 40.3, -3.5, 40.6))
+#' gee_image_clip(dem, gee_geometry_point(c(-3.7, 40.4))$buffer(1000))
+gee_image_clip <- function(x, geometry) {
+  rlang::check_required(x)
+  rlang::check_required(geometry)
+  if (!is_gee(geometry)) {
+    geometry <- gee_geometry(geometry)
+  }
+  gee_invoke("Image.clip", input = x, geometry = geometry)
+}

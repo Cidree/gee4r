@@ -68,6 +68,7 @@ reference:
   - gee_image_collection_select
   - gee_image_select
   - gee_image_rename
+  - gee_image_clip
   - gee_filters
   - gee_filter_date
   - gee_filter_bounds
@@ -136,6 +137,13 @@ reference:
   - has_concept("Sentinel2 algorithms")
   - has_concept("TemporalSegmentation algorithms")
   - has_concept("Other algorithms")
+
+articles:
+- title: Articles
+  navbar: ~
+  contents:
+  - articles/maps
+  - rgee-comparison
 
 navbar:
   structure:

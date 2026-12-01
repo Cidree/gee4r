@@ -1,0 +1,196 @@
+---
+title: "Making maps"
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    out.width: "100%"
+    screenshot.force: true
+    webshot: webshot2
+    screenshot.opts:
+      delay: 8
+      vwidth: 900
+      vheight: 500
+---
+
+```{r}
+#| label: setup
+#| include: false
+# Code that contacts Earth Engine runs only when building the website with
+# credentials (see .github/workflows/pkgdown.yaml). Maps are shown as
+# screenshots: Earth Engine map tiles expire after some hours, so an
+# interactive map saved in the page would go blank.
+run_gee <- identical(Sys.getenv("IN_PKGDOWN"), "true") ||
+  identical(Sys.getenv("GEE4R_DOCS_EVAL"), "true")
+if (run_gee) {
+  run_gee <- tryCatch(
+    {
+      gee4r::gee_initialize(quiet = TRUE)
+      TRUE
+    },
+    error = function(e) {
+      message("Earth Engine code is not run: ", conditionMessage(e))
+      FALSE
+    }
+  )
+  if (!run_gee && identical(Sys.getenv("GEE4R_DOCS_REQUIRE_AUTH"), "true")) {
+    stop("Could not connect to Earth Engine to build the article.")
+  }
+}
+knitr::opts_chunk$set(eval = run_gee)
+has_mapbox <- run_gee && nzchar(Sys.getenv("MAPBOX_PUBLIC_TOKEN"))
+
+# Software WebGL for headless Chrome (CI runners have no GPU).
+if (run_gee) {
+  chromote::set_chrome_args(c(
+    chromote::default_chrome_args(),
+    "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"
+  ))
+}
+```
+
+gee4r draws Earth Engine images and vector data on interactive maps made with [mapgl](https://walker-data.com/mapgl/), which uses MapLibre GL or Mapbox GL. Earth Engine renders the tiles on its servers, so maps are fast even for global datasets and complex computations: nothing is downloaded to R.
+
+The maps in this article are screenshots. Run the code to get the interactive maps.
+
+```{r}
+#| eval: true
+library(gee4r)
+```
+
+```{r}
+#| eval: false
+gee_initialize(project = "my-project")
+```
+
+## A first map
+
+`gee_map()` creates a map, adds an Earth Engine object as a layer and zooms to it. The `vis` argument controls how the image is drawn: `min` and `max` set the range of values that is stretched over the `palette` (R colour names or hex codes).
+
+```{r}
+dem <- gee_image("USGS/SRTMGL1_003")
+land <- dem$updateMask(dem$gt(0)) # the sea is stored as 0
+
+gee_map(
+  land,
+  vis = list(min = 0, max = 2500, palette = c("#1a9850", "#fee08b", "#d73027", "white")),
+  center = c(-10, 35.5, 4.5, 44)
+)
+```
+
+Masked pixels (here, values of 0 or less) are transparent. Global images such as the SRTM elevation model cover the whole world, so `center` zooms to a bounding box `c(xmin, ymin, xmax, ymax)` instead. It also accepts sf objects and terra extents. With the default `center = TRUE`, gee4r computes the bounds of the object on the Earth Engine servers.
+
+## Computed images
+
+Any computation can be mapped: Earth Engine computes the tiles that are visible at each zoom level. Here, a hillshade computed from the elevation model:
+
+```{r}
+hillshade <- gee_terrain_hillshade(dem)
+
+gee_map(hillshade, vis = list(min = 0, max = 255), center = c(-4.5, 40, -3, 41))
+```
+
+## RGB composites
+
+For multiband images, `bands` selects three bands for the red, green and blue channels. This is a cloud-free median of the Sentinel-2 images of summer 2024 around Madrid, in natural colour:
+
+```{r}
+mask_clouds <- function(img) {
+  scl <- img$select("SCL")
+  img$updateMask(scl$neq(3)$And(scl$neq(8))$And(scl$neq(9))$And(scl$neq(10)))
+}
+
+madrid <- c(-3.9, 40.3, -3.5, 40.6)
+
+s2 <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(madrid) |>
+  gee_collection_filter_date("2024-06-01", "2024-09-01") |>
+  gee_collection_map(mask_clouds) |>
+  gee_image_collection_median()
+
+gee_map(s2, vis = list(bands = c("B4", "B3", "B2"), min = 0, max = 3000, gamma = 1.2), center = madrid)
+```
+
+Image collections are mosaicked before mapping (the last image of the collection on top), so reduce them first, e.g. with `gee_image_collection_median()`, to control how they are combined.
+
+## Vector data
+
+Feature collections, features and geometries are drawn by Earth Engine too, with `color`, `stroke_width` and, for points, `point_radius`:
+
+```{r}
+countries <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017") |>
+  gee_collection_filter(gee_filter_eq("wld_rgn", "Europe"))
+
+gee_map(countries, vis = list(color = "#0a7ea4", stroke_width = 1), center = c(-25, 34, 45, 71))
+```
+
+Large vector datasets are rendered as images, so they are not interactive (no popups). Download them with `gee_as_sf()` and add them with mapgl's vector layers when you need that.
+
+## Several layers
+
+`gee_map()` returns a mapgl map, and `gee_add_layer()` adds more Earth Engine layers to it. Layers are drawn in order, and `opacity` blends them. `name` sets the layer id, which is shown in mapgl's layers control:
+
+```{r}
+gee_map(hillshade, vis = list(min = 0, max = 255), name = "Hillshade", center = c(-4.5, 40, -3, 41)) |>
+  gee_add_layer(
+    land,
+    vis = list(min = 500, max = 2000, palette = c("#1a9850", "#fee08b", "#d73027")),
+    name = "Elevation",
+    opacity = 0.5
+  ) |>
+  mapgl::add_layers_control(collapsible = TRUE)
+```
+
+Layers can be hidden at the start with `visible = FALSE`, and inserted below an existing layer with `before_id`.
+
+## Any mapgl map
+
+`gee_add_layer()` works with any map created with mapgl, so Earth Engine layers can be combined with the rest of mapgl's features: other base styles, vector layers from sf, legends, or Shiny apps (with `mapgl::maplibre_proxy()`). `fit = TRUE` zooms the map to the layer:
+
+```{r}
+ndvi <- s2 |>
+  gee_image_clip(madrid) |>
+  gee_image_normalized_difference(c("B8", "B4"))
+
+mapgl::maplibre(style = mapgl::carto_style("dark-matter")) |>
+  gee_add_layer(ndvi, vis = list(min = 0, max = 0.8, palette = c("black", "#7fbc41", "#4d9221")), fit = TRUE) |>
+  mapgl::add_continuous_legend(
+    "NDVI",
+    values = c(0, 0.8),
+    colors = c("black", "#7fbc41", "#4d9221")
+  )
+```
+
+Composites made by reducing a collection (`median()`, `mosaic()`, ...) have no footprint: their bounds are the whole world, so `fit = TRUE` or `center = TRUE` would zoom out to the globe. Clip them to your area, as above, or give `center` a bounding box.
+
+## Mapbox
+
+`gee_map(engine = "mapbox")` creates a Mapbox GL map instead of a MapLibre one. Mapbox needs an access token, read from the `MAPBOX_PUBLIC_TOKEN` environment variable (see `mapgl::mapboxgl()`). Its satellite style is a good background for Earth Engine layers:
+
+```{r}
+#| eval: !expr has_mapbox
+gee_map(
+  ndvi,
+  vis = list(min = 0.3, max = 0.8, palette = c("#ffffcc", "#41ab5d", "#004529"), opacity = 0.7),
+  engine = "mapbox",
+  style = mapgl::mapbox_style("satellite"),
+  center = madrid
+)
+```
+
+## Other mapping libraries
+
+`gee_tile_url()` returns the XYZ tile URL of an Earth Engine object, which works with any web mapping library. For example, with leaflet:
+
+```{r}
+#| eval: false
+url <- gee_tile_url(dem, vis = list(min = 0, max = 2500, palette = c("#1a9850", "#fee08b", "#d73027")))
+
+leaflet::leaflet() |>
+  leaflet::addTiles() |>
+  leaflet::addTiles(urlTemplate = url, attribution = "Google Earth Engine")
+```
+
+## Tiles expire
+
+Each call to `gee_map()`, `gee_add_layer()` or `gee_tile_url()` asks Earth Engine to create a map, and its tiles are available for a limited time (a few hours). That is fine in an interactive session or a Shiny app, which create maps on demand, but maps saved to HTML files (e.g. with `htmlwidgets::saveWidget()` or in an R Markdown report) stop showing the Earth Engine layers after a while. For documents that must last, take screenshots (as this article does with webshot2) or download the data with `gee_as_terra()` and map it locally.

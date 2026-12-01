@@ -5,8 +5,6 @@ vignette: >
   %\VignetteIndexEntry{Get started with gee4r}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
-execute:
-  eval: false
 knitr:
   opts_chunk:
     collapse: true
@@ -14,7 +12,31 @@ knitr:
     out.width: "100%"
 ---
 
-gee4r is a native R client for Google Earth Engine. This article shows how to connect, build Earth Engine computations, and get the results into R as rasters, vector data and maps. The code needs Earth Engine credentials, so it is not run when building the article.
+```{r}
+#| label: setup
+#| include: false
+# Code that contacts Earth Engine runs only when building the website with
+# credentials (see .github/workflows/pkgdown.yaml), never in R CMD check.
+run_gee <- identical(Sys.getenv("IN_PKGDOWN"), "true") ||
+  identical(Sys.getenv("GEE4R_DOCS_EVAL"), "true")
+if (run_gee) {
+  run_gee <- tryCatch(
+    {
+      gee4r::gee_initialize(quiet = TRUE)
+      TRUE
+    },
+    error = function(e) {
+      message("Earth Engine code is not run: ", conditionMessage(e))
+      FALSE
+    }
+  )
+  if (!run_gee && identical(Sys.getenv("GEE4R_DOCS_REQUIRE_AUTH"), "true")) {
+    stop("Could not connect to Earth Engine to build the article.")
+  }
+}
+```
+
+gee4r is a native R client for Google Earth Engine. This article shows how to connect, build Earth Engine computations, and get the results into R as rasters, vector data and maps.
 
 ## Connect
 
@@ -28,6 +50,10 @@ Then connect from R:
 
 ```{r}
 library(gee4r)
+```
+
+```{r}
+#| eval: false
 gee_initialize(project = "my-project")
 gee_session()
 ```
@@ -39,6 +65,7 @@ gee_session()
 `gee_search_datasets()` searches the Earth Engine data catalog (and, with `source = "all"`, the community catalog) by keywords. Every term must match the dataset ID, title, tags or provider:
 
 ```{r}
+#| eval: !expr run_gee
 gee_search_datasets(c("sentinel-2", "level-2a"))
 gee_search_datasets("elevation", type = "image")
 ```
@@ -51,8 +78,6 @@ Earth Engine objects are created with constructors such as `gee_image()`, `gee_i
 dem <- gee_image("USGS/SRTMGL1_003")
 slope <- gee_terrain_slope(dem)
 slope
-#> <gee Image>
-#> Terrain.slope(input = Image.load(id = "USGS/SRTMGL1_003"))
 ```
 
 Function names follow the Earth Engine algorithm names in snake_case, prefixed with `gee_`: `Image.reduceRegion` is `gee_image_reduce_region()`. Use `gee_algorithms()` to search them:
@@ -102,14 +127,19 @@ s2 |> gee_collection_filter_bounds(madrid)
 `gee_get_info()` computes an object and returns its value, like `getInfo()` in the other clients:
 
 ```{r}
+#| eval: !expr run_gee
 gee_get_info(dem$bandNames())
-#> [1] "elevation"
 
 dem |>
   gee_image_reduce_region(reducer = gee$Reducer$mean(), geometry = madrid, scale = 90) |>
   gee_get_info()
-#> $elevation
-#> [1] 664.6
+```
+
+Metadata of images, collections and features are printed as a tree, and `gee_view_info()` opens them in an interactive viewer:
+
+```{r}
+#| eval: !expr run_gee
+gee_get_info(dem)
 ```
 
 ## Download rasters
@@ -120,9 +150,13 @@ dem |>
 ndvi_median <- s2 |>
   gee_collection_map(\(img) img$normalizedDifference(c("B8", "B4"))$rename("ndvi")) |>
   gee_image_collection_median()
+```
 
-r <- gee_as_terra(ndvi_median, region = madrid, scale = 20, crs = "EPSG:25830")
-terra::plot(r)
+```{r}
+#| eval: !expr run_gee
+r <- gee_as_terra(ndvi_median, region = madrid, scale = 60, crs = "EPSG:25830", quiet = TRUE)
+r
+terra::plot(r, col = hcl.colors(50, "Greens", rev = TRUE))
 ```
 
 ## Download vector data
@@ -130,20 +164,26 @@ terra::plot(r)
 `gee_as_sf()` downloads a feature collection as an sf object, and `gee_as_duckspatial()` opens it with DuckDB as a lazy `duckspatial_df`:
 
 ```{r}
+#| eval: !expr run_gee
 countries <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017")
 
 spain <- countries |>
   gee_collection_filter(gee_filter_eq("country_na", "Spain")) |>
-  gee_as_sf()
+  gee_as_sf(quiet = TRUE)
+spain
+```
 
+```{r}
+#| eval: false
 countries_ddbs <- gee_as_duckspatial(countries)
 ```
 
 ## Make maps
 
-`gee_map()` creates a mapgl map with an Earth Engine layer, and `gee_add_layer()` adds layers to any mapgl map:
+`gee_map()` creates a mapgl map with an Earth Engine layer, and `gee_add_layer()` adds layers to any mapgl map. See the [maps article](https://cidree.github.io/gee4r/articles/maps.html) for more.
 
 ```{r}
+#| eval: false
 gee_map(dem, vis = list(min = 0, max = 2500, palette = c("darkgreen", "khaki", "brown")), name = "dem") |>
   gee_add_layer(ndvi_median, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), name = "ndvi") |>
   mapgl::add_layers_control()
@@ -152,6 +192,7 @@ gee_map(dem, vis = list(min = 0, max = 2500, palette = c("darkgreen", "khaki", "
 `gee_map(engine = "mapbox")` creates a Mapbox map instead (it needs a Mapbox access token in the `MAPBOX_PUBLIC_TOKEN` environment variable). Layers can also be added to any map created with mapgl, and `fit = TRUE` zooms to them:
 
 ```{r}
+#| eval: false
 mapgl::mapboxgl(style = mapgl::mapbox_style("satellite")) |>
   gee_add_layer(ndvi_median, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), fit = TRUE)
 ```

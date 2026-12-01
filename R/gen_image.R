@@ -1432,35 +1432,6 @@ gee_image_classify <- function(image, classifier, output_name = NULL) {
   )
 }
 
-#' Clips an image to a Geometry or Feature (use clipToCollection to clip an
-#' image to a FeatureCollec...
-#'
-#' Clips an image to a Geometry or Feature (use clipToCollection to clip an
-#' image to a FeatureCollection). The output bands correspond exactly to the
-#' input bands, except data not covered by the geometry is masked. The output
-#' image retains the metadata of the input image.
-#'
-#' Calls the Earth Engine algorithm \code{Image.clip}.
-#'
-#' @param input (\code{Image<unknown bands>}) The image to clip.
-#' @param geometry (\code{Object}) The Geometry or Feature to clip to.
-#' @return A lazy Earth Engine object of type \code{Image}.
-#' @concept Image algorithms
-#' @source Earth Engine API reference
-#'   (\url{https://developers.google.com/earth-engine/apidocs}),
-#'   (c) Google LLC, licensed under CC BY 4.0.
-#' @noMd
-#' @export
-gee_image_clip <- function(input, geometry) {
-  rlang::check_required(input)
-  rlang::check_required(geometry)
-  gee_invoke(
-    "Image.clip",
-    input = input,
-    geometry = geometry
-  )
-}
-
 #' Clips an image to the bounds of a Geometry, and scales the clipped image to a
 #' particular size or ...
 #'
