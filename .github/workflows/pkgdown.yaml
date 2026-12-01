@@ -19,11 +19,6 @@ jobs:
       group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
-      # Articles run Earth Engine code when credentials are available. On
-      # pushes and releases a failed login stops the deploy; pull requests
-      # (e.g. from forks, which get no secrets) build without outputs.
-      GEE4R_DOCS_REQUIRE_AUTH: ${{ github.event_name != 'pull_request' }}
-      MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
     permissions:
       contents: write
     steps:
@@ -42,33 +37,8 @@ jobs:
           extra-packages: any::pkgdown, local::.
           needs: website
 
-      - name: Earth Engine credentials
-        env:
-          GEE_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
-          GEE_PROJECT: ${{ vars.GEE_PROJECT }}
-        run: |
-          if [ -n "$GEE_KEY" ]; then
-            key_file="$RUNNER_TEMP/gee-key.json"
-            printf '%s' "$GEE_KEY" > "$key_file"
-            chmod 600 "$key_file"
-            echo "GOOGLE_APPLICATION_CREDENTIALS=$key_file" >> "$GITHUB_ENV"
-            echo "EARTHENGINE_PROJECT=$GEE_PROJECT" >> "$GITHUB_ENV"
-            echo "GEE4R_DOCS_EVAL=true" >> "$GITHUB_ENV"
-            echo "Earth Engine credentials configured."
-          else
-            echo "No Earth Engine credentials: articles are built without outputs."
-          fi
-
-      - name: Check Earth Engine login
-        if: env.GEE4R_DOCS_EVAL == 'true'
-        run: |
-          gee4r::gee_initialize(quiet = TRUE)
-          stopifnot(gee4r::gee_get_info(gee4r::gee_number(1)$add(1)) == 2)
-          cat("Earth Engine login works.\n")
-        shell: Rscript {0}
-
       - name: Build site
-        run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE, quiet = FALSE)
+        run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
         shell: Rscript {0}
 
       - name: Deploy to GitHub pages 🚀
@@ -78,7 +48,3 @@ jobs:
           clean: false
           branch: gh-pages
           folder: docs
-
-      - name: Remove Earth Engine credentials
-        if: always()
-        run: rm -f "$RUNNER_TEMP/gee-key.json"

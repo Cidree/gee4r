@@ -20,5 +20,5 @@
 
 ## OTHER ENHANCEMENTS
 
-* The articles on the website now run their code against Earth Engine, and a new article shows how to make maps (<https://cidree.github.io/gee4r/articles/maps.html>).
+* New article on making maps (<https://cidree.github.io/gee4r/articles/maps.html>).
 * New vignette `vignette("rgee-comparison")` comparing gee4r with rgee, with a table to translate rgee code.

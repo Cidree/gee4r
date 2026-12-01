@@ -1,65 +1,20 @@
 ---
 title: "Making maps"
+execute:
+  eval: false
 knitr:
   opts_chunk:
     collapse: true
     comment: "#>"
     out.width: "100%"
-    screenshot.force: true
-    webshot: webshot2
-    screenshot.opts:
-      delay: 8
-      vwidth: 900
-      vheight: 500
 ---
-
-```{r}
-#| label: setup
-#| include: false
-# Code that contacts Earth Engine runs only when building the website with
-# credentials (see .github/workflows/pkgdown.yaml). Maps are shown as
-# screenshots: Earth Engine map tiles expire after some hours, so an
-# interactive map saved in the page would go blank.
-run_gee <- identical(Sys.getenv("IN_PKGDOWN"), "true") ||
-  identical(Sys.getenv("GEE4R_DOCS_EVAL"), "true")
-if (run_gee) {
-  run_gee <- tryCatch(
-    {
-      gee4r::gee_initialize(quiet = TRUE)
-      TRUE
-    },
-    error = function(e) {
-      message("Earth Engine code is not run: ", conditionMessage(e))
-      FALSE
-    }
-  )
-  if (!run_gee && identical(Sys.getenv("GEE4R_DOCS_REQUIRE_AUTH"), "true")) {
-    stop("Could not connect to Earth Engine to build the article.")
-  }
-}
-knitr::opts_chunk$set(eval = run_gee)
-has_mapbox <- run_gee && nzchar(Sys.getenv("MAPBOX_PUBLIC_TOKEN"))
-
-# Software WebGL for headless Chrome (CI runners have no GPU).
-if (run_gee) {
-  chromote::set_chrome_args(c(
-    chromote::default_chrome_args(),
-    "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"
-  ))
-}
-```
 
 gee4r draws Earth Engine images and vector data on interactive maps made with [mapgl](https://walker-data.com/mapgl/), which uses MapLibre GL or Mapbox GL. Earth Engine renders the tiles on its servers, so maps are fast even for global datasets and complex computations: nothing is downloaded to R.
 
-The maps in this article are screenshots. Run the code to get the interactive maps.
+The code needs Earth Engine credentials, so it is not run when building the article. Run it to get the interactive maps.
 
 ```{r}
-#| eval: true
 library(gee4r)
-```
-
-```{r}
-#| eval: false
 gee_initialize(project = "my-project")
 ```
 
@@ -168,7 +123,6 @@ Composites made by reducing a collection (`median()`, `mosaic()`, ...) have no f
 `gee_map(engine = "mapbox")` creates a Mapbox GL map instead of a MapLibre one. Mapbox needs an access token, read from the `MAPBOX_PUBLIC_TOKEN` environment variable (see `mapgl::mapboxgl()`). Its satellite style is a good background for Earth Engine layers:
 
 ```{r}
-#| eval: !expr has_mapbox
 gee_map(
   ndvi,
   vis = list(min = 0.3, max = 0.8, palette = c("#ffffcc", "#41ab5d", "#004529"), opacity = 0.7),
@@ -183,7 +137,6 @@ gee_map(
 `gee_tile_url()` returns the XYZ tile URL of an Earth Engine object, which works with any web mapping library. For example, with leaflet:
 
 ```{r}
-#| eval: false
 url <- gee_tile_url(dem, vis = list(min = 0, max = 2500, palette = c("#1a9850", "#fee08b", "#d73027")))
 
 leaflet::leaflet() |>
@@ -193,4 +146,4 @@ leaflet::leaflet() |>
 
 ## Tiles expire
 
-Each call to `gee_map()`, `gee_add_layer()` or `gee_tile_url()` asks Earth Engine to create a map, and its tiles are available for a limited time (a few hours). That is fine in an interactive session or a Shiny app, which create maps on demand, but maps saved to HTML files (e.g. with `htmlwidgets::saveWidget()` or in an R Markdown report) stop showing the Earth Engine layers after a while. For documents that must last, take screenshots (as this article does with webshot2) or download the data with `gee_as_terra()` and map it locally.
+Each call to `gee_map()`, `gee_add_layer()` or `gee_tile_url()` asks Earth Engine to create a map, and its tiles are available for a limited time (a few hours). That is fine in an interactive session or a Shiny app, which create maps on demand, but maps saved to HTML files (e.g. with `htmlwidgets::saveWidget()` or in an R Markdown report) stop showing the Earth Engine layers after a while. For documents that must last, take screenshots (e.g. with webshot2) or download the data with `gee_as_terra()` and map it locally.
