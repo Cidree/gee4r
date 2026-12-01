@@ -49,23 +49,33 @@ gee_tile_url <- function(x, vis = list()) {
 #' @param visible Logical. Is the layer visible initially?
 #' @param before_id Optional id of an existing layer to insert the new layer
 #'   below.
+#' @param fit Logical. Zoom the map to the bounds of `x`? The bounds are
+#'   computed on the server (one extra request).
 #'
 #' @returns The map, with the layer added.
 #' @family mapping
 #' @export
 #' @examplesIf gee_is_initialized() && rlang::is_installed("mapgl")
+#' dem <- gee_image("USGS/SRTMGL1_003")
 #' mapgl::maplibre() |>
-#'   gee_add_layer(gee_image("USGS/SRTMGL1_003"), vis = list(min = 0, max = 3000), name = "dem")
+#'   gee_add_layer(dem, vis = list(min = 0, max = 3000), name = "dem")
+#'
+#' # Any mapgl map, e.g. Mapbox (needs a Mapbox access token)
+#' if (nzchar(Sys.getenv("MAPBOX_PUBLIC_TOKEN"))) {
+#'   mapgl::mapboxgl(style = mapgl::mapbox_style("satellite")) |>
+#'     gee_add_layer(dem, vis = list(min = 0, max = 3000), fit = TRUE)
+#' }
 gee_add_layer <- function(map, x, vis = list(), name = NULL, opacity = 1, visible = TRUE,
-                          before_id = NULL) {
+                          before_id = NULL, fit = FALSE) {
   rlang::check_installed("mapgl", reason = "to make maps.")
   assert_string(name, null_ok = TRUE)
   assert_number(opacity)
   assert_flag(visible)
+  assert_flag(fit)
   url <- gee_tile_url(x, vis)
   id <- name %||% next_layer_id()
   source_id <- paste0(id, "-source")
-  map |>
+  map <- map |>
     mapgl::add_raster_source(
       id = source_id,
       tiles = url,
@@ -79,51 +89,85 @@ gee_add_layer <- function(map, x, vis = list(), name = NULL, opacity = 1, visibl
       visibility = if (visible) "visible" else "none",
       before_id = before_id
     )
+  if (fit) map <- fit_map(map, x, center = TRUE)
+  map
 }
 
 #' Map Earth Engine objects with mapgl
 #'
-#' Creates a [mapgl::maplibre()] map, adds `x` as a layer and zooms to it.
-#' More layers can be added with [gee_add_layer()] and any mapgl function.
+#' Creates a [mapgl::maplibre()] or [mapgl::mapboxgl()] map, adds `x` as a
+#' layer and zooms to it. More layers can be added with [gee_add_layer()] and
+#' any mapgl function.
 #'
 #' @inheritParams gee_add_layer
 #' @param x Optional Earth Engine object to add (see [gee_tile_url()]).
 #' @param center Zoom to `x`? `TRUE` computes the bounds of `x` on the server
-#'   (one extra request); `FALSE` shows the whole world. Can also be a
-#'   spatial object or a bounding box `c(xmin, ymin, xmax, ymax)` to zoom to.
-#' @param style Map style passed to [mapgl::maplibre()]. Defaults to mapgl's
-#'   default style.
-#' @param ... Further arguments passed to [mapgl::maplibre()].
+#'   (one extra request); `FALSE` shows the whole world. Can also be an sf
+#'   object or bbox, or a bounding box `c(xmin, ymin, xmax, ymax)` (or terra
+#'   `SpatExtent`) in degrees, to zoom to.
+#' @param style Map style passed to [mapgl::maplibre()] or
+#'   [mapgl::mapboxgl()], e.g. `mapgl::carto_style("positron")` or
+#'   `mapgl::mapbox_style("satellite")`. Defaults to mapgl's default style.
+#' @param engine Map library: `"maplibre"` (MapLibre GL, no account needed)
+#'   or `"mapbox"` (Mapbox GL JS, needs a Mapbox access token in the
+#'   `MAPBOX_PUBLIC_TOKEN` environment variable or the `access_token`
+#'   argument).
+#' @param ... Further arguments passed to [mapgl::maplibre()] or
+#'   [mapgl::mapboxgl()].
 #'
 #' @returns A mapgl map (htmlwidget).
 #' @family mapping
 #' @export
 #' @examplesIf gee_is_initialized() && rlang::is_installed("mapgl")
-#' gee_image("USGS/SRTMGL1_003") |>
-#'   gee_map(vis = list(min = 0, max = 3000, palette = c("darkgreen", "khaki", "brown")))
-gee_map <- function(x = NULL, vis = list(), name = NULL, center = TRUE, style = NULL, ...) {
+#' dem <- gee_image("USGS/SRTMGL1_003")
+#' gee_map(dem, vis = list(min = 0, max = 3000, palette = c("darkgreen", "khaki", "brown")))
+#'
+#' if (nzchar(Sys.getenv("MAPBOX_PUBLIC_TOKEN"))) {
+#'   gee_map(dem, vis = list(min = 0, max = 3000), engine = "mapbox")
+#' }
+gee_map <- function(x = NULL, vis = list(), name = NULL, center = TRUE, style = NULL,
+                    engine = c("maplibre", "mapbox"), ...) {
   rlang::check_installed("mapgl", reason = "to make maps.")
-  m <- if (is.null(style)) mapgl::maplibre(...) else mapgl::maplibre(style = style, ...)
+  engine <- rlang::arg_match(engine)
+  create <- switch(engine, maplibre = mapgl::maplibre, mapbox = mapgl::mapboxgl)
+  m <- if (is.null(style)) create(...) else create(style = style, ...)
   if (!is.null(x)) {
     m <- gee_add_layer(m, x, vis = vis, name = name)
   }
-  bbox <- NULL
-  if (isTRUE(center) && !is.null(x)) {
-    bbox <- gee_bounds(x)
-  } else if (!isTRUE(center) && !isFALSE(center) && !is.null(center)) {
-    bbox <- if (is.numeric(center) && length(center) == 4) {
-      as.numeric(center)
-    } else {
-      rlang::check_installed("sf")
-      as.numeric(sf::st_bbox(sf::st_transform(sf::st_as_sfc(sf::st_bbox(center)), 4326)))
-    }
+  fit_map(m, x, center)
+}
+
+#' Zoom a mapgl map to an Earth Engine object, a spatial object or a bbox
+#'
+#' `center`: `TRUE` (bounds of `x`, computed on the server), `FALSE`/`NULL`
+#' (map unchanged), a bounding box `c(xmin, ymin, xmax, ymax)` or a terra
+#' `SpatExtent` in degrees, or an sf object or bbox (any CRS).
+#' @keywords internal
+#' @noRd
+fit_map <- function(map, x = NULL, center = TRUE, call = rlang::caller_env()) {
+  if (is.null(center) || isFALSE(center)) return(map)
+  bbox <- if (isTRUE(center)) {
+    if (is.null(x)) return(map)
+    gee_bounds(x)
+  } else if (inherits(center, c("sf", "sfc", "sfg", "bbox"))) {
+    # Before the numeric case: an sf bbox is also a numeric vector of length 4.
+    rlang::check_installed("sf", reason = "to zoom to spatial objects.")
+    sfc <- sf::st_as_sfc(sf::st_bbox(center))
+    if (!is.na(sf::st_crs(sfc))) sfc <- sf::st_transform(sfc, 4326)
+    as.numeric(sf::st_bbox(sfc))
+  } else if (inherits(center, "SpatExtent")) {
+    as_bbox(center)$bbox
+  } else if (is.numeric(center) && length(center) == 4 && !anyNA(center)) {
+    as.numeric(center)
+  } else {
+    cli::cli_abort(
+      "{.arg center} must be {.code TRUE}, {.code FALSE}, a bounding box {.code c(xmin, ymin, xmax, ymax)} or a spatial object.",
+      call = call
+    )
   }
-  if (!is.null(bbox)) {
-    bbox[2] <- max(bbox[2], -85)
-    bbox[4] <- min(bbox[4], 85)
-    m <- mapgl::fit_bounds(m, bbox)
-  }
-  m
+  bbox[2] <- max(bbox[2], -85)
+  bbox[4] <- min(bbox[4], 85)
+  mapgl::fit_bounds(map, bbox)
 }
 
 #' Image to send to maps.create, with visualization parameters applied

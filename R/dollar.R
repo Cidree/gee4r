@@ -14,7 +14,7 @@
 # Hand-written instance methods, by class: method name -> R function name.
 .gee_sugar_methods <- list(
   ComputedObject = c(getInfo = "gee_get_info", serialize = "gee_serialize"),
-  Image = c(select = "gee_image_select", rename = "gee_image_rename"),
+  Image = c(select = "gee_image_select", rename = "gee_image_rename", clip = "gee_image_clip"),
   Collection = c(
     filterDate = "gee_collection_filter_date",
     filterBounds = "gee_collection_filter_bounds",

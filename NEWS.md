@@ -12,7 +12,13 @@
 * `gee_search_datasets()` searches the Earth Engine and community dataset catalogs by keywords.
 * Maps: `gee_map()`, `gee_add_layer()` and `gee_tile_url()` for mapgl.
 * `gee_get_info()` returns lists with class `gee_info`, which print as a tree (like geemap), and `gee_view_info()` opens them as a collapsible tree in the Viewer (requires listviewer).
+* `gee_map()` gains `engine` to create Mapbox maps (`engine = "mapbox"`), and `gee_add_layer()` gains `fit` to zoom any mapgl map to an Earth Engine layer.
+
+## BUG FIXES
+
+* `gee_image_clip()` (and `$clip()`) converts its `geometry` with `gee_geometry()`, as the Python client does, so bounding boxes and sf objects work. Before, they were sent as plain lists and Earth Engine rejected them.
 
 ## OTHER ENHANCEMENTS
 
+* New article on making maps (<https://cidree.github.io/gee4r/articles/maps.html>).
 * New vignette `vignette("rgee-comparison")` comparing gee4r with rgee, with a table to translate rgee code.

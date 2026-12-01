@@ -108,8 +108,27 @@ gee_get_info(dem$bandNames())
 dem |>
   gee_image_reduce_region(reducer = gee$Reducer$mean(), geometry = madrid, scale = 90) |>
   gee_get_info()
-#> $elevation
-#> [1] 664.6
+#> Object (1 property)
+#> └─elevation: 658.1158
+```
+
+Metadata of images, collections and features are printed as a tree, and `gee_view_info()` opens them in an interactive viewer:
+
+```{r}
+gee_get_info(dem)
+#> Image USGS/SRTMGL1_003 (1 band)
+#> ├─type: "Image"
+#> ├─bands: List (1 element)
+#> │ └─[1]: "elevation", int ∈ [-32768, 32767], EPSG:4326, 1296001x417601 px
+#> │   ├─id: "elevation"
+#> │   ├─data_type: int ∈ [-32768, 32767]
+#> │   ├─dimensions: [1296001, 417601]
+#> │   ├─crs: "EPSG:4326"
+#> │   └─crs_transform: List (6 elements): [0.0002777778, 0, -180.0001, 0, -0.…
+#> ├─version: 1641990767055141
+#> ├─id: "USGS/SRTMGL1_003"
+#> └─properties: Object (24 properties)
+#>   └─...
 ```
 
 ## Download rasters
@@ -141,10 +160,17 @@ countries_ddbs <- gee_as_duckspatial(countries)
 
 ## Make maps
 
-`gee_map()` creates a mapgl map with an Earth Engine layer, and `gee_add_layer()` adds layers to any mapgl map:
+`gee_map()` creates a mapgl map with an Earth Engine layer, and `gee_add_layer()` adds layers to any mapgl map. See the [maps article](https://cidree.github.io/gee4r/articles/maps.html) for more.
 
 ```{r}
 gee_map(dem, vis = list(min = 0, max = 2500, palette = c("darkgreen", "khaki", "brown")), name = "dem") |>
   gee_add_layer(ndvi_median, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), name = "ndvi") |>
   mapgl::add_layers_control()
+```
+
+`gee_map(engine = "mapbox")` creates a Mapbox map instead (it needs a Mapbox access token in the `MAPBOX_PUBLIC_TOKEN` environment variable). Layers can also be added to any map created with mapgl, and `fit = TRUE` zooms to them:
+
+```{r}
+mapgl::mapboxgl(style = mapgl::mapbox_style("satellite")) |>
+  gee_add_layer(ndvi_median, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), fit = TRUE)
 ```
