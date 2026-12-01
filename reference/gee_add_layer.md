@@ -12,7 +12,8 @@ gee_add_layer(
   name = NULL,
   opacity = 1,
   visible = TRUE,
-  before_id = NULL
+  before_id = NULL,
+  fit = FALSE
 )
 ```
 
@@ -55,6 +56,11 @@ gee_add_layer(
 
   Optional id of an existing layer to insert the new layer below.
 
+- fit:
+
+  Logical. Zoom the map to the bounds of `x`? The bounds are computed on
+  the server (one extra request).
+
 ## Value
 
 The map, with the layer added.
@@ -69,7 +75,14 @@ Other mapping:
 
 ``` r
 if (FALSE) { # gee_is_initialized() && rlang::is_installed("mapgl")
+dem <- gee_image("USGS/SRTMGL1_003")
 mapgl::maplibre() |>
-  gee_add_layer(gee_image("USGS/SRTMGL1_003"), vis = list(min = 0, max = 3000), name = "dem")
+  gee_add_layer(dem, vis = list(min = 0, max = 3000), name = "dem")
+
+# Any mapgl map, e.g. Mapbox (needs a Mapbox access token)
+if (nzchar(Sys.getenv("MAPBOX_PUBLIC_TOKEN"))) {
+  mapgl::mapboxgl(style = mapgl::mapbox_style("satellite")) |>
+    gee_add_layer(dem, vis = list(min = 0, max = 3000), fit = TRUE)
+}
 }
 ```

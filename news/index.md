@@ -61,9 +61,23 @@
   geemap), and
   [`gee_view_info()`](https://cidree.github.io/gee4r/reference/gee_view_info.md)
   opens them as a collapsible tree in the Viewer (requires listviewer).
+- [`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md)
+  gains `engine` to create Mapbox maps (`engine = "mapbox"`), and
+  [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md)
+  gains `fit` to zoom any mapgl map to an Earth Engine layer.
+
+### BUG FIXES
+
+- [`gee_image_clip()`](https://cidree.github.io/gee4r/reference/gee_image_clip.md)
+  (and `$clip()`) converts its `geometry` with
+  [`gee_geometry()`](https://cidree.github.io/gee4r/reference/gee_geometry.md),
+  as the Python client does, so bounding boxes and sf objects work.
+  Before, they were sent as plain lists and Earth Engine rejected them.
 
 ### OTHER ENHANCEMENTS
 
+- New article on making maps
+  (<https://cidree.github.io/gee4r/articles/maps.html>).
 - New vignette
   [`vignette("rgee-comparison")`](https://cidree.github.io/gee4r/articles/rgee-comparison.md)
   comparing gee4r with rgee, with a table to translate rgee code.

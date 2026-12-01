@@ -25,6 +25,7 @@ A lazy `Image`.
 ## See also
 
 Other image helpers:
+[`gee_image_clip()`](https://cidree.github.io/gee4r/reference/gee_image_clip.md),
 [`gee_image_select()`](https://cidree.github.io/gee4r/reference/gee_image_select.md)
 
 ## Examples

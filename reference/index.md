@@ -102,6 +102,8 @@ list.
   : Select bands of an image
 - [`gee_image_rename()`](https://cidree.github.io/gee4r/reference/gee_image_rename.md)
   : Rename the bands of an image
+- [`gee_image_clip()`](https://cidree.github.io/gee4r/reference/gee_image_clip.md)
+  : Clip an image to a geometry
 - [`gee_filter_eq()`](https://cidree.github.io/gee4r/reference/gee_filters.md)
   [`gee_filter_neq()`](https://cidree.github.io/gee4r/reference/gee_filters.md)
   [`gee_filter_lt()`](https://cidree.github.io/gee4r/reference/gee_filters.md)
@@ -242,9 +244,6 @@ list.
   specified range
 - [`gee_image_classify()`](https://cidree.github.io/gee4r/reference/gee_image_classify.md)
   : Classifies an image
-- [`gee_image_clip()`](https://cidree.github.io/gee4r/reference/gee_image_clip.md)
-  : Clips an image to a Geometry or Feature (use clipToCollection to
-  clip an image to a FeatureCollec...
 - [`gee_image_clip_to_bounds_and_scale()`](https://cidree.github.io/gee4r/reference/gee_image_clip_to_bounds_and_scale.md)
   : Clips an image to the bounds of a Geometry, and scales the clipped
   image to a particular size or ...

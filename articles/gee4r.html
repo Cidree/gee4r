@@ -37,7 +37,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/rgee-comparison.html">gee4r and rgee</a></li>
+<li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
+    <li><a class="dropdown-item" href="../articles/rgee-comparison.html">gee4r and rgee</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -159,14 +160,32 @@
 <span><span class="va">dem</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_image_reduce_region.html">gee_image_reduce_region</a></span><span class="op">(</span>reducer <span class="op">=</span> <span class="va">gee</span><span class="op">$</span><span class="va">Reducer</span><span class="op">$</span><span class="fu">mean</span><span class="op">(</span><span class="op">)</span>, geometry <span class="op">=</span> <span class="va">madrid</span>, scale <span class="op">=</span> <span class="fl">90</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_get_info.html">gee_get_info</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="co">#&gt; $elevation</span></span>
-<span><span class="co">#&gt; [1] 664.6</span></span></code></pre></div>
+<span><span class="co">#&gt; Object (1 property)</span></span>
+<span><span class="co">#&gt; └─elevation: 658.1158</span></span></code></pre></div>
+</div>
+<p>Metadata of images, collections and features are printed as a tree, and <code><a href="../reference/gee_view_info.html">gee_view_info()</a></code> opens them in an interactive viewer:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_get_info.html">gee_get_info</a></span><span class="op">(</span><span class="va">dem</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Image USGS/SRTMGL1_003 (1 band)</span></span>
+<span><span class="co">#&gt; ├─type: "Image"</span></span>
+<span><span class="co">#&gt; ├─bands: List (1 element)</span></span>
+<span><span class="co">#&gt; │ └─[1]: "elevation", int ∈ [-32768, 32767], EPSG:4326, 1296001x417601 px</span></span>
+<span><span class="co">#&gt; │   ├─id: "elevation"</span></span>
+<span><span class="co">#&gt; │   ├─data_type: int ∈ [-32768, 32767]</span></span>
+<span><span class="co">#&gt; │   ├─dimensions: [1296001, 417601]</span></span>
+<span><span class="co">#&gt; │   ├─crs: "EPSG:4326"</span></span>
+<span><span class="co">#&gt; │   └─crs_transform: List (6 elements): [0.0002777778, 0, -180.0001, 0, -0.…</span></span>
+<span><span class="co">#&gt; ├─version: 1641990767055141</span></span>
+<span><span class="co">#&gt; ├─id: "USGS/SRTMGL1_003"</span></span>
+<span><span class="co">#&gt; └─properties: Object (24 properties)</span></span>
+<span><span class="co">#&gt;   └─...</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h2 id="download-rasters">Download rasters<a class="anchor" aria-label="anchor" href="#download-rasters"></a>
 </h2>
 <p><code><a href="../reference/gee_as_terra.html">gee_as_terra()</a></code> downloads the pixels of an image over a region as a <code>SpatRaster</code>. Large areas are split into several requests that run in parallel.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ndvi_median</span> <span class="op">&lt;-</span> <span class="va">s2</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_collection_map.html">gee_collection_map</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">img</span><span class="op">)</span> <span class="va">img</span><span class="op">$</span><span class="fu">normalizedDifference</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B8"</span>, <span class="st">"B4"</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="fu">rename</span><span class="op">(</span><span class="st">"ndvi"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_image_collection_median.html">gee_image_collection_median</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -178,7 +197,7 @@
 </h2>
 <p><code><a href="../reference/gee_as_sf.html">gee_as_sf()</a></code> downloads a feature collection as an sf object, and <code><a href="../reference/gee_as_duckspatial.html">gee_as_duckspatial()</a></code> opens it with DuckDB as a lazy <code>duckspatial_df</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_feature_collection.html">gee_feature_collection</a></span><span class="op">(</span><span class="st">"USDOS/LSIB_SIMPLE/2017"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">spain</span> <span class="op">&lt;-</span> <span class="va">countries</span> <span class="op">|&gt;</span></span>
@@ -189,12 +208,18 @@
 </div>
 </section><section class="level2"><h2 id="make-maps">Make maps<a class="anchor" aria-label="anchor" href="#make-maps"></a>
 </h2>
-<p><code><a href="../reference/gee_map.html">gee_map()</a></code> creates a mapgl map with an Earth Engine layer, and <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> adds layers to any mapgl map:</p>
+<p><code><a href="../reference/gee_map.html">gee_map()</a></code> creates a mapgl map with an Earth Engine layer, and <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> adds layers to any mapgl map. See the <a href="https://cidree.github.io/gee4r/articles/maps.html">maps article</a> for more.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span><span class="va">dem</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">2500</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"darkgreen"</span>, <span class="st">"khaki"</span>, <span class="st">"brown"</span><span class="op">)</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"dem"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_add_layer.html">gee_add_layer</a></span><span class="op">(</span><span class="va">ndvi_median</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">0.8</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"darkgreen"</span><span class="op">)</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"ndvi"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mapgl</span><span class="fu">::</span><span class="fu"><a href="https://walker-data.com/mapgl/reference/add_layers_control.html" class="external-link">add_layers_control</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+</div>
+<p><code>gee_map(engine = "mapbox")</code> creates a Mapbox map instead (it needs a Mapbox access token in the <code>MAPBOX_PUBLIC_TOKEN</code> environment variable). Layers can also be added to any map created with mapgl, and <code>fit = TRUE</code> zooms to them:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">mapgl</span><span class="fu">::</span><span class="fu"><a href="https://walker-data.com/mapgl/reference/mapboxgl.html" class="external-link">mapboxgl</a></span><span class="op">(</span>style <span class="op">=</span> <span class="fu">mapgl</span><span class="fu">::</span><span class="fu"><a href="https://walker-data.com/mapgl/reference/mapbox_style.html" class="external-link">mapbox_style</a></span><span class="op">(</span><span class="st">"satellite"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_add_layer.html">gee_add_layer</a></span><span class="op">(</span><span class="va">ndvi_median</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">0.8</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"darkgreen"</span><span class="op">)</span><span class="op">)</span>, fit <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 </div>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

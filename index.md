@@ -114,6 +114,11 @@ spain <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017") |>
   gee_as_sf()
 ```
 
+More in the articles: [Get
+started](https://cidree.github.io/gee4r/articles/gee4r.html), [Making
+maps](https://cidree.github.io/gee4r/articles/maps.html) and [gee4r and
+rgee](https://cidree.github.io/gee4r/articles/rgee-comparison.html).
+
 ## Current limitations
 
 - Downloads use the interactive endpoints of Earth Engine

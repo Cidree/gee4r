@@ -114,6 +114,11 @@ spain <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017") |>
   gee_as_sf()
 ```
 
+More in the articles: [Get
+started](https://cidree.github.io/gee4r/articles/gee4r.html), [Making
+maps](https://cidree.github.io/gee4r/articles/maps.html) and [gee4r and
+rgee](https://cidree.github.io/gee4r/articles/rgee-comparison.html).
+
 ## Current limitations
 
 - Downloads use the interactive endpoints of Earth Engine
@@ -254,6 +259,8 @@ list.
   : Select bands of an image
 - [`gee_image_rename()`](https://cidree.github.io/gee4r/reference/gee_image_rename.md)
   : Rename the bands of an image
+- [`gee_image_clip()`](https://cidree.github.io/gee4r/reference/gee_image_clip.md)
+  : Clip an image to a geometry
 - [`gee_filter_eq()`](https://cidree.github.io/gee4r/reference/gee_filters.md)
   [`gee_filter_neq()`](https://cidree.github.io/gee4r/reference/gee_filters.md)
   [`gee_filter_lt()`](https://cidree.github.io/gee4r/reference/gee_filters.md)
@@ -394,9 +401,6 @@ list.
   specified range
 - [`gee_image_classify()`](https://cidree.github.io/gee4r/reference/gee_image_classify.md)
   : Classifies an image
-- [`gee_image_clip()`](https://cidree.github.io/gee4r/reference/gee_image_clip.md)
-  : Clips an image to a Geometry or Feature (use clipToCollection to
-  clip an image to a FeatureCollec...
 - [`gee_image_clip_to_bounds_and_scale()`](https://cidree.github.io/gee4r/reference/gee_image_clip_to_bounds_and_scale.md)
   : Clips an image to the bounds of a Geometry, and scales the clipped
   image to a particular size or ...
@@ -2466,9 +2470,8 @@ Algorithms for both image and feature collections.
 
 # Articles
 
-### All vignettes
+### Articles
 
-- [Get started with
-  gee4r](https://cidree.github.io/gee4r/articles/gee4r.md):
+- [Making maps](https://cidree.github.io/gee4r/articles/maps.md):
 - [gee4r and
   rgee](https://cidree.github.io/gee4r/articles/rgee-comparison.md):

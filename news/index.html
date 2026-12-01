@@ -19,7 +19,8 @@
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/rgee-comparison.html">gee4r and rgee</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
+    <li><a class="dropdown-item" href="../articles/rgee-comparison.html">gee4r and rgee</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -60,10 +61,18 @@
 <li>Maps: <code><a href="../reference/gee_map.html">gee_map()</a></code>, <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> and <code><a href="../reference/gee_tile_url.html">gee_tile_url()</a></code> for mapgl.</li>
 <li>
 <code><a href="../reference/gee_get_info.html">gee_get_info()</a></code> returns lists with class <code>gee_info</code>, which print as a tree (like geemap), and <code><a href="../reference/gee_view_info.html">gee_view_info()</a></code> opens them as a collapsible tree in the Viewer (requires listviewer).</li>
+<li>
+<code><a href="../reference/gee_map.html">gee_map()</a></code> gains <code>engine</code> to create Mapbox maps (<code>engine = "mapbox"</code>), and <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> gains <code>fit</code> to zoom any mapgl map to an Earth Engine layer.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="bug-fixes-0-0-0-9000">BUG FIXES<a class="anchor" aria-label="anchor" href="#bug-fixes-0-0-0-9000"></a></h3>
+<ul><li>
+<code><a href="../reference/gee_image_clip.html">gee_image_clip()</a></code> (and <code>$clip()</code>) converts its <code>geometry</code> with <code><a href="../reference/gee_geometry.html">gee_geometry()</a></code>, as the Python client does, so bounding boxes and sf objects work. Before, they were sent as plain lists and Earth Engine rejected them.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="other-enhancements-0-0-0-9000">OTHER ENHANCEMENTS<a class="anchor" aria-label="anchor" href="#other-enhancements-0-0-0-9000"></a></h3>
-<ul><li>New vignette <code><a href="../articles/rgee-comparison.html">vignette("rgee-comparison")</a></code> comparing gee4r with rgee, with a table to translate rgee code.</li>
+<ul><li>New article on making maps (<a href="https://cidree.github.io/gee4r/articles/maps.html" class="uri">https://cidree.github.io/gee4r/articles/maps.html</a>).</li>
+<li>New vignette <code><a href="../articles/rgee-comparison.html">vignette("rgee-comparison")</a></code> comparing gee4r with rgee, with a table to translate rgee code.</li>
 </ul></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
