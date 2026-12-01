@@ -1,0 +1,1774 @@
+{
+ "number": {
+  "result": "0",
+  "values": {
+   "0": {
+    "constantValue": 5
+   }
+  }
+ },
+ "string": {
+  "result": "0",
+  "values": {
+   "0": {
+    "constantValue": "abc"
+   }
+  }
+ },
+ "image_load": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.load",
+     "arguments": {
+      "id": {
+       "constantValue": "USGS/SRTMGL1_003"
+      }
+     }
+    }
+   }
+  }
+ },
+ "image_constant": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.constant",
+     "arguments": {
+      "value": {
+       "constantValue": 1
+      }
+     }
+    }
+   }
+  }
+ },
+ "image_list": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.addBands",
+     "arguments": {
+      "dstImg": {
+       "functionInvocationValue": {
+        "functionName": "Image.constant",
+        "arguments": {
+         "value": {
+          "constantValue": 1
+         }
+        }
+       }
+      },
+      "srcImg": {
+       "functionInvocationValue": {
+        "functionName": "Image.constant",
+        "arguments": {
+         "value": {
+          "constantValue": 2
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "image_empty": {
+  "result": "0",
+  "values": {
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Image.constant",
+     "arguments": {
+      "value": {
+       "constantValue": 0
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.mask",
+     "arguments": {
+      "image": {
+       "valueReference": "1"
+      },
+      "mask": {
+       "valueReference": "1"
+      }
+     }
+    }
+   }
+  }
+ },
+ "select_rename": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.rename",
+     "arguments": {
+      "input": {
+       "functionInvocationValue": {
+        "functionName": "Image.select",
+        "arguments": {
+         "bandSelectors": {
+          "constantValue": [
+           "elevation"
+          ]
+         },
+         "input": {
+          "functionInvocationValue": {
+           "functionName": "Image.load",
+           "arguments": {
+            "id": {
+             "constantValue": "USGS/SRTMGL1_003"
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "names": {
+       "constantValue": [
+        "dem"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "select_varargs": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.select",
+     "arguments": {
+      "bandSelectors": {
+       "constantValue": [
+        "B4",
+        "B3",
+        "B2"
+       ]
+      },
+      "input": {
+       "functionInvocationValue": {
+        "functionName": "Image.load",
+        "arguments": {
+         "id": {
+          "constantValue": "X"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "select_new_names": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.select",
+     "arguments": {
+      "bandSelectors": {
+       "constantValue": [
+        "B4",
+        "B3"
+       ]
+      },
+      "input": {
+       "functionInvocationValue": {
+        "functionName": "Image.load",
+        "arguments": {
+         "id": {
+          "constantValue": "X"
+         }
+        }
+       }
+      },
+      "newNames": {
+       "constantValue": [
+        "red",
+        "green"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "dedupe_add": {
+  "result": "0",
+  "values": {
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Image.load",
+     "arguments": {
+      "id": {
+       "constantValue": "A"
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.add",
+     "arguments": {
+      "image1": {
+       "valueReference": "1"
+      },
+      "image2": {
+       "valueReference": "1"
+      }
+     }
+    }
+   }
+  }
+ },
+ "shared_subexpression": {
+  "result": "0",
+  "values": {
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Image.select",
+     "arguments": {
+      "bandSelectors": {
+       "constantValue": [
+        "B1"
+       ]
+      },
+      "input": {
+       "functionInvocationValue": {
+        "functionName": "Image.load",
+        "arguments": {
+         "id": {
+          "constantValue": "A"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.add",
+     "arguments": {
+      "image1": {
+       "valueReference": "1"
+      },
+      "image2": {
+       "functionInvocationValue": {
+        "functionName": "Image.multiply",
+        "arguments": {
+         "image1": {
+          "valueReference": "1"
+         },
+         "image2": {
+          "functionInvocationValue": {
+           "functionName": "Image.constant",
+           "arguments": {
+            "value": {
+             "constantValue": 2
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "dict_repeated_string": {
+  "result": "0",
+  "values": {
+   "1": {
+    "constantValue": "x"
+   },
+   "0": {
+    "dictionaryValue": {
+     "values": {
+      "a": {
+       "valueReference": "1"
+      },
+      "b": {
+       "valueReference": "1"
+      }
+     }
+    }
+   }
+  }
+ },
+ "dict_constants": {
+  "result": "0",
+  "values": {
+   "0": {
+    "constantValue": {
+     "a": [
+      1,
+      2
+     ],
+     "b": 2,
+     "c": null
+    }
+   }
+  }
+ },
+ "list_mixed": {
+  "result": "0",
+  "values": {
+   "0": {
+    "arrayValue": {
+     "values": [
+      {
+       "constantValue": 1
+      },
+      {
+       "functionInvocationValue": {
+        "functionName": "Number.add",
+        "arguments": {
+         "left": {
+          "constantValue": 2
+         },
+         "right": {
+          "constantValue": 3
+         }
+        }
+       }
+      },
+      {
+       "constantValue": "s"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "list_repeated_string": {
+  "result": "0",
+  "values": {
+   "1": {
+    "constantValue": "B4"
+   },
+   "0": {
+    "arrayValue": {
+     "values": [
+      {
+       "valueReference": "1"
+      },
+      {
+       "valueReference": "1"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "date_string": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Date",
+     "arguments": {
+      "value": {
+       "constantValue": "2024-01-01"
+      }
+     }
+    }
+   }
+  }
+ },
+ "date_datetime": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Date",
+     "arguments": {
+      "value": {
+       "constantValue": 1704067200000
+      }
+     }
+    }
+   }
+  }
+ },
+ "date_tz": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Date",
+     "arguments": {
+      "timeZone": {
+       "constantValue": "Europe/Madrid"
+      },
+      "value": {
+       "constantValue": "2024-01-01"
+      }
+     }
+    }
+   }
+  }
+ },
+ "point": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "GeometryConstructors.Point",
+     "arguments": {
+      "coordinates": {
+       "constantValue": [
+        -3.7,
+        40.4
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "polygon": {
+  "result": "0",
+  "values": {
+   "1": {
+    "constantValue": [
+     0,
+     0
+    ]
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "GeometryConstructors.Polygon",
+     "arguments": {
+      "coordinates": {
+       "arrayValue": {
+        "values": [
+         {
+          "arrayValue": {
+           "values": [
+            {
+             "valueReference": "1"
+            },
+            {
+             "constantValue": [
+              1,
+              0
+             ]
+            },
+            {
+             "constantValue": [
+              1,
+              1
+             ]
+            },
+            {
+             "valueReference": "1"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "evenOdd": {
+       "constantValue": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "polygon_proj": {
+  "result": "0",
+  "values": {
+   "1": {
+    "constantValue": [
+     0,
+     0
+    ]
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "GeometryConstructors.Polygon",
+     "arguments": {
+      "coordinates": {
+       "arrayValue": {
+        "values": [
+         {
+          "arrayValue": {
+           "values": [
+            {
+             "valueReference": "1"
+            },
+            {
+             "constantValue": [
+              1,
+              0
+             ]
+            },
+            {
+             "constantValue": [
+              1,
+              1
+             ]
+            },
+            {
+             "valueReference": "1"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      "crs": {
+       "functionInvocationValue": {
+        "functionName": "Projection",
+        "arguments": {
+         "crs": {
+          "constantValue": "EPSG:3857"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "rectangle": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "GeometryConstructors.Polygon",
+     "arguments": {
+      "coordinates": {
+       "constantValue": [
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          0
+         ],
+         [
+          1,
+          0
+         ],
+         [
+          1,
+          1
+         ]
+        ]
+       ]
+      },
+      "evenOdd": {
+       "constantValue": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "bbox": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "GeometryConstructors.Polygon",
+     "arguments": {
+      "coordinates": {
+       "constantValue": [
+        [
+         [
+          -4,
+          41
+         ],
+         [
+          -4,
+          40
+         ],
+         [
+          -3,
+          40
+         ],
+         [
+          -3,
+          41
+         ]
+        ]
+       ]
+      },
+      "geodesic": {
+       "constantValue": false
+      }
+     }
+    }
+   }
+  }
+ },
+ "geojson_multipolygon": {
+  "result": "0",
+  "values": {
+   "1": {
+    "constantValue": [
+     0,
+     0
+    ]
+   },
+   "2": {
+    "constantValue": [
+     2,
+     2
+    ]
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "GeometryConstructors.MultiPolygon",
+     "arguments": {
+      "coordinates": {
+       "arrayValue": {
+        "values": [
+         {
+          "arrayValue": {
+           "values": [
+            {
+             "arrayValue": {
+              "values": [
+               {
+                "valueReference": "1"
+               },
+               {
+                "constantValue": [
+                 1,
+                 0
+                ]
+               },
+               {
+                "constantValue": [
+                 1,
+                 1
+                ]
+               },
+               {
+                "valueReference": "1"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         },
+         {
+          "arrayValue": {
+           "values": [
+            {
+             "arrayValue": {
+              "values": [
+               {
+                "valueReference": "2"
+               },
+               {
+                "constantValue": [
+                 3,
+                 2
+                ]
+               },
+               {
+                "constantValue": [
+                 3,
+                 3
+                ]
+               },
+               {
+                "valueReference": "2"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "geojson_collection": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "GeometryConstructors.MultiGeometry",
+     "arguments": {
+      "geometries": {
+       "arrayValue": {
+        "values": [
+         {
+          "functionInvocationValue": {
+           "functionName": "GeometryConstructors.Point",
+           "arguments": {
+            "coordinates": {
+             "constantValue": [
+              1,
+              2
+             ]
+            }
+           }
+          }
+         },
+         {
+          "functionInvocationValue": {
+           "functionName": "GeometryConstructors.LineString",
+           "arguments": {
+            "coordinates": {
+             "constantValue": [
+              [
+               0,
+               0
+              ],
+              [
+               1,
+               1
+              ]
+             ]
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "feature": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Feature",
+     "arguments": {
+      "geometry": {
+       "functionInvocationValue": {
+        "functionName": "GeometryConstructors.Point",
+        "arguments": {
+         "coordinates": {
+          "constantValue": [
+           1,
+           2
+          ]
+         }
+        }
+       }
+      },
+      "metadata": {
+       "constantValue": {
+        "name": "a",
+        "v": 1
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "feature_collection_list": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection",
+     "arguments": {
+      "features": {
+       "arrayValue": {
+        "values": [
+         {
+          "functionInvocationValue": {
+           "functionName": "Feature",
+           "arguments": {
+            "geometry": {
+             "functionInvocationValue": {
+              "functionName": "GeometryConstructors.Point",
+              "arguments": {
+               "coordinates": {
+                "constantValue": [
+                 1,
+                 2
+                ]
+               }
+              }
+             }
+            },
+            "metadata": {
+             "constantValue": {
+              "a": 1
+             }
+            }
+           }
+          }
+         },
+         {
+          "functionInvocationValue": {
+           "functionName": "Feature",
+           "arguments": {
+            "geometry": {
+             "functionInvocationValue": {
+              "functionName": "GeometryConstructors.Point",
+              "arguments": {
+               "coordinates": {
+                "constantValue": [
+                 3,
+                 4
+                ]
+               }
+              }
+             }
+            },
+            "metadata": {
+             "constantValue": {
+              "a": 2
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "filter_date": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.filter",
+     "arguments": {
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "ImageCollection.load",
+        "arguments": {
+         "id": {
+          "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+         }
+        }
+       }
+      },
+      "filter": {
+       "functionInvocationValue": {
+        "functionName": "Filter.dateRangeContains",
+        "arguments": {
+         "leftValue": {
+          "functionInvocationValue": {
+           "functionName": "DateRange",
+           "arguments": {
+            "end": {
+             "constantValue": "2024-07-01"
+            },
+            "start": {
+             "constantValue": "2024-06-01"
+            }
+           }
+          }
+         },
+         "rightField": {
+          "constantValue": "system:time_start"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "filter_bounds": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.filter",
+     "arguments": {
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "ImageCollection.load",
+        "arguments": {
+         "id": {
+          "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+         }
+        }
+       }
+      },
+      "filter": {
+       "functionInvocationValue": {
+        "functionName": "Filter.intersects",
+        "arguments": {
+         "leftField": {
+          "constantValue": ".all"
+         },
+         "rightValue": {
+          "functionInvocationValue": {
+           "functionName": "Feature",
+           "arguments": {
+            "geometry": {
+             "functionInvocationValue": {
+              "functionName": "GeometryConstructors.Point",
+              "arguments": {
+               "coordinates": {
+                "constantValue": [
+                 1,
+                 2
+                ]
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "map_closure": {
+  "result": "0",
+  "values": {
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Image.normalizedDifference",
+     "arguments": {
+      "bandNames": {
+       "constantValue": [
+        "B8",
+        "B4"
+       ]
+      },
+      "input": {
+       "argumentReference": "_MAPPING_VAR_0_0"
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.map",
+     "arguments": {
+      "baseAlgorithm": {
+       "functionDefinitionValue": {
+        "argumentNames": [
+         "_MAPPING_VAR_0_0"
+        ],
+        "body": "1"
+       }
+      },
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "ImageCollection.load",
+        "arguments": {
+         "id": {
+          "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "map_drop_nulls": {
+  "result": "0",
+  "values": {
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Image.select",
+     "arguments": {
+      "bandSelectors": {
+       "constantValue": [
+        "B1"
+       ]
+      },
+      "input": {
+       "argumentReference": "_MAPPING_VAR_0_0"
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.map",
+     "arguments": {
+      "baseAlgorithm": {
+       "functionDefinitionValue": {
+        "argumentNames": [
+         "_MAPPING_VAR_0_0"
+        ],
+        "body": "1"
+       }
+      },
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "ImageCollection.load",
+        "arguments": {
+         "id": {
+          "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+         }
+        }
+       }
+      },
+      "dropNulls": {
+       "constantValue": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "filter_eq": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.filter",
+     "arguments": {
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "Collection.loadTable",
+        "arguments": {
+         "tableId": {
+          "constantValue": "USDOS/LSIB_SIMPLE/2017"
+         }
+        }
+       }
+      },
+      "filter": {
+       "functionInvocationValue": {
+        "functionName": "Filter.equals",
+        "arguments": {
+         "leftField": {
+          "constantValue": "country_na"
+         },
+         "rightValue": {
+          "constantValue": "Spain"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "filter_lte": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Filter.not",
+     "arguments": {
+      "filter": {
+       "functionInvocationValue": {
+        "functionName": "Filter.greaterThan",
+        "arguments": {
+         "leftField": {
+          "constantValue": "x"
+         },
+         "rightValue": {
+          "constantValue": 5
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "filter_neq": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Filter.not",
+     "arguments": {
+      "filter": {
+       "functionInvocationValue": {
+        "functionName": "Filter.equals",
+        "arguments": {
+         "leftField": {
+          "constantValue": "x"
+         },
+         "rightValue": {
+          "constantValue": "a"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "filter_and": {
+  "result": "0",
+  "values": {
+   "1": {
+    "constantValue": "a"
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Filter.and",
+     "arguments": {
+      "filters": {
+       "arrayValue": {
+        "values": [
+         {
+          "functionInvocationValue": {
+           "functionName": "Filter.greaterThan",
+           "arguments": {
+            "leftField": {
+             "valueReference": "1"
+            },
+            "rightValue": {
+             "constantValue": 1
+            }
+           }
+          }
+         },
+         {
+          "functionInvocationValue": {
+           "functionName": "Filter.lessThan",
+           "arguments": {
+            "leftField": {
+             "valueReference": "1"
+            },
+            "rightValue": {
+             "constantValue": 5
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "nested_map": {
+  "result": "0",
+  "values": {
+   "2": {
+    "functionInvocationValue": {
+     "functionName": "Number.add",
+     "arguments": {
+      "left": {
+       "argumentReference": "_MAPPING_VAR_0_0"
+      },
+      "right": {
+       "constantValue": 1
+      }
+     }
+    }
+   },
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Element.set",
+     "arguments": {
+      "key": {
+       "constantValue": "n"
+      },
+      "object": {
+       "argumentReference": "_MAPPING_VAR_1_0"
+      },
+      "value": {
+       "functionInvocationValue": {
+        "functionName": "List.map",
+        "arguments": {
+         "baseAlgorithm": {
+          "functionDefinitionValue": {
+           "argumentNames": [
+            "_MAPPING_VAR_0_0"
+           ],
+           "body": "2"
+          }
+         },
+         "dropNulls": {
+          "constantValue": false
+         },
+         "list": {
+          "constantValue": [
+           1,
+           2
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.map",
+     "arguments": {
+      "baseAlgorithm": {
+       "functionDefinitionValue": {
+        "argumentNames": [
+         "_MAPPING_VAR_1_0"
+        ],
+        "body": "1"
+       }
+      },
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "Collection.loadTable",
+        "arguments": {
+         "tableId": {
+          "constantValue": "USDOS/LSIB_SIMPLE/2017"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "iterate": {
+  "result": "0",
+  "values": {
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "List.add",
+     "arguments": {
+      "element": {
+       "functionInvocationValue": {
+        "functionName": "Image.date",
+        "arguments": {
+         "image": {
+          "argumentReference": "_MAPPING_VAR_0_0"
+         }
+        }
+       }
+      },
+      "list": {
+       "argumentReference": "_MAPPING_VAR_0_1"
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.iterate",
+     "arguments": {
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "ImageCollection.load",
+        "arguments": {
+         "id": {
+          "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+         }
+        }
+       }
+      },
+      "first": {
+       "constantValue": []
+      },
+      "function": {
+       "functionDefinitionValue": {
+        "argumentNames": [
+         "_MAPPING_VAR_0_0",
+         "_MAPPING_VAR_0_1"
+        ],
+        "body": "1"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "reduce_region": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.reduceRegion",
+     "arguments": {
+      "geometry": {
+       "functionInvocationValue": {
+        "functionName": "GeometryConstructors.Point",
+        "arguments": {
+         "coordinates": {
+          "constantValue": [
+           1,
+           2
+          ]
+         }
+        }
+       }
+      },
+      "image": {
+       "functionInvocationValue": {
+        "functionName": "Image.load",
+        "arguments": {
+         "id": {
+          "constantValue": "A"
+         }
+        }
+       }
+      },
+      "reducer": {
+       "functionInvocationValue": {
+        "functionName": "Reducer.mean",
+        "arguments": {}
+       }
+      },
+      "scale": {
+       "constantValue": 30
+      }
+     }
+    }
+   }
+  }
+ },
+ "first": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.first",
+     "arguments": {
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "ImageCollection.load",
+        "arguments": {
+         "id": {
+          "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "deep_chain": {
+  "result": "0",
+  "values": {
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Number.add",
+     "arguments": {
+      "left": {
+       "functionInvocationValue": {
+        "functionName": "Number.add",
+        "arguments": {
+         "left": {
+          "functionInvocationValue": {
+           "functionName": "Number.add",
+           "arguments": {
+            "left": {
+             "functionInvocationValue": {
+              "functionName": "Number.add",
+              "arguments": {
+               "left": {
+                "functionInvocationValue": {
+                 "functionName": "Number.add",
+                 "arguments": {
+                  "left": {
+                   "functionInvocationValue": {
+                    "functionName": "Number.add",
+                    "arguments": {
+                     "left": {
+                      "functionInvocationValue": {
+                       "functionName": "Number.add",
+                       "arguments": {
+                        "left": {
+                         "functionInvocationValue": {
+                          "functionName": "Number.add",
+                          "arguments": {
+                           "left": {
+                            "functionInvocationValue": {
+                             "functionName": "Number.add",
+                             "arguments": {
+                              "left": {
+                               "functionInvocationValue": {
+                                "functionName": "Number.add",
+                                "arguments": {
+                                 "left": {
+                                  "functionInvocationValue": {
+                                   "functionName": "Number.add",
+                                   "arguments": {
+                                    "left": {
+                                     "functionInvocationValue": {
+                                      "functionName": "Number.add",
+                                      "arguments": {
+                                       "left": {
+                                        "functionInvocationValue": {
+                                         "functionName": "Number.add",
+                                         "arguments": {
+                                          "left": {
+                                           "constantValue": 1
+                                          },
+                                          "right": {
+                                           "constantValue": 0
+                                          }
+                                         }
+                                        }
+                                       },
+                                       "right": {
+                                        "constantValue": 1
+                                       }
+                                      }
+                                     }
+                                    },
+                                    "right": {
+                                     "constantValue": 2
+                                    }
+                                   }
+                                  }
+                                 },
+                                 "right": {
+                                  "constantValue": 3
+                                 }
+                                }
+                               }
+                              },
+                              "right": {
+                               "constantValue": 4
+                              }
+                             }
+                            }
+                           },
+                           "right": {
+                            "constantValue": 5
+                           }
+                          }
+                         }
+                        },
+                        "right": {
+                         "constantValue": 6
+                        }
+                       }
+                      }
+                     },
+                     "right": {
+                      "constantValue": 7
+                     }
+                    }
+                   }
+                  },
+                  "right": {
+                   "constantValue": 8
+                  }
+                 }
+                }
+               },
+               "right": {
+                "constantValue": 9
+               }
+              }
+             }
+            },
+            "right": {
+             "constantValue": 10
+            }
+           }
+          }
+         },
+         "right": {
+          "constantValue": 11
+         }
+        }
+       }
+      },
+      "right": {
+       "constantValue": 12
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Number.add",
+     "arguments": {
+      "left": {
+       "functionInvocationValue": {
+        "functionName": "Number.add",
+        "arguments": {
+         "left": {
+          "functionInvocationValue": {
+           "functionName": "Number.add",
+           "arguments": {
+            "left": {
+             "functionInvocationValue": {
+              "functionName": "Number.add",
+              "arguments": {
+               "left": {
+                "functionInvocationValue": {
+                 "functionName": "Number.add",
+                 "arguments": {
+                  "left": {
+                   "functionInvocationValue": {
+                    "functionName": "Number.add",
+                    "arguments": {
+                     "left": {
+                      "functionInvocationValue": {
+                       "functionName": "Number.add",
+                       "arguments": {
+                        "left": {
+                         "functionInvocationValue": {
+                          "functionName": "Number.add",
+                          "arguments": {
+                           "left": {
+                            "functionInvocationValue": {
+                             "functionName": "Number.add",
+                             "arguments": {
+                              "left": {
+                               "functionInvocationValue": {
+                                "functionName": "Number.add",
+                                "arguments": {
+                                 "left": {
+                                  "functionInvocationValue": {
+                                   "functionName": "Number.add",
+                                   "arguments": {
+                                    "left": {
+                                     "functionInvocationValue": {
+                                      "functionName": "Number.add",
+                                      "arguments": {
+                                       "left": {
+                                        "functionInvocationValue": {
+                                         "functionName": "Number.add",
+                                         "arguments": {
+                                          "left": {
+                                           "functionInvocationValue": {
+                                            "functionName": "Number.add",
+                                            "arguments": {
+                                             "left": {
+                                              "functionInvocationValue": {
+                                               "functionName": "Number.add",
+                                               "arguments": {
+                                                "left": {
+                                                 "functionInvocationValue": {
+                                                  "functionName": "Number.add",
+                                                  "arguments": {
+                                                   "left": {
+                                                    "functionInvocationValue": {
+                                                     "functionName": "Number.add",
+                                                     "arguments": {
+                                                      "left": {
+                                                       "valueReference": "1"
+                                                      },
+                                                      "right": {
+                                                       "constantValue": 13
+                                                      }
+                                                     }
+                                                    }
+                                                   },
+                                                   "right": {
+                                                    "constantValue": 14
+                                                   }
+                                                  }
+                                                 }
+                                                },
+                                                "right": {
+                                                 "constantValue": 15
+                                                }
+                                               }
+                                              }
+                                             },
+                                             "right": {
+                                              "constantValue": 16
+                                             }
+                                            }
+                                           }
+                                          },
+                                          "right": {
+                                           "constantValue": 17
+                                          }
+                                         }
+                                        }
+                                       },
+                                       "right": {
+                                        "constantValue": 18
+                                       }
+                                      }
+                                     }
+                                    },
+                                    "right": {
+                                     "constantValue": 19
+                                    }
+                                   }
+                                  }
+                                 },
+                                 "right": {
+                                  "constantValue": 20
+                                 }
+                                }
+                               }
+                              },
+                              "right": {
+                               "constantValue": 21
+                              }
+                             }
+                            }
+                           },
+                           "right": {
+                            "constantValue": 22
+                           }
+                          }
+                         }
+                        },
+                        "right": {
+                         "constantValue": 23
+                        }
+                       }
+                      }
+                     },
+                     "right": {
+                      "constantValue": 24
+                     }
+                    }
+                   }
+                  },
+                  "right": {
+                   "constantValue": 25
+                  }
+                 }
+                }
+               },
+               "right": {
+                "constantValue": 26
+               }
+              }
+             }
+            },
+            "right": {
+             "constantValue": 27
+            }
+           }
+          }
+         },
+         "right": {
+          "constantValue": 28
+         }
+        }
+       }
+      },
+      "right": {
+       "constantValue": 29
+      }
+     }
+    }
+   }
+  }
+ },
+ "visualize": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.visualize",
+     "arguments": {
+      "bands": {
+       "constantValue": [
+        "B4",
+        "B3",
+        "B2"
+       ]
+      },
+      "gamma": {
+       "constantValue": 1.2
+      },
+      "image": {
+       "functionInvocationValue": {
+        "functionName": "Image.load",
+        "arguments": {
+         "id": {
+          "constantValue": "A"
+         }
+        }
+       }
+      },
+      "max": {
+       "constantValue": 3000
+      },
+      "min": {
+       "constantValue": 0
+      }
+     }
+    }
+   }
+  }
+ },
+ "palette": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Image.visualize",
+     "arguments": {
+      "image": {
+       "functionInvocationValue": {
+        "functionName": "Image.load",
+        "arguments": {
+         "id": {
+          "constantValue": "A"
+         }
+        }
+       }
+      },
+      "max": {
+       "constantValue": 1
+      },
+      "min": {
+       "constantValue": 0
+      },
+      "palette": {
+       "constantValue": [
+        "ffffff",
+        "00ff00"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

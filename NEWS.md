@@ -1,0 +1,13 @@
+# gee4r 0.0.0.9000
+
+## NEW FEATURES
+
+* First version of the package: a native R client for the Google Earth Engine REST API.
+* `gee_initialize()`, `gee_auth()`, `gee_deauth()` and `gee_session()`: connect with gcloud application default credentials, Earth Engine Python credentials, service account keys or your own OAuth client.
+* Lazy Earth Engine objects as S7 classes, serialized exactly as the official Python client does (`gee_serialize()`).
+* 874 functions generated from the Earth Engine algorithm list (e.g. `gee_image_normalized_difference()`), `$` methods with the JavaScript/Python names, the `gee` namespace (`gee$Reducer$mean()`), and `gee_call()` for any algorithm.
+* Constructors: `gee_image()`, `gee_image_collection()`, `gee_feature()`, `gee_feature_collection()`, `gee_geometry()` (from sf, bounding boxes, terra extents, GeoJSON), geometry constructors and primitives.
+* Client-side helpers: `gee_collection_filter_date()`, `gee_collection_filter_bounds()`, `gee_collection_map()` and `gee_collection_iterate()` with R functions, filters (`gee_filter_eq()`, ...), `gee_image_select()`.
+* Downloads: `gee_get_info()`, `gee_as_terra()` (chunked, parallel `computePixels`), `gee_as_sf()` and `gee_as_duckspatial()` (paged `computeFeatures`).
+* `gee_search_datasets()` searches the Earth Engine and community dataset catalogs by keywords.
+* Maps: `gee_map()`, `gee_add_layer()` and `gee_tile_url()` for mapgl.

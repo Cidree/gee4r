@@ -1,0 +1,50 @@
+Type: Package
+Package: gee4r
+Title: Native R Client for the 'Google Earth Engine' REST API
+Version: 0.0.0.9000
+Authors@R: c(
+    person(
+        "Adrián", "Cidre González",
+        email = "adrian.cidre@gmail.com",
+        role = c("aut", "cre"),
+        comment = c(ORCID = "0000-0002-3310-3052")
+    ))
+Description: A native R client for 'Google Earth Engine'
+            (<https://earthengine.google.com>) that talks directly to its REST
+            API, without 'Python'. Earth Engine objects are lazy expression
+            graphs built from functions generated from the API's list of
+            algorithms, and are only evaluated on the server when data is
+            requested. Results can be downloaded as 'terra' rasters, 'sf' or
+            'duckspatial' vector data, or displayed as interactive 'mapgl'
+            maps.
+URL: https://cidree.github.io/gee4r/, https://github.com/Cidree/gee4r
+BugReports: https://github.com/Cidree/gee4r/issues
+License: GPL (>= 3)
+Depends:
+    R (>= 4.1.0)
+Imports:
+    cli,
+    grDevices,
+    httr2 (>= 1.1.0),
+    jsonlite,
+    openssl,
+    rlang,
+    S7 (>= 0.2.0),
+    stats,
+    tools,
+    utils
+Suggests:
+    duckspatial (>= 1.4.0),
+    httpuv,
+    knitr,
+    mapgl (>= 0.5.0),
+    quarto,
+    sf,
+    terra,
+    testthat (>= 3.0.0),
+    withr
+VignetteBuilder: quarto
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

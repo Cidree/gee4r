@@ -1,0 +1,111 @@
+# Live tests against the Earth Engine API. They only run when
+# GEE4R_TEST_PROJECT is set to a project registered for Earth Engine and
+# credentials are available (see ?gee_auth), and never on CRAN.
+
+skip_if_no_gee <- function() {
+  skip_on_cran()
+  project <- Sys.getenv("GEE4R_TEST_PROJECT")
+  skip_if(!nzchar(project), "GEE4R_TEST_PROJECT is not set")
+  if (!gee_is_initialized() || !identical(.gee_env$project, project)) {
+    ok <- tryCatch(gee_initialize(project = project, quiet = TRUE), error = function(e) FALSE)
+    skip_if(!isTRUE(ok), "Could not connect to Earth Engine")
+  }
+}
+
+describe("live: values", {
+  it("computes numbers and metadata", {
+    skip_if_no_gee()
+    expect_equal(gee_get_info(gee_number(1)$add(2)), 3)
+    expect_equal(gee_get_info(gee_image("USGS/SRTMGL1_003")$bandNames()), "elevation")
+  })
+
+  it("maps R functions over collections", {
+    skip_if_no_gee()
+    n <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+      gee_collection_filter_bounds(gee_geometry_point(c(-3.7, 40.4))) |>
+      gee_collection_filter_date("2024-06-01", "2024-06-20") |>
+      gee_collection_map(\(img) img$normalizedDifference(c("B8", "B4"))$rename("ndvi")) |>
+      gee_collection_first() |>
+      gee_image_band_names() |>
+      gee_get_info()
+    expect_equal(n, "ndvi")
+  })
+})
+
+describe("live: rasters", {
+  it("downloads a DEM crop", {
+    skip_if_no_gee()
+    skip_if_not_installed("terra")
+    dem <- gee_image("USGS/SRTMGL1_003")
+    r <- gee_as_terra(dem, region = c(-3.8, 40.4, -3.7, 40.5), scale = 90, quiet = TRUE)
+    expect_s4_class(r, "SpatRaster")
+    expect_equal(names(r), "elevation")
+    expect_true(terra::same.crs(r, "EPSG:4326"))
+    v <- terra::values(r)
+    expect_true(all(v > 400 & v < 1200, na.rm = TRUE))
+  })
+
+  it("gives the same result in one or several chunks", {
+    skip_if_no_gee()
+    skip_if_not_installed("terra")
+    dem <- gee_image("USGS/SRTMGL1_003")
+    region <- c(-3.8, 40.4, -3.7, 40.5)
+    one <- gee_as_terra(dem, region = region, scale = 90, quiet = TRUE)
+    withr::local_options(gee4r.max_request_mb = 0.002)
+    many <- gee_as_terra(dem, region = region, scale = 90, quiet = TRUE)
+    expect_equal(terra::values(many), terra::values(one))
+  })
+
+  it("downloads in projected coordinates", {
+    skip_if_no_gee()
+    skip_if_not_installed("terra")
+    r <- gee_as_terra(
+      gee_image("USGS/SRTMGL1_003"),
+      region = c(-3.8, 40.4, -3.7, 40.5), crs = "EPSG:25830", scale = 100, quiet = TRUE
+    )
+    expect_true(terra::same.crs(r, "EPSG:25830"))
+    expect_equal(terra::res(r), c(100, 100))
+  })
+})
+
+describe("live: vectors", {
+  it("downloads features as sf and duckspatial", {
+    skip_if_no_gee()
+    skip_if_not_installed("sf")
+    spain <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017") |>
+      gee_collection_filter(gee_filter_eq("country_na", "Spain"))
+    s <- gee_as_sf(spain, quiet = TRUE)
+    expect_equal(nrow(s), 1)
+    expect_equal(s$country_na, "Spain")
+    pts <- gee_feature_collection("WRI/GPPD/power_plants") |>
+      gee_as_sf(max_features = 250, page_size = 100, quiet = TRUE)
+    expect_equal(nrow(pts), 250)
+    skip_if_not_installed("duckspatial")
+    d <- gee_as_duckspatial(spain, quiet = TRUE)
+    expect_s3_class(d, "duckspatial_df")
+  })
+})
+
+describe("live: maps", {
+  it("creates tile URLs that load without authentication", {
+    skip_if_no_gee()
+    url <- gee_image("USGS/SRTMGL1_003") |>
+      gee_tile_url(vis = list(min = 0, max = 3000, palette = c("white", "brown")))
+    expect_match(url, "/tiles/\\{z\\}/\\{x\\}/\\{y\\}$")
+    tile <- sub("{z}/{x}/{y}", "6/31/24", url, fixed = TRUE)
+    resp <- httr2::request(tile) |>
+      httr2::req_error(is_error = function(resp) FALSE) |>
+      httr2::req_perform()
+    expect_equal(httr2::resp_status(resp), 200)
+    expect_match(httr2::resp_content_type(resp), "^image/")
+  })
+})
+
+describe("live: catalog", {
+  it("finds datasets in the public catalog", {
+    skip_on_cran()
+    skip_if_offline("raw.githubusercontent.com")
+    out <- gee_search_datasets("SRTMGL1")
+    expect_true("USGS/SRTMGL1_003" %in% out$id)
+  })
+})

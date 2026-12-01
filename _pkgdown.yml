@@ -1,0 +1,142 @@
+url: https://cidree.github.io/gee4r/
+template:
+  bootstrap: 5
+  bslib:
+    bg: '#F8FAFB'
+    fg: '#0D1B2A'
+    primary: '#0A7EA4'
+    secondary: '#FF6B35'
+    base_font:
+      google:
+        family: DM Sans
+        wght: "300;400;500;600"
+    heading_font:
+      google:
+        family: DM Sans
+        wght: "600;700"
+    code_font:
+      google:
+        family: DM Mono
+        wght: "400;500"
+    border-radius: 0.5rem
+  light-switch: true
+  theme: a11y-light
+  theme-dark: a11y-dark
+
+reference:
+- title: Setup and connection
+  contents:
+  - gee_initialize
+  - gee_auth
+  - gee_deauth
+  - gee_session
+  - gee_is_initialized
+  - gee_scopes
+- title: Dataset catalog
+  contents:
+  - gee_search_datasets
+- title: Constructors
+  desc: Create Earth Engine objects from asset ids, values and spatial data.
+  contents:
+  - gee_image
+  - gee_image_collection
+  - gee_feature
+  - gee_feature_collection
+  - gee_geometry
+  - gee_geometry_constructors
+  - gee_primitives
+- title: Download
+  contents:
+  - gee_get_info
+  - gee_as_terra
+  - gee_as_sf
+  - gee_as_duckspatial
+- title: Mapping
+  contents:
+  - gee_map
+  - gee_add_layer
+  - gee_tile_url
+- title: Collection, image and filter helpers
+  desc: Client-side helpers that are not part of the Earth Engine algorithm list.
+  contents:
+  - gee_collection_filter_date
+  - gee_collection_filter_bounds
+  - gee_collection_map
+  - gee_collection_iterate
+  - gee_collection_first
+  - gee_image_collection_select
+  - gee_image_select
+  - gee_image_rename
+  - gee_filters
+  - gee_filter_date
+  - gee_filter_bounds
+  - gee_filter_and
+- title: Low-level
+  contents:
+  - gee
+  - gee_call
+  - gee_algorithms
+  - gee_serialize
+  - is_gee
+- title: Image algorithms
+  contents:
+  - has_concept("Image algorithms")
+- title: ImageCollection algorithms
+  contents:
+  - has_concept("ImageCollection algorithms")
+- title: Collection algorithms
+  desc: Algorithms for both image and feature collections.
+  contents:
+  - has_concept("Collection algorithms")
+- title: FeatureCollection algorithms
+  contents:
+  - has_concept("FeatureCollection algorithms")
+- title: Feature and Element algorithms
+  contents:
+  - has_concept("Feature algorithms")
+  - has_concept("Element algorithms")
+- title: Geometry algorithms
+  contents:
+  - has_concept("Geometry algorithms")
+  - has_concept("GeometryConstructors algorithms")
+- title: Reducer algorithms
+  contents:
+  - has_concept("Reducer algorithms")
+- title: Filter and Join algorithms
+  contents:
+  - has_concept("Filter algorithms")
+  - has_concept("Join algorithms")
+- title: Number, String, List, Dictionary and Date algorithms
+  contents:
+  - has_concept("Number algorithms")
+  - has_concept("String algorithms")
+  - has_concept("List algorithms")
+  - has_concept("Dictionary algorithms")
+  - has_concept("Date algorithms")
+  - has_concept("DateRange algorithms")
+- title: Array algorithms
+  contents:
+  - has_concept("Array algorithms")
+- title: Classifier, Clusterer and Model algorithms
+  contents:
+  - has_concept("Classifier algorithms")
+  - has_concept("Clusterer algorithms")
+  - has_concept("ConfusionMatrix algorithms")
+  - has_concept("Model algorithms")
+- title: Other algorithms
+  contents:
+  - has_concept("Kernel algorithms")
+  - has_concept("Projection algorithms")
+  - has_concept("PixelType algorithms")
+  - has_concept("Terrain algorithms")
+  - has_concept("Blob algorithms")
+  - has_concept("FMask algorithms")
+  - has_concept("Landsat algorithms")
+  - has_concept("Sentinel2 algorithms")
+  - has_concept("TemporalSegmentation algorithms")
+  - has_concept("Other algorithms")
+
+navbar:
+  structure:
+    left: [intro, reference, news]
+    right: [search, github, lightswitch]
