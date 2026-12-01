@@ -1,0 +1,69 @@
+# Changelog
+
+## gee4r 0.0.0.9000
+
+### NEW FEATURES
+
+- First version of the package: a native R client for the Google Earth
+  Engine REST API.
+- [`gee_initialize()`](https://cidree.github.io/gee4r/reference/gee_initialize.md),
+  [`gee_auth()`](https://cidree.github.io/gee4r/reference/gee_auth.md),
+  [`gee_deauth()`](https://cidree.github.io/gee4r/reference/gee_deauth.md)
+  and
+  [`gee_session()`](https://cidree.github.io/gee4r/reference/gee_session.md):
+  connect with gcloud application default credentials, Earth Engine
+  Python credentials, service account keys or your own OAuth client.
+- Lazy Earth Engine objects as S7 classes, serialized exactly as the
+  official Python client does
+  ([`gee_serialize()`](https://cidree.github.io/gee4r/reference/gee_serialize.md)).
+- 874 functions generated from the Earth Engine algorithm list
+  (e.g. [`gee_image_normalized_difference()`](https://cidree.github.io/gee4r/reference/gee_image_normalized_difference.md)),
+  `$` methods with the JavaScript/Python names, the `gee` namespace
+  (`gee$Reducer$mean()`), and
+  [`gee_call()`](https://cidree.github.io/gee4r/reference/gee_call.md)
+  for any algorithm.
+- Constructors:
+  [`gee_image()`](https://cidree.github.io/gee4r/reference/gee_image.md),
+  [`gee_image_collection()`](https://cidree.github.io/gee4r/reference/gee_image_collection.md),
+  [`gee_feature()`](https://cidree.github.io/gee4r/reference/gee_feature.md),
+  [`gee_feature_collection()`](https://cidree.github.io/gee4r/reference/gee_feature_collection.md),
+  [`gee_geometry()`](https://cidree.github.io/gee4r/reference/gee_geometry.md)
+  (from sf, bounding boxes, terra extents, GeoJSON), geometry
+  constructors and primitives.
+- Client-side helpers:
+  [`gee_collection_filter_date()`](https://cidree.github.io/gee4r/reference/gee_collection_filter_date.md),
+  [`gee_collection_filter_bounds()`](https://cidree.github.io/gee4r/reference/gee_collection_filter_bounds.md),
+  [`gee_collection_map()`](https://cidree.github.io/gee4r/reference/gee_collection_map.md)
+  and
+  [`gee_collection_iterate()`](https://cidree.github.io/gee4r/reference/gee_collection_iterate.md)
+  with R functions, filters
+  ([`gee_filter_eq()`](https://cidree.github.io/gee4r/reference/gee_filters.md),
+  …),
+  [`gee_image_select()`](https://cidree.github.io/gee4r/reference/gee_image_select.md).
+- Downloads:
+  [`gee_get_info()`](https://cidree.github.io/gee4r/reference/gee_get_info.md),
+  [`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md)
+  (chunked, parallel `computePixels`),
+  [`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md)
+  and
+  [`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md)
+  (paged `computeFeatures`).
+- [`gee_search_datasets()`](https://cidree.github.io/gee4r/reference/gee_search_datasets.md)
+  searches the Earth Engine and community dataset catalogs by keywords.
+- Maps:
+  [`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md),
+  [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md)
+  and
+  [`gee_tile_url()`](https://cidree.github.io/gee4r/reference/gee_tile_url.md)
+  for mapgl.
+- [`gee_get_info()`](https://cidree.github.io/gee4r/reference/gee_get_info.md)
+  returns lists with class `gee_info`, which print as a tree (like
+  geemap), and
+  [`gee_view_info()`](https://cidree.github.io/gee4r/reference/gee_view_info.md)
+  opens them as a collapsible tree in the Viewer (requires listviewer).
+
+### OTHER ENHANCEMENTS
+
+- New vignette
+  [`vignette("rgee-comparison")`](https://cidree.github.io/gee4r/articles/rgee-comparison.md)
+  comparing gee4r with rgee, with a table to translate rgee code.
