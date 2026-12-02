@@ -22,6 +22,18 @@ describe("live: values", {
     expect_match(format(info)[1], "Image USGS/SRTMGL1_003", fixed = TRUE)
   })
 
+  it("computes operators and math functions", {
+    skip_if_no_gee()
+    expect_equal(gee_get_info(sqrt(gee_number(2)^4) - 1), 3)
+    value <- gee_image_reduce_region(
+      (gee_image(1) + 2) * 3 > 8,
+      reducer = gee$Reducer$first(),
+      geometry = gee_geometry_point(c(-3.7, 40.4)),
+      scale = 1000
+    )
+    expect_equal(unlist(gee_get_info(value)), c(constant = 1))
+  })
+
   it("maps R functions over collections", {
     skip_if_no_gee()
     n <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>

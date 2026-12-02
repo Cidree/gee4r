@@ -18,5 +18,9 @@
     ".DollarNames", "gee4r::ComputedObject", dollar_names_gee,
     envir = asNamespace("utils")
   )
+  # Operators and math functions (see ops.R). S3 group methods on the S7
+  # class names take precedence over S7's own `Ops.S7_object`.
+  registerS3method("Ops", "gee4r::ComputedObject", ops_gee, envir = baseenv())
+  registerS3method("Math", "gee4r::ComputedObject", math_gee, envir = baseenv())
   invisible()
 }

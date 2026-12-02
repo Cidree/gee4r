@@ -69,6 +69,7 @@ reference:
   - gee_image_select
   - gee_image_rename
   - gee_image_clip
+  - gee_operators
   - gee_filters
   - gee_filter_date
   - gee_filter_bounds

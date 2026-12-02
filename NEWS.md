@@ -13,6 +13,7 @@
 * Maps: `gee_map()`, `gee_add_layer()` and `gee_tile_url()` for mapgl.
 * `gee_get_info()` returns lists with class `gee_info`, which print as a tree (like geemap), and `gee_view_info()` opens them as a collapsible tree in the Viewer (requires listviewer).
 * `gee_map()` gains `engine` to create Mapbox maps (`engine = "mapbox"`), and `gee_add_layer()` gains `fit` to zoom any mapgl map to an Earth Engine layer.
+* Images and numbers work with R operators (`+`, `-`, `*`, `/`, `^`, `%%`, `%/%`, `==`, `>`, `&`, `|`, `!`, ...) and math functions (`sqrt()`, `log()`, `abs()`, `round()`, `cos()`, ...), so an NDVI can be written as `(nir - red) / (nir + red)` (see `?gee_operators`).
 
 ## BUG FIXES
 
