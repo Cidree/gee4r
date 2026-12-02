@@ -314,6 +314,7 @@ the packages built on top of it, such as rgeeExtra.
 | `x$getInfo()` | `gee_get_info(x)` or `x$getInfo()` |
 | `ee_print(x)` | `gee_get_info(x)`, `gee_view_info(x)` |
 | `ee_help(x)` | [`?gee_image_normalized_difference`](https://cidree.github.io/gee4r/reference/gee_image_normalized_difference.md), [`gee_algorithms()`](https://cidree.github.io/gee4r/reference/gee_algorithms.md) |
+| `x + y`, `x > 0`, `sqrt(x)` (operators on images and numbers) | the same: `x + y`, `x > 0`, `sqrt(x)` ([`?gee_operators`](https://cidree.github.io/gee4r/reference/gee_operators.md)) |
 | `ee_utils_pyfunc(f)` | not needed |
 | `ee_as_rast()`, `ee_as_stars()` | [`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md) |
 | `ee_as_sf()` | [`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md), [`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md) |

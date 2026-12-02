@@ -253,6 +253,10 @@ list.
   : Iterate a function over a collection
 - [`gee_collection_first()`](https://cidree.github.io/gee4r/reference/gee_collection_first.md)
   : First element of a collection
+- [`gee_collection_sort()`](https://cidree.github.io/gee4r/reference/gee_collection_sort.md)
+  : Sort a collection by a property
+- [`gee_feature_collection_select()`](https://cidree.github.io/gee4r/reference/gee_feature_collection_select.md)
+  : Select properties of the features of a collection
 - [`gee_image_collection_select()`](https://cidree.github.io/gee4r/reference/gee_image_collection_select.md)
   : Select bands of the images of a collection
 - [`gee_image_select()`](https://cidree.github.io/gee4r/reference/gee_image_select.md)
@@ -261,6 +265,10 @@ list.
   : Rename the bands of an image
 - [`gee_image_clip()`](https://cidree.github.io/gee4r/reference/gee_image_clip.md)
   : Clip an image to a geometry
+- [`gee_image_expression()`](https://cidree.github.io/gee4r/reference/gee_image_expression.md)
+  : Evaluate an arithmetic expression on images
+- [`gee_operators`](https://cidree.github.io/gee4r/reference/gee_operators.md)
+  : Operators and math functions on Earth Engine objects
 - [`gee_filter_eq()`](https://cidree.github.io/gee4r/reference/gee_filters.md)
   [`gee_filter_neq()`](https://cidree.github.io/gee4r/reference/gee_filters.md)
   [`gee_filter_lt()`](https://cidree.github.io/gee4r/reference/gee_filters.md)

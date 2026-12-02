@@ -65,6 +65,23 @@
   gains `engine` to create Mapbox maps (`engine = "mapbox"`), and
   [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md)
   gains `fit` to zoom any mapgl map to an Earth Engine layer.
+- Images and numbers work with R operators (`+`, `-`, `*`, `/`, `^`,
+  `%%`, `%/%`, `==`, `>`, `&`, `|`, `!`, …) and math functions
+  ([`sqrt()`](https://rdrr.io/r/base/MathFun.html),
+  [`log()`](https://rdrr.io/r/base/Log.html),
+  [`abs()`](https://rdrr.io/r/base/MathFun.html),
+  [`round()`](https://rdrr.io/r/base/Round.html),
+  [`cos()`](https://rdrr.io/r/base/Trig.html), …), so an NDVI can be
+  written as `(nir - red) / (nir + red)` (see
+  [`?gee_operators`](https://cidree.github.io/gee4r/reference/gee_operators.md)).
+- New client-side helpers from the JavaScript and Python clients:
+  [`gee_image_expression()`](https://cidree.github.io/gee4r/reference/gee_image_expression.md)
+  (`$expression()`) evaluates arithmetic expressions on images,
+  [`gee_collection_sort()`](https://cidree.github.io/gee4r/reference/gee_collection_sort.md)
+  (`$sort()`) sorts collections by a property, and
+  [`gee_feature_collection_select()`](https://cidree.github.io/gee4r/reference/gee_feature_collection_select.md)
+  (`$select()` on feature collections) selects and renames feature
+  properties.
 
 ### BUG FIXES
 

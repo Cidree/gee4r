@@ -210,6 +210,7 @@
 <url><loc>https://cidree.github.io/gee4r/reference/gee_collection_reduce_to_image.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_collection_remap.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_collection_size.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_collection_sort.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_collection_style.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_collection_to_list.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_collection_union.html</loc></url>
@@ -289,6 +290,7 @@
 <url><loc>https://cidree.github.io/gee4r/reference/gee_feature_collection_make_array.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_feature_collection_random_points.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_feature_collection_run_big_query.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_feature_collection_select.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_feature_contained_in.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_feature_contains.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_feature_convex_hull.html</loc></url>
@@ -486,6 +488,7 @@
 <url><loc>https://cidree.github.io/gee4r/reference/gee_image_erfc.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_image_erfc_inv.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_image_exp.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_image_expression.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_image_fast_distance_transform.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_image_first.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_image_first_non_zero.html</loc></url>
@@ -800,6 +803,7 @@
 <url><loc>https://cidree.github.io/gee4r/reference/gee_number_uint32.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_number_uint8.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_number_unit_scale.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_operators.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_pixel_type.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_pixel_type_dimensions.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_pixel_type_double.html</loc></url>

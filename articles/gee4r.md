@@ -91,6 +91,31 @@ ndvi <- gee$ImageCollection("COPERNICUS/S2_SR_HARMONIZED")$
   median()
 ```
 
+### Operators and math functions
+
+Images and numbers work with the usual R operators (`+`, `-`, `*`, `/`,
+`^`, `>`, `==`, `&`, `!`, …) and math functions
+([`sqrt()`](https://rdrr.io/r/base/MathFun.html),
+[`log()`](https://rdrr.io/r/base/Log.html),
+[`abs()`](https://rdrr.io/r/base/MathFun.html),
+[`round()`](https://rdrr.io/r/base/Round.html), …). Each one builds the
+matching Earth Engine algorithm, so `nir - red` is
+`gee_image_subtract(nir, red)`. See
+[`?gee_operators`](https://cidree.github.io/gee4r/reference/gee_operators.md).
+
+``` r
+
+s2_image <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_date("2024-06-01", "2024-09-01") |>
+  gee_collection_filter_bounds(c(-3.9, 40.3, -3.5, 40.6)) |>
+  gee_image_collection_median()
+nir <- gee_image_select(s2_image, "B8")
+red <- gee_image_select(s2_image, "B4")
+
+ndvi <- (nir - red) / (nir + red)
+vegetation <- ndvi > 0.4 & dem < 1000
+```
+
 ### Functions that run on the server
 
 Functions passed to
@@ -105,7 +130,7 @@ Use only Earth Engine operations on their arguments:
 
 mask_clouds <- function(img) {
   scl <- img$select("SCL")
-  clear <- scl$neq(3)$And(scl$neq(8))$And(scl$neq(9))$And(scl$neq(10))
+  clear <- scl != 3 & scl != 8 & scl != 9 & scl != 10
   img$updateMask(clear)
 }
 
