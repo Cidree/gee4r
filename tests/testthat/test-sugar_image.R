@@ -37,3 +37,21 @@ describe("gee_image_clip()", {
     expect_error(gee_image_clip(gee_image("X")), "absent")
   })
 })
+
+describe("gee_image_expression()", {
+  it("returns an Image applying the parsed expression", {
+    a <- gee_image("A")
+    out <- gee_image_expression(a, "NIR * 2", list(NIR = a))
+    expect_true(gee_is(out, "Image"))
+    expect_true(is_gee(out@node$fn))
+    expect_named(out@node$args, c("DEFAULT_EXPRESSION_IMAGE", "NIR"))
+  })
+
+  it("validates its arguments", {
+    a <- gee_image("A")
+    expect_error(gee_image_expression(a, 1), "string")
+    expect_error(gee_image_expression(a, "x", list(1)), "unique names")
+    expect_error(gee_image_expression(a, "x", list(x = 1, x = 2)), "unique names")
+    expect_error(gee_image_expression(gee_number(1), "x"))
+  })
+})

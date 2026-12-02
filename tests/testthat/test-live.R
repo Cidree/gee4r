@@ -124,3 +124,27 @@ describe("live: catalog", {
     expect_true("USGS/SRTMGL1_003" %in% out$id)
   })
 })
+
+describe("live: client-side helpers", {
+  it("evaluates expression(), sort() and FeatureCollection select()", {
+    skip_if_no_gee()
+    dem <- gee_image("USGS/SRTMGL1_003")
+    pt <- gee_geometry_point(c(-3.7, 40.4))
+    value <- function(img) {
+      gee_get_info(img$reduceRegion(gee$Reducer$first(), pt, 30))[[1]]
+    }
+    expect_equal(
+      value(dem$expression("b(0) * K", list(K = 2))),
+      2 * value(dem)
+    )
+
+    fc <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017") |>
+      gee_collection_filter(gee_filter_in_list("country_na", c("Spain", "France", "Portugal")))
+    sorted <- gee_get_info(fc$sort("country_na", FALSE)$aggregate_array("country_na"))
+    expect_equal(unlist(sorted), c("Spain", "Portugal", "France"))
+
+    selected <- gee_get_info(fc$select(list("country_na"), list("name"), retainGeometry = FALSE)$first())
+    expect_equal(names(selected$properties), "name")
+    expect_null(selected$geometry)
+  })
+})

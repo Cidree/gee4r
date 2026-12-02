@@ -86,3 +86,50 @@ gee_image_clip <- function(x, geometry) {
   }
   gee_invoke("Image.clip", input = x, geometry = geometry)
 }
+
+#' Evaluate an arithmetic expression on images
+#'
+#' Computes a new image from an expression in the Earth Engine expression
+#' language, as `expression()` does in the JavaScript and Python clients. The
+#' bands of `x` are available with `b()`, as `b(0)` or `b("B8")`. Other
+#' variables in the expression are images supplied in `map`; their bands can
+#' be accessed as `NAME.band_name` or `NAME[0]`.
+#'
+#' @param x An `Image`.
+#' @param expression The expression, a string, e.g.
+#'   `"(NIR - RED) / (NIR + RED)"` or `"b('B8') * 0.0001"`.
+#' @param map Optional named list of the variables used in `expression`.
+#'   Each value is converted with [gee_image()], so numbers become constant
+#'   images.
+#'
+#' @returns A lazy `Image`.
+#' @family image helpers
+#' @export
+#' @examples
+#' img <- gee_image("COPERNICUS/S2_SR_HARMONIZED/20240601T105031_20240601T105744_T30TVK")
+#' gee_image_expression(
+#'   img,
+#'   "(NIR - RED) / (NIR + RED)",
+#'   map = list(NIR = img$select("B8"), RED = img$select("B4"))
+#' )
+#' img$expression("b('B8') * 0.0001")
+gee_image_expression <- function(x, expression, map = NULL) {
+  assert_gee(x, "Image")
+  assert_string(expression)
+  if (length(map) > 0) {
+    nms <- names(map)
+    if (!is.list(map) || is.null(nms) || any(!nzchar(nms)) || anyDuplicated(nms)) {
+      cli::cli_abort("{.arg map} must be a list with unique names.", call = NULL)
+    }
+  }
+  # Port of Python `Image.expression`: `Image.parseExpression` returns an
+  # algorithm taking the default image plus one image per variable, which is
+  # then applied to them.
+  arg_name <- "DEFAULT_EXPRESSION_IMAGE"
+  args <- c(stats::setNames(list(x), arg_name), lapply(map, gee_image))
+  body <- gee_invoke(
+    "Image.parseExpression",
+    expression = expression, argName = arg_name, vars = as.list(names(args))
+  )
+  gee_new("Image", node_invocation(body, args))
+}

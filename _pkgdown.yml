@@ -65,10 +65,13 @@ reference:
   - gee_collection_map
   - gee_collection_iterate
   - gee_collection_first
+  - gee_collection_sort
+  - gee_feature_collection_select
   - gee_image_collection_select
   - gee_image_select
   - gee_image_rename
   - gee_image_clip
+  - gee_image_expression
   - gee_operators
   - gee_filters
   - gee_filter_date

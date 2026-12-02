@@ -14,6 +14,7 @@
 * `gee_get_info()` returns lists with class `gee_info`, which print as a tree (like geemap), and `gee_view_info()` opens them as a collapsible tree in the Viewer (requires listviewer).
 * `gee_map()` gains `engine` to create Mapbox maps (`engine = "mapbox"`), and `gee_add_layer()` gains `fit` to zoom any mapgl map to an Earth Engine layer.
 * Images and numbers work with R operators (`+`, `-`, `*`, `/`, `^`, `%%`, `%/%`, `==`, `>`, `&`, `|`, `!`, ...) and math functions (`sqrt()`, `log()`, `abs()`, `round()`, `cos()`, ...), so an NDVI can be written as `(nir - red) / (nir + red)` (see `?gee_operators`).
+* New client-side helpers from the JavaScript and Python clients: `gee_image_expression()` (`$expression()`) evaluates arithmetic expressions on images, `gee_collection_sort()` (`$sort()`) sorts collections by a property, and `gee_feature_collection_select()` (`$select()` on feature collections) selects and renames feature properties.
 
 ## BUG FIXES
 

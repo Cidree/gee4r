@@ -93,6 +93,14 @@ case("deep_chain", x)
 case("visualize", ee.Image("A").visualize(
     bands=["B4", "B3", "B2"], min=0, max=3000, gamma=1.2))
 case("palette", ee.Image("A").visualize(min=0, max=1, palette=["ffffff", "00ff00"]))
+case("expression", ee.Image("A").expression(
+    "(b('B8') - RED) / K", {"RED": ee.Image("A").select(["B4"]), "K": 3}))
+case("expression_no_map", ee.Image("A").expression("b(0) * 2"))
+case("sort", ic.sort("CLOUDY_PIXEL_PERCENTAGE"))
+case("sort_descending", ic.sort("CLOUDY_PIXEL_PERCENTAGE", False))
+case("fc_select", fc.select(["country_na", "wld_rgn"]))
+case("fc_select_varargs", fc.select("country_na", "wld_rgn"))
+case("fc_select_new_names", fc.select(["country_na"], ["name"], False))
 
 with open(sys.argv[3], "w") as f:
   json.dump(cases, f, indent=1, sort_keys=False)

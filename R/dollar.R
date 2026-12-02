@@ -14,15 +14,20 @@
 # Hand-written instance methods, by class: method name -> R function name.
 .gee_sugar_methods <- list(
   ComputedObject = c(getInfo = "gee_get_info", serialize = "gee_serialize"),
-  Image = c(select = "gee_image_select", rename = "gee_image_rename", clip = "gee_image_clip"),
+  Image = c(
+    select = "gee_image_select", rename = "gee_image_rename", clip = "gee_image_clip",
+    expression = "gee_image_expression"
+  ),
   Collection = c(
     filterDate = "gee_collection_filter_date",
     filterBounds = "gee_collection_filter_bounds",
     map = "gee_collection_map",
     iterate = "gee_collection_iterate",
-    first = "gee_collection_first"
+    first = "gee_collection_first",
+    sort = "gee_collection_sort"
   ),
-  ImageCollection = c(select = "gee_image_collection_select")
+  ImageCollection = c(select = "gee_image_collection_select"),
+  FeatureCollection = c(select = "gee_feature_collection_select")
 )
 
 # Hand-written static methods, by namespace: method name -> R function name.

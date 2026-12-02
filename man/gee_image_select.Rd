@@ -30,6 +30,7 @@ gee_image_select(img, c("B4", "B3", "B2"), c("red", "green", "blue"))
 \seealso{
 Other image helpers:
 \code{\link[=gee_image_clip]{gee_image_clip()}},
+\code{\link[=gee_image_expression]{gee_image_expression()}},
 \code{\link[=gee_image_rename]{gee_image_rename()}}
 }
 \concept{image helpers}
