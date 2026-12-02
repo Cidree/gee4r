@@ -22,6 +22,18 @@ describe("live: values", {
     expect_match(format(info)[1], "Image USGS/SRTMGL1_003", fixed = TRUE)
   })
 
+  it("computes operators and math functions", {
+    skip_if_no_gee()
+    expect_equal(gee_get_info(sqrt(gee_number(2)^4) - 1), 3)
+    value <- gee_image_reduce_region(
+      (gee_image(1) + 2) * 3 > 8,
+      reducer = gee$Reducer$first(),
+      geometry = gee_geometry_point(c(-3.7, 40.4)),
+      scale = 1000
+    )
+    expect_equal(unlist(gee_get_info(value)), c(constant = 1))
+  })
+
   it("maps R functions over collections", {
     skip_if_no_gee()
     n <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
@@ -110,5 +122,29 @@ describe("live: catalog", {
     skip_if_offline("raw.githubusercontent.com")
     out <- gee_search_datasets("SRTMGL1")
     expect_true("USGS/SRTMGL1_003" %in% out$id)
+  })
+})
+
+describe("live: client-side helpers", {
+  it("evaluates expression(), sort() and FeatureCollection select()", {
+    skip_if_no_gee()
+    dem <- gee_image("USGS/SRTMGL1_003")
+    pt <- gee_geometry_point(c(-3.7, 40.4))
+    value <- function(img) {
+      gee_get_info(img$reduceRegion(gee$Reducer$first(), pt, 30))[[1]]
+    }
+    expect_equal(
+      value(dem$expression("b(0) * K", list(K = 2))),
+      2 * value(dem)
+    )
+
+    fc <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017") |>
+      gee_collection_filter(gee_filter_in_list("country_na", c("Spain", "France", "Portugal")))
+    sorted <- gee_get_info(fc$sort("country_na", FALSE)$aggregate_array("country_na"))
+    expect_equal(unlist(sorted), c("Spain", "Portugal", "France"))
+
+    selected <- gee_get_info(fc$select(list("country_na"), list("name"), retainGeometry = FALSE)$first())
+    expect_equal(names(selected$properties), "name")
+    expect_null(selected$geometry)
   })
 })

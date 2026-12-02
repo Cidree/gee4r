@@ -245,6 +245,7 @@ rgee is still the better choice if you depend on export tasks, asset management 
 | `x$getInfo()` | `gee_get_info(x)` or `x$getInfo()` |
 | `ee_print(x)` | `gee_get_info(x)`, `gee_view_info(x)` |
 | `ee_help(x)` | `?gee_image_normalized_difference`, `gee_algorithms()` |
+| `x + y`, `x > 0`, `sqrt(x)` (operators on images and numbers) | the same: `x + y`, `x > 0`, `sqrt(x)` (`?gee_operators`) |
 | `ee_utils_pyfunc(f)` | not needed |
 | `ee_as_rast()`, `ee_as_stars()` | `gee_as_terra()` |
 | `ee_as_sf()` | `gee_as_sf()`, `gee_as_duckspatial()` |

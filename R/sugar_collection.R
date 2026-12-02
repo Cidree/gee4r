@@ -150,3 +150,72 @@ gee_image_collection_select <- function(x, ..., new_names = NULL) {
     do.call(gee_image_select, c(list(img), selectors, list(new_names = new_names)))
   })
 }
+
+#' Sort a collection by a property
+#'
+#' Equivalent to `sort()` in the JavaScript and Python clients.
+#'
+#' @param x An `ImageCollection` or `FeatureCollection`.
+#' @param property Name of the property to sort by.
+#' @param ascending Logical. Sort in ascending order? Defaults to `TRUE` on
+#'   the server.
+#'
+#' @returns A lazy collection of the same type as `x`.
+#' @family collection helpers
+#' @export
+#' @examples
+#' gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+#'   gee_collection_sort("CLOUDY_PIXEL_PERCENTAGE")
+gee_collection_sort <- function(x, property, ascending = NULL) {
+  assert_gee(x, "Collection")
+  assert_string(property)
+  assert_flag(ascending, null_ok = TRUE)
+  out <- gee_invoke("Collection.limit", collection = x, key = property, ascending = ascending)
+  gee_cast(out, gee_type(x))
+}
+
+#' Select properties of the features of a collection
+#'
+#' Keeps (and optionally renames) the properties of each feature, as
+#' `select()` does on feature collections in the JavaScript and Python
+#' clients.
+#'
+#' @param x A `FeatureCollection`.
+#' @param ... Property selectors (names or regular expressions), either as
+#'   separate arguments (`"a", "b"`) or as one vector (`c("a", "b")`). As in
+#'   the JavaScript and Python clients, two vectors are interpreted as
+#'   selectors and new names.
+#' @param new_properties Optional new names for the selected properties.
+#' @param retain_geometry Logical. Keep the geometries? With `FALSE`, the
+#'   features have no geometry.
+#'
+#' @returns A lazy `FeatureCollection`.
+#' @family collection helpers
+#' @export
+#' @examples
+#' countries <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017")
+#' gee_feature_collection_select(countries, "country_na", "wld_rgn")
+#' gee_feature_collection_select(countries, "country_na", new_properties = "name")
+gee_feature_collection_select <- function(x, ..., new_properties = NULL, retain_geometry = TRUE) {
+  assert_gee(x, "FeatureCollection")
+  assert_flag(retain_geometry)
+  args <- unname(list(...))
+  if (length(args) == 0) {
+    cli::cli_abort("At least one property selector is required.", call = NULL)
+  }
+  first <- args[[1]]
+  is_scalar <- is.character(first) && length(first) == 1
+  if (length(args) > 2 || is_scalar) {
+    selectors <- args
+  } else {
+    selectors <- first
+    if (length(args) == 2) new_properties <- args[[2]]
+  }
+  gee_collection_map(x, function(f) {
+    gee_invoke(
+      "Feature.select",
+      input = f, propertySelectors = selectors, newProperties = new_properties,
+      retainGeometry = retain_geometry
+    )
+  })
+}

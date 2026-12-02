@@ -1770,5 +1770,337 @@
     }
    }
   }
+ },
+ "expression": {
+  "result": "0",
+  "values": {
+   "2": {
+    "constantValue": "DEFAULT_EXPRESSION_IMAGE"
+   },
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Image.parseExpression",
+     "arguments": {
+      "argName": {
+       "valueReference": "2"
+      },
+      "expression": {
+       "constantValue": "(b('B8') - RED) / K"
+      },
+      "vars": {
+       "arrayValue": {
+        "values": [
+         {
+          "valueReference": "2"
+         },
+         {
+          "constantValue": "RED"
+         },
+         {
+          "constantValue": "K"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "3": {
+    "functionInvocationValue": {
+     "functionName": "Image.load",
+     "arguments": {
+      "id": {
+       "constantValue": "A"
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionReference": "1",
+     "arguments": {
+      "DEFAULT_EXPRESSION_IMAGE": {
+       "valueReference": "3"
+      },
+      "K": {
+       "functionInvocationValue": {
+        "functionName": "Image.constant",
+        "arguments": {
+         "value": {
+          "constantValue": 3
+         }
+        }
+       }
+      },
+      "RED": {
+       "functionInvocationValue": {
+        "functionName": "Image.select",
+        "arguments": {
+         "bandSelectors": {
+          "constantValue": [
+           "B4"
+          ]
+         },
+         "input": {
+          "valueReference": "3"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "expression_no_map": {
+  "result": "0",
+  "values": {
+   "2": {
+    "constantValue": "DEFAULT_EXPRESSION_IMAGE"
+   },
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Image.parseExpression",
+     "arguments": {
+      "argName": {
+       "valueReference": "2"
+      },
+      "expression": {
+       "constantValue": "b(0) * 2"
+      },
+      "vars": {
+       "arrayValue": {
+        "values": [
+         {
+          "valueReference": "2"
+         }
+        ]
+       }
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionReference": "1",
+     "arguments": {
+      "DEFAULT_EXPRESSION_IMAGE": {
+       "functionInvocationValue": {
+        "functionName": "Image.load",
+        "arguments": {
+         "id": {
+          "constantValue": "A"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "sort": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.limit",
+     "arguments": {
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "ImageCollection.load",
+        "arguments": {
+         "id": {
+          "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+         }
+        }
+       }
+      },
+      "key": {
+       "constantValue": "CLOUDY_PIXEL_PERCENTAGE"
+      }
+     }
+    }
+   }
+  }
+ },
+ "sort_descending": {
+  "result": "0",
+  "values": {
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.limit",
+     "arguments": {
+      "ascending": {
+       "constantValue": false
+      },
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "ImageCollection.load",
+        "arguments": {
+         "id": {
+          "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+         }
+        }
+       }
+      },
+      "key": {
+       "constantValue": "CLOUDY_PIXEL_PERCENTAGE"
+      }
+     }
+    }
+   }
+  }
+ },
+ "fc_select": {
+  "result": "0",
+  "values": {
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Feature.select",
+     "arguments": {
+      "input": {
+       "argumentReference": "_MAPPING_VAR_0_0"
+      },
+      "propertySelectors": {
+       "constantValue": [
+        "country_na",
+        "wld_rgn"
+       ]
+      },
+      "retainGeometry": {
+       "constantValue": true
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.map",
+     "arguments": {
+      "baseAlgorithm": {
+       "functionDefinitionValue": {
+        "argumentNames": [
+         "_MAPPING_VAR_0_0"
+        ],
+        "body": "1"
+       }
+      },
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "Collection.loadTable",
+        "arguments": {
+         "tableId": {
+          "constantValue": "USDOS/LSIB_SIMPLE/2017"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "fc_select_varargs": {
+  "result": "0",
+  "values": {
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Feature.select",
+     "arguments": {
+      "input": {
+       "argumentReference": "_MAPPING_VAR_0_0"
+      },
+      "propertySelectors": {
+       "constantValue": [
+        "country_na",
+        "wld_rgn"
+       ]
+      },
+      "retainGeometry": {
+       "constantValue": true
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.map",
+     "arguments": {
+      "baseAlgorithm": {
+       "functionDefinitionValue": {
+        "argumentNames": [
+         "_MAPPING_VAR_0_0"
+        ],
+        "body": "1"
+       }
+      },
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "Collection.loadTable",
+        "arguments": {
+         "tableId": {
+          "constantValue": "USDOS/LSIB_SIMPLE/2017"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "fc_select_new_names": {
+  "result": "0",
+  "values": {
+   "1": {
+    "functionInvocationValue": {
+     "functionName": "Feature.select",
+     "arguments": {
+      "input": {
+       "argumentReference": "_MAPPING_VAR_0_0"
+      },
+      "newProperties": {
+       "constantValue": [
+        "name"
+       ]
+      },
+      "propertySelectors": {
+       "constantValue": [
+        "country_na"
+       ]
+      },
+      "retainGeometry": {
+       "constantValue": false
+      }
+     }
+    }
+   },
+   "0": {
+    "functionInvocationValue": {
+     "functionName": "Collection.map",
+     "arguments": {
+      "baseAlgorithm": {
+       "functionDefinitionValue": {
+        "argumentNames": [
+         "_MAPPING_VAR_0_0"
+        ],
+        "body": "1"
+       }
+      },
+      "collection": {
+       "functionInvocationValue": {
+        "functionName": "Collection.loadTable",
+        "arguments": {
+         "tableId": {
+          "constantValue": "USDOS/LSIB_SIMPLE/2017"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
  }
 }

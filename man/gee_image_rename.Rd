@@ -24,6 +24,7 @@ gee_image("USGS/SRTMGL1_003") |>
 \seealso{
 Other image helpers:
 \code{\link[=gee_image_clip]{gee_image_clip()}},
+\code{\link[=gee_image_expression]{gee_image_expression()}},
 \code{\link[=gee_image_select]{gee_image_select()}}
 }
 \concept{image helpers}

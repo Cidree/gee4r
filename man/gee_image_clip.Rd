@@ -31,6 +31,7 @@ gee_image_clip(dem, gee_geometry_point(c(-3.7, 40.4))$buffer(1000))
 }
 \seealso{
 Other image helpers:
+\code{\link[=gee_image_expression]{gee_image_expression()}},
 \code{\link[=gee_image_rename]{gee_image_rename()}},
 \code{\link[=gee_image_select]{gee_image_select()}}
 }

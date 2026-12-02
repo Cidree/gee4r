@@ -30,6 +30,8 @@ Other collection helpers:
 \code{\link[=gee_collection_filter_date]{gee_collection_filter_date()}},
 \code{\link[=gee_collection_first]{gee_collection_first()}},
 \code{\link[=gee_collection_iterate]{gee_collection_iterate()}},
-\code{\link[=gee_collection_map]{gee_collection_map()}}
+\code{\link[=gee_collection_map]{gee_collection_map()}},
+\code{\link[=gee_collection_sort]{gee_collection_sort()}},
+\code{\link[=gee_feature_collection_select]{gee_feature_collection_select()}}
 }
 \concept{collection helpers}

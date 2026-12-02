@@ -142,6 +142,31 @@ describe("gee_serialize() matches the Python client", {
     )
   })
 
+  it("encodes client-side expression(), sort() and FeatureCollection select()", {
+    a <- gee_image("A")
+    expect_golden(
+      gee_image_expression(a, "(b('B8') - RED) / K", list(RED = gee_image_select(a, "B4"), K = 3)),
+      "expression"
+    )
+    expect_golden(a$expression("b(0) * 2"), "expression_no_map")
+
+    ic <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED")
+    expect_golden(gee_collection_sort(ic, "CLOUDY_PIXEL_PERCENTAGE"), "sort")
+    expect_golden(ic$sort("CLOUDY_PIXEL_PERCENTAGE", FALSE), "sort_descending")
+
+    fc <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017")
+    expect_golden(gee_feature_collection_select(fc, c("country_na", "wld_rgn")), "fc_select")
+    expect_golden(fc$select("country_na", "wld_rgn"), "fc_select_varargs")
+    expect_golden(
+      fc$select(list("country_na"), list("name"), retainGeometry = FALSE),
+      "fc_select_new_names"
+    )
+    expect_golden(
+      gee_feature_collection_select(fc, "country_na", new_properties = "name", retain_geometry = FALSE),
+      "fc_select_new_names"
+    )
+  })
+
   it("respects the depth limit of the optimizer", {
     x <- gee_number(1)
     for (i in 0:29) x <- x$add(i)
