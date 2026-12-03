@@ -17,6 +17,7 @@ devtools::check(vignettes = FALSE)
 - Live tests (`tests/testthat/test-live.R`) run only with `GEE4R_TEST_PROJECT=<project>` and credentials (e.g. gcloud ADC).
 - Regenerate the API after changing the algorithm snapshot or the generator: `Rscript data-raw/generate_api.R`, then `devtools::document()`.
 - Refresh the snapshot from the live API: `EARTHENGINE_PROJECT=... Rscript data-raw/fetch_algorithms.R`; check drift with `data-raw/check_api_drift.R`.
+- Map figures in the vignettes are screenshots (the vignettes are not evaluated): regenerate them with `Rscript data-raw/vignette_figures.R` (needs credentials and Chrome). They go to `vignettes/figures/` (package vignettes, shipped) and `vignettes/articles/images/` (pkgdown articles, build-ignored).
 - Golden serialization fixtures (`tests/testthat/fixtures/golden.json`) come from `data-raw/python_golden.py`, which runs the earthengine-api source offline (`data-raw/ee_offline.py` stubs its network deps). Add a case there and the matching R expression in `test-serialize.R`.
 
 ## Architecture

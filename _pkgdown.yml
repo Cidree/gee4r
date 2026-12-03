@@ -153,6 +153,8 @@ articles:
 - title: Articles
   navbar: ~
   contents:
+  - articles/introduction
+  - articles/getting-results
   - articles/maps
   - rgee-comparison
 

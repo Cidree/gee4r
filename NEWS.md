@@ -26,3 +26,5 @@
 
 * New article on making maps (<https://cidree.github.io/gee4r/articles/maps.html>).
 * New vignette `vignette("rgee-comparison")` comparing gee4r with rgee, with a table to translate rgee code.
+* `vignette("gee4r")` (Get started) rewritten: what the package is for, how to set up a Google Cloud project and credentials, and first steps.
+* New articles "Introduction to gee4r" (<https://cidree.github.io/gee4r/articles/introduction.html>), on how the package works, the pipe and `$` styles, collections, band math, server-side functions and reducers, and "Getting results out of Earth Engine" (<https://cidree.github.io/gee4r/articles/getting-results.html>), on values, rasters, vector data, map tiles, export tasks and downloads.
