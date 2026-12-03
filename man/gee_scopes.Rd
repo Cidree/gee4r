@@ -4,10 +4,15 @@
 \alias{gee_scopes}
 \title{OAuth scopes requested by gee4r}
 \usage{
-gee_scopes()
+gee_scopes(drive = FALSE)
+}
+\arguments{
+\item{drive}{Logical. Add the read-only Google Drive scope, needed to
+download exports from Drive with \code{\link[=gee_task_download]{gee_task_download()}}?}
 }
 \value{
-A character vector with the Earth Engine and Cloud Platform scopes.
+A character vector with the Earth Engine and Cloud Platform scopes
+(and the Drive scope with \code{drive = TRUE}).
 }
 \description{
 OAuth scopes requested by gee4r

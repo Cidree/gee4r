@@ -2102,5 +2102,618 @@
     }
    }
   }
+ },
+ "export_image_drive": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Image.clipToBoundsAndScale",
+      "arguments": {
+       "geometry": {
+        "functionInvocationValue": {
+         "functionName": "GeometryConstructors.Rectangle",
+         "arguments": {
+          "coordinates": {
+           "constantValue": [
+            -4,
+            40,
+            -3.5,
+            40.5
+           ]
+          },
+          "geodesic": {
+           "constantValue": false
+          }
+         }
+        }
+       },
+       "input": {
+        "functionInvocationValue": {
+         "functionName": "Image.load",
+         "arguments": {
+          "id": {
+           "constantValue": "USGS/SRTMGL1_003"
+          }
+         }
+        }
+       },
+       "scale": {
+        "constantValue": 90
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "dem",
+  "fileExportOptions": {
+   "fileFormat": "GEO_TIFF",
+   "driveDestination": {
+    "folder": "gee4r",
+    "filenamePrefix": "dem"
+   }
+  }
+ },
+ "export_image_drive_defaults": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Image.load",
+      "arguments": {
+       "id": {
+        "constantValue": "USGS/SRTMGL1_003"
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "myExportImageTask",
+  "fileExportOptions": {
+   "fileFormat": "GEO_TIFF",
+   "driveDestination": {
+    "filenamePrefix": "myExportImageTask"
+   }
+  }
+ },
+ "export_image_drive_region_only": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Image.clip",
+      "arguments": {
+       "geometry": {
+        "functionInvocationValue": {
+         "functionName": "GeometryConstructors.Rectangle",
+         "arguments": {
+          "coordinates": {
+           "constantValue": [
+            -4,
+            40,
+            -3.5,
+            40.5
+           ]
+          },
+          "geodesic": {
+           "constantValue": false
+          }
+         }
+        }
+       },
+       "input": {
+        "functionInvocationValue": {
+         "functionName": "Image.load",
+         "arguments": {
+          "id": {
+           "constantValue": "USGS/SRTMGL1_003"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "myExportImageTask",
+  "fileExportOptions": {
+   "fileFormat": "GEO_TIFF",
+   "driveDestination": {
+    "filenamePrefix": "out"
+   }
+  }
+ },
+ "export_image_drive_tiff_options": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Image.clipToBoundsAndScale",
+      "arguments": {
+       "height": {
+        "constantValue": 200
+       },
+       "input": {
+        "functionInvocationValue": {
+         "functionName": "Image.load",
+         "arguments": {
+          "id": {
+           "constantValue": "USGS/SRTMGL1_003"
+          }
+         }
+        }
+       },
+       "width": {
+        "constantValue": 100
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "d",
+  "fileExportOptions": {
+   "fileFormat": "GEO_TIFF",
+   "driveDestination": {
+    "filenamePrefix": "d"
+   },
+   "geoTiffOptions": {
+    "cloudOptimized": true,
+    "noData": {
+     "floatValue": -9999
+    },
+    "tileDimensions": {
+     "width": 1024,
+     "height": 1024
+    },
+    "skipEmptyFiles": true,
+    "tileSize": {
+     "value": 256
+    }
+   }
+  },
+  "maxPixels": {
+   "value": "10000000000000"
+  },
+  "priority": {
+   "value": 200
+  }
+ },
+ "export_image_gcs": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Image.clipToBoundsAndScale",
+      "arguments": {
+       "geometry": {
+        "functionInvocationValue": {
+         "functionName": "GeometryConstructors.Rectangle",
+         "arguments": {
+          "coordinates": {
+           "constantValue": [
+            -4,
+            40,
+            -3.5,
+            40.5
+           ]
+          },
+          "geodesic": {
+           "constantValue": false
+          }
+         }
+        }
+       },
+       "input": {
+        "functionInvocationValue": {
+         "functionName": "Image.setDefaultProjection",
+         "arguments": {
+          "crs": {
+           "functionInvocationValue": {
+            "functionName": "Projection",
+            "arguments": {
+             "crs": {
+              "constantValue": "EPSG:32630"
+             }
+            }
+           }
+          },
+          "crsTransform": {
+           "constantValue": [
+            1,
+            0,
+            0,
+            0,
+            -1,
+            0
+           ]
+          },
+          "image": {
+           "functionInvocationValue": {
+            "functionName": "Image.load",
+            "arguments": {
+             "id": {
+              "constantValue": "USGS/SRTMGL1_003"
+             }
+            }
+           }
+          }
+         }
+        }
+       },
+       "maxDimension": {
+        "constantValue": 512
+       },
+       "scale": {
+        "constantValue": 30
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "dem",
+  "fileExportOptions": {
+   "fileFormat": "GEO_TIFF",
+   "cloudStorageDestination": {
+    "bucket": "my-bucket",
+    "filenamePrefix": "exports/dem"
+   }
+  }
+ },
+ "export_image_gcs_crs_transform": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "1": {
+     "functionInvocationValue": {
+      "functionName": "Image.reproject",
+      "arguments": {
+       "crs": {
+        "functionInvocationValue": {
+         "functionName": "Projection",
+         "arguments": {
+          "crs": {
+           "constantValue": "EPSG:32630"
+          }
+         }
+        }
+       },
+       "crsTransform": {
+        "constantValue": [
+         30,
+         0,
+         400000,
+         0,
+         -30,
+         4500000
+        ]
+       },
+       "image": {
+        "functionInvocationValue": {
+         "functionName": "Image.load",
+         "arguments": {
+          "id": {
+           "constantValue": "USGS/SRTMGL1_003"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Image.clipToBoundsAndScale",
+      "arguments": {
+       "geometry": {
+        "functionInvocationValue": {
+         "functionName": "GeometryConstructors.Rectangle",
+         "arguments": {
+          "coordinates": {
+           "constantValue": [
+            0,
+            0,
+            100,
+            50
+           ]
+          },
+          "crs": {
+           "functionInvocationValue": {
+            "functionName": "Image.projection",
+            "arguments": {
+             "image": {
+              "valueReference": "1"
+             }
+            }
+           }
+          },
+          "evenOdd": {
+           "constantValue": true
+          },
+          "geodesic": {
+           "constantValue": false
+          }
+         }
+        }
+       },
+       "input": {
+        "valueReference": "1"
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "myExportImageTask",
+  "fileExportOptions": {
+   "fileFormat": "GEO_TIFF",
+   "cloudStorageDestination": {
+    "bucket": "b",
+    "filenamePrefix": "myExportImageTask"
+   }
+  }
+ },
+ "export_image_gcs_tfrecord": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Image.clipToBoundsAndScale",
+      "arguments": {
+       "geometry": {
+        "functionInvocationValue": {
+         "functionName": "GeometryConstructors.Rectangle",
+         "arguments": {
+          "coordinates": {
+           "constantValue": [
+            -4,
+            40,
+            -3.5,
+            40.5
+           ]
+          },
+          "geodesic": {
+           "constantValue": false
+          }
+         }
+        }
+       },
+       "input": {
+        "functionInvocationValue": {
+         "functionName": "Image.load",
+         "arguments": {
+          "id": {
+           "constantValue": "USGS/SRTMGL1_003"
+          }
+         }
+        }
+       },
+       "scale": {
+        "constantValue": 30
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "myExportImageTask",
+  "fileExportOptions": {
+   "fileFormat": "TF_RECORD_IMAGE",
+   "cloudStorageDestination": {
+    "bucket": "b",
+    "filenamePrefix": "myExportImageTask"
+   }
+  }
+ },
+ "export_image_asset": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Image.clipToBoundsAndScale",
+      "arguments": {
+       "geometry": {
+        "functionInvocationValue": {
+         "functionName": "GeometryConstructors.Rectangle",
+         "arguments": {
+          "coordinates": {
+           "constantValue": [
+            -4,
+            40,
+            -3.5,
+            40.5
+           ]
+          },
+          "geodesic": {
+           "constantValue": false
+          }
+         }
+        }
+       },
+       "input": {
+        "functionInvocationValue": {
+         "functionName": "Image.load",
+         "arguments": {
+          "id": {
+           "constantValue": "USGS/SRTMGL1_003"
+          }
+         }
+        }
+       },
+       "scale": {
+        "constantValue": 90
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "dem",
+  "assetExportOptions": {
+   "earthEngineDestination": {
+    "name": "projects/my-project/assets/dem",
+    "overwrite": true
+   },
+   "pyramidingPolicy": "MEAN",
+   "pyramidingPolicyOverrides": {
+    "elevation": "MAX"
+   }
+  },
+  "maxPixels": {
+   "value": "1000000000"
+  }
+ },
+ "export_image_asset_legacy": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Image.load",
+      "arguments": {
+       "id": {
+        "constantValue": "USGS/SRTMGL1_003"
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "myExportImageTask",
+  "assetExportOptions": {
+   "earthEngineDestination": {
+    "name": "projects/earthengine-legacy/assets/users/me/dem",
+    "overwrite": false
+   },
+   "tileSize": {
+    "value": 512
+   }
+  }
+ },
+ "export_table_drive": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Collection.loadTable",
+      "arguments": {
+       "tableId": {
+        "constantValue": "USDOS/LSIB_SIMPLE/2017"
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "countries",
+  "fileExportOptions": {
+   "fileFormat": "GEO_JSON",
+   "driveDestination": {
+    "folder": "gee4r",
+    "filenamePrefix": "countries"
+   }
+  },
+  "selectors": [
+   "country_na",
+   "wld_rgn"
+  ],
+  "maxVertices": {
+   "value": 1000
+  }
+ },
+ "export_table_drive_defaults": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Collection.loadTable",
+      "arguments": {
+       "tableId": {
+        "constantValue": "USDOS/LSIB_SIMPLE/2017"
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "myExportTableTask",
+  "fileExportOptions": {
+   "fileFormat": "CSV",
+   "driveDestination": {
+    "filenamePrefix": "myExportTableTask"
+   }
+  }
+ },
+ "export_table_gcs": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Collection.loadTable",
+      "arguments": {
+       "tableId": {
+        "constantValue": "USDOS/LSIB_SIMPLE/2017"
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "countries",
+  "fileExportOptions": {
+   "fileFormat": "SHP",
+   "cloudStorageDestination": {
+    "bucket": "my-bucket",
+    "filenamePrefix": "countries"
+   }
+  },
+  "selectors": [
+   "country_na",
+   "wld_rgn"
+  ],
+  "priority": {
+   "value": 10
+  }
+ },
+ "export_table_asset": {
+  "expression": {
+   "result": "0",
+   "values": {
+    "0": {
+     "functionInvocationValue": {
+      "functionName": "Collection.loadTable",
+      "arguments": {
+       "tableId": {
+        "constantValue": "USDOS/LSIB_SIMPLE/2017"
+       }
+      }
+     }
+    }
+   }
+  },
+  "description": "countries",
+  "assetExportOptions": {
+   "earthEngineDestination": {
+    "name": "projects/my-project/assets/countries",
+    "overwrite": false
+   }
+  },
+  "maxVertices": {
+   "value": 500
+  }
  }
 }

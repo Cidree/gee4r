@@ -21,15 +21,20 @@
 
 #' OAuth scopes requested by gee4r
 #'
-#' @returns A character vector with the Earth Engine and Cloud Platform scopes.
+#' @param drive Logical. Add the read-only Google Drive scope, needed to
+#'   download exports from Drive with [gee_task_download()]?
+#' @returns A character vector with the Earth Engine and Cloud Platform scopes
+#'   (and the Drive scope with `drive = TRUE`).
 #' @family authentication
 #' @export
 #' @examples
 #' gee_scopes()
-gee_scopes <- function() {
+gee_scopes <- function(drive = FALSE) {
+  assert_flag(drive)
   c(
     "https://www.googleapis.com/auth/earthengine",
-    "https://www.googleapis.com/auth/cloud-platform"
+    "https://www.googleapis.com/auth/cloud-platform",
+    if (drive) "https://www.googleapis.com/auth/drive.readonly"
   )
 }
 

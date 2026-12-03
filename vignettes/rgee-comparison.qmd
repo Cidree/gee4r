@@ -35,7 +35,8 @@ Most of the differences below follow from this choice.
 | Rasters | `ee_as_rast()`, `ee_as_stars()` through `getDownloadURL`, Google Drive or Cloud Storage | `gee_as_terra()`: parallel `computePixels` requests, no intermediate storage |
 | Vectors | `ee_as_sf()` through `getInfo`, Google Drive or Cloud Storage | `gee_as_sf()` and `gee_as_duckspatial()`: paged `computeFeatures` requests |
 | Maps | `Map$addLayer()` (leaflet) | `gee_map()`, `gee_add_layer()` (mapgl) |
-| Export tasks and asset management | `ee_image_to_drive()`, `ee_manage_*()`, ... | Not available yet |
+| Export tasks | `ee_image_to_drive()`, `ee_table_to_asset()`, ..., `ee_monitoring()` | `gee_export_image_to_drive()`, `gee_export_table_to_asset()`, ..., `gee_task_wait()` |
+| Asset management | `ee_manage_*()` | Not available yet |
 
 ## Installation and authentication
 
@@ -175,7 +176,20 @@ gee4r uses the `computePixels` endpoint. `gee_as_terra()` splits the region into
 r <- gee_as_terra(ndvi, region = madrid, scale = 20, crs = "EPSG:25830")
 ```
 
-For very large outputs (country-wide images at high resolution), an export task is still the right tool. gee4r does not offer export tasks yet.
+For very large outputs (country-wide images at high resolution), an export task is still the right tool. Both packages start them and download the results. rgee uses the googledrive and googleCloudStorageR packages; gee4r calls the Drive and Cloud Storage APIs with its own credentials (Drive needs the Drive scope, see `?gee_task_download`):
+
+```{r}
+# rgee
+task <- ee_image_to_drive(ndvi, region = sf_as_ee(madrid)$geometry(), scale = 20, folder = "rgee")
+task$start()
+ee_monitoring(task)
+r <- ee_drive_to_local(task, dsn = "ndvi.tif")
+
+# gee4r
+task <- gee_export_image_to_drive(ndvi, region = madrid, scale = 20, folder = "gee4r")
+files <- gee_task_download(task, path = "data")  # waits for the task
+r <- terra::rast(files)
+```
 
 ## Downloading vector data
 
@@ -230,7 +244,7 @@ gee_map(dem, vis = list(min = 0, max = 2500), name = "dem") |>
 
 gee4r is a better fit if you want to avoid managing Python, download data directly into terra, sf or DuckDB, or write Earth Engine code with R conventions (pipes, help pages, autocompletion).
 
-rgee is still the better choice if you depend on export tasks, asset management (`ee_manage_*()`), uploading large local data as assets, or the packages built on top of it, such as rgeeExtra.
+rgee is still the better choice if you depend on asset management (`ee_manage_*()`), uploading large local data as assets, or the packages built on top of it, such as rgeeExtra.
 
 ## Translation table
 
@@ -251,4 +265,8 @@ rgee is still the better choice if you depend on export tasks, asset management 
 | `ee_as_sf()` | `gee_as_sf()`, `gee_as_duckspatial()` |
 | `ee_extract()` | `gee_image_reduce_regions()` + `gee_as_sf()` |
 | `Map$addLayer()` | `gee_map()`, `gee_add_layer()` |
-| `ee_image_to_drive()`, `ee_manage_*()` | not available yet |
+| `ee_image_to_drive()`, `ee_image_to_gcs()`, `ee_image_to_asset()` | `gee_export_image_to_drive()`, `gee_export_image_to_gcs()`, `gee_export_image_to_asset()` |
+| `ee_table_to_drive()`, `ee_table_to_gcs()`, `ee_table_to_asset()` | `gee_export_table_to_drive()`, `gee_export_table_to_gcs()`, `gee_export_table_to_asset()` |
+| `ee_monitoring()`, `task$status()`, `task$cancel()` | `gee_task_wait()`, `gee_task_status()`, `gee_task_cancel()`, `gee_task_list()` |
+| `ee_drive_to_local()`, `ee_gcs_to_local()` | `gee_task_download()` |
+| `ee_manage_*()` | not available yet |

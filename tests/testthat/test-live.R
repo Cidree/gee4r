@@ -148,3 +148,89 @@ describe("live: client-side helpers", {
     expect_null(selected$geometry)
   })
 })
+
+describe("live: export tasks", {
+  it("exports an image and a table to assets and follows the tasks", {
+    skip_if_no_gee()
+    withr::local_options(gee4r.quiet = TRUE)
+    project <- gee_project()
+    delete_asset <- function(id) {
+      tryCatch(
+        gee_request_resource(paste0("projects/", project, "/assets/", id)) |>
+          httr2::req_method("DELETE") |>
+          httr2::req_perform(),
+        error = function(e) NULL
+      )
+    }
+    withr::defer({
+      delete_asset("gee4r_test_export_image")
+      delete_asset("gee4r_test_export_table")
+    })
+
+    dem <- gee_image("USGS/SRTMGL1_003")
+    task <- gee_export_image_to_asset(
+      dem, "gee4r_test_export_image",
+      description = "gee4r_test_export_image",
+      region = c(-3.75, 40.4, -3.7, 40.45), scale = 90, overwrite = TRUE
+    )
+    expect_s3_class(task, "gee_task")
+    expect_true(task$state %in% c("READY", "RUNNING"))
+    expect_equal(gee_task_status(task$id)$description, "gee4r_test_export_image")
+    expect_true(task$id %in% gee_task_list(n = 50)$id)
+    done <- gee_task_wait(task, timeout = 600, interval = 5)
+    expect_equal(done$state, "COMPLETED")
+    info <- gee_get_info(gee_image(paste0("projects/", project, "/assets/gee4r_test_export_image")))
+    expect_equal(info$bands[[1]]$id, "elevation")
+
+    pts <- gee_feature_collection(list(
+      gee_feature(gee_geometry_point(c(-3.7, 40.4)), list(name = "a")),
+      gee_feature(gee_geometry_point(c(-3.6, 40.5)), list(name = "b"))
+    ))
+    task <- gee_export_table_to_asset(pts, "gee4r_test_export_table", overwrite = TRUE)
+    done <- gee_task_wait(task, timeout = 600, interval = 5)
+    expect_equal(done$state, "COMPLETED")
+    out <- gee_as_sf(gee_feature_collection(paste0("projects/", project, "/assets/gee4r_test_export_table")))
+    expect_equal(sort(out$name), c("a", "b"))
+
+    # A task that fails: an invalid destination name.
+    expect_error(
+      gee_export_table_to_asset(pts, "projects/earthengine-public/assets/gee4r_no_permission"),
+      "."
+    )
+  })
+})
+
+describe("live: downloading exports", {
+  # Opt-in: Drive needs credentials with the Drive scope (GEE4R_TEST_DRIVE=true),
+  # Cloud Storage a bucket you can write to (GEE4R_TEST_BUCKET=<bucket>).
+  dem <- gee_image("USGS/SRTMGL1_003")
+  region <- c(-3.75, 40.4, -3.7, 40.45)
+
+  it("downloads an image and a table from Google Drive", {
+    skip_if_no_gee()
+    skip_if_not(identical(Sys.getenv("GEE4R_TEST_DRIVE"), "true"), "GEE4R_TEST_DRIVE is not true")
+    withr::local_options(gee4r.quiet = TRUE)
+    dir <- withr::local_tempdir()
+    task <- gee_export_image_to_drive(dem, "gee4r_test_download", folder = "gee4r_tests", region = region, scale = 90)
+    files <- gee_task_download(task, path = dir, wait = TRUE)
+    expect_equal(basename(files), "gee4r_test_download.tif")
+    r <- terra::rast(files)
+    expect_gt(terra::global(r, "max", na.rm = TRUE)[[1]], 500)
+
+    pts <- gee_feature_collection(list(gee_feature(gee_geometry_point(c(-3.7, 40.4)), list(name = "a"))))
+    task <- gee_export_table_to_drive(pts, "gee4r_test_download_table", folder = "gee4r_tests", file_format = "GeoJSON")
+    out <- sf::read_sf(gee_task_download(task, path = dir))
+    expect_equal(out$name, "a")
+  })
+
+  it("downloads an image from Cloud Storage", {
+    skip_if_no_gee()
+    bucket <- Sys.getenv("GEE4R_TEST_BUCKET")
+    skip_if(!nzchar(bucket), "GEE4R_TEST_BUCKET is not set")
+    withr::local_options(gee4r.quiet = TRUE)
+    task <- gee_export_image_to_gcs(dem, bucket, "gee4r_test_download", prefix = "gee4r_tests/dem", region = region, scale = 90)
+    files <- gee_task_download(task, path = withr::local_tempdir())
+    expect_equal(basename(files), "dem.tif")
+    expect_s4_class(terra::rast(files), "SpatRaster")
+  })
+})

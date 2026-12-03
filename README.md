@@ -122,8 +122,10 @@ rgee](https://cidree.github.io/gee4r/articles/rgee-comparison.html).
 
 - Downloads use the interactive endpoints of Earth Engine
   (`computePixels`, `computeFeatures`), which suit areas and tables that
-  fit in a few hundred requests. Batch exports to Drive, Cloud Storage
-  or assets are not available yet.
+  fit in a few hundred requests. Larger outputs go through export tasks
+  (`gee_export_image_to_drive()`, …), which write to Drive, Cloud
+  Storage or assets; `gee_task_download()` fetches the files from Drive
+  or Cloud Storage.
 - Uploading local data as Earth Engine assets is not available yet.
   Small sf objects are sent inside the requests
   (`gee_feature_collection(sf_object)`).
