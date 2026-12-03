@@ -14,6 +14,8 @@
 * `gee_get_info()` returns lists with class `gee_info`, which print as a tree (like geemap), and `gee_view_info()` opens them as a collapsible tree in the Viewer (requires listviewer).
 * `gee_map()` gains `engine` to create Mapbox maps (`engine = "mapbox"`), and `gee_add_layer()` gains `fit` to zoom any mapgl map to an Earth Engine layer.
 * Images and numbers work with R operators (`+`, `-`, `*`, `/`, `^`, `%%`, `%/%`, `==`, `>`, `&`, `|`, `!`, ...) and math functions (`sqrt()`, `log()`, `abs()`, `round()`, `cos()`, ...), so an NDVI can be written as `(nir - red) / (nir + red)` (see `?gee_operators`).
+* Export tasks: `gee_export_image_to_drive()`, `gee_export_image_to_gcs()`, `gee_export_image_to_asset()`, `gee_export_table_to_drive()`, `gee_export_table_to_gcs()` and `gee_export_table_to_asset()` start batch exports with the same requests as the Python client (`Export.image.toDrive()`, ...). Follow them with `gee_task_status()`, `gee_task_list()`, `gee_task_cancel()` and `gee_task_wait()`.
+* `gee_task_download()` downloads the files of a completed export from Google Drive or Cloud Storage (all GeoTIFF tiles of large images). Drive needs the Drive scope, which `gee_scopes(drive = TRUE)` adds.
 * New client-side helpers from the JavaScript and Python clients: `gee_image_expression()` (`$expression()`) evaluates arithmetic expressions on images, `gee_collection_sort()` (`$sort()`) sorts collections by a property, and `gee_feature_collection_select()` (`$select()` on feature collections) selects and renames feature properties.
 
 ## BUG FIXES
@@ -24,3 +26,5 @@
 
 * New article on making maps (<https://cidree.github.io/gee4r/articles/maps.html>).
 * New vignette `vignette("rgee-comparison")` comparing gee4r with rgee, with a table to translate rgee code.
+* `vignette("gee4r")` (Get started) rewritten: what the package is for, how to set up a Google Cloud project and credentials, and first steps.
+* New articles "Introduction to gee4r" (<https://cidree.github.io/gee4r/articles/introduction.html>), on how the package works, the pipe and `$` styles, collections, band math, server-side functions and reducers, and "Getting results out of Earth Engine" (<https://cidree.github.io/gee4r/articles/getting-results.html>), on values, rasters, vector data, map tiles, export tasks and downloads.

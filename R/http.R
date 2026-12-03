@@ -27,8 +27,22 @@ gee_user_agent <- function() {
 #' @noRd
 gee_request <- function(endpoint, body = NULL, query = list(), call = rlang::caller_env()) {
   project <- gee_project(call = call)
+  gee_request_resource(
+    paste("projects", project, endpoint, sep = "/"),
+    body = body, query = query, call = call
+  )
+}
+
+#' Build an authenticated request to `v1/{name}`
+#'
+#' Like `gee_request()`, for a full resource name such as
+#' `"projects/p/operations/ID"` (which may belong to another project).
+#' @keywords internal
+#' @noRd
+gee_request_resource <- function(name, body = NULL, query = list(), call = rlang::caller_env()) {
+  project <- gee_project(call = call)
   req <- httr2::request(gee_base_url()) |>
-    httr2::req_url_path_append("v1", "projects", project, endpoint) |>
+    httr2::req_url_path_append("v1", name) |>
     httr2::req_auth_bearer_token(gee_token(call = call)) |>
     httr2::req_headers(`x-goog-user-project` = project) |>
     httr2::req_user_agent(gee_user_agent()) |>

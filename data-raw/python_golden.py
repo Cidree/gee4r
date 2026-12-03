@@ -102,6 +102,54 @@ case("fc_select", fc.select(["country_na", "wld_rgn"]))
 case("fc_select_varargs", fc.select("country_na", "wld_rgn"))
 case("fc_select_new_names", fc.select(["country_na"], ["name"], False))
 
+
+
+# Export requests: the task config is the REST request body (ExportImageRequest
+# / ExportTableRequest) before `requestId` and `workloadTag` are added.
+def export_case(name, task):
+  config = dict(task.config)
+  config["expression"] = json.loads(config["expression"].serialize())
+  cases["export_" + name] = config
+
+
+dem = ee.Image("USGS/SRTMGL1_003")
+region = ee.Geometry.Rectangle([-4, 40, -3.5, 40.5], None, False)
+export_case("image_drive", ee.batch.Export.image.toDrive(
+    dem, description="dem", folder="gee4r", region=region, scale=90))
+export_case("image_drive_defaults", ee.batch.Export.image.toDrive(dem))
+export_case("image_drive_region_only", ee.batch.Export.image.toDrive(
+    dem, region=region, fileNamePrefix="out"))
+export_case("image_drive_tiff_options", ee.batch.Export.image.toDrive(
+    dem, description="d", dimensions="100x200", maxPixels=1e13,
+    fileFormat="GeoTIFF",
+    formatOptions={"cloudOptimized": True, "noData": -9999},
+    fileDimensions=1024, skipEmptyTiles=True, shardSize=256, priority=200))
+export_case("image_gcs", ee.batch.Export.image.toCloudStorage(
+    dem, description="dem", bucket="my-bucket", fileNamePrefix="exports/dem",
+    region=region, scale=30, crs="EPSG:32630", dimensions=512))
+export_case("image_gcs_crs_transform", ee.batch.Export.image.toCloudStorage(
+    dem, bucket="b", crs="EPSG:32630",
+    crsTransform=[30, 0, 400000, 0, -30, 4500000], dimensions=[100, 50]))
+export_case("image_gcs_tfrecord", ee.batch.Export.image.toCloudStorage(
+    dem, bucket="b", fileFormat="TFRecord", region=region, scale=30))
+export_case("image_asset", ee.batch.Export.image.toAsset(
+    dem, description="dem", assetId="projects/my-project/assets/dem",
+    pyramidingPolicy={".default": "mean", "elevation": "max"},
+    region=region, scale=90, maxPixels=1e9, overwrite=True))
+export_case("image_asset_legacy", ee.batch.Export.image.toAsset(
+    dem, assetId="users/me/dem", shardSize=512))
+lsib = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017")
+export_case("table_drive", ee.batch.Export.table.toDrive(
+    lsib, description="countries", folder="gee4r", fileFormat="GeoJSON",
+    selectors=["country_na", "wld_rgn"], maxVertices=1000))
+export_case("table_drive_defaults", ee.batch.Export.table.toDrive(lsib))
+export_case("table_gcs", ee.batch.Export.table.toCloudStorage(
+    lsib, description="countries", bucket="my-bucket",
+    fileFormat="SHP", selectors="country_na,wld_rgn", priority=10))
+export_case("table_asset", ee.batch.Export.table.toAsset(
+    lsib, description="countries",
+    assetId="projects/my-project/assets/countries", maxVertices=500))
+
 with open(sys.argv[3], "w") as f:
   json.dump(cases, f, indent=1, sort_keys=False)
 print(f"Wrote {len(cases)} cases to {sys.argv[3]}")

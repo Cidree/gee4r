@@ -16,6 +16,8 @@ knitr:
 
 [rgee](https://github.com/r-spatial/rgee) has been the way to use Google Earth Engine from R for years. gee4r covers the same ground with a different design. This article compares the two packages and shows how common rgee code translates to gee4r. The code needs Earth Engine credentials, so it is not run when building the article.
 
+If you are new to gee4r, start with [Get started](https://cidree.github.io/gee4r/articles/gee4r.html) and the [Introduction to gee4r](https://cidree.github.io/gee4r/articles/introduction.html).
+
 ## Two designs
 
 rgee is a wrapper around the official Python client (`earthengine-api`), called from R through reticulate. Every `ee$...` call runs Python code, and results are converted from Python to R objects.
@@ -35,7 +37,8 @@ Most of the differences below follow from this choice.
 | Rasters | `ee_as_rast()`, `ee_as_stars()` through `getDownloadURL`, Google Drive or Cloud Storage | `gee_as_terra()`: parallel `computePixels` requests, no intermediate storage |
 | Vectors | `ee_as_sf()` through `getInfo`, Google Drive or Cloud Storage | `gee_as_sf()` and `gee_as_duckspatial()`: paged `computeFeatures` requests |
 | Maps | `Map$addLayer()` (leaflet) | `gee_map()`, `gee_add_layer()` (mapgl) |
-| Export tasks and asset management | `ee_image_to_drive()`, `ee_manage_*()`, ... | Not available yet |
+| Export tasks | `ee_image_to_drive()`, `ee_table_to_asset()`, ..., `ee_monitoring()` | `gee_export_image_to_drive()`, `gee_export_table_to_asset()`, ..., `gee_task_wait()` |
+| Asset management | `ee_manage_*()` | Not available yet |
 
 ## Installation and authentication
 
@@ -175,7 +178,22 @@ gee4r uses the `computePixels` endpoint. `gee_as_terra()` splits the region into
 r <- gee_as_terra(ndvi, region = madrid, scale = 20, crs = "EPSG:25830")
 ```
 
-For very large outputs (country-wide images at high resolution), an export task is still the right tool. gee4r does not offer export tasks yet.
+For very large outputs (country-wide images at high resolution), an export task is still the right tool. Both packages start them and download the results. rgee uses the googledrive and googleCloudStorageR packages; gee4r calls the Drive and Cloud Storage APIs with its own credentials (Drive needs the Drive scope, see [Getting results out of Earth Engine](https://cidree.github.io/gee4r/articles/getting-results.html#downloading-exports-gee_task_download)):
+
+``` r
+# rgee
+task <- ee_image_to_drive(ndvi, region = sf_as_ee(madrid)$geometry(), scale = 20, folder = "rgee")
+task$start()
+ee_monitoring(task)
+r <- ee_drive_to_local(task, dsn = "ndvi.tif")
+```
+
+```{r}
+# gee4r: the task starts right away
+task <- gee_export_image_to_drive(ndvi, region = madrid, scale = 20, folder = "gee4r")
+files <- gee_task_download(task, path = "data")  # waits for the task
+r <- terra::rast(files)
+```
 
 ## Downloading vector data
 
@@ -221,16 +239,18 @@ gee4r uses mapgl (MapLibre GL), which renders vector tiles and handles large map
 
 ```{r}
 # gee4r
-gee_map(dem, vis = list(min = 0, max = 2500), name = "dem") |>
+gee_map(dem, vis = list(min = 0, max = 2500), name = "dem", center = madrid) |>
   gee_add_layer(ndvi, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), name = "ndvi") |>
   mapgl::add_layers_control()
 ```
+
+![MapLibre map of NDVI around Madrid over an elevation layer, with a layers control button](figures/rgee-layers.jpg)
 
 ## Which one should I use?
 
 gee4r is a better fit if you want to avoid managing Python, download data directly into terra, sf or DuckDB, or write Earth Engine code with R conventions (pipes, help pages, autocompletion).
 
-rgee is still the better choice if you depend on export tasks, asset management (`ee_manage_*()`), uploading large local data as assets, or the packages built on top of it, such as rgeeExtra.
+rgee is still the better choice if you depend on asset management (`ee_manage_*()`), uploading large local data as assets, or the packages built on top of it, such as rgeeExtra.
 
 ## Translation table
 
@@ -246,9 +266,16 @@ rgee is still the better choice if you depend on export tasks, asset management 
 | `ee_print(x)` | `gee_get_info(x)`, `gee_view_info(x)` |
 | `ee_help(x)` | `?gee_image_normalized_difference`, `gee_algorithms()` |
 | `x + y`, `x > 0`, `sqrt(x)` (operators on images and numbers) | the same: `x + y`, `x > 0`, `sqrt(x)` (`?gee_operators`) |
+| `x$expression(...)` | `gee_image_expression()` or `x$expression(...)` |
+| `x$sort(...)` | `gee_collection_sort()` or `x$sort(...)` |
 | `ee_utils_pyfunc(f)` | not needed |
 | `ee_as_rast()`, `ee_as_stars()` | `gee_as_terra()` |
 | `ee_as_sf()` | `gee_as_sf()`, `gee_as_duckspatial()` |
 | `ee_extract()` | `gee_image_reduce_regions()` + `gee_as_sf()` |
 | `Map$addLayer()` | `gee_map()`, `gee_add_layer()` |
-| `ee_image_to_drive()`, `ee_manage_*()` | not available yet |
+| `ee_image_to_drive()`, `ee_image_to_gcs()`, `ee_image_to_asset()` | `gee_export_image_to_drive()`, `gee_export_image_to_gcs()`, `gee_export_image_to_asset()` |
+| `ee_table_to_drive()`, `ee_table_to_gcs()`, `ee_table_to_asset()` | `gee_export_table_to_drive()`, `gee_export_table_to_gcs()`, `gee_export_table_to_asset()` |
+| `ee_monitoring()`, `task$status()`, `task$cancel()` | `gee_task_wait()`, `gee_task_status()`, `gee_task_cancel()`, `gee_task_list()` |
+| `ee_drive_to_local()`, `ee_gcs_to_local()` | `gee_task_download()` |
+| `ee_get_date_ic()`, `ee_get_date_img()` | `gee_collection_aggregate_array("system:time_start")` + `gee_get_info()` |
+| `ee_manage_*()` | not available yet |

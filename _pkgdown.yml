@@ -52,6 +52,13 @@ reference:
   - gee_as_terra
   - gee_as_sf
   - gee_as_duckspatial
+- title: Export tasks
+  desc: Batch exports to Google Drive, Cloud Storage or assets, for outputs too large to download.
+  contents:
+  - gee_export_image
+  - gee_export_table
+  - gee_task
+  - gee_task_download
 - title: Mapping
   contents:
   - gee_map
@@ -146,6 +153,8 @@ articles:
 - title: Articles
   navbar: ~
   contents:
+  - articles/introduction
+  - articles/getting-results
   - articles/maps
   - rgee-comparison
 
