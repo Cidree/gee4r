@@ -19,7 +19,9 @@
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/introduction.html">Introduction to gee4r</a></li>
+    <li><a class="dropdown-item" href="../articles/getting-results.html">Getting results out of Earth Engine</a></li>
+    <li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
     <li><a class="dropdown-item" href="../articles/rgee-comparison.html">gee4r and rgee</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -64,6 +66,9 @@
 <li>
 <code><a href="../reference/gee_map.html">gee_map()</a></code> gains <code>engine</code> to create Mapbox maps (<code>engine = "mapbox"</code>), and <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> gains <code>fit</code> to zoom any mapgl map to an Earth Engine layer.</li>
 <li>Images and numbers work with R operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>, <code>%%</code>, <code>%/%</code>, <code>==</code>, <code>&gt;</code>, <code>&amp;</code>, <code>|</code>, <code>!</code>, …) and math functions (<code><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt()</a></code>, <code><a href="https://rdrr.io/r/base/Log.html" class="external-link">log()</a></code>, <code><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs()</a></code>, <code><a href="https://rdrr.io/r/base/Round.html" class="external-link">round()</a></code>, <code><a href="https://rdrr.io/r/base/Trig.html" class="external-link">cos()</a></code>, …), so an NDVI can be written as <code>(nir - red) / (nir + red)</code> (see <code><a href="../reference/gee_operators.html">?gee_operators</a></code>).</li>
+<li>Export tasks: <code><a href="../reference/gee_export_image.html">gee_export_image_to_drive()</a></code>, <code><a href="../reference/gee_export_image.html">gee_export_image_to_gcs()</a></code>, <code><a href="../reference/gee_export_image.html">gee_export_image_to_asset()</a></code>, <code><a href="../reference/gee_export_table.html">gee_export_table_to_drive()</a></code>, <code><a href="../reference/gee_export_table.html">gee_export_table_to_gcs()</a></code> and <code><a href="../reference/gee_export_table.html">gee_export_table_to_asset()</a></code> start batch exports with the same requests as the Python client (<code>Export.image.toDrive()</code>, …). Follow them with <code><a href="../reference/gee_task.html">gee_task_status()</a></code>, <code><a href="../reference/gee_task.html">gee_task_list()</a></code>, <code><a href="../reference/gee_task.html">gee_task_cancel()</a></code> and <code><a href="../reference/gee_task.html">gee_task_wait()</a></code>.</li>
+<li>
+<code><a href="../reference/gee_task_download.html">gee_task_download()</a></code> downloads the files of a completed export from Google Drive or Cloud Storage (all GeoTIFF tiles of large images). Drive needs the Drive scope, which <code>gee_scopes(drive = TRUE)</code> adds.</li>
 <li>New client-side helpers from the JavaScript and Python clients: <code><a href="../reference/gee_image_expression.html">gee_image_expression()</a></code> (<code>$expression()</code>) evaluates arithmetic expressions on images, <code><a href="../reference/gee_collection_sort.html">gee_collection_sort()</a></code> (<code>$sort()</code>) sorts collections by a property, and <code><a href="../reference/gee_feature_collection_select.html">gee_feature_collection_select()</a></code> (<code>$select()</code> on feature collections) selects and renames feature properties.</li>
 </ul></div>
 <div class="section level3">
@@ -75,6 +80,9 @@
 <h3 id="other-enhancements-0-0-0-9000">OTHER ENHANCEMENTS<a class="anchor" aria-label="anchor" href="#other-enhancements-0-0-0-9000"></a></h3>
 <ul><li>New article on making maps (<a href="https://cidree.github.io/gee4r/articles/maps.html" class="uri">https://cidree.github.io/gee4r/articles/maps.html</a>).</li>
 <li>New vignette <code><a href="../articles/rgee-comparison.html">vignette("rgee-comparison")</a></code> comparing gee4r with rgee, with a table to translate rgee code.</li>
+<li>
+<code><a href="../articles/gee4r.html">vignette("gee4r")</a></code> (Get started) rewritten: what the package is for, how to set up a Google Cloud project and credentials, and first steps.</li>
+<li>New articles “Introduction to gee4r” (<a href="https://cidree.github.io/gee4r/articles/introduction.html" class="uri">https://cidree.github.io/gee4r/articles/introduction.html</a>), on how the package works, the pipe and <code>$</code> styles, collections, band math, server-side functions and reducers, and “Getting results out of Earth Engine” (<a href="https://cidree.github.io/gee4r/articles/getting-results.html" class="uri">https://cidree.github.io/gee4r/articles/getting-results.html</a>), on values, rasters, vector data, map tiles, export tasks and downloads.</li>
 </ul></div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

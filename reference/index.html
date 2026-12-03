@@ -19,7 +19,9 @@
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/introduction.html">Introduction to gee4r</a></li>
+    <li><a class="dropdown-item" href="../articles/getting-results.html">Getting results out of Earth Engine</a></li>
+    <li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
     <li><a class="dropdown-item" href="../articles/rgee-comparison.html">gee4r and rgee</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -212,6 +214,43 @@
 
         </dt>
         <dd>Download features as a duckspatial lazy table</dd>
+      </dl></div><div class="section level2">
+      <h2 id="export-tasks">Export tasks<a class="anchor" aria-label="anchor" href="#export-tasks"></a></h2>
+
+      <div class="section-desc"><p>Batch exports to Google Drive, Cloud Storage or assets, for outputs too large to download.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="gee_export_image.html">gee_export_image_to_drive()</a></code> <code><a href="gee_export_image.html">gee_export_image_to_gcs()</a></code> <code><a href="gee_export_image.html">gee_export_image_to_asset()</a></code>
+
+        </dt>
+        <dd>Export an image to Google Drive, Cloud Storage or an Earth Engine asset</dd>
+
+        <dt>
+
+          <code><a href="gee_export_table.html">gee_export_table_to_drive()</a></code> <code><a href="gee_export_table.html">gee_export_table_to_gcs()</a></code> <code><a href="gee_export_table.html">gee_export_table_to_asset()</a></code>
+
+        </dt>
+        <dd>Export a table to Google Drive, Cloud Storage or an Earth Engine asset</dd>
+
+        <dt>
+
+          <code><a href="gee_task.html">gee_task_status()</a></code> <code><a href="gee_task.html">gee_task_list()</a></code> <code><a href="gee_task.html">gee_task_cancel()</a></code> <code><a href="gee_task.html">gee_task_wait()</a></code>
+
+        </dt>
+        <dd>Follow, list and cancel export tasks</dd>
+
+        <dt>
+
+          <code><a href="gee_task_download.html">gee_task_download()</a></code>
+
+        </dt>
+        <dd>Download the files of an export task</dd>
       </dl></div><div class="section level2">
       <h2 id="mapping">Mapping<a class="anchor" aria-label="anchor" href="#mapping"></a></h2>
 

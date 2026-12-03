@@ -74,6 +74,25 @@
   [`cos()`](https://rdrr.io/r/base/Trig.html), …), so an NDVI can be
   written as `(nir - red) / (nir + red)` (see
   [`?gee_operators`](https://cidree.github.io/gee4r/reference/gee_operators.md)).
+- Export tasks:
+  [`gee_export_image_to_drive()`](https://cidree.github.io/gee4r/reference/gee_export_image.md),
+  [`gee_export_image_to_gcs()`](https://cidree.github.io/gee4r/reference/gee_export_image.md),
+  [`gee_export_image_to_asset()`](https://cidree.github.io/gee4r/reference/gee_export_image.md),
+  [`gee_export_table_to_drive()`](https://cidree.github.io/gee4r/reference/gee_export_table.md),
+  [`gee_export_table_to_gcs()`](https://cidree.github.io/gee4r/reference/gee_export_table.md)
+  and
+  [`gee_export_table_to_asset()`](https://cidree.github.io/gee4r/reference/gee_export_table.md)
+  start batch exports with the same requests as the Python client
+  (`Export.image.toDrive()`, …). Follow them with
+  [`gee_task_status()`](https://cidree.github.io/gee4r/reference/gee_task.md),
+  [`gee_task_list()`](https://cidree.github.io/gee4r/reference/gee_task.md),
+  [`gee_task_cancel()`](https://cidree.github.io/gee4r/reference/gee_task.md)
+  and
+  [`gee_task_wait()`](https://cidree.github.io/gee4r/reference/gee_task.md).
+- [`gee_task_download()`](https://cidree.github.io/gee4r/reference/gee_task_download.md)
+  downloads the files of a completed export from Google Drive or Cloud
+  Storage (all GeoTIFF tiles of large images). Drive needs the Drive
+  scope, which `gee_scopes(drive = TRUE)` adds.
 - New client-side helpers from the JavaScript and Python clients:
   [`gee_image_expression()`](https://cidree.github.io/gee4r/reference/gee_image_expression.md)
   (`$expression()`) evaluates arithmetic expressions on images,
@@ -98,3 +117,13 @@
 - New vignette
   [`vignette("rgee-comparison")`](https://cidree.github.io/gee4r/articles/rgee-comparison.md)
   comparing gee4r with rgee, with a table to translate rgee code.
+- [`vignette("gee4r")`](https://cidree.github.io/gee4r/articles/gee4r.md)
+  (Get started) rewritten: what the package is for, how to set up a
+  Google Cloud project and credentials, and first steps.
+- New articles “Introduction to gee4r”
+  (<https://cidree.github.io/gee4r/articles/introduction.html>), on how
+  the package works, the pipe and `$` styles, collections, band math,
+  server-side functions and reducers, and “Getting results out of Earth
+  Engine”
+  (<https://cidree.github.io/gee4r/articles/getting-results.html>), on
+  values, rasters, vector data, map tiles, export tasks and downloads.

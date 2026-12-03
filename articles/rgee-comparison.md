@@ -6,6 +6,11 @@ different design. This article compares the two packages and shows how
 common rgee code translates to gee4r. The code needs Earth Engine
 credentials, so it is not run when building the article.
 
+If you are new to gee4r, start with [Get
+started](https://cidree.github.io/gee4r/articles/gee4r.html) and the
+[Introduction to
+gee4r](https://cidree.github.io/gee4r/articles/introduction.html).
+
 ## Two designs
 
 rgee is a wrapper around the official Python client (`earthengine-api`),
@@ -31,7 +36,8 @@ Most of the differences below follow from this choice.
 | Rasters | `ee_as_rast()`, `ee_as_stars()` through `getDownloadURL`, Google Drive or Cloud Storage | [`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md): parallel `computePixels` requests, no intermediate storage |
 | Vectors | `ee_as_sf()` through `getInfo`, Google Drive or Cloud Storage | [`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md) and [`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md): paged `computeFeatures` requests |
 | Maps | `Map$addLayer()` (leaflet) | [`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md), [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md) (mapgl) |
-| Export tasks and asset management | `ee_image_to_drive()`, `ee_manage_*()`, … | Not available yet |
+| Export tasks | `ee_image_to_drive()`, `ee_table_to_asset()`, …, `ee_monitoring()` | [`gee_export_image_to_drive()`](https://cidree.github.io/gee4r/reference/gee_export_image.md), [`gee_export_table_to_asset()`](https://cidree.github.io/gee4r/reference/gee_export_table.md), …, [`gee_task_wait()`](https://cidree.github.io/gee4r/reference/gee_task.md) |
+| Asset management | `ee_manage_*()` | Not available yet |
 
 ## Installation and authentication
 
@@ -223,8 +229,29 @@ r <- gee_as_terra(ndvi, region = madrid, scale = 20, crs = "EPSG:25830")
 ```
 
 For very large outputs (country-wide images at high resolution), an
-export task is still the right tool. gee4r does not offer export tasks
-yet.
+export task is still the right tool. Both packages start them and
+download the results. rgee uses the googledrive and googleCloudStorageR
+packages; gee4r calls the Drive and Cloud Storage APIs with its own
+credentials (Drive needs the Drive scope, see [Getting results out of
+Earth
+Engine](https://cidree.github.io/gee4r/articles/getting-results.html#downloading-exports-gee_task_download)):
+
+``` r
+
+# rgee
+task <- ee_image_to_drive(ndvi, region = sf_as_ee(madrid)$geometry(), scale = 20, folder = "rgee")
+task$start()
+ee_monitoring(task)
+r <- ee_drive_to_local(task, dsn = "ndvi.tif")
+```
+
+``` r
+
+# gee4r: the task starts right away
+task <- gee_export_image_to_drive(ndvi, region = madrid, scale = 20, folder = "gee4r")
+files <- gee_task_download(task, path = "data")  # waits for the task
+r <- terra::rast(files)
+```
 
 ## Downloading vector data
 
@@ -286,10 +313,15 @@ rest of mapgl’s features:
 ``` r
 
 # gee4r
-gee_map(dem, vis = list(min = 0, max = 2500), name = "dem") |>
+gee_map(dem, vis = list(min = 0, max = 2500), name = "dem", center = madrid) |>
   gee_add_layer(ndvi, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), name = "ndvi") |>
   mapgl::add_layers_control()
 ```
+
+![](figures/rgee-layers.jpg)
+
+MapLibre map of NDVI around Madrid over an elevation layer, with a
+layers control button
 
 ## Which one should I use?
 
@@ -297,9 +329,9 @@ gee4r is a better fit if you want to avoid managing Python, download
 data directly into terra, sf or DuckDB, or write Earth Engine code with
 R conventions (pipes, help pages, autocompletion).
 
-rgee is still the better choice if you depend on export tasks, asset
-management (`ee_manage_*()`), uploading large local data as assets, or
-the packages built on top of it, such as rgeeExtra.
+rgee is still the better choice if you depend on asset management
+(`ee_manage_*()`), uploading large local data as assets, or the packages
+built on top of it, such as rgeeExtra.
 
 ## Translation table
 
@@ -315,9 +347,16 @@ the packages built on top of it, such as rgeeExtra.
 | `ee_print(x)` | `gee_get_info(x)`, `gee_view_info(x)` |
 | `ee_help(x)` | [`?gee_image_normalized_difference`](https://cidree.github.io/gee4r/reference/gee_image_normalized_difference.md), [`gee_algorithms()`](https://cidree.github.io/gee4r/reference/gee_algorithms.md) |
 | `x + y`, `x > 0`, `sqrt(x)` (operators on images and numbers) | the same: `x + y`, `x > 0`, `sqrt(x)` ([`?gee_operators`](https://cidree.github.io/gee4r/reference/gee_operators.md)) |
+| `x$expression(...)` | [`gee_image_expression()`](https://cidree.github.io/gee4r/reference/gee_image_expression.md) or `x$expression(...)` |
+| `x$sort(...)` | [`gee_collection_sort()`](https://cidree.github.io/gee4r/reference/gee_collection_sort.md) or `x$sort(...)` |
 | `ee_utils_pyfunc(f)` | not needed |
 | `ee_as_rast()`, `ee_as_stars()` | [`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md) |
 | `ee_as_sf()` | [`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md), [`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md) |
 | `ee_extract()` | [`gee_image_reduce_regions()`](https://cidree.github.io/gee4r/reference/gee_image_reduce_regions.md) + [`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md) |
 | `Map$addLayer()` | [`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md), [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md) |
-| `ee_image_to_drive()`, `ee_manage_*()` | not available yet |
+| `ee_image_to_drive()`, `ee_image_to_gcs()`, `ee_image_to_asset()` | [`gee_export_image_to_drive()`](https://cidree.github.io/gee4r/reference/gee_export_image.md), [`gee_export_image_to_gcs()`](https://cidree.github.io/gee4r/reference/gee_export_image.md), [`gee_export_image_to_asset()`](https://cidree.github.io/gee4r/reference/gee_export_image.md) |
+| `ee_table_to_drive()`, `ee_table_to_gcs()`, `ee_table_to_asset()` | [`gee_export_table_to_drive()`](https://cidree.github.io/gee4r/reference/gee_export_table.md), [`gee_export_table_to_gcs()`](https://cidree.github.io/gee4r/reference/gee_export_table.md), [`gee_export_table_to_asset()`](https://cidree.github.io/gee4r/reference/gee_export_table.md) |
+| `ee_monitoring()`, `task$status()`, `task$cancel()` | [`gee_task_wait()`](https://cidree.github.io/gee4r/reference/gee_task.md), [`gee_task_status()`](https://cidree.github.io/gee4r/reference/gee_task.md), [`gee_task_cancel()`](https://cidree.github.io/gee4r/reference/gee_task.md), [`gee_task_list()`](https://cidree.github.io/gee4r/reference/gee_task.md) |
+| `ee_drive_to_local()`, `ee_gcs_to_local()` | [`gee_task_download()`](https://cidree.github.io/gee4r/reference/gee_task_download.md) |
+| `ee_get_date_ic()`, `ee_get_date_img()` | `gee_collection_aggregate_array("system:time_start")` + [`gee_get_info()`](https://cidree.github.io/gee4r/reference/gee_get_info.md) |
+| `ee_manage_*()` | not available yet |

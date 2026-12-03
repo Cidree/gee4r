@@ -19,7 +19,9 @@
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/introduction.html">Introduction to gee4r</a></li>
+    <li><a class="dropdown-item" href="../articles/getting-results.html">Getting results out of Earth Engine</a></li>
+    <li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
     <li><a class="dropdown-item" href="../articles/rgee-comparison.html">gee4r and rgee</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -51,12 +53,22 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gee_scopes</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gee_scopes</span><span class="op">(</span>drive <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
+
+
+<dl><dt id="arg-drive">drive<a class="anchor" aria-label="anchor" href="#arg-drive"></a></dt>
+<dd><p>Logical. Add the read-only Google Drive scope, needed to
+download exports from Drive with <code><a href="gee_task_download.html">gee_task_download()</a></code>?</p></dd>
+
+</dl></div>
+    <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A character vector with the Earth Engine and Cloud Platform scopes.</p>
+    <p>A character vector with the Earth Engine and Cloud Platform scopes
+(and the Drive scope with <code>drive = TRUE</code>).</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

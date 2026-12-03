@@ -5,12 +5,21 @@ OAuth scopes requested by gee4r
 ## Usage
 
 ``` r
-gee_scopes()
+gee_scopes(drive = FALSE)
 ```
+
+## Arguments
+
+- drive:
+
+  Logical. Add the read-only Google Drive scope, needed to download
+  exports from Drive with
+  [`gee_task_download()`](https://cidree.github.io/gee4r/reference/gee_task_download.md)?
 
 ## Value
 
-A character vector with the Earth Engine and Cloud Platform scopes.
+A character vector with the Earth Engine and Cloud Platform scopes (and
+the Drive scope with `drive = TRUE`).
 
 ## See also
 

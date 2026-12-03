@@ -72,6 +72,29 @@ Create Earth Engine objects from asset ids, values and spatial data.
 - [`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md)
   : Download features as a duckspatial lazy table
 
+## Export tasks
+
+Batch exports to Google Drive, Cloud Storage or assets, for outputs too
+large to download.
+
+- [`gee_export_image_to_drive()`](https://cidree.github.io/gee4r/reference/gee_export_image.md)
+  [`gee_export_image_to_gcs()`](https://cidree.github.io/gee4r/reference/gee_export_image.md)
+  [`gee_export_image_to_asset()`](https://cidree.github.io/gee4r/reference/gee_export_image.md)
+  : Export an image to Google Drive, Cloud Storage or an Earth Engine
+  asset
+- [`gee_export_table_to_drive()`](https://cidree.github.io/gee4r/reference/gee_export_table.md)
+  [`gee_export_table_to_gcs()`](https://cidree.github.io/gee4r/reference/gee_export_table.md)
+  [`gee_export_table_to_asset()`](https://cidree.github.io/gee4r/reference/gee_export_table.md)
+  : Export a table to Google Drive, Cloud Storage or an Earth Engine
+  asset
+- [`gee_task_status()`](https://cidree.github.io/gee4r/reference/gee_task.md)
+  [`gee_task_list()`](https://cidree.github.io/gee4r/reference/gee_task.md)
+  [`gee_task_cancel()`](https://cidree.github.io/gee4r/reference/gee_task.md)
+  [`gee_task_wait()`](https://cidree.github.io/gee4r/reference/gee_task.md)
+  : Follow, list and cancel export tasks
+- [`gee_task_download()`](https://cidree.github.io/gee4r/reference/gee_task_download.md)
+  : Download the files of an export task
+
 ## Mapping
 
 - [`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md) :

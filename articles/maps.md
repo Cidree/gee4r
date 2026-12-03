@@ -7,7 +7,8 @@ fast even for global datasets and complex computations: nothing is
 downloaded to R.
 
 The code needs Earth Engine credentials, so it is not run when building
-the article. Run it to get the interactive maps.
+the article. The figures are screenshots of the maps; run the code to
+get the interactive versions.
 
 ``` r
 
@@ -35,6 +36,11 @@ gee_map(
 )
 ```
 
+![](images/maps-dem.jpg)
+
+Elevation of the Iberian Peninsula, from green lowlands to red and white
+mountains, with the sea transparent
+
 Masked pixels (here, values of 0 or less) are transparent. Global images
 such as the SRTM elevation model cover the whole world, so `center`
 zooms to a bounding box `c(xmin, ymin, xmax, ymax)` instead. It also
@@ -53,6 +59,10 @@ hillshade <- gee_terrain_hillshade(dem)
 
 gee_map(hillshade, vis = list(min = 0, max = 255), center = c(-4.5, 40, -3, 41))
 ```
+
+![](images/maps-hillshade.jpg)
+
+Grey hillshade of the Sierra de Guadarrama and the Madrid basin
 
 ## RGB composites
 
@@ -78,6 +88,10 @@ s2 <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
 gee_map(s2, vis = list(bands = c("B4", "B3", "B2"), min = 0, max = 3000, gamma = 1.2), center = madrid)
 ```
 
+![](images/maps-s2-rgb.jpg)
+
+Natural-colour Sentinel-2 composite of Madrid in summer 2024
+
 Image collections are mosaicked before mapping (the last image of the
 collection on top), so reduce them first, e.g. with
 [`gee_image_collection_median()`](https://cidree.github.io/gee4r/reference/gee_image_collection_median.md),
@@ -95,6 +109,10 @@ countries <- gee_feature_collection("USDOS/LSIB_SIMPLE/2017") |>
 
 gee_map(countries, vis = list(color = "#0a7ea4", stroke_width = 1), center = c(-25, 34, 45, 71))
 ```
+
+![](images/maps-countries.jpg)
+
+European country borders filled in blue on a globe view
 
 Large vector datasets are rendered as images, so they are not
 interactive (no popups). Download them with
@@ -121,6 +139,11 @@ gee_map(hillshade, vis = list(min = 0, max = 255), name = "Hillshade", center = 
   ) |>
   mapgl::add_layers_control(collapsible = TRUE)
 ```
+
+![](images/maps-layers.jpg)
+
+Elevation colours blended over a hillshade, with a collapsed layers
+control
 
 Layers can be hidden at the start with `visible = FALSE`, and inserted
 below an existing layer with `before_id`.
@@ -149,6 +172,11 @@ mapgl::maplibre(style = mapgl::carto_style("dark-matter")) |>
   )
 ```
 
+![](images/maps-dark-ndvi.jpg)
+
+NDVI of Madrid in green on a dark CARTO basemap, with a continuous
+legend
+
 Composites made by reducing a collection
 ([`median()`](https://rdrr.io/r/stats/median.html), `mosaic()`, …) have
 no footprint: their bounds are the whole world, so `fit = TRUE` or
@@ -174,6 +202,10 @@ gee_map(
 )
 ```
 
+![](images/maps-mapbox.jpg)
+
+Semi-transparent NDVI layer over Mapbox satellite imagery of Madrid
+
 ## Other mapping libraries
 
 [`gee_tile_url()`](https://cidree.github.io/gee4r/reference/gee_tile_url.md)
@@ -182,12 +214,17 @@ web mapping library. For example, with leaflet:
 
 ``` r
 
-url <- gee_tile_url(dem, vis = list(min = 0, max = 2500, palette = c("#1a9850", "#fee08b", "#d73027")))
+url <- gee_tile_url(land, vis = list(min = 0, max = 2500, palette = c("#1a9850", "#fee08b", "#d73027")))
 
 leaflet::leaflet() |>
   leaflet::addTiles() |>
-  leaflet::addTiles(urlTemplate = url, attribution = "Google Earth Engine")
+  leaflet::addTiles(urlTemplate = url, attribution = "Google Earth Engine") |>
+  leaflet::setView(lng = -3.7, lat = 40.4, zoom = 6)
 ```
+
+![](images/maps-leaflet.jpg)
+
+Leaflet map with the Earth Engine elevation layer over OpenStreetMap
 
 ## Tiles expire
 

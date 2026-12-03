@@ -37,7 +37,9 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
+<li><a class="dropdown-item" href="../articles/introduction.html">Introduction to gee4r</a></li>
+    <li><a class="dropdown-item" href="../articles/getting-results.html">Getting results out of Earth Engine</a></li>
+    <li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
     <li><a class="dropdown-item" href="../articles/rgee-comparison.html">gee4r and rgee</a></li>
   </ul>
 </li>
@@ -80,7 +82,7 @@
 
 
     <p>gee4r draws Earth Engine images and vector data on interactive maps made with <a href="https://walker-data.com/mapgl/" class="external-link">mapgl</a>, which uses MapLibre GL or Mapbox GL. Earth Engine renders the tiles on its servers, so maps are fast even for global datasets and complex computations: nothing is downloaded to R.</p>
-<p>The code needs Earth Engine credentials, so it is not run when building the article. Run it to get the interactive maps.</p>
+<p>The code needs Earth Engine credentials, so it is not run when building the article. The figures are screenshots of the maps; run the code to get the interactive versions.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://cidree.github.io/gee4r/">gee4r</a></span><span class="op">)</span></span>
@@ -100,6 +102,10 @@
 <span>  center <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">10</span>, <span class="fl">35.5</span>, <span class="fl">4.5</span>, <span class="fl">44</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-dem.jpg"></p>
+<figcaption>Elevation of the Iberian Peninsula, from green lowlands to red and white mountains, with the sea transparent</figcaption></figure>
+</div>
 <p>Masked pixels (here, values of 0 or less) are transparent. Global images such as the SRTM elevation model cover the whole world, so <code>center</code> zooms to a bounding box <code>c(xmin, ymin, xmax, ymax)</code> instead. It also accepts sf objects and terra extents. With the default <code>center = TRUE</code>, gee4r computes the bounds of the object on the Earth Engine servers.</p>
 </section><section class="level2"><h2 id="computed-images">Computed images<a class="anchor" aria-label="anchor" href="#computed-images"></a>
 </h2>
@@ -109,6 +115,10 @@
 <code class="sourceCode R"><span><span class="va">hillshade</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_terrain_hillshade.html">gee_terrain_hillshade</a></span><span class="op">(</span><span class="va">dem</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span><span class="va">hillshade</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">255</span><span class="op">)</span>, center <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.5</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3</span>, <span class="fl">41</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-hillshade.jpg"></p>
+<figcaption>Grey hillshade of the Sierra de Guadarrama and the Madrid basin</figcaption></figure>
 </div>
 </section><section class="level2"><h2 id="rgb-composites">RGB composites<a class="anchor" aria-label="anchor" href="#rgb-composites"></a>
 </h2>
@@ -130,6 +140,10 @@
 <span></span>
 <span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span><span class="va">s2</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>bands <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B4"</span>, <span class="st">"B3"</span>, <span class="st">"B2"</span><span class="op">)</span>, min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">3000</span>, gamma <span class="op">=</span> <span class="fl">1.2</span><span class="op">)</span>, center <span class="op">=</span> <span class="va">madrid</span><span class="op">)</span></span></code></pre></div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-s2-rgb.jpg"></p>
+<figcaption>Natural-colour Sentinel-2 composite of Madrid in summer 2024</figcaption></figure>
+</div>
 <p>Image collections are mosaicked before mapping (the last image of the collection on top), so reduce them first, e.g. with <code><a href="../reference/gee_image_collection_median.html">gee_image_collection_median()</a></code>, to control how they are combined.</p>
 </section><section class="level2"><h2 id="vector-data">Vector data<a class="anchor" aria-label="anchor" href="#vector-data"></a>
 </h2>
@@ -140,6 +154,10 @@
 <span>  <span class="fu"><a href="../reference/gee_collection_filter.html">gee_collection_filter</a></span><span class="op">(</span><span class="fu"><a href="../reference/gee_filters.html">gee_filter_eq</a></span><span class="op">(</span><span class="st">"wld_rgn"</span>, <span class="st">"Europe"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span><span class="va">countries</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>color <span class="op">=</span> <span class="st">"#0a7ea4"</span>, stroke_width <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>, center <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">25</span>, <span class="fl">34</span>, <span class="fl">45</span>, <span class="fl">71</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-countries.jpg"></p>
+<figcaption>European country borders filled in blue on a globe view</figcaption></figure>
 </div>
 <p>Large vector datasets are rendered as images, so they are not interactive (no popups). Download them with <code><a href="../reference/gee_as_sf.html">gee_as_sf()</a></code> and add them with mapgl’s vector layers when you need that.</p>
 </section><section class="level2"><h2 id="several-layers">Several layers<a class="anchor" aria-label="anchor" href="#several-layers"></a>
@@ -155,6 +173,10 @@
 <span>    opacity <span class="op">=</span> <span class="fl">0.5</span></span>
 <span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mapgl</span><span class="fu">::</span><span class="fu"><a href="https://walker-data.com/mapgl/reference/add_layers_control.html" class="external-link">add_layers_control</a></span><span class="op">(</span>collapsible <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-layers.jpg"></p>
+<figcaption>Elevation colours blended over a hillshade, with a collapsed layers control</figcaption></figure>
 </div>
 <p>Layers can be hidden at the start with <code>visible = FALSE</code>, and inserted below an existing layer with <code>before_id</code>.</p>
 </section><section class="level2"><h2 id="any-mapgl-map">Any mapgl map<a class="anchor" aria-label="anchor" href="#any-mapgl-map"></a>
@@ -174,6 +196,10 @@
 <span>    colors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"black"</span>, <span class="st">"#7fbc41"</span>, <span class="st">"#4d9221"</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-dark-ndvi.jpg"></p>
+<figcaption>NDVI of Madrid in green on a dark CARTO basemap, with a continuous legend</figcaption></figure>
+</div>
 <p>Composites made by reducing a collection (<code><a href="https://rdrr.io/r/stats/median.html" class="external-link">median()</a></code>, <code>mosaic()</code>, …) have no footprint: their bounds are the whole world, so <code>fit = TRUE</code> or <code>center = TRUE</code> would zoom out to the globe. Clip them to your area, as above, or give <code>center</code> a bounding box.</p>
 </section><section class="level2"><h2 id="mapbox">Mapbox<a class="anchor" aria-label="anchor" href="#mapbox"></a>
 </h2>
@@ -188,16 +214,25 @@
 <span>  center <span class="op">=</span> <span class="va">madrid</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 </div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-mapbox.jpg"></p>
+<figcaption>Semi-transparent NDVI layer over Mapbox satellite imagery of Madrid</figcaption></figure>
+</div>
 </section><section class="level2"><h2 id="other-mapping-libraries">Other mapping libraries<a class="anchor" aria-label="anchor" href="#other-mapping-libraries"></a>
 </h2>
 <p><code><a href="../reference/gee_tile_url.html">gee_tile_url()</a></code> returns the XYZ tile URL of an Earth Engine object, which works with any web mapping library. For example, with leaflet:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_tile_url.html">gee_tile_url</a></span><span class="op">(</span><span class="va">dem</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">2500</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#1a9850"</span>, <span class="st">"#fee08b"</span>, <span class="st">"#d73027"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_tile_url.html">gee_tile_url</a></span><span class="op">(</span><span class="va">land</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">2500</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#1a9850"</span>, <span class="st">"#fee08b"</span>, <span class="st">"#d73027"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">leaflet</span><span class="fu">::</span><span class="fu">leaflet</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">leaflet</span><span class="fu">::</span><span class="fu">addTiles</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">leaflet</span><span class="fu">::</span><span class="fu">addTiles</span><span class="op">(</span>urlTemplate <span class="op">=</span> <span class="va">url</span>, attribution <span class="op">=</span> <span class="st">"Google Earth Engine"</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu">leaflet</span><span class="fu">::</span><span class="fu">addTiles</span><span class="op">(</span>urlTemplate <span class="op">=</span> <span class="va">url</span>, attribution <span class="op">=</span> <span class="st">"Google Earth Engine"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">leaflet</span><span class="fu">::</span><span class="fu">setView</span><span class="op">(</span>lng <span class="op">=</span> <span class="op">-</span><span class="fl">3.7</span>, lat <span class="op">=</span> <span class="fl">40.4</span>, zoom <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-leaflet.jpg"></p>
+<figcaption>Leaflet map with the Earth Engine elevation layer over OpenStreetMap</figcaption></figure>
 </div>
 </section><section class="level2"><h2 id="tiles-expire">Tiles expire<a class="anchor" aria-label="anchor" href="#tiles-expire"></a>
 </h2>

@@ -19,7 +19,9 @@
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/maps.html">Making maps</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="articles/introduction.html">Introduction to gee4r</a></li>
+    <li><a class="dropdown-item" href="articles/getting-results.html">Getting results out of Earth Engine</a></li>
+    <li><a class="dropdown-item" href="articles/maps.html">Making maps</a></li>
     <li><a class="dropdown-item" href="articles/rgee-comparison.html">gee4r and rgee</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
@@ -61,6 +63,7 @@
 <ul><li>Live tests (<code>tests/testthat/test-live.R</code>) run only with <code>GEE4R_TEST_PROJECT=&lt;project&gt;</code> and credentials (e.g. gcloud ADC).</li>
 <li>Regenerate the API after changing the algorithm snapshot or the generator: <code>Rscript data-raw/generate_api.R</code>, then <code>devtools::document()</code>.</li>
 <li>Refresh the snapshot from the live API: <code>EARTHENGINE_PROJECT=... Rscript data-raw/fetch_algorithms.R</code>; check drift with <code>data-raw/check_api_drift.R</code>.</li>
+<li>Map figures in the vignettes are screenshots (the vignettes are not evaluated): regenerate them with <code>Rscript data-raw/vignette_figures.R</code> (needs credentials and Chrome). They go to <code>vignettes/figures/</code> (package vignettes, shipped) and <code>vignettes/articles/images/</code> (pkgdown articles, build-ignored).</li>
 <li>Golden serialization fixtures (<code>tests/testthat/fixtures/golden.json</code>) come from <code>data-raw/python_golden.py</code>, which runs the earthengine-api source offline (<code>data-raw/ee_offline.py</code> stubs its network deps). Add a case there and the matching R expression in <code>test-serialize.R</code>.</li>
 </ul></div>
 <div class="section level2">

@@ -37,7 +37,9 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
+<li><a class="dropdown-item" href="../articles/introduction.html">Introduction to gee4r</a></li>
+    <li><a class="dropdown-item" href="../articles/getting-results.html">Getting results out of Earth Engine</a></li>
+    <li><a class="dropdown-item" href="../articles/maps.html">Making maps</a></li>
     <li><a class="dropdown-item" href="../articles/rgee-comparison.html">gee4r and rgee</a></li>
   </ul>
 </li>
@@ -68,7 +70,7 @@
       <h1>Get started with gee4r</h1>
 
 
-      <p class="date">2026-12-02</p>
+      <p class="date">2026-12-03</p>
 
       <small class="dont-index">Source: <a href="https://github.com/Cidree/gee4r/blob/main/vignettes/gee4r.qmd" class="external-link"><code>vignettes/gee4r.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -79,164 +81,260 @@
 
 
 
-    <p>gee4r is a native R client for Google Earth Engine. This article shows how to connect, build Earth Engine computations, and get the results into R as rasters, vector data and maps. The code needs Earth Engine credentials, so it is not run when building the article.</p>
-<section class="level2"><h2 id="connect">Connect<a class="anchor" aria-label="anchor" href="#connect"></a>
+    <p>gee4r is a native R client for <a href="https://earthengine.google.com" class="external-link">Google Earth Engine</a>. This article explains what the package does, how to set up a Google account and credentials to use it, and how its functions are organized, with a few short examples. The code needs Earth Engine credentials, so it is not run when building the article.</p>
+<section class="level2"><h2 id="what-gee4r-is-for">What gee4r is for<a class="anchor" aria-label="anchor" href="#what-gee4r-is-for"></a>
 </h2>
-<p>Earth Engine requires a Google Cloud project registered for Earth Engine, with the Earth Engine API enabled. Log in once with the gcloud CLI:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gcloud</span> auth application-default login <span class="at">--scopes</span><span class="op">=</span>https://www.googleapis.com/auth/earthengine,https://www.googleapis.com/auth/cloud-platform</span></code></pre></div>
-<p>Then connect from R:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://cidree.github.io/gee4r/">gee4r</a></span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/gee_initialize.html">gee_initialize</a></span><span class="op">(</span>project <span class="op">=</span> <span class="st">"my-project"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/gee_session.html">gee_session</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-</div>
-<p><code><a href="../reference/gee_initialize.html">gee_initialize()</a></code> looks for credentials in several places (see <code><a href="../reference/gee_auth.html">?gee_auth</a></code>): service account keys, credentials of the Earth Engine Python client, credentials saved with your own OAuth client, and gcloud. You can also set the project once with the environment variable <code>EARTHENGINE_PROJECT</code>.</p>
-</section><section class="level2"><h2 id="find-datasets">Find datasets<a class="anchor" aria-label="anchor" href="#find-datasets"></a>
+<p>Google Earth Engine is a planetary-scale platform for geospatial analysis. It hosts petabytes of satellite imagery and geospatial datasets (Landsat, Sentinel, MODIS, elevation models, climate data, land cover, administrative boundaries, …) and runs the computations on Google’s servers. You describe what you want to compute, and Earth Engine computes it close to the data and sends back only the result.</p>
+<p>gee4r lets you use Earth Engine from R. It talks directly to the <a href="https://developers.google.com/earth-engine/reference/rest" class="external-link">Earth Engine REST API</a>, so it does not need Python, and it connects Earth Engine with R’s spatial packages. A typical workflow has four steps:</p>
+<table class="table caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th>Step</th>
+<th>What you do</th>
+<th>Main functions</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Connect</td>
+<td>Log in and choose your Google Cloud project</td>
+<td><code><a href="../reference/gee_initialize.html">gee_initialize()</a></code></td>
+</tr>
+<tr class="even">
+<td>Find data</td>
+<td>Search the Earth Engine data catalog</td>
+<td><code><a href="../reference/gee_search_datasets.html">gee_search_datasets()</a></code></td>
+</tr>
+<tr class="odd">
+<td>Process</td>
+<td>Filter collections, compute indices, reduce over time or space, classify, … (on Google’s servers)</td>
+<td>
+<code><a href="../reference/gee_image.html">gee_image()</a></code>, <code><a href="../reference/gee_image_collection.html">gee_image_collection()</a></code>, and ~900 functions such as <code><a href="../reference/gee_image_normalized_difference.html">gee_image_normalized_difference()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td>Get results</td>
+<td>Look at values, draw maps, download to R, or export large outputs</td>
+<td>
+<code><a href="../reference/gee_get_info.html">gee_get_info()</a></code>, <code><a href="../reference/gee_map.html">gee_map()</a></code>, <code><a href="../reference/gee_as_terra.html">gee_as_terra()</a></code>, <code><a href="../reference/gee_as_sf.html">gee_as_sf()</a></code>, <code><a href="../reference/gee_as_duckspatial.html">gee_as_duckspatial()</a></code>, <code><a href="../reference/gee_export_image.html">gee_export_image_to_drive()</a></code>, …</td>
+</tr>
+</tbody>
+</table>
+<p>Earth Engine objects in gee4r are <strong>lazy</strong>: building them does not contact the server. Each function adds a step to a recipe, and the whole recipe is sent to Earth Engine only when you ask for a result (a value, a map, a download or an export).</p>
+</section><section class="level2"><h2 id="setting-up">Setting up<a class="anchor" aria-label="anchor" href="#setting-up"></a>
 </h2>
-<p><code><a href="../reference/gee_search_datasets.html">gee_search_datasets()</a></code> searches the Earth Engine data catalog (and, with <code>source = "all"</code>, the community catalog) by keywords. Every term must match the dataset ID, title, tags or provider:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_search_datasets.html">gee_search_datasets</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sentinel-2"</span>, <span class="st">"level-2a"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="../reference/gee_search_datasets.html">gee_search_datasets</a></span><span class="op">(</span><span class="st">"elevation"</span>, type <span class="op">=</span> <span class="st">"image"</span><span class="op">)</span></span></code></pre></div>
-</div>
-</section><section class="level2"><h2 id="build-computations">Build computations<a class="anchor" aria-label="anchor" href="#build-computations"></a>
-</h2>
-<p>Earth Engine objects are created with constructors such as <code><a href="../reference/gee_image.html">gee_image()</a></code>, <code><a href="../reference/gee_image_collection.html">gee_image_collection()</a></code>, <code><a href="../reference/gee_feature_collection.html">gee_feature_collection()</a></code> and <code><a href="../reference/gee_geometry.html">gee_geometry()</a></code>, and transformed with the functions generated from the Earth Engine algorithms. Nothing is computed until you request a result: printing an object only shows the expression.</p>
+<section class="level3"><h3 id="install-the-package">1. Install the package<a class="anchor" aria-label="anchor" href="#install-the-package"></a>
+</h3>
+<p>Install gee4r from GitHub:</p>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"Cidree/gee4r"</span><span class="op">)</span></span></code></pre></div>
+<p>The packages for each kind of output are optional. Install the ones you need:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
+<span>  <span class="st">"terra"</span>,      <span class="co"># rasters: gee_as_terra()</span></span>
+<span>  <span class="st">"sf"</span>,         <span class="co"># vector data: gee_as_sf() and spatial inputs</span></span>
+<span>  <span class="st">"duckspatial"</span>,<span class="co"># vector data in DuckDB: gee_as_duckspatial()</span></span>
+<span>  <span class="st">"mapgl"</span>,      <span class="co"># interactive maps: gee_map()</span></span>
+<span>  <span class="st">"listviewer"</span>  <span class="co"># interactive metadata viewer: gee_view_info()</span></span>
+<span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</section><section class="level3"><h3 id="create-a-google-cloud-project-registered-for-earth-engine">2. Create a Google Cloud project registered for Earth Engine<a class="anchor" aria-label="anchor" href="#create-a-google-cloud-project-registered-for-earth-engine"></a>
+</h3>
+<p>Earth Engine requests are made on behalf of a Google Cloud project. You need it once:</p>
+<ol type="1">
+<li>
+<strong>A Google account.</strong> Any Gmail or Google Workspace account works.</li>
+<li>
+<strong>A Google Cloud project.</strong> Go to the <a href="https://console.cloud.google.com/projectcreate" class="external-link">Google Cloud console</a> and create a project. Note its <strong>project ID</strong> (e.g. <code>my-ee-project</code>), which is not always the same as its name. Creating a project does not require a billing account for noncommercial use.</li>
+<li>
+<strong>Register the project for Earth Engine.</strong> Go to <a href="https://code.earthengine.google.com/register" class="external-link uri">https://code.earthengine.google.com/register</a>, choose the project and the type of use. Noncommercial use (research, education, nonprofits) is free; commercial use requires a paid plan. See the <a href="https://earthengine.google.com/noncommercial/" class="external-link">Earth Engine access page</a> for details.</li>
+<li>
+<strong>Enable the Earth Engine API</strong> in the project: open the <a href="https://console.cloud.google.com/apis/library/earthengine.googleapis.com" class="external-link">Earth Engine API page</a> in the Cloud console, check that your project is selected and click <em>Enable</em>. The registration in step 3 usually does it for you.</li>
+</ol>
+<p>You can check that everything works by opening the <a href="https://code.earthengine.google.com" class="external-link">Earth Engine Code Editor</a> with the same account and project.</p>
+</section><section class="level3"><h3 id="get-credentials">3. Get credentials<a class="anchor" aria-label="anchor" href="#get-credentials"></a>
+</h3>
+<p>gee4r needs credentials to make requests in your name. It never ships its own login client: it uses credentials created with Google’s tools or with an OAuth client of your own.</p>
+<p>The simplest way on your own computer is the <a href="https://cloud.google.com/sdk/docs/install" class="external-link">gcloud CLI</a>. Install it, then run this once in a terminal:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gcloud</span> auth application-default login <span class="at">--scopes</span><span class="op">=</span>https://www.googleapis.com/auth/earthengine,https://www.googleapis.com/auth/cloud-platform</span></code></pre></div>
+<p>A browser window opens to log in with your Google account. The credentials are saved on your computer (as “application default credentials”) and gee4r finds them in later sessions.</p>
+<p>Other ways to log in (see <code><a href="../reference/gee_auth.html">?gee_auth</a></code>):</p>
+<ul>
+<li>
+<strong>Credentials of the Earth Engine Python client.</strong> If you already ran <code>earthengine authenticate</code> (in <code>gcloud</code> or <code>notebook</code> mode), gee4r reuses them.</li>
+<li>
+<strong>Your own OAuth client.</strong> Without gcloud, create an OAuth client of type “Desktop app” in your Cloud project, download its JSON file and log in once with <code>gee_auth(client = "client_secret.json")</code>. This is also how you get the Google Drive scope, which is needed to download exports from Drive (see the <a href="https://cidree.github.io/gee4r/articles/getting-results.html">Getting results out of Earth Engine</a> article).</li>
+<li>
+<strong>Service account keys</strong>, for servers, scheduled scripts and CI: <code>gee_auth(credentials = "key.json")</code>, or set the environment variable <code>GOOGLE_APPLICATION_CREDENTIALS</code> to the key file. The service account must be registered for Earth Engine in your project.</li>
+</ul></section><section class="level3"><h3 id="connect-from-r">4. Connect from R<a class="anchor" aria-label="anchor" href="#connect-from-r"></a>
+</h3>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">dem</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image.html">gee_image</a></span><span class="op">(</span><span class="st">"USGS/SRTMGL1_003"</span><span class="op">)</span></span>
-<span><span class="va">slope</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_terrain_slope.html">gee_terrain_slope</a></span><span class="op">(</span><span class="va">dem</span><span class="op">)</span></span>
-<span><span class="va">slope</span></span>
-<span><span class="co">#&gt; &lt;gee Image&gt;</span></span>
-<span><span class="co">#&gt; Terrain.slope(input = Image.load(id = "USGS/SRTMGL1_003"))</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://cidree.github.io/gee4r/">gee4r</a></span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gee_initialize.html">gee_initialize</a></span><span class="op">(</span>project <span class="op">=</span> <span class="st">"my-ee-project"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; ✔ Connected to Earth Engine with project "my-ee-project" (authorized_user</span></span>
+<span><span class="co">#&gt;   credentials from ~/.config/gcloud/application_default_credentials.json).</span></span></code></pre></div>
 </div>
-<p>Function names follow the Earth Engine algorithm names in snake_case, prefixed with <code>gee_</code>: <code>Image.reduceRegion</code> is <code><a href="../reference/gee_image_reduce_region.html">gee_image_reduce_region()</a></code>. Use <code><a href="../reference/gee_algorithms.html">gee_algorithms()</a></code> to search them:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_algorithms.html">gee_algorithms</a></span><span class="op">(</span><span class="st">"^Image\\.reduce"</span><span class="op">)</span></span></code></pre></div>
-</div>
-<p>The same methods are available with <code>$</code> and the original camelCase names, which makes it easy to port code from the JavaScript Code Editor or the Python client:</p>
+<p><code><a href="../reference/gee_initialize.html">gee_initialize()</a></code> finds your credentials, sets the project used for all requests and checks the connection. To avoid typing the project in every script, set it once in your <code>.Renviron</code> file (open it with <code>usethis::edit_r_environ()</code>):</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">EARTHENGINE_PROJECT</span><span class="op">=</span>my-ee-project</span></code></pre></div>
+<p>and then call <code><a href="../reference/gee_initialize.html">gee_initialize()</a></code> without arguments. <code><a href="../reference/gee_session.html">gee_session()</a></code> shows the current connection:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ndvi</span> <span class="op">&lt;-</span> <span class="va">gee</span><span class="op">$</span><span class="fu">ImageCollection</span><span class="op">(</span><span class="st">"COPERNICUS/S2_SR_HARMONIZED"</span><span class="op">)</span><span class="op">$</span></span>
-<span>  <span class="fu">filterDate</span><span class="op">(</span><span class="st">"2024-06-01"</span>, <span class="st">"2024-09-01"</span><span class="op">)</span><span class="op">$</span></span>
-<span>  <span class="fu">filterBounds</span><span class="op">(</span><span class="va">gee</span><span class="op">$</span><span class="va">Geometry</span><span class="op">$</span><span class="fu">Point</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3.7</span>, <span class="fl">40.4</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">$</span></span>
-<span>  <span class="fu">map</span><span class="op">(</span>\<span class="op">(</span><span class="va">img</span><span class="op">)</span> <span class="va">img</span><span class="op">$</span><span class="fu">normalizedDifference</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B8"</span>, <span class="st">"B4"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">$</span></span>
-<span>  <span class="fu">median</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_session.html">gee_session</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Earth Engine session</span></span>
+<span><span class="co">#&gt; • Initialized: TRUE</span></span>
+<span><span class="co">#&gt; • Project: my-ee-project</span></span>
+<span><span class="co">#&gt; • Credentials: authorized_user (~/.config/gcloud/application_default_credentials.json)</span></span></code></pre></div>
 </div>
-<section class="level3"><h3 id="operators-and-math-functions">Operators and math functions<a class="anchor" aria-label="anchor" href="#operators-and-math-functions"></a>
+</section><section class="level3"><h3 id="troubleshooting">Troubleshooting<a class="anchor" aria-label="anchor" href="#troubleshooting"></a>
 </h3>
-<p>Images and numbers work with the usual R operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>, <code>&gt;</code>, <code>==</code>, <code>&amp;</code>, <code>!</code>, …) and math functions (<code><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">sqrt()</a></code>, <code><a href="https://rdrr.io/r/base/Log.html" class="external-link">log()</a></code>, <code><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs()</a></code>, <code><a href="https://rdrr.io/r/base/Round.html" class="external-link">round()</a></code>, …). Each one builds the matching Earth Engine algorithm, so <code>nir - red</code> is <code>gee_image_subtract(nir, red)</code>. See <code><a href="../reference/gee_operators.html">?gee_operators</a></code>.</p>
+<ul>
+<li>
+<strong>“No Google Cloud project found”</strong>: give <code>project</code> or set <code>EARTHENGINE_PROJECT</code>.</li>
+<li>
+<strong>“Could not connect to Earth Engine with project …”</strong>: check that the project ID (not its name) is right, that it is registered for Earth Engine and that the Earth Engine API is enabled. The error message includes the answer of the server.</li>
+<li>
+<strong>Permission or scope errors</strong>: log in again with the <code>gcloud</code> command above, including both scopes.</li>
+<li>To start over in a session, use <code><a href="../reference/gee_deauth.html">gee_deauth()</a></code> and then <code><a href="../reference/gee_initialize.html">gee_initialize()</a></code> again.</li>
+</ul></section></section><section class="level2"><h2 id="first-steps">First steps<a class="anchor" aria-label="anchor" href="#first-steps"></a>
+</h2>
+<section class="level3"><h3 id="how-functions-are-named">How functions are named<a class="anchor" aria-label="anchor" href="#how-functions-are-named"></a>
+</h3>
+<p>All functions start with <code>gee_</code>. They fall into a few families:</p>
+<table class="table caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th>Family</th>
+<th>Examples</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Setup</td>
+<td>
+<code><a href="../reference/gee_initialize.html">gee_initialize()</a></code>, <code><a href="../reference/gee_auth.html">gee_auth()</a></code>, <code><a href="../reference/gee_session.html">gee_session()</a></code>
+</td>
+<td>Connect to Earth Engine</td>
+</tr>
+<tr class="even">
+<td>Constructors</td>
+<td>
+<code><a href="../reference/gee_image.html">gee_image()</a></code>, <code><a href="../reference/gee_image_collection.html">gee_image_collection()</a></code>, <code><a href="../reference/gee_feature_collection.html">gee_feature_collection()</a></code>, <code><a href="../reference/gee_geometry.html">gee_geometry()</a></code>, <code><a href="../reference/gee_primitives.html">gee_number()</a></code>
+</td>
+<td>Create Earth Engine objects from asset IDs or R values</td>
+</tr>
+<tr class="odd">
+<td>Algorithms</td>
+<td>
+<code>gee_image_*()</code>, <code>gee_image_collection_*()</code>, <code>gee_collection_*()</code>, <code>gee_reducer_*()</code>, <code>gee_filter_*()</code>, …</td>
+<td>Process data on the servers</td>
+</tr>
+<tr class="even">
+<td>Results</td>
+<td>
+<code><a href="../reference/gee_get_info.html">gee_get_info()</a></code>, <code><a href="../reference/gee_as_terra.html">gee_as_terra()</a></code>, <code><a href="../reference/gee_as_sf.html">gee_as_sf()</a></code>, <code><a href="../reference/gee_as_duckspatial.html">gee_as_duckspatial()</a></code>
+</td>
+<td>Bring results into R</td>
+</tr>
+<tr class="odd">
+<td>Maps</td>
+<td>
+<code><a href="../reference/gee_map.html">gee_map()</a></code>, <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code>
+</td>
+<td>Interactive maps</td>
+</tr>
+<tr class="even">
+<td>Exports</td>
+<td>
+<code><a href="../reference/gee_export_image.html">gee_export_image_to_drive()</a></code>, …, <code><a href="../reference/gee_task.html">gee_task_wait()</a></code>, <code><a href="../reference/gee_task_download.html">gee_task_download()</a></code>
+</td>
+<td>Large outputs as batch tasks</td>
+</tr>
+</tbody>
+</table>
+<p>The algorithm functions are generated from the list of Earth Engine algorithms, and named after them in snake_case: <code>Image.normalizedDifference</code> is <code><a href="../reference/gee_image_normalized_difference.html">gee_image_normalized_difference()</a></code>, <code>ImageCollection.median</code> is <code><a href="../reference/gee_image_collection_median.html">gee_image_collection_median()</a></code>, and <code>Reducer.mean</code> is <code><a href="../reference/gee_reducer_mean.html">gee_reducer_mean()</a></code>. Their first argument is the object they work on, so they chain with the native pipe <code>|&gt;</code>. Every one has a help page, and <code><a href="../reference/gee_algorithms.html">gee_algorithms()</a></code> searches them:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">s2_image</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image_collection.html">gee_image_collection</a></span><span class="op">(</span><span class="st">"COPERNICUS/S2_SR_HARMONIZED"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_collection_filter_date.html">gee_collection_filter_date</a></span><span class="op">(</span><span class="st">"2024-06-01"</span>, <span class="st">"2024-09-01"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_collection_filter_bounds.html">gee_collection_filter_bounds</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3.9</span>, <span class="fl">40.3</span>, <span class="op">-</span><span class="fl">3.5</span>, <span class="fl">40.6</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_image_collection_median.html">gee_image_collection_median</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">nir</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image_select.html">gee_image_select</a></span><span class="op">(</span><span class="va">s2_image</span>, <span class="st">"B8"</span><span class="op">)</span></span>
-<span><span class="va">red</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image_select.html">gee_image_select</a></span><span class="op">(</span><span class="va">s2_image</span>, <span class="st">"B4"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">ndvi</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="va">nir</span> <span class="op">-</span> <span class="va">red</span><span class="op">)</span> <span class="op">/</span> <span class="op">(</span><span class="va">nir</span> <span class="op">+</span> <span class="va">red</span><span class="op">)</span></span>
-<span><span class="va">vegetation</span> <span class="op">&lt;-</span> <span class="va">ndvi</span> <span class="op">&gt;</span> <span class="fl">0.4</span> <span class="op">&amp;</span> <span class="va">dem</span> <span class="op">&lt;</span> <span class="fl">1000</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_algorithms.html">gee_algorithms</a></span><span class="op">(</span><span class="st">"normalizedDifference"</span><span class="op">)</span></span>
+<span><span class="co">#&gt;                         name              returns</span></span>
+<span><span class="co">#&gt; 1 Image.normalizedDifference Image&lt;unknown bands&gt;</span></span>
+<span><span class="co">#&gt;                        r_function deprecated</span></span>
+<span><span class="co">#&gt; 1 gee_image_normalized_difference      FALSE</span></span>
+<span><span class="co">#&gt;                                            description</span></span>
+<span><span class="co">#&gt; 1 Computes the normalized difference between two bands</span></span></code></pre></div>
 </div>
-</section><section class="level3"><h3 id="functions-that-run-on-the-server">Functions that run on the server<a class="anchor" aria-label="anchor" href="#functions-that-run-on-the-server"></a>
+<p>The same algorithms are also available as <code>$</code> methods with their original names (<code>img$normalizedDifference()</code>), which is handy to port code from the JavaScript Code Editor or the Python client. The <a href="https://cidree.github.io/gee4r/articles/introduction.html">Introduction to gee4r</a> explains both styles.</p>
+</section><section class="level3"><h3 id="find-a-dataset">Find a dataset<a class="anchor" aria-label="anchor" href="#find-a-dataset"></a>
 </h3>
-<p>Functions passed to <code><a href="../reference/gee_collection_map.html">gee_collection_map()</a></code> or <code><a href="../reference/gee_collection_iterate.html">gee_collection_iterate()</a></code> are written in R but run on the Earth Engine servers. gee4r calls them once with a placeholder argument to record the operations they apply. Use only Earth Engine operations on their arguments:</p>
+<p><code><a href="../reference/gee_search_datasets.html">gee_search_datasets()</a></code> searches the Earth Engine data catalog by keywords. The <code>id</code> column is what you give to the constructors:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">mask_clouds</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">img</span><span class="op">)</span> <span class="op">{</span></span>
-<span>  <span class="va">scl</span> <span class="op">&lt;-</span> <span class="va">img</span><span class="op">$</span><span class="fu">select</span><span class="op">(</span><span class="st">"SCL"</span><span class="op">)</span></span>
-<span>  <span class="va">clear</span> <span class="op">&lt;-</span> <span class="va">scl</span> <span class="op">!=</span> <span class="fl">3</span> <span class="op">&amp;</span> <span class="va">scl</span> <span class="op">!=</span> <span class="fl">8</span> <span class="op">&amp;</span> <span class="va">scl</span> <span class="op">!=</span> <span class="fl">9</span> <span class="op">&amp;</span> <span class="va">scl</span> <span class="op">!=</span> <span class="fl">10</span></span>
-<span>  <span class="va">img</span><span class="op">$</span><span class="fu">updateMask</span><span class="op">(</span><span class="va">clear</span><span class="op">)</span></span>
-<span><span class="op">}</span></span>
-<span></span>
-<span><span class="va">s2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image_collection.html">gee_image_collection</a></span><span class="op">(</span><span class="st">"COPERNICUS/S2_SR_HARMONIZED"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_collection_filter_date.html">gee_collection_filter_date</a></span><span class="op">(</span><span class="st">"2024-06-01"</span>, <span class="st">"2024-09-01"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_collection_filter_bounds.html">gee_collection_filter_bounds</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3.9</span>, <span class="fl">40.3</span>, <span class="op">-</span><span class="fl">3.5</span>, <span class="fl">40.6</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_collection_map.html">gee_collection_map</a></span><span class="op">(</span><span class="va">mask_clouds</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_search_datasets.html">gee_search_datasets</a></span><span class="op">(</span><span class="st">"elevation"</span>, type <span class="op">=</span> <span class="st">"image"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/gee_search_datasets.html">gee_search_datasets</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"sentinel-2"</span>, <span class="st">"level-2a"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
-</section><section class="level3"><h3 id="spatial-data-from-r">Spatial data from R<a class="anchor" aria-label="anchor" href="#spatial-data-from-r"></a>
+</section><section class="level3"><h3 id="example-1-a-value">Example 1: a value<a class="anchor" aria-label="anchor" href="#example-1-a-value"></a>
 </h3>
-<p>sf objects, bounding boxes and terra extents are accepted wherever Earth Engine expects a geometry:</p>
+<p>The mean elevation of an area. <code><a href="../reference/gee_get_info.html">gee_get_info()</a></code> sends the computation to Earth Engine and returns the result:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">madrid</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_bbox.html" class="external-link">st_bbox</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>xmin <span class="op">=</span> <span class="op">-</span><span class="fl">3.9</span>, ymin <span class="op">=</span> <span class="fl">40.3</span>, xmax <span class="op">=</span> <span class="op">-</span><span class="fl">3.5</span>, ymax <span class="op">=</span> <span class="fl">40.6</span><span class="op">)</span>, crs <span class="op">=</span> <span class="fl">4326</span><span class="op">)</span></span>
-<span><span class="va">s2</span> <span class="op">|&gt;</span> <span class="fu"><a href="../reference/gee_collection_filter_bounds.html">gee_collection_filter_bounds</a></span><span class="op">(</span><span class="va">madrid</span><span class="op">)</span></span></code></pre></div>
-</div>
-</section></section><section class="level2"><h2 id="get-values">Get values<a class="anchor" aria-label="anchor" href="#get-values"></a>
-</h2>
-<p><code><a href="../reference/gee_get_info.html">gee_get_info()</a></code> computes an object and returns its value, like <code>getInfo()</code> in the other clients:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_get_info.html">gee_get_info</a></span><span class="op">(</span><span class="va">dem</span><span class="op">$</span><span class="fu">bandNames</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] "elevation"</span></span>
+<code class="sourceCode R"><span><span class="va">dem</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image.html">gee_image</a></span><span class="op">(</span><span class="st">"USGS/SRTMGL1_003"</span><span class="op">)</span></span>
+<span><span class="va">area</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3.9</span>, <span class="fl">40.3</span>, <span class="op">-</span><span class="fl">3.5</span>, <span class="fl">40.6</span><span class="op">)</span> <span class="co"># xmin, ymin, xmax, ymax in degrees</span></span>
 <span></span>
 <span><span class="va">dem</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_image_reduce_region.html">gee_image_reduce_region</a></span><span class="op">(</span>reducer <span class="op">=</span> <span class="va">gee</span><span class="op">$</span><span class="va">Reducer</span><span class="op">$</span><span class="fu">mean</span><span class="op">(</span><span class="op">)</span>, geometry <span class="op">=</span> <span class="va">madrid</span>, scale <span class="op">=</span> <span class="fl">90</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_image_reduce_region.html">gee_image_reduce_region</a></span><span class="op">(</span>reducer <span class="op">=</span> <span class="fu"><a href="../reference/gee_reducer_mean.html">gee_reducer_mean</a></span><span class="op">(</span><span class="op">)</span>, geometry <span class="op">=</span> <span class="va">area</span>, scale <span class="op">=</span> <span class="fl">90</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_get_info.html">gee_get_info</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Object (1 property)</span></span>
 <span><span class="co">#&gt; └─elevation: 658.1158</span></span></code></pre></div>
 </div>
-<p>Metadata of images, collections and features are printed as a tree, and <code><a href="../reference/gee_view_info.html">gee_view_info()</a></code> opens them in an interactive viewer:</p>
+</section><section class="level3"><h3 id="example-2-a-map">Example 2: a map<a class="anchor" aria-label="anchor" href="#example-2-a-map"></a>
+</h3>
+<p>A summer median of NDVI (a vegetation index) from Sentinel-2 images, drawn on an interactive map. Earth Engine computes the map tiles as you zoom and pan. A median composite has no footprint, so <code>center</code> gives the area to zoom to (the figure is a screenshot of the interactive map):</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_get_info.html">gee_get_info</a></span><span class="op">(</span><span class="va">dem</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Image USGS/SRTMGL1_003 (1 band)</span></span>
-<span><span class="co">#&gt; ├─type: "Image"</span></span>
-<span><span class="co">#&gt; ├─bands: List (1 element)</span></span>
-<span><span class="co">#&gt; │ └─[1]: "elevation", int ∈ [-32768, 32767], EPSG:4326, 1296001x417601 px</span></span>
-<span><span class="co">#&gt; │   ├─id: "elevation"</span></span>
-<span><span class="co">#&gt; │   ├─data_type: int ∈ [-32768, 32767]</span></span>
-<span><span class="co">#&gt; │   ├─dimensions: [1296001, 417601]</span></span>
-<span><span class="co">#&gt; │   ├─crs: "EPSG:4326"</span></span>
-<span><span class="co">#&gt; │   └─crs_transform: List (6 elements): [0.0002777778, 0, -180.0001, 0, -0.…</span></span>
-<span><span class="co">#&gt; ├─version: 1641990767055141</span></span>
-<span><span class="co">#&gt; ├─id: "USGS/SRTMGL1_003"</span></span>
-<span><span class="co">#&gt; └─properties: Object (24 properties)</span></span>
-<span><span class="co">#&gt;   └─...</span></span></code></pre></div>
-</div>
-</section><section class="level2"><h2 id="download-rasters">Download rasters<a class="anchor" aria-label="anchor" href="#download-rasters"></a>
-</h2>
-<p><code><a href="../reference/gee_as_terra.html">gee_as_terra()</a></code> downloads the pixels of an image over a region as a <code>SpatRaster</code>. Large areas are split into several requests that run in parallel.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ndvi_median</span> <span class="op">&lt;-</span> <span class="va">s2</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_collection_map.html">gee_collection_map</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">img</span><span class="op">)</span> <span class="va">img</span><span class="op">$</span><span class="fu">normalizedDifference</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B8"</span>, <span class="st">"B4"</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="fu">rename</span><span class="op">(</span><span class="st">"ndvi"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ndvi</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image_collection.html">gee_image_collection</a></span><span class="op">(</span><span class="st">"COPERNICUS/S2_SR_HARMONIZED"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_filter_bounds.html">gee_collection_filter_bounds</a></span><span class="op">(</span><span class="va">area</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_filter_date.html">gee_collection_filter_date</a></span><span class="op">(</span><span class="st">"2024-06-01"</span>, <span class="st">"2024-09-01"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_filter.html">gee_collection_filter</a></span><span class="op">(</span><span class="fu"><a href="../reference/gee_filters.html">gee_filter_lt</a></span><span class="op">(</span><span class="st">"CLOUDY_PIXEL_PERCENTAGE"</span>, <span class="fl">20</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_map.html">gee_collection_map</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">img</span><span class="op">)</span> <span class="fu"><a href="../reference/gee_image_normalized_difference.html">gee_image_normalized_difference</a></span><span class="op">(</span><span class="va">img</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B8"</span>, <span class="st">"B4"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_image_collection_median.html">gee_image_collection_median</a></span><span class="op">(</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_as_terra.html">gee_as_terra</a></span><span class="op">(</span><span class="va">ndvi_median</span>, region <span class="op">=</span> <span class="va">madrid</span>, scale <span class="op">=</span> <span class="fl">20</span>, crs <span class="op">=</span> <span class="st">"EPSG:25830"</span><span class="op">)</span></span>
-<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span><span class="va">ndvi</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">0.8</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"darkgreen"</span><span class="op">)</span><span class="op">)</span>, center <span class="op">=</span> <span class="va">area</span><span class="op">)</span></span></code></pre></div>
 </div>
-</section><section class="level2"><h2 id="download-vector-data">Download vector data<a class="anchor" aria-label="anchor" href="#download-vector-data"></a>
-</h2>
-<p><code><a href="../reference/gee_as_sf.html">gee_as_sf()</a></code> downloads a feature collection as an sf object, and <code><a href="../reference/gee_as_duckspatial.html">gee_as_duckspatial()</a></code> opens it with DuckDB as a lazy <code>duckspatial_df</code>:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="figures/ndvi.jpg"></p>
+<figcaption>Map of the summer 2024 median NDVI around Madrid, from white (no vegetation) to dark green</figcaption></figure>
+</div>
+</section><section class="level3"><h3 id="example-3-data-in-r">Example 3: data in R<a class="anchor" aria-label="anchor" href="#example-3-data-in-r"></a>
+</h3>
+<p>The same NDVI as a terra raster, and the borders of Spain as an sf object:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_feature_collection.html">gee_feature_collection</a></span><span class="op">(</span><span class="st">"USDOS/LSIB_SIMPLE/2017"</span><span class="op">)</span></span>
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ndvi_rast</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_as_terra.html">gee_as_terra</a></span><span class="op">(</span><span class="va">ndvi</span>, region <span class="op">=</span> <span class="va">area</span>, scale <span class="op">=</span> <span class="fl">20</span>, crs <span class="op">=</span> <span class="st">"EPSG:25830"</span><span class="op">)</span></span>
+<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">ndvi_rast</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">spain</span> <span class="op">&lt;-</span> <span class="va">countries</span> <span class="op">|&gt;</span></span>
+<span><span class="va">spain</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_feature_collection.html">gee_feature_collection</a></span><span class="op">(</span><span class="st">"USDOS/LSIB_SIMPLE/2017"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_collection_filter.html">gee_collection_filter</a></span><span class="op">(</span><span class="fu"><a href="../reference/gee_filters.html">gee_filter_eq</a></span><span class="op">(</span><span class="st">"country_na"</span>, <span class="st">"Spain"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_as_sf.html">gee_as_sf</a></span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">countries_ddbs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_as_duckspatial.html">gee_as_duckspatial</a></span><span class="op">(</span><span class="va">countries</span><span class="op">)</span></span></code></pre></div>
+<span>  <span class="fu"><a href="../reference/gee_as_sf.html">gee_as_sf</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
-</section><section class="level2"><h2 id="make-maps">Make maps<a class="anchor" aria-label="anchor" href="#make-maps"></a>
+</section></section><section class="level2"><h2 id="where-next">Where next<a class="anchor" aria-label="anchor" href="#where-next"></a>
 </h2>
-<p><code><a href="../reference/gee_map.html">gee_map()</a></code> creates a mapgl map with an Earth Engine layer, and <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> adds layers to any mapgl map. See the <a href="https://cidree.github.io/gee4r/articles/maps.html">maps article</a> for more.</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span><span class="va">dem</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">2500</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"darkgreen"</span>, <span class="st">"khaki"</span>, <span class="st">"brown"</span><span class="op">)</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"dem"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_add_layer.html">gee_add_layer</a></span><span class="op">(</span><span class="va">ndvi_median</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">0.8</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"darkgreen"</span><span class="op">)</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"ndvi"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu">mapgl</span><span class="fu">::</span><span class="fu"><a href="https://walker-data.com/mapgl/reference/add_layers_control.html" class="external-link">add_layers_control</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-</div>
-<p><code>gee_map(engine = "mapbox")</code> creates a Mapbox map instead (it needs a Mapbox access token in the <code>MAPBOX_PUBLIC_TOKEN</code> environment variable). Layers can also be added to any map created with mapgl, and <code>fit = TRUE</code> zooms to them:</p>
-<div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">mapgl</span><span class="fu">::</span><span class="fu"><a href="https://walker-data.com/mapgl/reference/mapboxgl.html" class="external-link">mapboxgl</a></span><span class="op">(</span>style <span class="op">=</span> <span class="fu">mapgl</span><span class="fu">::</span><span class="fu"><a href="https://walker-data.com/mapgl/reference/mapbox_style.html" class="external-link">mapbox_style</a></span><span class="op">(</span><span class="st">"satellite"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_add_layer.html">gee_add_layer</a></span><span class="op">(</span><span class="va">ndvi_median</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">0.8</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"darkgreen"</span><span class="op">)</span><span class="op">)</span>, fit <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-</div>
-</section><script id="quarto-html-after-body" type="application/javascript">
+<ul>
+<li>
+<a href="https://cidree.github.io/gee4r/articles/introduction.html">Introduction to gee4r</a>: how the package works, the pipe and <code>$</code> styles, collections, band math, functions that run on the server, and reducers.</li>
+<li>
+<a href="https://cidree.github.io/gee4r/articles/getting-results.html">Getting results out of Earth Engine</a>: values, rasters, vector data, export tasks and downloads from Drive and Cloud Storage.</li>
+<li>
+<a href="https://cidree.github.io/gee4r/articles/maps.html">Making maps</a>: interactive maps with mapgl.</li>
+<li>
+<a href="https://cidree.github.io/gee4r/articles/rgee-comparison.html">gee4r and rgee</a>: for rgee users.</li>
+</ul></section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);

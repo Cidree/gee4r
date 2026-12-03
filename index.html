@@ -37,7 +37,9 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/maps.html">Making maps</a></li>
+<li><a class="dropdown-item" href="articles/introduction.html">Introduction to gee4r</a></li>
+    <li><a class="dropdown-item" href="articles/getting-results.html">Getting results out of Earth Engine</a></li>
+    <li><a class="dropdown-item" href="articles/maps.html">Making maps</a></li>
     <li><a class="dropdown-item" href="articles/rgee-comparison.html">gee4r and rgee</a></li>
   </ul>
 </li>
@@ -133,13 +135,13 @@
 <span><span class="va">spain</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/gee_feature_collection.html">gee_feature_collection</a></span><span class="op">(</span><span class="st">"USDOS/LSIB_SIMPLE/2017"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="reference/gee_collection_filter.html">gee_collection_filter</a></span><span class="op">(</span><span class="fu"><a href="reference/gee_filters.html">gee_filter_eq</a></span><span class="op">(</span><span class="st">"country_na"</span>, <span class="st">"Spain"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="reference/gee_as_sf.html">gee_as_sf</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
-<p>More in the articles: <a href="https://cidree.github.io/gee4r/articles/gee4r.html">Get started</a>, <a href="https://cidree.github.io/gee4r/articles/maps.html">Making maps</a> and <a href="https://cidree.github.io/gee4r/articles/rgee-comparison.html">gee4r and rgee</a>.</p>
+<p>More in the articles: <a href="https://cidree.github.io/gee4r/articles/gee4r.html">Get started</a> (including how to set up a Google Cloud project and credentials), <a href="https://cidree.github.io/gee4r/articles/introduction.html">Introduction to gee4r</a>, <a href="https://cidree.github.io/gee4r/articles/getting-results.html">Getting results out of Earth Engine</a>, <a href="https://cidree.github.io/gee4r/articles/maps.html">Making maps</a> and <a href="https://cidree.github.io/gee4r/articles/rgee-comparison.html">gee4r and rgee</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="current-limitations">Current limitations<a class="anchor" aria-label="anchor" href="#current-limitations"></a>
 </h2>
 <ul>
-<li>Downloads use the interactive endpoints of Earth Engine (<code>computePixels</code>, <code>computeFeatures</code>), which suit areas and tables that fit in a few hundred requests. Batch exports to Drive, Cloud Storage or assets are not available yet.</li>
+<li>Downloads use the interactive endpoints of Earth Engine (<code>computePixels</code>, <code>computeFeatures</code>), which suit areas and tables that fit in a few hundred requests. Larger outputs go through export tasks (<code><a href="reference/gee_export_image.html">gee_export_image_to_drive()</a></code>, …), which write to Drive, Cloud Storage or assets; <code><a href="reference/gee_task_download.html">gee_task_download()</a></code> fetches the files from Drive or Cloud Storage.</li>
 <li>Uploading local data as Earth Engine assets is not available yet. Small sf objects are sent inside the requests (<code>gee_feature_collection(sf_object)</code>).</li>
 </ul>
 </div>
