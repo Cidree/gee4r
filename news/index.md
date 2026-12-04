@@ -139,9 +139,25 @@
   read and change who can access an asset, and
   [`gee_asset_quota()`](https://cidree.github.io/gee4r/reference/gee_asset_quota.md)
   shows the storage used.
+- [`gee_extract()`](https://cidree.github.io/gee4r/reference/gee_extract.md)
+  extracts image values for points and polygons (zonal statistics) with
+  `Image.reduceRegions`: from an `Image` it returns one row per feature,
+  and from an `ImageCollection` a long time series (one row per feature
+  and image, with `image_id` and `date`). Local sf features are sent in
+  batches and the results are joined back to them, keeping their
+  attributes, geometry and CRS. `fun` takes a reducer name (`"mean"`,
+  `"median"`, …), a `Reducer`, or several of them
+  (`fun = c("min", "mean", "max")`), combined into one reducer so that
+  all statistics come from a single pass.
 
 ### BUG FIXES
 
+- [`gee_feature_collection()`](https://cidree.github.io/gee4r/reference/gee_feature_collection.md)
+  and
+  [`gee_geometry()`](https://cidree.github.io/gee4r/reference/gee_geometry.md)
+  work with points in a projected CRS. Before, `geodesic` was sent to
+  `GeometryConstructors.Point`, which does not accept it, and the
+  conversion failed.
 - [`gee_image_clip()`](https://cidree.github.io/gee4r/reference/gee_image_clip.md)
   (and `$clip()`) converts its `geometry` with
   [`gee_geometry()`](https://cidree.github.io/gee4r/reference/gee_geometry.md),

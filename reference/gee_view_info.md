@@ -39,6 +39,7 @@ Other download:
 [`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md),
 [`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md),
 [`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md),
+[`gee_extract()`](https://cidree.github.io/gee4r/reference/gee_extract.md),
 [`gee_get_info()`](https://cidree.github.io/gee4r/reference/gee_get_info.md)
 
 ## Examples

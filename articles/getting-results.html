@@ -142,6 +142,13 @@
 <td>Up to a few hundred thousand features</td>
 </tr>
 <tr class="even">
+<td>Values at points and polygons</td>
+<td><code><a href="../reference/gee_extract.html">gee_extract()</a></code></td>
+<td>sf, data frame</td>
+<td>Interactive (<code>computeFeatures</code>, in batches)</td>
+<td>Zonal statistics and time series</td>
+</tr>
+<tr class="odd">
 <td>Map tiles</td>
 <td>
 <code><a href="../reference/gee_map.html">gee_map()</a></code>, <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code>, <code><a href="../reference/gee_tile_url.html">gee_tile_url()</a></code>
@@ -150,7 +157,7 @@
 <td>Interactive (tiles)</td>
 <td>Looking at any result, at any scale</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Exports</td>
 <td>
 <code>gee_export_image_to_*()</code>, <code>gee_export_table_to_*()</code>
@@ -159,7 +166,7 @@
 <td>Batch task</td>
 <td>Large or long computations</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Exported files</td>
 <td><code><a href="../reference/gee_task_download.html">gee_task_download()</a></code></td>
 <td>Local files</td>
@@ -256,22 +263,37 @@
 <p>Downloads through the interactive API suit up to a few hundred thousand simple features. Larger tables should be exported (see below).</p>
 <section class="level3"><h3 id="image-values-at-points-and-polygons">Image values at points and polygons<a class="anchor" aria-label="anchor" href="#image-values-at-points-and-polygons"></a>
 </h3>
-<p>To extract image values at your own locations, compute them in Earth Engine with <code><a href="../reference/gee_image_reduce_regions.html">gee_image_reduce_regions()</a></code> and download the result as features. Each feature gets a column per band (or per statistic):</p>
+<p><code><a href="../reference/gee_extract.html">gee_extract()</a></code> extracts image values at your own locations (zonal statistics). It summarizes the pixels inside each feature with <code>Image.reduceRegions</code> on the servers and joins the results back to your sf object, which keeps its attributes, geometry and CRS. With several bands, each band becomes a column; with a single band, the column is named after the statistic (<code>mean</code>):</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">plots</span> <span class="op">&lt;-</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_read.html" class="external-link">read_sf</a></span><span class="op">(</span><span class="st">"plots.gpkg"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">plot_ndvi</span> <span class="op">&lt;-</span> <span class="va">ndvi</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_image_reduce_regions.html">gee_image_reduce_regions</a></span><span class="op">(</span></span>
-<span>    collection <span class="op">=</span> <span class="fu"><a href="../reference/gee_feature_collection.html">gee_feature_collection</a></span><span class="op">(</span><span class="va">plots</span><span class="op">)</span>,</span>
-<span>    reducer <span class="op">=</span> <span class="fu"><a href="../reference/gee_reducer_mean.html">gee_reducer_mean</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>    scale <span class="op">=</span> <span class="fl">10</span></span>
-<span>  <span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="../reference/gee_as_sf.html">gee_as_sf</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">plot_ndvi</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_extract.html">gee_extract</a></span><span class="op">(</span><span class="va">ndvi</span>, <span class="va">plots</span>, fun <span class="op">=</span> <span class="st">"mean"</span>, scale <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
 </div>
-<p>To get a sample of pixels (e.g. training data for a model), <code><a href="../reference/gee_image_sample.html">gee_image_sample()</a></code> returns them as features:</p>
+<p><code>fun</code> takes a reducer name (<code>"mean"</code>, <code>"median"</code>, <code>"max"</code>, <code>"count"</code>, …) or a <code>Reducer</code> object, such as <code>gee$Reducer$percentile(c(10, 90))</code>, which gives one column per band and percentile. Several statistics at once go in a vector (or a list mixing names and <code>Reducer</code>s); they are computed in the same pass and named after the statistic (<code>min</code>, <code>mean</code>, <code>max</code>) on a single-band image, or <code>&lt;band&gt;_&lt;statistic&gt;</code> (<code>B4_mean</code>, <code>B8_mean</code>, …) on a multiband one:</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">plot_stats</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_extract.html">gee_extract</a></span><span class="op">(</span><span class="va">ndvi</span>, <span class="va">plots</span>, fun <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"min"</span>, <span class="st">"mean"</span>, <span class="st">"max"</span><span class="op">)</span>, scale <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></code></pre></div>
+</div>
+<p>When <code>scale</code> is not set, the native scale of the first band is used; set it for composites, which have none.</p>
+<p>From an <code>ImageCollection</code>, <code><a href="../reference/gee_extract.html">gee_extract()</a></code> returns a time series: one row per feature and image, with the image’s <code>image_id</code> and <code>date</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">ndvi_series</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image_collection.html">gee_image_collection</a></span><span class="op">(</span><span class="st">"COPERNICUS/S2_SR_HARMONIZED"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_filter_bounds.html">gee_collection_filter_bounds</a></span><span class="op">(</span><span class="va">plots</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_filter_date.html">gee_collection_filter_date</a></span><span class="op">(</span><span class="st">"2024-01-01"</span>, <span class="st">"2025-01-01"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_map.html">gee_collection_map</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">img</span><span class="op">)</span> <span class="op">{</span></span>
+<span>    <span class="co"># addBands() keeps the properties of img, such as its date</span></span>
+<span>    <span class="fu"><a href="../reference/gee_image_add_bands.html">gee_image_add_bands</a></span><span class="op">(</span><span class="va">img</span>, <span class="va">img</span><span class="op">$</span><span class="fu">normalizedDifference</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B8"</span>, <span class="st">"B4"</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="fu">rename</span><span class="op">(</span><span class="st">"ndvi"</span><span class="op">)</span><span class="op">)</span></span>
+<span>  <span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_image_collection_select.html">gee_image_collection_select</a></span><span class="op">(</span><span class="st">"ndvi"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_extract.html">gee_extract</a></span><span class="op">(</span><span class="va">plots</span>, scale <span class="op">=</span> <span class="fl">10</span>, geometry <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+</div>
+<p>Rows for features outside an image’s footprint (common with tiled collections such as Sentinel-2) or under masked pixels have <code>NA</code> values.</p>
+<p>Local features are sent in batches of <code>batch_size</code> (500 by default). For features already in Earth Engine (a <code>FeatureCollection</code> asset), the results are downloaded with all their properties.</p>
+<p>To get a sample of pixels (e.g. training data for a model), <code><a href="../reference/gee_image_sample.html">gee_image_sample()</a></code> returns them as features:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">samples</span> <span class="op">&lt;-</span> <span class="va">ndvi</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_image_add_bands.html">gee_image_add_bands</a></span><span class="op">(</span><span class="va">dem</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_image_sample.html">gee_image_sample</a></span><span class="op">(</span>region <span class="op">=</span> <span class="fu"><a href="../reference/gee_geometry.html">gee_geometry</a></span><span class="op">(</span><span class="va">madrid</span><span class="op">)</span>, scale <span class="op">=</span> <span class="fl">30</span>, num_pixels <span class="op">=</span> <span class="fl">1000</span>, geometries <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -281,7 +303,7 @@
 </h2>
 <p>Maps are a result too: Earth Engine renders tiles on its servers for the area and zoom level you are looking at, so any computation can be explored at any scale without downloading it. <code><a href="../reference/gee_map.html">gee_map()</a></code> and <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> draw them on mapgl maps (see <a href="https://cidree.github.io/gee4r/articles/maps.html">Making maps</a>):</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span><span class="va">ndvi</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">0.8</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"darkgreen"</span><span class="op">)</span><span class="op">)</span>, center <span class="op">=</span> <span class="va">madrid</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
@@ -290,7 +312,7 @@
 </div>
 <p><code><a href="../reference/gee_tile_url.html">gee_tile_url()</a></code> returns the XYZ tile URL template, to use with other web map libraries such as leaflet:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_tile_url.html">gee_tile_url</a></span><span class="op">(</span><span class="va">ndvi</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">0.8</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"darkgreen"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">leaflet</span><span class="fu">::</span><span class="fu">leaflet</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -302,12 +324,12 @@
 </h2>
 <p>For a quick look without a map, <code><a href="../reference/gee_thumbnail.html">gee_thumbnail()</a></code> renders an image as a PNG on the servers, downloads it and plots it:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_thumbnail.html">gee_thumbnail</a></span><span class="op">(</span><span class="va">ndvi</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">0.8</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"white"</span>, <span class="st">"darkgreen"</span><span class="op">)</span><span class="op">)</span>, region <span class="op">=</span> <span class="va">madrid</span>, dimensions <span class="op">=</span> <span class="fl">800</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p><code><a href="../reference/gee_thumbnail_url.html">gee_thumbnail_url()</a></code> returns the URL instead (<code>$getThumbURL()</code> in the JavaScript and Python clients). <code><a href="../reference/gee_video_thumbnail_url.html">gee_video_thumbnail_url()</a></code> turns an image collection into an animated GIF, with one frame per image, and <code><a href="../reference/gee_video_thumbnail_url.html">gee_filmstrip_thumbnail_url()</a></code> stacks the frames in one image:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">frames</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image_collection.html">gee_image_collection</a></span><span class="op">(</span><span class="st">"COPERNICUS/S2_SR_HARMONIZED"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_collection_filter_bounds.html">gee_collection_filter_bounds</a></span><span class="op">(</span><span class="va">madrid</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_collection_filter_date.html">gee_collection_filter_date</a></span><span class="op">(</span><span class="st">"2024-01-01"</span>, <span class="st">"2025-01-01"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
@@ -324,7 +346,7 @@
 </div>
 <p><code><a href="../reference/gee_download_url.html">gee_download_url()</a></code> returns a URL to download a small image as GeoTIFF (zipped by default) or a feature collection as CSV, GeoJSON, KML or KMZ (<code>$getDownloadURL()</code>):</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_download_url.html">gee_download_url</a></span><span class="op">(</span><span class="va">dem</span>, region <span class="op">=</span> <span class="va">madrid</span>, scale <span class="op">=</span> <span class="fl">90</span>, format <span class="op">=</span> <span class="st">"geotiff"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html" class="external-link">download.file</a></span><span class="op">(</span><span class="va">url</span>, <span class="st">"dem.tif"</span>, mode <span class="op">=</span> <span class="st">"wb"</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -370,7 +392,7 @@
 <section class="level3"><h3 id="exporting-images">Exporting images<a class="anchor" aria-label="anchor" href="#exporting-images"></a>
 </h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">task</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_export_image.html">gee_export_image_to_drive</a></span><span class="op">(</span></span>
 <span>  <span class="va">ndvi</span>,</span>
 <span>  description <span class="op">=</span> <span class="st">"ndvi_madrid_2024"</span>,</span>
@@ -402,7 +424,7 @@
 <p>Large images are split by Earth Engine into several GeoTIFF files (<code>file_dimensions</code> controls their size).</p>
 <p>To Cloud Storage or to an asset:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_export_image.html">gee_export_image_to_gcs</a></span><span class="op">(</span><span class="va">ndvi</span>, bucket <span class="op">=</span> <span class="st">"my-bucket"</span>, description <span class="op">=</span> <span class="st">"ndvi_madrid_2024"</span>,</span>
 <span>                        region <span class="op">=</span> <span class="va">madrid</span>, scale <span class="op">=</span> <span class="fl">10</span>, crs <span class="op">=</span> <span class="st">"EPSG:25830"</span><span class="op">)</span></span>
 <span></span>
@@ -413,7 +435,7 @@
 </h3>
 <p><code>gee_export_table_*()</code> write feature collections as CSV (default), GeoJSON, KML, KMZ, Shapefile or TFRecord files, or as table assets. <code>selectors</code> chooses the columns:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_feature_collection.html">gee_feature_collection</a></span><span class="op">(</span><span class="st">"USDOS/LSIB_SIMPLE/2017"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_collection_filter.html">gee_collection_filter</a></span><span class="op">(</span><span class="fu"><a href="../reference/gee_filters.html">gee_filter_eq</a></span><span class="op">(</span><span class="st">"wld_rgn"</span>, <span class="st">"Europe"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -429,7 +451,7 @@
 </h3>
 <p>Tasks wait in a queue and then run; large exports can take from minutes to hours. You can follow them from R or in the <em>Tasks</em> tab of the <a href="https://code.earthengine.google.com" class="external-link">Code Editor</a>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_task.html">gee_task_status</a></span><span class="op">(</span><span class="va">task</span><span class="op">)</span>      <span class="co"># current state: READY, RUNNING, COMPLETED, FAILED, ...</span></span>
 <span><span class="fu"><a href="../reference/gee_task.html">gee_task_wait</a></span><span class="op">(</span><span class="va">task</span><span class="op">)</span>        <span class="co"># wait until it finishes (with a progress message)</span></span>
 <span><span class="fu"><a href="../reference/gee_task.html">gee_task_list</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">10</span><span class="op">)</span>      <span class="co"># your recent tasks, as a data frame</span></span>
@@ -441,7 +463,7 @@
 </h3>
 <p>Assets exported with <code><a href="../reference/gee_export_image.html">gee_export_image_to_asset()</a></code> and <code><a href="../reference/gee_export_table.html">gee_export_table_to_asset()</a></code> are regular Earth Engine data. Use them in later computations with their full ID, without recomputing them:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ndvi_2024</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image.html">gee_image</a></span><span class="op">(</span><span class="st">"projects/my-project/assets/exports/ndvi_madrid_2024"</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>Exporting an intermediate result as an asset is a good way to split long computations that time out in interactive requests.</p>
@@ -449,7 +471,7 @@
 </h3>
 <p>The <code>gee_asset_*()</code> functions organize the assets of your project. Ids can be relative to the assets of the current project (<code>"exports/ndvi_madrid_2024"</code>) or full names:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb20"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_asset_list.html">gee_asset_list</a></span><span class="op">(</span><span class="st">"exports"</span>, recursive <span class="op">=</span> <span class="cn">TRUE</span>, size <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span>   <span class="co"># data frame: id, type, dates, size</span></span>
 <span><span class="fu"><a href="../reference/gee_asset_info.html">gee_asset_info</a></span><span class="op">(</span><span class="st">"exports/ndvi_madrid_2024"</span><span class="op">)</span>                 <span class="co"># metadata, printed as a tree</span></span>
 <span></span>
@@ -467,7 +489,7 @@
 </h2>
 <p><code><a href="../reference/gee_task_download.html">gee_task_download()</a></code> downloads the files that a completed export wrote to Google Drive or Cloud Storage. It waits for the task to finish first (unless <code>wait = FALSE</code>), finds all the files of the export (large images are split into several GeoTIFF tiles), and returns their local paths:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">files</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_task_download.html">gee_task_download</a></span><span class="op">(</span><span class="va">task</span>, path <span class="op">=</span> <span class="st">"data"</span><span class="op">)</span></span>
 <span><span class="va">files</span></span>
 <span><span class="co">#&gt; [1] "data/ndvi_madrid_2024.tif"</span></span>
@@ -476,12 +498,12 @@
 </div>
 <p>When an image was split into several tiles, combine them with <code><a href="https://rspatial.github.io/terra/reference/vrt.html" class="external-link">terra::vrt()</a></code>, which mosaics them without copying the data:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/vrt.html" class="external-link">vrt</a></span><span class="op">(</span><span class="va">files</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>Tables are read with sf (or duckspatial):</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">europe</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_task_download.html">gee_task_download</a></span><span class="op">(</span><span class="va">task_table</span>, path <span class="op">=</span> <span class="st">"data"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">sf</span><span class="fu">::</span><span class="fu"><a href="https://r-spatial.github.io/sf/reference/st_read.html" class="external-link">read_sf</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 </div>
 <section class="level3"><h3 id="credentials-for-cloud-storage-and-drive">Credentials for Cloud Storage and Drive<a class="anchor" aria-label="anchor" href="#credentials-for-cloud-storage-and-drive"></a>
@@ -495,7 +517,7 @@
 <li>Log in once from R:</li>
 </ol>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_auth.html">gee_auth</a></span><span class="op">(</span>client <span class="op">=</span> <span class="st">"client_secret.json"</span>, scopes <span class="op">=</span> <span class="fu"><a href="../reference/gee_scopes.html">gee_scopes</a></span><span class="op">(</span>drive <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
 <p>The credentials are saved and used by <code><a href="../reference/gee_initialize.html">gee_initialize()</a></code> in later sessions. Google warns that the app is not verified: it is your own client, so you can continue. While the client is in “Testing”, Google expires its logins after 7 days; log in again when that happens.</p>
@@ -505,7 +527,8 @@
 <li>A number, a statistic, a list of dates or band names: <strong><code><a href="../reference/gee_get_info.html">gee_get_info()</a></code></strong>.</li>
 <li>Looking at a result: <strong><code><a href="../reference/gee_map.html">gee_map()</a></code></strong>, where nothing is downloaded, or <strong><code><a href="../reference/gee_thumbnail.html">gee_thumbnail()</a></code></strong> for a static picture and <strong><code><a href="../reference/gee_video_thumbnail_url.html">gee_video_thumbnail_url()</a></code></strong> for an animation.</li>
 <li>An image for an area you could hold in memory or on disk (up to a few GB): <strong><code><a href="../reference/gee_as_terra.html">gee_as_terra()</a></code></strong>.</li>
-<li>Features, or image values at your own locations: <strong><code><a href="../reference/gee_as_sf.html">gee_as_sf()</a></code></strong>, or <strong><code><a href="../reference/gee_as_duckspatial.html">gee_as_duckspatial()</a></code></strong> for large tables.</li>
+<li>Features: <strong><code><a href="../reference/gee_as_sf.html">gee_as_sf()</a></code></strong>, or <strong><code><a href="../reference/gee_as_duckspatial.html">gee_as_duckspatial()</a></code></strong> for large tables.</li>
+<li>Image values at your own points or polygons, or time series there: <strong><code><a href="../reference/gee_extract.html">gee_extract()</a></code></strong>.</li>
 <li>A computation that times out, a very large area at high resolution, or millions of features: an <strong>export</strong> to Cloud Storage or Drive, then <strong><code><a href="../reference/gee_task_download.html">gee_task_download()</a></code></strong>.</li>
 <li>An intermediate result you will reuse in Earth Engine: an <strong>export to an asset</strong>.</li>
 </ul></section><script id="quarto-html-after-body" type="application/javascript">

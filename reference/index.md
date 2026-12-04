@@ -72,6 +72,9 @@ Create Earth Engine objects from asset ids, values and spatial data.
 - [`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md)
   : Download features as a duckspatial lazy table
 
+- [`gee_extract()`](https://cidree.github.io/gee4r/reference/gee_extract.md)
+  : Extract image values for points and polygons
+
 ## Export tasks
 
 Batch exports to Google Drive, Cloud Storage or assets, for outputs too

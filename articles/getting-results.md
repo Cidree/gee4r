@@ -37,6 +37,7 @@ servers, without a time limit, and write files to the cloud.
 | Values and metadata | [`gee_get_info()`](https://cidree.github.io/gee4r/reference/gee_get_info.md) | R values, lists | Interactive | Numbers, statistics, band names, small tables |
 | Rasters | [`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md) | `SpatRaster` | Interactive (`computePixels`, in parallel chunks) | Images up to a few GB |
 | Vector data | [`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md), [`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md) | sf, `duckspatial_df` | Interactive (`computeFeatures`, paged) | Up to a few hundred thousand features |
+| Values at points and polygons | [`gee_extract()`](https://cidree.github.io/gee4r/reference/gee_extract.md) | sf, data frame | Interactive (`computeFeatures`, in batches) | Zonal statistics and time series |
 | Map tiles | [`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md), [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md), [`gee_tile_url()`](https://cidree.github.io/gee4r/reference/gee_tile_url.md) | Interactive map | Interactive (tiles) | Looking at any result, at any scale |
 | Exports | `gee_export_image_to_*()`, `gee_export_table_to_*()` | Files in Drive or Cloud Storage, or assets | Batch task | Large or long computations |
 | Exported files | [`gee_task_download()`](https://cidree.github.io/gee4r/reference/gee_task_download.md) | Local files | Download | Bringing exports into R |
@@ -184,24 +185,61 @@ simple features. Larger tables should be exported (see below).
 
 ### Image values at points and polygons
 
-To extract image values at your own locations, compute them in Earth
-Engine with
-[`gee_image_reduce_regions()`](https://cidree.github.io/gee4r/reference/gee_image_reduce_regions.md)
-and download the result as features. Each feature gets a column per band
-(or per statistic):
+[`gee_extract()`](https://cidree.github.io/gee4r/reference/gee_extract.md)
+extracts image values at your own locations (zonal statistics). It
+summarizes the pixels inside each feature with `Image.reduceRegions` on
+the servers and joins the results back to your sf object, which keeps
+its attributes, geometry and CRS. With several bands, each band becomes
+a column; with a single band, the column is named after the statistic
+(`mean`):
 
 ``` r
 
 plots <- sf::read_sf("plots.gpkg")
 
-plot_ndvi <- ndvi |>
-  gee_image_reduce_regions(
-    collection = gee_feature_collection(plots),
-    reducer = gee_reducer_mean(),
-    scale = 10
-  ) |>
-  gee_as_sf()
+plot_ndvi <- gee_extract(ndvi, plots, fun = "mean", scale = 10)
 ```
+
+`fun` takes a reducer name (`"mean"`, `"median"`, `"max"`, `"count"`, …)
+or a `Reducer` object, such as `gee$Reducer$percentile(c(10, 90))`,
+which gives one column per band and percentile. Several statistics at
+once go in a vector (or a list mixing names and `Reducer`s); they are
+computed in the same pass and named after the statistic (`min`, `mean`,
+`max`) on a single-band image, or `<band>_<statistic>` (`B4_mean`,
+`B8_mean`, …) on a multiband one:
+
+``` r
+
+plot_stats <- gee_extract(ndvi, plots, fun = c("min", "mean", "max"), scale = 10)
+```
+
+When `scale` is not set, the native scale of the first band is used; set
+it for composites, which have none.
+
+From an `ImageCollection`,
+[`gee_extract()`](https://cidree.github.io/gee4r/reference/gee_extract.md)
+returns a time series: one row per feature and image, with the image’s
+`image_id` and `date`:
+
+``` r
+
+ndvi_series <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(plots) |>
+  gee_collection_filter_date("2024-01-01", "2025-01-01") |>
+  gee_collection_map(\(img) {
+    # addBands() keeps the properties of img, such as its date
+    gee_image_add_bands(img, img$normalizedDifference(c("B8", "B4"))$rename("ndvi"))
+  }) |>
+  gee_image_collection_select("ndvi") |>
+  gee_extract(plots, scale = 10, geometry = FALSE)
+```
+
+Rows for features outside an image’s footprint (common with tiled
+collections such as Sentinel-2) or under masked pixels have `NA` values.
+
+Local features are sent in batches of `batch_size` (500 by default). For
+features already in Earth Engine (a `FeatureCollection` asset), the
+results are downloaded with all their properties.
 
 To get a sample of pixels (e.g. training data for a model),
 [`gee_image_sample()`](https://cidree.github.io/gee4r/reference/gee_image_sample.md)
@@ -528,11 +566,13 @@ Google expires its logins after 7 days; log in again when that happens.
 - An image for an area you could hold in memory or on disk (up to a few
   GB):
   **[`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md)**.
-- Features, or image values at your own locations:
+- Features:
   **[`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md)**,
   or
   **[`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md)**
   for large tables.
+- Image values at your own points or polygons, or time series there:
+  **[`gee_extract()`](https://cidree.github.io/gee4r/reference/gee_extract.md)**.
 - A computation that times out, a very large area at high resolution, or
   millions of features: an **export** to Cloud Storage or Drive, then
   **[`gee_task_download()`](https://cidree.github.io/gee4r/reference/gee_task_download.md)**.
