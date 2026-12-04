@@ -74,3 +74,15 @@ devtools::check(vignettes = FALSE)
 - Tests in `tests/testthat/test-<R file stem>.R` with
   `describe()`/`it()`.
 - NEWS bullets under the development version, `## NEW FEATURES`.
+- After every new feature, rewrite `test_feat.R` (repo root;
+  git-excluded via `.git/info/exclude` and build-ignored) with runnable
+  examples of that feature, for the user to try it live. Follow the
+  existing layout: `devtools::load_all()`,
+  `gee_initialize(project = Sys.getenv("EARTHENGINE_PROJECT"))`, shared
+  objects at the top, then numbered examples grouped in
+  `# -- Section --` blocks covering the main uses, options and `$`
+  methods, ending with an `# -- Errors --` block of
+  [`try()`](https://rdrr.io/r/base/try.html) calls for the argument
+  checks. Run it live before finishing
+  (e.g. `EARTHENGINE_PROJECT=rgee-base`, with
+  [`browseURL()`](https://rdrr.io/r/utils/browseURL.html) stubbed).

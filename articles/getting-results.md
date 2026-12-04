@@ -249,6 +249,61 @@ leaflet::leaflet() |>
 
 Tile URLs are temporary: create a new one if a saved URL stops working.
 
+## Thumbnails, animations and download URLs
+
+For a quick look without a map,
+[`gee_thumbnail()`](https://cidree.github.io/gee4r/reference/gee_thumbnail.md)
+renders an image as a PNG on the servers, downloads it and plots it:
+
+``` r
+
+gee_thumbnail(ndvi, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), region = madrid, dimensions = 800)
+```
+
+[`gee_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_thumbnail_url.md)
+returns the URL instead (`$getThumbURL()` in the JavaScript and Python
+clients).
+[`gee_video_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_video_thumbnail_url.md)
+turns an image collection into an animated GIF, with one frame per
+image, and
+[`gee_filmstrip_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_video_thumbnail_url.md)
+stacks the frames in one image:
+
+``` r
+
+frames <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(madrid) |>
+  gee_collection_filter_date("2024-01-01", "2025-01-01") |>
+  gee_collection_filter(gee_filter_lt("CLOUDY_PIXEL_PERCENTAGE", 5)) |>
+  gee_collection_limit(24)
+
+gee_video_thumbnail_url(
+  frames,
+  vis = list(bands = c("B4", "B3", "B2"), min = 0, max = 3000),
+  region = madrid,
+  dimensions = 600,
+  frames_per_second = 3
+)
+```
+
+[`gee_download_url()`](https://cidree.github.io/gee4r/reference/gee_download_url.md)
+returns a URL to download a small image as GeoTIFF (zipped by default)
+or a feature collection as CSV, GeoJSON, KML or KMZ
+(`$getDownloadURL()`):
+
+``` r
+
+url <- gee_download_url(dem, region = madrid, scale = 90, format = "geotiff")
+download.file(url, "dem.tif", mode = "wb")
+```
+
+These URLs can be opened without credentials, but Earth Engine limits
+them to 32 MB. Use
+[`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md)
+or
+[`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md)
+for larger data.
+
 ## Export tasks
 
 For outputs too large or too slow for interactive requests (country-wide
@@ -373,6 +428,27 @@ ndvi_2024 <- gee_image("projects/my-project/assets/exports/ndvi_madrid_2024")
 Exporting an intermediate result as an asset is a good way to split long
 computations that time out in interactive requests.
 
+### Managing assets
+
+The `gee_asset_*()` functions organize the assets of your project. Ids
+can be relative to the assets of the current project
+(`"exports/ndvi_madrid_2024"`) or full names:
+
+``` r
+
+gee_asset_list("exports", recursive = TRUE, size = TRUE)   # data frame: id, type, dates, size
+gee_asset_info("exports/ndvi_madrid_2024")                 # metadata, printed as a tree
+
+gee_asset_create_folder("archive/2024", parents = TRUE)
+gee_asset_move("exports/ndvi_madrid_2024", "archive/2024/ndvi_madrid")
+gee_asset_set_properties("archive/2024/ndvi_madrid", list(sensor = "Sentinel-2"),
+                         start_time = "2024-06-01", end_time = "2024-09-01")
+gee_asset_set_acl("archive/2024/ndvi_madrid", readers = "colleague@example.com")
+
+gee_asset_quota()                                         # assets and bytes used
+gee_asset_delete("exports", recursive = TRUE)
+```
+
 ## Downloading exports: `gee_task_download()`
 
 [`gee_task_download()`](https://cidree.github.io/gee4r/reference/gee_task_download.md)
@@ -443,8 +519,12 @@ Google expires its logins after 7 days; log in again when that happens.
 - A number, a statistic, a list of dates or band names:
   **[`gee_get_info()`](https://cidree.github.io/gee4r/reference/gee_get_info.md)**.
 - Looking at a result:
-  **[`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md)**;
-  nothing is downloaded.
+  **[`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md)**,
+  where nothing is downloaded, or
+  **[`gee_thumbnail()`](https://cidree.github.io/gee4r/reference/gee_thumbnail.md)**
+  for a static picture and
+  **[`gee_video_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_video_thumbnail_url.md)**
+  for an animation.
 - An image for an area you could hold in memory or on disk (up to a few
   GB):
   **[`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md)**.

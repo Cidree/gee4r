@@ -70,7 +70,7 @@
       <h1>gee4r and rgee</h1>
 
 
-      <p class="date">2026-12-03</p>
+      <p class="date">2026-12-04</p>
 
       <small class="dont-index">Source: <a href="https://github.com/Cidree/gee4r/blob/main/vignettes/rgee-comparison.qmd" class="external-link"><code>vignettes/rgee-comparison.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
@@ -157,6 +157,15 @@
 <code><a href="../reference/gee_map.html">gee_map()</a></code>, <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> (mapgl)</td>
 </tr>
 <tr class="even">
+<td>Thumbnails and GIFs</td>
+<td>
+<code>$getThumbURL()</code>, <code>ee_utils_gif_creator()</code>
+</td>
+<td>
+<code><a href="../reference/gee_thumbnail.html">gee_thumbnail()</a></code>, <code><a href="../reference/gee_thumbnail_url.html">gee_thumbnail_url()</a></code>, <code><a href="../reference/gee_video_thumbnail_url.html">gee_video_thumbnail_url()</a></code>
+</td>
+</tr>
+<tr class="odd">
 <td>Export tasks</td>
 <td>
 <code>ee_image_to_drive()</code>, <code>ee_table_to_asset()</code>, …, <code>ee_monitoring()</code>
@@ -165,10 +174,10 @@
 <code><a href="../reference/gee_export_image.html">gee_export_image_to_drive()</a></code>, <code><a href="../reference/gee_export_table.html">gee_export_table_to_asset()</a></code>, …, <code><a href="../reference/gee_task.html">gee_task_wait()</a></code>
 </td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Asset management</td>
 <td><code>ee_manage_*()</code></td>
-<td>Not available yet</td>
+<td><code>gee_asset_*()</code></td>
 </tr>
 </tbody>
 </table></section><section class="level2"><h2 id="installation-and-authentication">Installation and authentication<a class="anchor" aria-label="anchor" href="#installation-and-authentication"></a>
@@ -343,7 +352,7 @@
 </section><section class="level2"><h2 id="which-one-should-i-use">Which one should I use?<a class="anchor" aria-label="anchor" href="#which-one-should-i-use"></a>
 </h2>
 <p>gee4r is a better fit if you want to avoid managing Python, download data directly into terra, sf or DuckDB, or write Earth Engine code with R conventions (pipes, help pages, autocompletion).</p>
-<p>rgee is still the better choice if you depend on asset management (<code>ee_manage_*()</code>), uploading large local data as assets, or the packages built on top of it, such as rgeeExtra.</p>
+<p>rgee is still the better choice if you depend on uploading large local data as assets, or on the packages built on top of it, such as rgeeExtra.</p>
 </section><section class="level2"><h2 id="translation-table">Translation table<a class="anchor" aria-label="anchor" href="#translation-table"></a>
 </h2>
 <table class="table caption-top">
@@ -449,6 +458,21 @@
 </tr>
 <tr class="even">
 <td>
+<code>x$getThumbURL()</code>, <code>x$getDownloadURL()</code>
+</td>
+<td>
+<code><a href="../reference/gee_thumbnail_url.html">gee_thumbnail_url()</a></code>, <code><a href="../reference/gee_download_url.html">gee_download_url()</a></code>, or the same <code>$</code> methods</td>
+</tr>
+<tr class="odd">
+<td>
+<code>ee_utils_gif_creator()</code>, <code>x$getVideoThumbURL()</code>
+</td>
+<td>
+<code><a href="../reference/gee_video_thumbnail_url.html">gee_video_thumbnail_url()</a></code> or <code>x$getVideoThumbURL()</code>
+</td>
+</tr>
+<tr class="even">
+<td>
 <code>ee_image_to_drive()</code>, <code>ee_image_to_gcs()</code>, <code>ee_image_to_asset()</code>
 </td>
 <td>
@@ -486,8 +510,47 @@
 </td>
 </tr>
 <tr class="odd">
-<td><code>ee_manage_*()</code></td>
-<td>not available yet</td>
+<td><code>ee_manage_assetlist()</code></td>
+<td><code><a href="../reference/gee_asset_list.html">gee_asset_list()</a></code></td>
+</tr>
+<tr class="even">
+<td><code>ee_manage_asset_size()</code></td>
+<td><code>gee_asset_list(size = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td><code>ee_manage_create()</code></td>
+<td>
+<code><a href="../reference/gee_asset_create_folder.html">gee_asset_create_folder()</a></code>, <code><a href="../reference/gee_asset_create_folder.html">gee_asset_create_collection()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td><code>ee_manage_delete()</code></td>
+<td><code><a href="../reference/gee_asset_delete.html">gee_asset_delete()</a></code></td>
+</tr>
+<tr class="odd">
+<td>
+<code>ee_manage_copy()</code>, <code>ee_manage_move()</code>
+</td>
+<td>
+<code><a href="../reference/gee_asset_copy.html">gee_asset_copy()</a></code>, <code><a href="../reference/gee_asset_copy.html">gee_asset_move()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td>
+<code>ee_manage_set_properties()</code>, <code>ee_manage_delete_properties()</code>
+</td>
+<td>
+<code><a href="../reference/gee_asset_set_properties.html">gee_asset_set_properties()</a></code> (<code>NULL</code> deletes a property)</td>
+</tr>
+<tr class="odd">
+<td><code>ee_manage_asset_access()</code></td>
+<td>
+<code><a href="../reference/gee_asset_acl.html">gee_asset_acl()</a></code>, <code><a href="../reference/gee_asset_acl.html">gee_asset_set_acl()</a></code>
+</td>
+</tr>
+<tr class="even">
+<td><code>ee_manage_quota()</code></td>
+<td><code><a href="../reference/gee_asset_quota.html">gee_asset_quota()</a></code></td>
 </tr>
 </tbody>
 </table></section><script id="quarto-html-after-body" type="application/javascript">

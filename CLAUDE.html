@@ -83,6 +83,7 @@
 <ul><li>Prefix <code>gee_</code>; files grouped by family; assertion helpers in <code>utils_assert.R</code> (rlang style, <code>cli::cli_abort(..., call = call)</code>).</li>
 <li>Tests in <code>tests/testthat/test-&lt;R file stem&gt;.R</code> with <code>describe()</code>/<code>it()</code>.</li>
 <li>NEWS bullets under the development version, <code>## NEW FEATURES</code>.</li>
+<li>After every new feature, rewrite <code>test_feat.R</code> (repo root; git-excluded via <code>.git/info/exclude</code> and build-ignored) with runnable examples of that feature, for the user to try it live. Follow the existing layout: <code>devtools::load_all()</code>, <code>gee_initialize(project = Sys.getenv("EARTHENGINE_PROJECT"))</code>, shared objects at the top, then numbered examples grouped in <code># -- Section --</code> blocks covering the main uses, options and <code>$</code> methods, ending with an <code># -- Errors --</code> block of <code><a href="https://rdrr.io/r/base/try.html" class="external-link">try()</a></code> calls for the argument checks. Run it live before finishing (e.g. <code>EARTHENGINE_PROJECT=rgee-base</code>, with <code><a href="https://rdrr.io/r/utils/browseURL.html" class="external-link">browseURL()</a></code> stubbed).</li>
 </ul></div>
 </div>
 

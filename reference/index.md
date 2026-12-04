@@ -95,6 +95,31 @@ large to download.
 - [`gee_task_download()`](https://cidree.github.io/gee4r/reference/gee_task_download.md)
   : Download the files of an export task
 
+## Assets
+
+List, organize, share and delete the assets of your project.
+
+- [`gee_asset_list()`](https://cidree.github.io/gee4r/reference/gee_asset_list.md)
+  : List Earth Engine assets
+- [`gee_asset_info()`](https://cidree.github.io/gee4r/reference/gee_asset_info.md)
+  [`gee_asset_exists()`](https://cidree.github.io/gee4r/reference/gee_asset_info.md)
+  : Metadata of an Earth Engine asset
+- [`gee_asset_create_folder()`](https://cidree.github.io/gee4r/reference/gee_asset_create_folder.md)
+  [`gee_asset_create_collection()`](https://cidree.github.io/gee4r/reference/gee_asset_create_folder.md)
+  : Create asset folders and image collections
+- [`gee_asset_copy()`](https://cidree.github.io/gee4r/reference/gee_asset_copy.md)
+  [`gee_asset_move()`](https://cidree.github.io/gee4r/reference/gee_asset_copy.md)
+  : Copy, move and rename Earth Engine assets
+- [`gee_asset_set_properties()`](https://cidree.github.io/gee4r/reference/gee_asset_set_properties.md)
+  : Set the properties and dates of an Earth Engine asset
+- [`gee_asset_acl()`](https://cidree.github.io/gee4r/reference/gee_asset_acl.md)
+  [`gee_asset_set_acl()`](https://cidree.github.io/gee4r/reference/gee_asset_acl.md)
+  : Who can read and write an Earth Engine asset
+- [`gee_asset_delete()`](https://cidree.github.io/gee4r/reference/gee_asset_delete.md)
+  : Delete Earth Engine assets
+- [`gee_asset_quota()`](https://cidree.github.io/gee4r/reference/gee_asset_quota.md)
+  : Asset quota of the current project
+
 ## Mapping
 
 - [`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md) :
@@ -103,6 +128,21 @@ large to download.
   : Add an Earth Engine layer to a mapgl map
 - [`gee_tile_url()`](https://cidree.github.io/gee4r/reference/gee_tile_url.md)
   : Tile URL of an Earth Engine object
+
+## Thumbnails and download URLs
+
+Static images, animated GIFs and download links rendered by Earth
+Engine.
+
+- [`gee_thumbnail()`](https://cidree.github.io/gee4r/reference/gee_thumbnail.md)
+  : Download and plot a thumbnail
+- [`gee_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_thumbnail_url.md)
+  : Thumbnail URL of an image
+- [`gee_video_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_video_thumbnail_url.md)
+  [`gee_filmstrip_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_video_thumbnail_url.md)
+  : Animated GIF and filmstrip of an image collection
+- [`gee_download_url()`](https://cidree.github.io/gee4r/reference/gee_download_url.md)
+  : Download URL of an image or a feature collection
 
 ## Collection, image and filter helpers
 

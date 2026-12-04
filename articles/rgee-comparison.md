@@ -36,8 +36,9 @@ Most of the differences below follow from this choice.
 | Rasters | `ee_as_rast()`, `ee_as_stars()` through `getDownloadURL`, Google Drive or Cloud Storage | [`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md): parallel `computePixels` requests, no intermediate storage |
 | Vectors | `ee_as_sf()` through `getInfo`, Google Drive or Cloud Storage | [`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md) and [`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md): paged `computeFeatures` requests |
 | Maps | `Map$addLayer()` (leaflet) | [`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md), [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md) (mapgl) |
+| Thumbnails and GIFs | `$getThumbURL()`, `ee_utils_gif_creator()` | [`gee_thumbnail()`](https://cidree.github.io/gee4r/reference/gee_thumbnail.md), [`gee_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_thumbnail_url.md), [`gee_video_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_video_thumbnail_url.md) |
 | Export tasks | `ee_image_to_drive()`, `ee_table_to_asset()`, …, `ee_monitoring()` | [`gee_export_image_to_drive()`](https://cidree.github.io/gee4r/reference/gee_export_image.md), [`gee_export_table_to_asset()`](https://cidree.github.io/gee4r/reference/gee_export_table.md), …, [`gee_task_wait()`](https://cidree.github.io/gee4r/reference/gee_task.md) |
-| Asset management | `ee_manage_*()` | Not available yet |
+| Asset management | `ee_manage_*()` | `gee_asset_*()` |
 
 ## Installation and authentication
 
@@ -329,9 +330,9 @@ gee4r is a better fit if you want to avoid managing Python, download
 data directly into terra, sf or DuckDB, or write Earth Engine code with
 R conventions (pipes, help pages, autocompletion).
 
-rgee is still the better choice if you depend on asset management
-(`ee_manage_*()`), uploading large local data as assets, or the packages
-built on top of it, such as rgeeExtra.
+rgee is still the better choice if you depend on uploading large local
+data as assets, or on the packages built on top of it, such as
+rgeeExtra.
 
 ## Translation table
 
@@ -354,9 +355,18 @@ built on top of it, such as rgeeExtra.
 | `ee_as_sf()` | [`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md), [`gee_as_duckspatial()`](https://cidree.github.io/gee4r/reference/gee_as_duckspatial.md) |
 | `ee_extract()` | [`gee_image_reduce_regions()`](https://cidree.github.io/gee4r/reference/gee_image_reduce_regions.md) + [`gee_as_sf()`](https://cidree.github.io/gee4r/reference/gee_as_sf.md) |
 | `Map$addLayer()` | [`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md), [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md) |
+| `x$getThumbURL()`, `x$getDownloadURL()` | [`gee_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_thumbnail_url.md), [`gee_download_url()`](https://cidree.github.io/gee4r/reference/gee_download_url.md), or the same `$` methods |
+| `ee_utils_gif_creator()`, `x$getVideoThumbURL()` | [`gee_video_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_video_thumbnail_url.md) or `x$getVideoThumbURL()` |
 | `ee_image_to_drive()`, `ee_image_to_gcs()`, `ee_image_to_asset()` | [`gee_export_image_to_drive()`](https://cidree.github.io/gee4r/reference/gee_export_image.md), [`gee_export_image_to_gcs()`](https://cidree.github.io/gee4r/reference/gee_export_image.md), [`gee_export_image_to_asset()`](https://cidree.github.io/gee4r/reference/gee_export_image.md) |
 | `ee_table_to_drive()`, `ee_table_to_gcs()`, `ee_table_to_asset()` | [`gee_export_table_to_drive()`](https://cidree.github.io/gee4r/reference/gee_export_table.md), [`gee_export_table_to_gcs()`](https://cidree.github.io/gee4r/reference/gee_export_table.md), [`gee_export_table_to_asset()`](https://cidree.github.io/gee4r/reference/gee_export_table.md) |
 | `ee_monitoring()`, `task$status()`, `task$cancel()` | [`gee_task_wait()`](https://cidree.github.io/gee4r/reference/gee_task.md), [`gee_task_status()`](https://cidree.github.io/gee4r/reference/gee_task.md), [`gee_task_cancel()`](https://cidree.github.io/gee4r/reference/gee_task.md), [`gee_task_list()`](https://cidree.github.io/gee4r/reference/gee_task.md) |
 | `ee_drive_to_local()`, `ee_gcs_to_local()` | [`gee_task_download()`](https://cidree.github.io/gee4r/reference/gee_task_download.md) |
 | `ee_get_date_ic()`, `ee_get_date_img()` | `gee_collection_aggregate_array("system:time_start")` + [`gee_get_info()`](https://cidree.github.io/gee4r/reference/gee_get_info.md) |
-| `ee_manage_*()` | not available yet |
+| `ee_manage_assetlist()` | [`gee_asset_list()`](https://cidree.github.io/gee4r/reference/gee_asset_list.md) |
+| `ee_manage_asset_size()` | `gee_asset_list(size = TRUE)` |
+| `ee_manage_create()` | [`gee_asset_create_folder()`](https://cidree.github.io/gee4r/reference/gee_asset_create_folder.md), [`gee_asset_create_collection()`](https://cidree.github.io/gee4r/reference/gee_asset_create_folder.md) |
+| `ee_manage_delete()` | [`gee_asset_delete()`](https://cidree.github.io/gee4r/reference/gee_asset_delete.md) |
+| `ee_manage_copy()`, `ee_manage_move()` | [`gee_asset_copy()`](https://cidree.github.io/gee4r/reference/gee_asset_copy.md), [`gee_asset_move()`](https://cidree.github.io/gee4r/reference/gee_asset_copy.md) |
+| `ee_manage_set_properties()`, `ee_manage_delete_properties()` | [`gee_asset_set_properties()`](https://cidree.github.io/gee4r/reference/gee_asset_set_properties.md) (`NULL` deletes a property) |
+| `ee_manage_asset_access()` | [`gee_asset_acl()`](https://cidree.github.io/gee4r/reference/gee_asset_acl.md), [`gee_asset_set_acl()`](https://cidree.github.io/gee4r/reference/gee_asset_acl.md) |
+| `ee_manage_quota()` | [`gee_asset_quota()`](https://cidree.github.io/gee4r/reference/gee_asset_quota.md) |

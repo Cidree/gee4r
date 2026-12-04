@@ -145,6 +145,14 @@
 <url><loc>https://cidree.github.io/gee4r/reference/gee_as_duckspatial.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_as_sf.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_as_terra.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_asset_acl.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_asset_copy.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_asset_create_folder.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_asset_delete.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_asset_info.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_asset_list.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_asset_quota.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_asset_set_properties.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_auth.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_blob.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_blob_string.html</loc></url>
@@ -265,6 +273,7 @@
 <url><loc>https://cidree.github.io/gee4r/reference/gee_dictionary_to_array.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_dictionary_to_image.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_dictionary_values.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_download_url.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_element_copy_properties.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_element_get.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_element_get_array.html</loc></url>
@@ -931,7 +940,10 @@
 <url><loc>https://cidree.github.io/gee4r/reference/gee_terrain_hillshade.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_terrain_products.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_terrain_slope.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_thumbnail.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_thumbnail_url.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_tile_url.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_video_thumbnail_url.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_view_info.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/index.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/is_gee.html</loc></url>

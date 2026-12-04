@@ -101,6 +101,44 @@
   [`gee_feature_collection_select()`](https://cidree.github.io/gee4r/reference/gee_feature_collection_select.md)
   (`$select()` on feature collections) selects and renames feature
   properties.
+- Thumbnails, animations and download URLs, with the same requests as
+  the Python client:
+  [`gee_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_thumbnail_url.md)
+  (`$getThumbURL()`) renders an image as PNG or JPEG,
+  [`gee_thumbnail()`](https://cidree.github.io/gee4r/reference/gee_thumbnail.md)
+  downloads and plots it,
+  [`gee_video_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_video_thumbnail_url.md)
+  (`$getVideoThumbURL()`) and
+  [`gee_filmstrip_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_video_thumbnail_url.md)
+  (`$getFilmstripThumbURL()`) turn an image collection into an animated
+  GIF or a filmstrip, and
+  [`gee_download_url()`](https://cidree.github.io/gee4r/reference/gee_download_url.md)
+  (`$getDownloadURL()`) returns a link to download a small image as
+  GeoTIFF or NumPy, or a feature collection as CSV, GeoJSON, KML or KMZ.
+- Asset management, with the same requests as the Python client:
+  [`gee_asset_list()`](https://cidree.github.io/gee4r/reference/gee_asset_list.md)
+  lists folders and collections (recursively, with sizes),
+  [`gee_asset_info()`](https://cidree.github.io/gee4r/reference/gee_asset_info.md)
+  and
+  [`gee_asset_exists()`](https://cidree.github.io/gee4r/reference/gee_asset_info.md)
+  inspect assets,
+  [`gee_asset_create_folder()`](https://cidree.github.io/gee4r/reference/gee_asset_create_folder.md)
+  and
+  [`gee_asset_create_collection()`](https://cidree.github.io/gee4r/reference/gee_asset_create_folder.md)
+  create them (with missing parents),
+  [`gee_asset_copy()`](https://cidree.github.io/gee4r/reference/gee_asset_copy.md),
+  [`gee_asset_move()`](https://cidree.github.io/gee4r/reference/gee_asset_copy.md)
+  and
+  [`gee_asset_delete()`](https://cidree.github.io/gee4r/reference/gee_asset_delete.md)
+  work on single assets or whole folders,
+  [`gee_asset_set_properties()`](https://cidree.github.io/gee4r/reference/gee_asset_set_properties.md)
+  sets or deletes properties and dates,
+  [`gee_asset_acl()`](https://cidree.github.io/gee4r/reference/gee_asset_acl.md)
+  and
+  [`gee_asset_set_acl()`](https://cidree.github.io/gee4r/reference/gee_asset_acl.md)
+  read and change who can access an asset, and
+  [`gee_asset_quota()`](https://cidree.github.io/gee4r/reference/gee_asset_quota.md)
+  shows the storage used.
 
 ### BUG FIXES
 
@@ -112,6 +150,8 @@
 
 ### OTHER ENHANCEMENTS
 
+- Requests to Earth Engine are retried on HTTP 502 and 504 errors (as
+  well as 429 and 503).
 - New article on making maps
   (<https://cidree.github.io/gee4r/articles/maps.html>).
 - New vignette
