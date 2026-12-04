@@ -431,6 +431,8 @@ earth_engine_destination <- function(destination, call = rlang::caller_env()) {
 #' @noRd
 asset_name <- function(id) {
   pattern <- "^projects/((?:\\w+(?:[\\w\\-]+\\.[\\w\\-]+)*?\\.\\w+\\:)?[a-z][a-z0-9\\-]{4,28}[a-z0-9])/assets/"
+  # Root folder of a project's assets.
+  if (grepl("^projects/[^/]+/assets/?$", id)) return(sub("/$", "", id))
   if (grepl(paste0(pattern, ".*$"), id, perl = TRUE)) return(id)
   if (sub("/.*$", "", id) %in% c("users", "projects")) {
     return(paste0("projects/earthengine-legacy/assets/", id))

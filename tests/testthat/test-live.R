@@ -269,3 +269,40 @@ describe("live: thumbnails and download URLs", {
     expect_match(csv, "name")
   })
 })
+
+describe("live: assets", {
+  it("creates, lists, updates, copies, moves and deletes assets", {
+    skip_if_no_gee()
+    withr::local_options(gee4r.quiet = TRUE)
+    root <- paste0("gee4r_test_", paste(sample(letters, 8), collapse = ""))
+    withr::defer(if (gee_asset_exists(root)) gee_asset_delete(root, recursive = TRUE))
+    dem <- gee_image("USGS/SRTMGL1_003")
+
+    gee_asset_create_collection(paste0(root, "/sub/coll"), parents = TRUE)
+    task <- gee_export_image_to_asset(dem, paste0(root, "/dem"), region = c(-3.75, 40.4, -3.7, 40.45), scale = 90)
+    gee_task_wait(task)
+
+    out <- gee_asset_list(root, recursive = TRUE, size = TRUE)
+    expect_setequal(basename(out$id), c("sub", "coll", "dem"))
+    expect_gt(out$size_bytes[basename(out$id) == "dem"], 0)
+    expect_equal(gee_asset_info(paste0(root, "/dem"))$type, "Image")
+
+    gee_asset_set_properties(paste0(root, "/dem"), list(sensor = "SRTM", tmp = 1), start_time = "2000-02-11")
+    gee_asset_set_properties(paste0(root, "/dem"), list(tmp = NULL))
+    props <- gee_asset_info(paste0(root, "/dem"))$properties
+    expect_equal(props$sensor, "SRTM")
+    expect_null(props$tmp)
+
+    gee_asset_copy(paste0(root, "/dem"), paste0(root, "/sub/coll/dem"))
+    gee_asset_move(paste0(root, "/sub"), paste0(root, "/moved"), recursive = TRUE)
+    expect_false(gee_asset_exists(paste0(root, "/sub")))
+    expect_true(gee_asset_exists(paste0(root, "/moved/coll/dem")))
+
+    expect_named(gee_asset_acl(paste0(root, "/dem")), c("owners", "writers", "readers", "all_users_can_read"))
+    expect_gt(gee_asset_quota()$limit[1], 0)
+
+    expect_error(gee_asset_delete(root), "not empty")
+    gee_asset_delete(root, recursive = TRUE)
+    expect_false(gee_asset_exists(root))
+  })
+})

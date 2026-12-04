@@ -37,9 +37,12 @@ gee_request <- function(endpoint, body = NULL, query = list(), call = rlang::cal
 #'
 #' Like `gee_request()`, for a full resource name such as
 #' `"projects/p/operations/ID"` (which may belong to another project).
+#' `method` overrides the HTTP method (GET, or POST with a body), e.g.
+#' `"DELETE"` or `"PATCH"`.
 #' @keywords internal
 #' @noRd
-gee_request_resource <- function(name, body = NULL, query = list(), call = rlang::caller_env()) {
+gee_request_resource <- function(name, body = NULL, query = list(), method = NULL,
+                                 call = rlang::caller_env()) {
   project <- gee_project(call = call)
   req <- httr2::request(gee_base_url()) |>
     httr2::req_url_path_append("v1", name) |>
@@ -56,6 +59,9 @@ gee_request_resource <- function(name, body = NULL, query = list(), call = rlang
   }
   if (length(query) > 0) {
     req <- httr2::req_url_query(req, !!!query)
+  }
+  if (!is.null(method)) {
+    req <- httr2::req_method(req, method)
   }
   req
 }
