@@ -48,7 +48,7 @@ gee_request_resource <- function(name, body = NULL, query = list(), call = rlang
     httr2::req_user_agent(gee_user_agent()) |>
     httr2::req_retry(
       max_tries = 5,
-      is_transient = function(resp) httr2::resp_status(resp) %in% c(429, 503)
+      is_transient = function(resp) httr2::resp_status(resp) %in% c(429, 502, 503, 504)
     ) |>
     httr2::req_error(body = gee_error_body)
   if (!is.null(body)) {

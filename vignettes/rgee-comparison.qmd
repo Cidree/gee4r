@@ -37,6 +37,7 @@ Most of the differences below follow from this choice.
 | Rasters | `ee_as_rast()`, `ee_as_stars()` through `getDownloadURL`, Google Drive or Cloud Storage | `gee_as_terra()`: parallel `computePixels` requests, no intermediate storage |
 | Vectors | `ee_as_sf()` through `getInfo`, Google Drive or Cloud Storage | `gee_as_sf()` and `gee_as_duckspatial()`: paged `computeFeatures` requests |
 | Maps | `Map$addLayer()` (leaflet) | `gee_map()`, `gee_add_layer()` (mapgl) |
+| Thumbnails and GIFs | `$getThumbURL()`, `ee_utils_gif_creator()` | `gee_thumbnail()`, `gee_thumbnail_url()`, `gee_video_thumbnail_url()` |
 | Export tasks | `ee_image_to_drive()`, `ee_table_to_asset()`, ..., `ee_monitoring()` | `gee_export_image_to_drive()`, `gee_export_table_to_asset()`, ..., `gee_task_wait()` |
 | Asset management | `ee_manage_*()` | Not available yet |
 
@@ -273,6 +274,8 @@ rgee is still the better choice if you depend on asset management (`ee_manage_*(
 | `ee_as_sf()` | `gee_as_sf()`, `gee_as_duckspatial()` |
 | `ee_extract()` | `gee_image_reduce_regions()` + `gee_as_sf()` |
 | `Map$addLayer()` | `gee_map()`, `gee_add_layer()` |
+| `x$getThumbURL()`, `x$getDownloadURL()` | `gee_thumbnail_url()`, `gee_download_url()`, or the same `$` methods |
+| `ee_utils_gif_creator()`, `x$getVideoThumbURL()` | `gee_video_thumbnail_url()` or `x$getVideoThumbURL()` |
 | `ee_image_to_drive()`, `ee_image_to_gcs()`, `ee_image_to_asset()` | `gee_export_image_to_drive()`, `gee_export_image_to_gcs()`, `gee_export_image_to_asset()` |
 | `ee_table_to_drive()`, `ee_table_to_gcs()`, `ee_table_to_asset()` | `gee_export_table_to_drive()`, `gee_export_table_to_gcs()`, `gee_export_table_to_asset()` |
 | `ee_monitoring()`, `task$status()`, `task$cancel()` | `gee_task_wait()`, `gee_task_status()`, `gee_task_cancel()`, `gee_task_list()` |

@@ -2715,5 +2715,917 @@
   "maxVertices": {
    "value": 500
   }
+ },
+ "thumb_image": {
+  "endpoint": "thumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Image.visualize",
+       "arguments": {
+        "image": {
+         "functionInvocationValue": {
+          "functionName": "Image.clipToBoundsAndScale",
+          "arguments": {
+           "geometry": {
+            "functionInvocationValue": {
+             "functionName": "GeometryConstructors.Rectangle",
+             "arguments": {
+              "coordinates": {
+               "constantValue": [
+                -4,
+                40,
+                -3.5,
+                40.5
+               ]
+              },
+              "geodesic": {
+               "constantValue": false
+              }
+             }
+            }
+           },
+           "input": {
+            "functionInvocationValue": {
+             "functionName": "Image.load",
+             "arguments": {
+              "id": {
+               "constantValue": "USGS/SRTMGL1_003"
+              }
+             }
+            }
+           },
+           "maxDimension": {
+            "constantValue": 256
+           }
+          }
+         }
+        },
+        "max": {
+         "constantValue": 3000
+        },
+        "min": {
+         "constantValue": 0
+        },
+        "palette": {
+         "constantValue": [
+          "000000",
+          "ffffff"
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "PNG",
+   "filenamePrefix": null,
+   "bandIds": []
+  },
+  "url": "/v1/projects/my-project/thumbnails/abc:getPixels"
+ },
+ "thumb_image_defaults": {
+  "endpoint": "thumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Image.load",
+       "arguments": {
+        "id": {
+         "constantValue": "USGS/SRTMGL1_003"
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "AUTO_JPEG_PNG",
+   "filenamePrefix": null,
+   "bandIds": []
+  },
+  "url": "/v1/projects/my-project/thumbnails/abc:getPixels"
+ },
+ "thumb_image_crs_transform": {
+  "endpoint": "thumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "1": {
+      "functionInvocationValue": {
+       "functionName": "Image.reproject",
+       "arguments": {
+        "crs": {
+         "functionInvocationValue": {
+          "functionName": "Projection",
+          "arguments": {
+           "crs": {
+            "constantValue": "EPSG:32630"
+           }
+          }
+         }
+        },
+        "crsTransform": {
+         "constantValue": [
+          30,
+          0,
+          400000,
+          0,
+          -30,
+          4500000
+         ]
+        },
+        "image": {
+         "functionInvocationValue": {
+          "functionName": "Image.load",
+          "arguments": {
+           "id": {
+            "constantValue": "USGS/SRTMGL1_003"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Image.visualize",
+       "arguments": {
+        "bands": {
+         "constantValue": [
+          "elevation"
+         ]
+        },
+        "image": {
+         "functionInvocationValue": {
+          "functionName": "Image.clipToBoundsAndScale",
+          "arguments": {
+           "geometry": {
+            "functionInvocationValue": {
+             "functionName": "GeometryConstructors.Rectangle",
+             "arguments": {
+              "coordinates": {
+               "constantValue": [
+                0,
+                0,
+                100,
+                50
+               ]
+              },
+              "crs": {
+               "functionInvocationValue": {
+                "functionName": "Image.projection",
+                "arguments": {
+                 "image": {
+                  "valueReference": "1"
+                 }
+                }
+               }
+              },
+              "evenOdd": {
+               "constantValue": true
+              },
+              "geodesic": {
+               "constantValue": false
+              }
+             }
+            }
+           },
+           "input": {
+            "valueReference": "1"
+           }
+          }
+         }
+        },
+        "max": {
+         "constantValue": 2000
+        },
+        "min": {
+         "constantValue": 0
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "JPEG",
+   "filenamePrefix": null,
+   "bandIds": []
+  },
+  "url": "/v1/projects/my-project/thumbnails/abc:getPixels"
+ },
+ "thumb_image_scale_geometry": {
+  "endpoint": "thumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Image.clipToBoundsAndScale",
+       "arguments": {
+        "geometry": {
+         "functionInvocationValue": {
+          "functionName": "GeometryConstructors.Rectangle",
+          "arguments": {
+           "coordinates": {
+            "constantValue": [
+             -4,
+             40,
+             -3.5,
+             40.5
+            ]
+           },
+           "geodesic": {
+            "constantValue": false
+           }
+          }
+         }
+        },
+        "input": {
+         "functionInvocationValue": {
+          "functionName": "Image.setDefaultProjection",
+          "arguments": {
+           "crs": {
+            "functionInvocationValue": {
+             "functionName": "Projection",
+             "arguments": {
+              "crs": {
+               "constantValue": "EPSG:3857"
+              }
+             }
+            }
+           },
+           "crsTransform": {
+            "constantValue": [
+             1,
+             0,
+             0,
+             0,
+             -1,
+             0
+            ]
+           },
+           "image": {
+            "functionInvocationValue": {
+             "functionName": "Image.load",
+             "arguments": {
+              "id": {
+               "constantValue": "USGS/SRTMGL1_003"
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "scale": {
+         "constantValue": 500
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "AUTO_JPEG_PNG",
+   "filenamePrefix": null,
+   "bandIds": []
+  },
+  "url": "/v1/projects/my-project/thumbnails/abc:getPixels"
+ },
+ "thumb_download_defaults": {
+  "endpoint": "thumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Image.load",
+       "arguments": {
+        "id": {
+         "constantValue": "USGS/SRTMGL1_003"
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "ZIPPED_GEO_TIFF_PER_BAND",
+   "filenamePrefix": null
+  },
+  "url": "/v1/projects/my-project/thumbnails/abc:getPixels"
+ },
+ "thumb_download_zip": {
+  "endpoint": "thumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Image.clipToBoundsAndScale",
+       "arguments": {
+        "geometry": {
+         "functionInvocationValue": {
+          "functionName": "GeometryConstructors.Rectangle",
+          "arguments": {
+           "coordinates": {
+            "constantValue": [
+             -4,
+             40,
+             -3.5,
+             40.5
+            ]
+           },
+           "geodesic": {
+            "constantValue": false
+           }
+          }
+         }
+        },
+        "input": {
+         "functionInvocationValue": {
+          "functionName": "Image.load",
+          "arguments": {
+           "id": {
+            "constantValue": "USGS/SRTMGL1_003"
+           }
+          }
+         }
+        },
+        "scale": {
+         "constantValue": 90
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "ZIPPED_GEO_TIFF",
+   "filenamePrefix": "dem"
+  },
+  "url": "/v1/projects/my-project/thumbnails/abc:getPixels"
+ },
+ "thumb_download_per_band": {
+  "endpoint": "thumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "1": {
+      "functionInvocationValue": {
+       "functionName": "GeometryConstructors.Rectangle",
+       "arguments": {
+        "coordinates": {
+         "constantValue": [
+          -4,
+          40,
+          -3.5,
+          40.5
+         ]
+        },
+        "geodesic": {
+         "constantValue": false
+        }
+       }
+      }
+     },
+     "2": {
+      "functionInvocationValue": {
+       "functionName": "Projection",
+       "arguments": {
+        "crs": {
+         "constantValue": "EPSG:32630"
+        }
+       }
+      }
+     },
+     "3": {
+      "constantValue": [
+       1,
+       0,
+       0,
+       0,
+       -1,
+       0
+      ]
+     },
+     "4": {
+      "functionInvocationValue": {
+       "functionName": "Image.load",
+       "arguments": {
+        "id": {
+         "constantValue": "COPERNICUS/S2_SR_HARMONIZED/20230101T000000_20230101T000000_T30TVK"
+        }
+       }
+      }
+     },
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Image.addBands",
+       "arguments": {
+        "dstImg": {
+         "functionInvocationValue": {
+          "functionName": "Image.clipToBoundsAndScale",
+          "arguments": {
+           "geometry": {
+            "valueReference": "1"
+           },
+           "input": {
+            "functionInvocationValue": {
+             "functionName": "Image.setDefaultProjection",
+             "arguments": {
+              "crs": {
+               "valueReference": "2"
+              },
+              "crsTransform": {
+               "valueReference": "3"
+              },
+              "image": {
+               "functionInvocationValue": {
+                "functionName": "Image.select",
+                "arguments": {
+                 "bandSelectors": {
+                  "constantValue": [
+                   "B4"
+                  ]
+                 },
+                 "input": {
+                  "valueReference": "4"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           "scale": {
+            "constantValue": 20
+           }
+          }
+         }
+        },
+        "srcImg": {
+         "functionInvocationValue": {
+          "functionName": "Image.clipToBoundsAndScale",
+          "arguments": {
+           "geometry": {
+            "valueReference": "1"
+           },
+           "input": {
+            "functionInvocationValue": {
+             "functionName": "Image.setDefaultProjection",
+             "arguments": {
+              "crs": {
+               "valueReference": "2"
+              },
+              "crsTransform": {
+               "valueReference": "3"
+              },
+              "image": {
+               "functionInvocationValue": {
+                "functionName": "Image.select",
+                "arguments": {
+                 "bandSelectors": {
+                  "constantValue": [
+                   "B8"
+                  ]
+                 },
+                 "input": {
+                  "valueReference": "4"
+                 }
+                }
+               }
+              }
+             }
+            }
+           },
+           "scale": {
+            "constantValue": 20
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "ZIPPED_GEO_TIFF_PER_BAND",
+   "filenamePrefix": null,
+   "bandIds": [
+    "B4",
+    "B8"
+   ]
+  },
+  "url": "/v1/projects/my-project/thumbnails/abc:getPixels"
+ },
+ "thumb_download_geotiff": {
+  "endpoint": "thumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Image.clipToBoundsAndScale",
+       "arguments": {
+        "height": {
+         "constantValue": 100
+        },
+        "input": {
+         "functionInvocationValue": {
+          "functionName": "Image.load",
+          "arguments": {
+           "id": {
+            "constantValue": "USGS/SRTMGL1_003"
+           }
+          }
+         }
+        },
+        "width": {
+         "constantValue": 100
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "GEO_TIFF",
+   "filenamePrefix": null,
+   "bandIds": [
+    "elevation"
+   ]
+  },
+  "url": "/v1/projects/my-project/thumbnails/abc:getPixels"
+ },
+ "thumb_download_npy": {
+  "endpoint": "thumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Image.clipToBoundsAndScale",
+       "arguments": {
+        "geometry": {
+         "functionInvocationValue": {
+          "functionName": "GeometryConstructors.Rectangle",
+          "arguments": {
+           "coordinates": {
+            "constantValue": [
+             -4,
+             40,
+             -3.5,
+             40.5
+            ]
+           },
+           "geodesic": {
+            "constantValue": false
+           }
+          }
+         }
+        },
+        "input": {
+         "functionInvocationValue": {
+          "functionName": "Image.load",
+          "arguments": {
+           "id": {
+            "constantValue": "USGS/SRTMGL1_003"
+           }
+          }
+         }
+        },
+        "maxDimension": {
+         "constantValue": 64
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "NPY",
+   "filenamePrefix": null
+  },
+  "url": "/v1/projects/my-project/thumbnails/abc:getPixels"
+ },
+ "thumb_video": {
+  "endpoint": "videoThumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "1": {
+      "functionInvocationValue": {
+       "functionName": "Image.visualize",
+       "arguments": {
+        "bands": {
+         "constantValue": [
+          "B4",
+          "B3",
+          "B2"
+         ]
+        },
+        "image": {
+         "functionInvocationValue": {
+          "functionName": "Image.clipToBoundsAndScale",
+          "arguments": {
+           "geometry": {
+            "functionInvocationValue": {
+             "functionName": "GeometryConstructors.Rectangle",
+             "arguments": {
+              "coordinates": {
+               "constantValue": [
+                -4,
+                40,
+                -3.5,
+                40.5
+               ]
+              },
+              "geodesic": {
+               "constantValue": false
+              }
+             }
+            }
+           },
+           "input": {
+            "functionInvocationValue": {
+             "functionName": "Image.setDefaultProjection",
+             "arguments": {
+              "crs": {
+               "functionInvocationValue": {
+                "functionName": "Projection",
+                "arguments": {
+                 "crs": {
+                  "constantValue": "EPSG:3857"
+                 }
+                }
+               }
+              },
+              "crsTransform": {
+               "constantValue": [
+                1,
+                0,
+                0,
+                0,
+                -1,
+                0
+               ]
+              },
+              "image": {
+               "argumentReference": "_MAPPING_VAR_0_0"
+              }
+             }
+            }
+           },
+           "maxDimension": {
+            "constantValue": 300
+           }
+          }
+         }
+        },
+        "max": {
+         "constantValue": 3000
+        },
+        "min": {
+         "constantValue": 0
+        }
+       }
+      }
+     },
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Collection.map",
+       "arguments": {
+        "baseAlgorithm": {
+         "functionDefinitionValue": {
+          "argumentNames": [
+           "_MAPPING_VAR_0_0"
+          ],
+          "body": "1"
+         }
+        },
+        "collection": {
+         "functionInvocationValue": {
+          "functionName": "Collection.limit",
+          "arguments": {
+           "collection": {
+            "functionInvocationValue": {
+             "functionName": "ImageCollection.load",
+             "arguments": {
+              "id": {
+               "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+              }
+             }
+            }
+           },
+           "limit": {
+            "constantValue": 5
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "GIF",
+   "videoOptions": {
+    "framesPerSecond": 2
+   }
+  },
+  "url": "/v1/projects/my-project/videoThumbnails/abc:getPixels"
+ },
+ "thumb_video_defaults": {
+  "endpoint": "videoThumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Collection.limit",
+       "arguments": {
+        "collection": {
+         "functionInvocationValue": {
+          "functionName": "ImageCollection.load",
+          "arguments": {
+           "id": {
+            "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+           }
+          }
+         }
+        },
+        "limit": {
+         "constantValue": 5
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "GIF"
+  },
+  "url": "/v1/projects/my-project/videoThumbnails/abc:getPixels"
+ },
+ "thumb_filmstrip": {
+  "endpoint": "filmstripThumbnails",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "1": {
+      "functionInvocationValue": {
+       "functionName": "Image.visualize",
+       "arguments": {
+        "bands": {
+         "constantValue": [
+          "B4",
+          "B3",
+          "B2"
+         ]
+        },
+        "image": {
+         "functionInvocationValue": {
+          "functionName": "Image.clipToBoundsAndScale",
+          "arguments": {
+           "geometry": {
+            "functionInvocationValue": {
+             "functionName": "GeometryConstructors.Rectangle",
+             "arguments": {
+              "coordinates": {
+               "constantValue": [
+                -4,
+                40,
+                -3.5,
+                40.5
+               ]
+              },
+              "geodesic": {
+               "constantValue": false
+              }
+             }
+            }
+           },
+           "input": {
+            "argumentReference": "_MAPPING_VAR_0_0"
+           },
+           "maxDimension": {
+            "constantValue": 128
+           }
+          }
+         }
+        },
+        "max": {
+         "constantValue": 3000
+        },
+        "min": {
+         "constantValue": 0
+        }
+       }
+      }
+     },
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Collection.map",
+       "arguments": {
+        "baseAlgorithm": {
+         "functionDefinitionValue": {
+          "argumentNames": [
+           "_MAPPING_VAR_0_0"
+          ],
+          "body": "1"
+         }
+        },
+        "collection": {
+         "functionInvocationValue": {
+          "functionName": "Collection.limit",
+          "arguments": {
+           "collection": {
+            "functionInvocationValue": {
+             "functionName": "ImageCollection.load",
+             "arguments": {
+              "id": {
+               "constantValue": "COPERNICUS/S2_SR_HARMONIZED"
+              }
+             }
+            }
+           },
+           "limit": {
+            "constantValue": 5
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "JPEG",
+   "orientation": "VERTICAL"
+  },
+  "url": "/v1/projects/my-project/filmstripThumbnails/abc:getPixels"
+ },
+ "thumb_table": {
+  "endpoint": "tables",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Collection.loadTable",
+       "arguments": {
+        "tableId": {
+         "constantValue": "USDOS/LSIB_SIMPLE/2017"
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "GEO_JSON",
+   "selectors": [
+    "country_na",
+    "wld_rgn"
+   ],
+   "filename": "countries"
+  },
+  "url": "/v1/projects/my-project/tables/abc:getFeatures"
+ },
+ "thumb_table_defaults": {
+  "endpoint": "tables",
+  "body": {
+   "expression": {
+    "result": "0",
+    "values": {
+     "0": {
+      "functionInvocationValue": {
+       "functionName": "Collection.loadTable",
+       "arguments": {
+        "tableId": {
+         "constantValue": "USDOS/LSIB_SIMPLE/2017"
+        }
+       }
+      }
+     }
+    }
+   },
+   "fileFormat": "CSV",
+   "selectors": null,
+   "filename": null
+  },
+  "url": "/v1/projects/my-project/tables/abc:getFeatures"
  }
 }

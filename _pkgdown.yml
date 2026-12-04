@@ -64,6 +64,13 @@ reference:
   - gee_map
   - gee_add_layer
   - gee_tile_url
+- title: Thumbnails and download URLs
+  desc: Static images, animated GIFs and download links rendered by Earth Engine.
+  contents:
+  - gee_thumbnail
+  - gee_thumbnail_url
+  - gee_video_thumbnail_url
+  - gee_download_url
 - title: Collection, image and filter helpers
   desc: Client-side helpers that are not part of the Earth Engine algorithm list.
   contents:

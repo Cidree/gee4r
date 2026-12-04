@@ -175,6 +175,41 @@ leaflet::leaflet() |>
 
 Tile URLs are temporary: create a new one if a saved URL stops working.
 
+## Thumbnails, animations and download URLs
+
+For a quick look without a map, `gee_thumbnail()` renders an image as a PNG on the servers, downloads it and plots it:
+
+```{r}
+gee_thumbnail(ndvi, vis = list(min = 0, max = 0.8, palette = c("white", "darkgreen")), region = madrid, dimensions = 800)
+```
+
+`gee_thumbnail_url()` returns the URL instead (`$getThumbURL()` in the JavaScript and Python clients). `gee_video_thumbnail_url()` turns an image collection into an animated GIF, with one frame per image, and `gee_filmstrip_thumbnail_url()` stacks the frames in one image:
+
+```{r}
+frames <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(madrid) |>
+  gee_collection_filter_date("2024-01-01", "2025-01-01") |>
+  gee_collection_filter(gee_filter_lt("CLOUDY_PIXEL_PERCENTAGE", 5)) |>
+  gee_collection_limit(24)
+
+gee_video_thumbnail_url(
+  frames,
+  vis = list(bands = c("B4", "B3", "B2"), min = 0, max = 3000),
+  region = madrid,
+  dimensions = 600,
+  frames_per_second = 3
+)
+```
+
+`gee_download_url()` returns a URL to download a small image as GeoTIFF (zipped by default) or a feature collection as CSV, GeoJSON, KML or KMZ (`$getDownloadURL()`):
+
+```{r}
+url <- gee_download_url(dem, region = madrid, scale = 90, format = "geotiff")
+download.file(url, "dem.tif", mode = "wb")
+```
+
+These URLs can be opened without credentials, but Earth Engine limits them to 32 MB. Use `gee_as_terra()` or `gee_as_sf()` for larger data.
+
 ## Export tasks
 
 For outputs too large or too slow for interactive requests (country-wide images at high resolution, millions of features, long time series), Earth Engine runs **batch tasks**. A task is computed on the servers without the time limit of interactive requests, and writes its result to one of three destinations:
@@ -311,7 +346,7 @@ The credentials are saved and used by `gee_initialize()` in later sessions. Goog
 ## Choosing a route
 
 - A number, a statistic, a list of dates or band names: **`gee_get_info()`**.
-- Looking at a result: **`gee_map()`**; nothing is downloaded.
+- Looking at a result: **`gee_map()`**, where nothing is downloaded, or **`gee_thumbnail()`** for a static picture and **`gee_video_thumbnail_url()`** for an animation.
 - An image for an area you could hold in memory or on disk (up to a few GB): **`gee_as_terra()`**.
 - Features, or image values at your own locations: **`gee_as_sf()`**, or **`gee_as_duckspatial()`** for large tables.
 - A computation that times out, a very large area at high resolution, or millions of features: an **export** to Cloud Storage or Drive, then **`gee_task_download()`**.

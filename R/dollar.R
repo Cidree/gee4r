@@ -16,7 +16,8 @@
   ComputedObject = c(getInfo = "gee_get_info", serialize = "gee_serialize"),
   Image = c(
     select = "gee_image_select", rename = "gee_image_rename", clip = "gee_image_clip",
-    expression = "gee_image_expression"
+    expression = "gee_image_expression",
+    getThumbURL = "image_get_thumb_url", getDownloadURL = "image_get_download_url"
   ),
   Collection = c(
     filterDate = "gee_collection_filter_date",
@@ -26,8 +27,15 @@
     first = "gee_collection_first",
     sort = "gee_collection_sort"
   ),
-  ImageCollection = c(select = "gee_image_collection_select"),
-  FeatureCollection = c(select = "gee_feature_collection_select")
+  ImageCollection = c(
+    select = "gee_image_collection_select",
+    getVideoThumbURL = "collection_get_video_thumb_url",
+    getFilmstripThumbURL = "collection_get_filmstrip_thumb_url"
+  ),
+  FeatureCollection = c(
+    select = "gee_feature_collection_select",
+    getDownloadURL = "fc_get_download_url"
+  )
 )
 
 # Hand-written static methods, by namespace: method name -> R function name.
