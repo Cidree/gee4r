@@ -20,11 +20,12 @@ A lazy Earth Engine object of type \code{Image}.
 }
 \description{
 Computes the X and Y discrete derivatives for each band in the input image,
-in pixel coordinates.  <p>For each band of the input image, the output image
-will have two bands named with the suffixes `_x` and `_y`, containing the
-respective derivatives.
+in pixel coordinates.
 }
 \details{
+For each band of the input image, the output image will have two bands named
+with the suffixes `_x` and `_y`, containing the respective derivatives.
+
 Calls the Earth Engine algorithm \code{Image.derivative}.
 }
 \concept{Image algorithms}

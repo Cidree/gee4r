@@ -43,9 +43,9 @@ variable;
 key);
 \item credentials saved by a previous \code{gee_auth(client = ...)};
 \item the credentials of the Earth Engine Python client
-(\verb{~/.config/earthengine/credentials}), when they include their OAuth
-client (created with \verb{earthengine authenticate} in \code{gcloud} or
-\code{notebook} mode);
+(\verb{~/.config/earthengine/credentials}, under your user folder on Windows),
+when they include their OAuth client (created with
+\verb{earthengine authenticate} in \code{gcloud} or \code{notebook} mode);
 \item gcloud application default credentials.
 }
 

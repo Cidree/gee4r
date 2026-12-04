@@ -57,12 +57,14 @@ the default. Optional. Server default: \code{1}.}
 A lazy Earth Engine object of type \code{Dictionary}.
 }
 \description{
-Apply a reducer to all the pixels in a specific region.  <p>Either the
-reducer must have the same number of inputs as the input image has bands, or
-it must have a single input and will be repeated for each band.  <p>Returns a
-dictionary of the reducer's outputs.
+Apply a reducer to all the pixels in a specific region.
 }
 \details{
+Either the reducer must have the same number of inputs as the input image has
+bands, or it must have a single input and will be repeated for each band.
+
+Returns a dictionary of the reducer's outputs.
+
 Calls the Earth Engine algorithm \code{Image.reduceRegion}.
 }
 \concept{Image algorithms}

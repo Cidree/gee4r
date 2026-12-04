@@ -34,10 +34,11 @@ A lazy Earth Engine object of type \code{Dictionary}.
 }
 \description{
 Apply a reducer to each element of a collection, using the given selectors to
-determine the inputs.  <p>Returns a dictionary of results, keyed with the
-output names.
+determine the inputs.
 }
 \details{
+Returns a dictionary of results, keyed with the output names.
+
 Calls the Earth Engine algorithm \code{Collection.reduceColumns}.
 }
 \concept{Collection algorithms}

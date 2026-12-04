@@ -224,9 +224,10 @@ gee_classifier_explain <- function(classifier) {
 #' @param svm_type (\code{String}) The SVM type. One of `C_SVC`, `NU_SVC`,
 #'   `ONE_CLASS`, `EPSILON_SVR`, or `NU_SVR`. Optional. Server default:
 #'   \code{"C_SVC"}.
-#' @param kernel_type (\code{String}) The kernel type. One of LINEAR (u′×v),
-#'   POLY ((γ×u′×v + coef₀)ᵈᵉᵍʳᵉᵉ), RBF (exp(-γ×|u-v|²)), or SIGMOID
-#'   (tanh(γ×u′×v + coef₀)). Optional. Server default: \code{"LINEAR"}.
+#' @param kernel_type (\code{String}) The kernel type. One of LINEAR (u' * v),
+#'   POLY ((gamma * u' * v + coef0)^degree), RBF (exp(-gamma * |u-v|^2)), or
+#'   SIGMOID (tanh(gamma * u' * v + coef0)). Optional. Server default:
+#'   \code{"LINEAR"}.
 #' @param shrinking (\code{Boolean}) Whether to use shrinking heuristics.
 #'   Optional. Server default: \code{true}.
 #' @param degree (\code{Integer}) The degree of polynomial. Valid for POLY
@@ -234,7 +235,7 @@ gee_classifier_explain <- function(classifier) {
 #' @param gamma (\code{Float}) The gamma value in the kernel function. Defaults
 #'   to the reciprocal of the number of features. Valid for POLY, RBF, and
 #'   SIGMOID kernels. Optional.
-#' @param coef0 (\code{Float}) The coef₀ value in the kernel function. Defaults
+#' @param coef0 (\code{Float}) The coef0 value in the kernel function. Defaults
 #'   to 0. Valid for POLY and SIGMOID kernels. Optional.
 #' @param cost (\code{Float}) The cost (C) parameter. Defaults to 1. Only valid
 #'   for C-SVC, epsilon-SVR, and nu-SVR. Optional.
@@ -308,12 +309,12 @@ gee_classifier_load <- function(id, version = NULL) {
 #'
 #' Calls the Earth Engine algorithm \code{Classifier.minimumDistance}.
 #'
-#' @param metric (\code{String}) The distance metric to use. Options
-#'   are:<br><ul> <li>'euclidean' - Euclidean distance from the unnormalized
-#'   class mean.</li> <li>'cosine' - spectral angle from the unnormalized class
-#'   mean.</li> <li>'mahalanobis' - Mahalanobis distance from the class
-#'   mean.</li> <li>'manhattan' - Manhattan distance from the unnormalized class
-#'   mean.</li></ul> Optional. Server default: \code{"euclidean"}.
+#' @param metric (\code{String}) The distance metric to use. Options are: -
+#'   'euclidean' - Euclidean distance from the unnormalized class mean. -
+#'   'cosine' - spectral angle from the unnormalized class mean. - 'mahalanobis'
+#'   - Mahalanobis distance from the class mean. - 'manhattan' - Manhattan
+#'   distance from the unnormalized class mean. Optional. Server default:
+#'   \code{"euclidean"}.
 #' @param k_nearest (\code{Integer}) If greater than 1, the result will contain
 #'   an array of the k nearest neighbors or distances, based on the output mode
 #'   setting. If kNearest is greater than the total number of classes, it will
@@ -381,27 +382,26 @@ gee_classifier_schema <- function(classifier) {
   )
 }
 
-#' Sets a classifier's output format.<p>Refer to
-#' https://developers.google.com/earth-engine/guides/c...
+#' Sets a classifier's output format
 #'
-#' Sets a classifier's output format.<p>Refer to
-#' https://developers.google.com/earth-engine/guides/classification for a list
-#' of supported modes for each classifier.
+#' Sets a classifier's output format.
+#' 
+#' Refer to https://developers.google.com/earth-engine/guides/classification for
+#' a list of supported modes for each classifier.
 #'
 #' Calls the Earth Engine algorithm \code{Classifier.setOutputMode}.
 #'
 #' @param classifier (\code{Classifier}) An input classifier.
-#' @param mode (\code{String}) The output mode. One of:<br><ul>
-#'   <li>CLASSIFICATION (default): The output is the class number.</li>
-#'   <li>REGRESSION: The output is the result of standard regression.</li>
-#'   <li>PROBABILITY: The output is the probability that the classification is
-#'   correct.</li> <li>MULTIPROBABILITY: The output is an array of probabilities
-#'   that each class is correct ordered by classes seen.</li> <li>RAW: The
-#'   output is an array of the internal representation of the classification
-#'   process. For example, the raw votes in multi-decision tree models.</li>
-#'   <li>RAW_REGRESSION: The output is an array of the internal representation
-#'   of the regression process. For example, the raw predictions of multiple
-#'   regression trees.</li></ul>
+#' @param mode (\code{String}) The output mode. One of: - CLASSIFICATION
+#'   (default): The output is the class number. - REGRESSION: The output is the
+#'   result of standard regression. - PROBABILITY: The output is the probability
+#'   that the classification is correct. - MULTIPROBABILITY: The output is an
+#'   array of probabilities that each class is correct ordered by classes seen.
+#'   - RAW: The output is an array of the internal representation of the
+#'   classification process. For example, the raw votes in multi-decision tree
+#'   models. - RAW_REGRESSION: The output is an array of the internal
+#'   representation of the regression process. For example, the raw predictions
+#'   of multiple regression trees.
 #' @return A lazy Earth Engine object of type \code{Classifier}.
 #' @concept Classifier algorithms
 #' @source Earth Engine API reference
@@ -421,9 +421,12 @@ gee_classifier_set_output_mode <- function(classifier, mode) {
 
 #' Creates an empty CART classifier
 #'
-#' Creates an empty CART classifier. See: <p>"Classification and Regression
-#' Trees," L. Breiman, J. Friedman, R. Olshen, C. Stone. <br>Chapman and Hall,
-#' 1984.
+#' Creates an empty CART classifier. See:
+#' 
+#' "Classification and Regression Trees," L. Breiman, J. Friedman, R. Olshen, C.
+#' Stone.
+#' 
+#' Chapman and Hall, 1984.
 #'
 #' Calls the Earth Engine algorithm \code{Classifier.smileCart}.
 #'
@@ -485,39 +488,40 @@ gee_classifier_smile_gradient_tree_boost <- function(number_of_trees, shrinkage 
   )
 }
 
-#' Creates an empty k-NN classifier.<p>The k-nearest neighbor algorithm (k-NN)
-#' is a method for class...
+#' Creates an empty k-NN classifier
 #'
-#' Creates an empty k-NN classifier.<p>The k-nearest neighbor algorithm (k-NN)
-#' is a method for classifying objects by a majority vote of its neighbors, with
-#' the object being assigned to the class most common amongst its k nearest
-#' neighbors (k is a positive integer, typically small, typically odd).
+#' Creates an empty k-NN classifier.
+#' 
+#' The k-nearest neighbor algorithm (k-NN) is a method for classifying objects
+#' by a majority vote of its neighbors, with the object being assigned to the
+#' class most common amongst its k nearest neighbors (k is a positive integer,
+#' typically small, typically odd).
 #'
 #' Calls the Earth Engine algorithm \code{Classifier.smileKNN}.
 #'
 #' @param k (\code{Integer}) The number of neighbors for classification.
 #'   Optional. Server default: \code{1}.
 #' @param search_method (\code{String}) Search method. The following are valid
-#'   [AUTO, LINEAR_SEARCH, KD_TREE, COVER_TREE]:<p><ul><li>`AUTO` Chooses
-#'   between KD_TREE and COVER_TREE depending on the dimension count. If the
-#'   features have less than 10 dimensions KD_TREE is used.<li>`LINEAR_SEARCH`
-#'   More performant than space partitioning approaches (such as K-D trees) in
-#'   higher dimensional spaces.<li>`KD_TREE` Nearest neighbor search method
-#'   using a space-partitioning dataset structure for organizing points in a
+#'   [AUTO, LINEAR_SEARCH, KD_TREE, COVER_TREE]: - `AUTO` Chooses between
+#'   KD_TREE and COVER_TREE depending on the dimension count. If the features
+#'   have less than 10 dimensions KD_TREE is used. - `LINEAR_SEARCH` More
+#'   performant than space partitioning approaches (such as K-D trees) in higher
+#'   dimensional spaces. - `KD_TREE` Nearest neighbor search method using a
+#'   space-partitioning dataset structure for organizing points in a
 #'   k-dimensional space. KD-trees are not suitable for efficiently finding the
 #'   nearest neighbor in high dimensional spaces. As a general rule, if the
 #'   dimensionality is D then number of points in the dataset, N, should be N >>
-#'   2^D.<li>`COVER_TREE` Cover tree is a data structure for generic nearest
+#'   2^D. - `COVER_TREE` Cover tree is a data structure for generic nearest
 #'   neighbor search, which is especially efficient in spaces with small
-#'   intrinsic dimension.</ul><p>Results may vary between the different search
-#'   methods for distance ties and probability values. Since performance and
-#'   results may vary, consult with SMILE's documentation and other literature.
-#'   Optional. Server default: \code{"AUTO"}.
+#'   intrinsic dimension. Results may vary between the different search methods
+#'   for distance ties and probability values. Since performance and results may
+#'   vary, consult with SMILE's documentation and other literature. Optional.
+#'   Server default: \code{"AUTO"}.
 #' @param metric (\code{String}) The distance metric to use. NOTE: KD_TREE (and
-#'   AUTO for low dimensions) will not use the metric selected. Options
-#'   are:<br><ul><li>`EUCLIDEAN` - Euclidean distance.<li>`MAHALANOBIS` -
-#'   Mahalanobis distance.<li>`MANHATTAN` - Manhattan distance.<li>`BRAYCURTIS`
-#'   - Bray-Curtis distance.</ul> Optional. Server default: \code{"EUCLIDEAN"}.
+#'   AUTO for low dimensions) will not use the metric selected. Options are: -
+#'   `EUCLIDEAN` - Euclidean distance. - `MAHALANOBIS` - Mahalanobis distance. -
+#'   `MANHATTAN` - Manhattan distance. - `BRAYCURTIS` - Bray-Curtis distance.
+#'   Optional. Server default: \code{"EUCLIDEAN"}.
 #' @return A lazy Earth Engine object of type \code{Classifier}.
 #' @concept Classifier algorithms
 #' @source Earth Engine API reference

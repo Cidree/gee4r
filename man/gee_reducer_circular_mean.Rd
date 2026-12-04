@@ -17,7 +17,7 @@ A lazy Earth Engine object of type \code{Reducer}.
 }
 \description{
 Returns a Reducer that computes the (weighted) circular mean of its inputs,
-which are expected to be in radians. Output will be in the range (-π to π).
+which are expected to be in radians. Output will be in the range (-pi to pi).
 Where applicable, the output name is "circularMean".
 }
 \details{

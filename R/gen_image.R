@@ -6,15 +6,18 @@
 #' Performs G-Means clustering on the input image. Iteratively applies k-means
 #' followed by a normality test to automatically determine the number of
 #' clusters to use. The output contains a 'clusters' band containing the integer
-#' ID of the cluster that each pixel belongs to.  <p>The algorithm can work
-#' either on a fixed grid of non-overlapping cells (gridSize, which can be
-#' smaller than a tile) or on tiles with overlap (neighborhoodSize). The default
-#' is to use tiles with no overlap. Clusters in one cell or tile are unrelated
-#' to clusters in another. Any cluster that spans a cell or tile boundary may
-#' receive two different labels in the two halves. Any input pixels with partial
-#' masks are fully masked in the output. This algorithm is only expected to
-#' perform well for images with a narrow dynamic range (i.e., bytes or shorts).
-#' <p>See: G. Hamerly and C. Elkan. 'Learning the k in k-means'. NIPS, 2003.
+#' ID of the cluster that each pixel belongs to.
+#' 
+#' The algorithm can work either on a fixed grid of non-overlapping cells
+#' (gridSize, which can be smaller than a tile) or on tiles with overlap
+#' (neighborhoodSize). The default is to use tiles with no overlap. Clusters in
+#' one cell or tile are unrelated to clusters in another. Any cluster that spans
+#' a cell or tile boundary may receive two different labels in the two halves.
+#' Any input pixels with partial masks are fully masked in the output. This
+#' algorithm is only expected to perform well for images with a narrow dynamic
+#' range (i.e., bytes or shorts).
+#' 
+#' See: G. Hamerly and C. Elkan. 'Learning the k in k-means'. NIPS, 2003.
 #'
 #' Calls the Earth Engine algorithm \code{Image.Segmentation.GMeans}.
 #'
@@ -59,10 +62,12 @@ gee_image_segmentation_g_means <- function(image, num_iterations = NULL, p_value
 #' containing the ID of the cluster that each pixel belongs to. The algorithm
 #' can work either on a fixed grid of non-overlapping cells (gridSize, which can
 #' be smaller than a tile) or on tiles with overlap (neighborhoodSize). The
-#' default is to use tiles with no overlap.  <p>Clusters in one cell or tile are
-#' unrelated to clusters in another. Any cluster that spans a cell or tile
-#' boundary may receive two different labels in the two halves. Any input pixels
-#' with partial masks are fully masked in the output.
+#' default is to use tiles with no overlap.
+#' 
+#' Clusters in one cell or tile are unrelated to clusters in another. Any
+#' cluster that spans a cell or tile boundary may receive two different labels
+#' in the two halves. Any input pixels with partial masks are fully masked in
+#' the output.
 #'
 #' Calls the Earth Engine algorithm \code{Image.Segmentation.KMeans}.
 #'
@@ -110,9 +115,10 @@ gee_image_segmentation_k_means <- function(image, num_clusters = NULL, num_itera
 #' Superpixel clustering based on SNIC (Simple Non-Iterative Clustering).
 #' Outputs a band of cluster IDs and the per-cluster averages for each of the
 #' input bands. If the 'seeds' image isn't provided as input, the output will
-#' include a 'seeds' band containing the generated seed locations.  <p>See:
-#' Achanta, Radhakrishna and Susstrunk, Sabine, 'Superpixels and Polygons using
-#' Simple Non-Iterative Clustering', CVPR, 2017.
+#' include a 'seeds' band containing the generated seed locations.
+#' 
+#' See: Achanta, Radhakrishna and Susstrunk, Sabine, 'Superpixels and Polygons
+#' using Simple Non-Iterative Clustering', CVPR, 2017.
 #'
 #' Calls the Earth Engine algorithm \code{Image.Segmentation.SNIC}.
 #'
@@ -776,10 +782,11 @@ gee_image_array_reshape <- function(image, lengths, dimensions) {
 #' 'start' (inclusive)...
 #'
 #' Creates a subarray by slicing out each position along the given axis from the
-#' 'start' (inclusive) to 'end' (exclusive) by increments of 'step'.  <p>The
-#' result will have as many dimensions as the input, and the same length in all
-#' directions except the slicing axis, where the length will be the number of
-#' positions from 'start' to 'end' by 'step' that are in range of the input
+#' 'start' (inclusive) to 'end' (exclusive) by increments of 'step'.
+#' 
+#' The result will have as many dimensions as the input, and the same length in
+#' all directions except the slicing axis, where the length will be the number
+#' of positions from 'start' to 'end' by 'step' that are in range of the input
 #' array's length along 'axis'. This means the result can be length 0 along the
 #' given axis if start=end, or if the start or end values are entirely out of
 #' range.
@@ -1272,10 +1279,14 @@ gee_image_cast <- function(image, band_types, band_order = NULL) {
 #' all of the images
 #'
 #' Combines a list of images into a single image which contains all bands from
-#' all of the images.  <p>If two or more bands share a name, they are suffixed
-#' with an incrementing index.  <p>The resulting image will have the metadata
-#' from the first input image, only.  <p>This function will promote constant
-#' values into constant images.
+#' all of the images.
+#' 
+#' If two or more bands share a name, they are suffixed with an incrementing
+#' index.
+#' 
+#' The resulting image will have the metadata from the first input image, only.
+#' 
+#' This function will promote constant values into constant images.
 #'
 #' Calls the Earth Engine algorithm \code{Image.cat}.
 #'
@@ -1731,8 +1742,10 @@ gee_image_cosh <- function(value) {
 #' each pixel and an i...
 #'
 #' Computes a cumulative cost map based on an image containing costs to traverse
-#' each pixel and an image containing source locations.  <p>Each output band
-#' represents the cumulative cost over the corresponding input cost band.
+#' each pixel and an image containing source locations.
+#' 
+#' Each output band represents the cumulative cost over the corresponding input
+#' cost band.
 #'
 #' Calls the Earth Engine algorithm \code{Image.cumulativeCost}.
 #'
@@ -1796,9 +1809,10 @@ gee_image_date <- function(image) {
 #' in pixel coordinates
 #'
 #' Computes the X and Y discrete derivatives for each band in the input image,
-#' in pixel coordinates.  <p>For each band of the input image, the output image
-#' will have two bands named with the suffixes `_x` and `_y`, containing the
-#' respective derivatives.
+#' in pixel coordinates.
+#' 
+#' For each band of the input image, the output image will have two bands named
+#' with the suffixes `_x` and `_y`, containing the respective derivatives.
 #'
 #' Calls the Earth Engine algorithm \code{Image.derivative}.
 #'
@@ -1845,8 +1859,9 @@ gee_image_digamma <- function(value) {
 #' non-zero pixels in the ...
 #'
 #' For each zero-valued pixel in the source, get the distance to the nearest
-#' non-zero pixels in the given direction.  <p>Returns a band of floating point
-#' distances called distance.
+#' non-zero pixels in the given direction.
+#' 
+#' Returns a band of floating point distances called distance.
 #'
 #' Calls the Earth Engine algorithm \code{Image.directionalDistanceTransform}.
 #'
@@ -2622,16 +2637,16 @@ gee_image_gamma <- function(value) {
   )
 }
 
-#' Calculates the regularized lower incomplete Gamma function γ(x,a) for each
-#' matched pair of bands ...
+#' Calculates the regularized lower incomplete Gamma function gamma(x,a) for
+#' each matched pair of ba...
 #'
-#' Calculates the regularized lower incomplete Gamma function γ(x,a) for each
-#' matched pair of bands in image1 and image2. If either image1 or image2 has
-#' only 1 band, then it is used against all the bands in the other image. If the
-#' images have the same number of bands, but not the same names, they're used
-#' pairwise in the natural order. The output bands are named for the longer of
-#' the two inputs, or if they're equal in length, in image1's order. The type of
-#' the output pixels is float.
+#' Calculates the regularized lower incomplete Gamma function gamma(x,a) for
+#' each matched pair of bands in image1 and image2. If either image1 or image2
+#' has only 1 band, then it is used against all the bands in the other image. If
+#' the images have the same number of bands, but not the same names, they're
+#' used pairwise in the natural order. The output bands are named for the longer
+#' of the two inputs, or if they're equal in length, in image1's order. The type
+#' of the output pixels is float.
 #'
 #' Calls the Earth Engine algorithm \code{Image.gammainc}.
 #'
@@ -2699,30 +2714,58 @@ gee_image_geometry <- function(feature, max_error = NULL, proj = NULL, geodesics
 #' combinations of pixel brightness values (grey levels) occur in an image. It
 #' counts the number of times a pixel of value X lies next to a pixel of value
 #' Y, in a particular direction and distance, and then derives statistics from
-#' this tabulation.  <p>This implementation computes the 14 GLCM metrics
-#' proposed by Haralick, and 4 additional metrics from Conners. Inputs are
-#' required to be integer valued.  <p>The output consists of 18 bands per input
-#' band if directional averaging is on and 18 bands per directional pair in the
-#' kernel, if not: <ul> <li><b>ASM:</b> f1, Angular Second Moment; measures the
-#' number of repeated pairs</li> <li><b>CONTRAST:</b> f2, Contrast; measures the
-#' local contrast of an image</li> <li><b>CORR:</b> f3, Correlation; measures
-#' the correlation between pairs of pixels</li> <li><b>VAR:</b> f4, Variance;
-#' measures how spread out the distribution of gray-levels is</li>
-#' <li><b>IDM:</b> f5, Inverse Difference Moment; measures the homogeneity</li>
-#' <li><b>SAVG:</b> f6, Sum Average</li> <li><b>SVAR:</b> f7, Sum Variance</li>
-#' <li><b>SENT:</b> f8, Sum Entropy</li> <li><b>ENT:</b> f9, Entropy. Measures
-#' the randomness of a gray-level distribution</li> <li><b>DVAR:</b> f10,
-#' Difference variance</li> <li><b>DENT:</b> f11, Difference entropy</li>
-#' <li><b>IMCORR1:</b> f12, Information Measure of Corr. 1</li>
-#' <li><b>IMCORR2:</b> f13, Information Measure of Corr. 2</li>
-#' <li><b>MAXCORR:</b> f14, Max Corr. Coefficient. (not computed)</li>
-#' <li><b>DISS:</b> Dissimilarity</li> <li><b>INERTIA:</b> Inertia</li>
-#' <li><b>SHADE:</b> Cluster Shade</li> <li><b>PROM:</b> Cluster prominence</li>
-#' </ul> More information can be found in the two papers: Haralick et. al,
-#' 'Textural Features for Image Classification',
-#' https://doi.org/10.1109/TSMC.1973.4309314 and Conners, et al, 'Segmentation
-#' of a high-resolution urban scene using texture operators',
-#' https://doi.org/10.1016/0734-189X(84)90197-X.
+#' this tabulation.
+#' 
+#' This implementation computes the 14 GLCM metrics proposed by Haralick, and 4
+#' additional metrics from Conners. Inputs are required to be integer valued.
+#' 
+#' The output consists of 18 bands per input band if directional averaging is on
+#' and 18 bands per directional pair in the kernel, if not:
+#' 
+#' - \strong{ASM:} f1, Angular Second Moment; measures the number of repeated
+#' pairs
+#' 
+#' - \strong{CONTRAST:} f2, Contrast; measures the local contrast of an image
+#' 
+#' - \strong{CORR:} f3, Correlation; measures the correlation between pairs of
+#' pixels
+#' 
+#' - \strong{VAR:} f4, Variance; measures how spread out the distribution of
+#' gray-levels is
+#' 
+#' - \strong{IDM:} f5, Inverse Difference Moment; measures the homogeneity
+#' 
+#' - \strong{SAVG:} f6, Sum Average
+#' 
+#' - \strong{SVAR:} f7, Sum Variance
+#' 
+#' - \strong{SENT:} f8, Sum Entropy
+#' 
+#' - \strong{ENT:} f9, Entropy. Measures the randomness of a gray-level
+#' distribution
+#' 
+#' - \strong{DVAR:} f10, Difference variance
+#' 
+#' - \strong{DENT:} f11, Difference entropy
+#' 
+#' - \strong{IMCORR1:} f12, Information Measure of Corr. 1
+#' 
+#' - \strong{IMCORR2:} f13, Information Measure of Corr. 2
+#' 
+#' - \strong{MAXCORR:} f14, Max Corr. Coefficient. (not computed)
+#' 
+#' - \strong{DISS:} Dissimilarity
+#' 
+#' - \strong{INERTIA:} Inertia
+#' 
+#' - \strong{SHADE:} Cluster Shade
+#' 
+#' - \strong{PROM:} Cluster prominence
+#' 
+#' More information can be found in the two papers: Haralick et. al, 'Textural
+#' Features for Image Classification', https://doi.org/10.1109/TSMC.1973.4309314
+#' and Conners, et al, 'Segmentation of a high-resolution urban scene using
+#' texture operators', https://doi.org/10.1016/0734-189X(84)90197-X.
 #'
 #' Calls the Earth Engine algorithm \code{Image.glcmTexture}.
 #'
@@ -3157,10 +3200,16 @@ gee_image_int8 <- function(value) {
 #' piecewise-linear function specified by the x and y arrays. The x values must
 #' be strictly increasing. If an input point is less than the first or greater
 #' than the last x value, then the output is specified by the "behavior"
-#' argument: <ol> <li>"extrapolate" specifies the output value is extrapolated
-#' from the two nearest points.  <li>"clamp" specifies the output value is taken
-#' from the nearest point.  <li>"input" specifies the output value is copied
-#' from the input.  <li>"mask" specifies the output value is masked. </ol>
+#' argument:
+#' 
+#' - "extrapolate" specifies the output value is extrapolated from the two
+#' nearest points.
+#' 
+#' - "clamp" specifies the output value is taken from the nearest point.
+#' 
+#' - "input" specifies the output value is copied from the input.
+#' 
+#' - "mask" specifies the output value is masked.
 #'
 #' Calls the Earth Engine algorithm \code{Image.interpolate}.
 #'
@@ -3252,21 +3301,24 @@ gee_image_left_shift <- function(image1, image2) {
 
 #' Links the source image to a matching image from an image collection
 #'
-#' Links the source image to a matching image from an image collection.  <p>Any
-#' specified bands or metadata will be added to the source image from the image
-#' found in the collection, and if the bands or metadata are already present
-#' they will be overwritten. If a matching image is not found, any new or
-#' updated bands will be fully masked and any new or updated metadata will be
+#' Links the source image to a matching image from an image collection.
+#' 
+#' Any specified bands or metadata will be added to the source image from the
+#' image found in the collection, and if the bands or metadata are already
+#' present they will be overwritten. If a matching image is not found, any new
+#' or updated bands will be fully masked and any new or updated metadata will be
 #' null. The output footprint will be the same as the source image footprint.
-#' <p>A match is determined if the source image and an image in the collection
-#' have a specific equivalent metadata property. If more than one collection
-#' image would match, the collection image selected is arbitrary. By default,
-#' images are matched on their 'system:index' metadata property.  <p>This
-#' linking function is a convenience method for adding bands to a target image
-#' based on a specified shared metadata property and is intended to support
-#' linking collections that apply different processing/product generation to the
-#' same source imagery. For more expressive linking known as 'joining', see
-#' https://developers.google.com/earth-engine/guides/joins_intro.
+#' 
+#' A match is determined if the source image and an image in the collection have
+#' a specific equivalent metadata property. If more than one collection image
+#' would match, the collection image selected is arbitrary. By default, images
+#' are matched on their 'system:index' metadata property.
+#' 
+#' This linking function is a convenience method for adding bands to a target
+#' image based on a specified shared metadata property and is intended to
+#' support linking collections that apply different processing/product
+#' generation to the same source imagery. For more expressive linking known as
+#' 'joining', see https://developers.google.com/earth-engine/guides/joins_intro.
 #'
 #' Calls the Earth Engine algorithm \code{Image.linkCollection}.
 #'
@@ -3551,9 +3603,11 @@ gee_image_lte <- function(image1, image2) {
 #' Gets or sets an image's mask. The output image retains the metadata and
 #' footprint of the input image. Pixels where the mask changes from zero to
 #' another value will be filled with zeros, or the values closest to zero within
-#' the range of the pixel type.  <p>Note: the version that sets a mask will be
-#' deprecated. To set a mask from an image on previously unmasked pixels, use
-#' Image.updateMask. To unmask previously masked pixels, use Image.unmask.
+#' the range of the pixel type.
+#' 
+#' Note: the version that sets a mask will be deprecated. To set a mask from an
+#' image on previously unmasked pixels, use Image.updateMask. To unmask
+#' previously masked pixels, use Image.unmask.
 #'
 #' Calls the Earth Engine algorithm \code{Image.mask}.
 #'
@@ -3720,10 +3774,10 @@ gee_image_matrix_inverse <- function(value) {
   )
 }
 
-#' Calculates the LU matrix decomposition such that P×input=L×U, where L is
-#' lower triangular (with u...
+#' Calculates the LU matrix decomposition such that P * input=L * U, where L is
+#' lower triangular (wi...
 #'
-#' Calculates the LU matrix decomposition such that P×input=L×U, where L is
+#' Calculates the LU matrix decomposition such that P * input=L * U, where L is
 #' lower triangular (with unit diagonal terms), U is upper triangular and P is a
 #' partial pivot permutation matrix. The input matrix must be square. Returns an
 #' image with bands named 'L', 'U' and 'P'.
@@ -3830,11 +3884,11 @@ gee_image_matrix_qr_decomposition <- function(image) {
   )
 }
 
-#' Calculates the Singular Value Decomposition of the input matrix into U×S×V',
-#' such that U and V ar...
+#' Calculates the Singular Value Decomposition of the input matrix into U * S *
+#' V', such that U and ...
 #'
-#' Calculates the Singular Value Decomposition of the input matrix into U×S×V',
-#' such that U and V are orthogonal and S is diagonal. Returns an image with
+#' Calculates the Singular Value Decomposition of the input matrix into U * S *
+#' V', such that U and V are orthogonal and S is diagonal. Returns an image with
 #' bands named 'U', 'S' and 'V'.
 #'
 #' Calls the Earth Engine algorithm
@@ -4004,11 +4058,15 @@ gee_image_max <- function(image1, image2) {
 #' of the input
 #'
 #' Computes the discrete medial axis of the zero valued pixels of the first band
-#' of the input. Outputs 4 bands: <p><ol> <li>medial - the medial axis points,
-#' scaled by the distance.  <li>coverage - the number of points supporting each
-#' medial axis point.  <li>xlabel - the horizontal distance to the power point
-#' for each pixel.  <li>ylabel - the vertical distance to the power point for
-#' each pixel.  </ol>
+#' of the input. Outputs 4 bands:
+#' 
+#' - medial - the medial axis points, scaled by the distance.
+#' 
+#' - coverage - the number of points supporting each medial axis point.
+#' 
+#' - xlabel - the horizontal distance to the power point for each pixel.
+#' 
+#' - ylabel - the vertical distance to the power point for each pixel.
 #'
 #' Calls the Earth Engine algorithm \code{Image.medialAxis}.
 #'
@@ -4207,10 +4265,11 @@ gee_image_neighborhood_to_array <- function(image, kernel, default_value = NULL)
 #'
 #' Turns the neighborhood of a pixel into a set of bands. The neighborhood is
 #' specified using a Kernel and only non-zero-weight kernel values are used. The
-#' weights of the kernel are otherwise ignored.  <p>Each input band produces x *
-#' y output bands. Each output band is named 'input_x_y' where x and y indicate
-#' the pixel's location in the kernel. For example, a 3x3 kernel operating on a
-#' 2-band image produces 18 output bands.
+#' weights of the kernel are otherwise ignored.
+#' 
+#' Each input band produces x * y output bands. Each output band is named
+#' 'input_x_y' where x and y indicate the pixel's location in the kernel. For
+#' example, a 3x3 kernel operating on a 2-band image produces 18 output bands.
 #'
 #' Calls the Earth Engine algorithm \code{Image.neighborhoodToBands}.
 #'
@@ -4272,11 +4331,13 @@ gee_image_neq <- function(image1, image2) {
 #'
 #' Computes the normalized difference between two bands. If the bands to use are
 #' not specified, uses the first two bands. The normalized difference is
-#' computed as (first − second) / (first + second).  <p>Note that the returned
-#' image band name is 'nd', the input image properties are not retained in the
-#' output image, and a negative pixel value in either input band will cause the
-#' output pixel to be masked. To avoid masking negative input values, use
-#' `ee.Image.expression()` to compute normalized difference.
+#' computed as (first - second) / (first + second).
+#' 
+#' Note that the returned image band name is 'nd', the input image properties
+#' are not retained in the output image, and a negative pixel value in either
+#' input band will cause the output pixel to be masked. To avoid masking
+#' negative input values, use `ee.Image.expression()` to compute normalized
+#' difference.
 #'
 #' Calls the Earth Engine algorithm \code{Image.normalizedDifference}.
 #'
@@ -4361,11 +4422,13 @@ gee_image_or <- function(image1, image2) {
 #'
 #' Paints the geometries of a collection onto an image, using the given 'color'
 #' value to replace each band's values where any geometry covers the image (or,
-#' if a line width is specified, where the perimeters do).  <p>This algorithm is
-#' most suitable for converting categorical data from feature properties to
-#' pixels in an image; if you wish to visualize a collection, consider using
-#' FeatureCollection.style instead, which supports RGB colors whereas this
-#' algorithm is strictly 'monochrome' (using single numeric values).
+#' if a line width is specified, where the perimeters do).
+#' 
+#' This algorithm is most suitable for converting categorical data from feature
+#' properties to pixels in an image; if you wish to visualize a collection,
+#' consider using FeatureCollection.style instead, which supports RGB colors
+#' whereas this algorithm is strictly 'monochrome' (using single numeric
+#' values).
 #'
 #' Calls the Earth Engine algorithm \code{Image.paint}.
 #'
@@ -4551,7 +4614,7 @@ gee_image_projection <- function(image) {
 #'
 #' Generates a random number at each pixel location. When using the 'uniform'
 #' distribution, outputs are in the range of [0, 1). Using the 'normal'
-#' distribution, the outputs have μ=0, σ=1, but no explicit limits.
+#' distribution, the outputs have mu=0, sigma=1, but no explicit limits.
 #'
 #' Calls the Earth Engine algorithm \code{Image.random}.
 #'
@@ -4603,9 +4666,12 @@ gee_image_random_visualizer <- function(image) {
 
 #' Applies a reducer to all of the bands of an image
 #'
-#' Applies a reducer to all of the bands of an image.  <p>The reducer must have
-#' a single input and will be called at each pixel to reduce the stack of band
-#' values.  <p>The output image will have one band for each reducer output.
+#' Applies a reducer to all of the bands of an image.
+#' 
+#' The reducer must have a single input and will be called at each pixel to
+#' reduce the stack of band values.
+#' 
+#' The output image will have one band for each reducer output.
 #'
 #' Calls the Earth Engine algorithm \code{Image.reduce}.
 #'
@@ -4672,13 +4738,17 @@ gee_image_reduce_connected_components <- function(image, reducer, label_band = N
 #' Applies the given reducer to the neighborhood around each pixel, as
 #' determined by the given kernel. If the reducer has a single input, it will be
 #' applied separately to each band of the collection; otherwise it must have the
-#' same number of inputs as the input image has bands.  <p>The reducer output
-#' names determine the names of the output bands: <ul> <li>Reducers with
-#' multiple inputs will use the output names directly.  <li>Reducers with a
-#' single input will prefix the output name with the input band name (e.g.,
-#' '10_mean', '20_mean'). </ul> <p>Reducers with weighted inputs can have the
-#' input weight based on the input mask, the kernel value, or the smaller of
-#' those two.
+#' same number of inputs as the input image has bands.
+#' 
+#' The reducer output names determine the names of the output bands:
+#' 
+#' - Reducers with multiple inputs will use the output names directly.
+#' 
+#' - Reducers with a single input will prefix the output name with the input
+#' band name (e.g., '10_mean', '20_mean').
+#' 
+#' Reducers with weighted inputs can have the input weight based on the input
+#' mask, the kernel value, or the smaller of those two.
 #'
 #' Calls the Earth Engine algorithm \code{Image.reduceNeighborhood}.
 #'
@@ -4721,10 +4791,12 @@ gee_image_reduce_neighborhood <- function(image, reducer, kernel, input_weight =
 
 #' Apply a reducer to all the pixels in a specific region
 #'
-#' Apply a reducer to all the pixels in a specific region.  <p>Either the
-#' reducer must have the same number of inputs as the input image has bands, or
-#' it must have a single input and will be repeated for each band.  <p>Returns a
-#' dictionary of the reducer's outputs.
+#' Apply a reducer to all the pixels in a specific region.
+#' 
+#' Either the reducer must have the same number of inputs as the input image has
+#' bands, or it must have a single input and will be repeated for each band.
+#' 
+#' Returns a dictionary of the reducer's outputs.
 #'
 #' Calls the Earth Engine algorithm \code{Image.reduceRegion}.
 #'
@@ -4777,9 +4849,11 @@ gee_image_reduce_region <- function(image, reducer, geometry = NULL, scale = NUL
 #' Apply a reducer over the area of each feature in the given collection
 #'
 #' Apply a reducer over the area of each feature in the given collection.
-#' <p>The reducer must have the same number of inputs as the input image has
-#' bands.  <p>Returns the input features, each augmented with the corresponding
-#' reducer outputs.
+#' 
+#' The reducer must have the same number of inputs as the input image has bands.
+#' 
+#' Returns the input features, each augmented with the corresponding reducer
+#' outputs.
 #'
 #' Calls the Earth Engine algorithm \code{Image.reduceRegions}.
 #'
@@ -4874,11 +4948,13 @@ gee_image_reduce_resolution <- function(image, reducer, best_effort = NULL, max_
 #' Convert an image to a feature collection by reducing homogeneous regions
 #'
 #' Convert an image to a feature collection by reducing homogeneous regions.
-#' <p>Given an image containing a band of labeled segments and zero or more
+#' 
+#' Given an image containing a band of labeled segments and zero or more
 #' additional bands, runs a reducer over the pixels in each segment producing a
-#' feature per segment.  <p>Either the reducer must have one fewer inputs than
-#' the image has bands, or it must have a single input and will be repeated for
-#' each band.
+#' feature per segment.
+#' 
+#' Either the reducer must have one fewer inputs than the image has bands, or it
+#' must have a single input and will be repeated for each band.
 #'
 #' Calls the Earth Engine algorithm \code{Image.reduceToVectors}.
 #'
@@ -5120,10 +5196,11 @@ gee_image_reproject <- function(image, crs, crs_transform = NULL, scale = NULL) 
 #' An algorithm that returns an image identical to its argument, but which uses
 #' bilinear or bicubic interpolation (rather than the default nearest-neighbor)
 #' to compute pixels in projections other than its native projection or other
-#' levels of the same image pyramid.  <p>This relies on the input image's
-#' default projection being meaningful, and so cannot be used on composites, for
-#' example. (Instead, you should resample the images that are used to create the
-#' composite.)
+#' levels of the same image pyramid.
+#' 
+#' This relies on the input image's default projection being meaningful, and so
+#' cannot be used on composites, for example. (Instead, you should resample the
+#' images that are used to create the composite.)
 #'
 #' Calls the Earth Engine algorithm \code{Image.resample}.
 #'
@@ -5367,8 +5444,9 @@ gee_image_sample_rectangle <- function(image, region = NULL, properties = NULL, 
 #' Converts each pixel of an image (at a given scale) that intersects one or
 #' more regions to a Feature, returning them as a FeatureCollection. Each output
 #' feature will have one property per band of the input image, as well as any
-#' specified properties copied from the input feature.  <p>Note that geometries
-#' will be snapped to pixel centers.
+#' specified properties copied from the input feature.
+#' 
+#' Note that geometries will be snapped to pixel centers.
 #'
 #' Calls the Earth Engine algorithm \code{Image.sampleRegions}.
 #'
@@ -5568,22 +5646,38 @@ gee_image_sinh <- function(value) {
 
 #' Styles a raster input with the provided OGC SLD styling
 #'
-#' Styles a raster input with the provided OGC SLD styling.  <p>Points of note:
-#' <ul> <li>OGC SLD 1.0 and OGC SE 1.1 are supported.</li> <li>The XML document
-#' passed in can be complete, or just the SldRasterSymbolizer element and
-#' down.</li> <li>Exactly one SldRasterSymbolizer is required.</li> <li>Bands
-#' may be selected by their proper Earth Engine names or using numeric
-#' identifiers ("1", "2", ...). Proper Earth Engine names are tried first.</li>
-#' <li>The Histogram and Normalize contrast stretch mechanisms are
-#' supported.</li> <li>The type="values", type="intervals" and type="ramp"
-#' attributes for ColorMap element in SLD 1.0 (GeoServer extensions) are
-#' supported.</li> <li>Opacity is only taken into account when it is 0.0
-#' (transparent). Non-zero opacity values are treated as completely opaque.</li>
-#' <li>The OverlapBehavior definition is currently ignored.</li> <li>The
-#' ShadedRelief mechanism is not currently supported.</li> <li>The ImageOutline
-#' mechanism is not currently supported.</li> <li>The Geometry element is
-#' ignored.</li> </ul> The output image will have histogram_bandname metadata if
-#' histogram equalization or normalization is requested.
+#' Styles a raster input with the provided OGC SLD styling.
+#' 
+#' Points of note:
+#' 
+#' - OGC SLD 1.0 and OGC SE 1.1 are supported.
+#' 
+#' - The XML document passed in can be complete, or just the SldRasterSymbolizer
+#' element and down.
+#' 
+#' - Exactly one SldRasterSymbolizer is required.
+#' 
+#' - Bands may be selected by their proper Earth Engine names or using numeric
+#' identifiers ("1", "2", ...). Proper Earth Engine names are tried first.
+#' 
+#' - The Histogram and Normalize contrast stretch mechanisms are supported.
+#' 
+#' - The type="values", type="intervals" and type="ramp" attributes for ColorMap
+#' element in SLD 1.0 (GeoServer extensions) are supported.
+#' 
+#' - Opacity is only taken into account when it is 0.0 (transparent). Non-zero
+#' opacity values are treated as completely opaque.
+#' 
+#' - The OverlapBehavior definition is currently ignored.
+#' 
+#' - The ShadedRelief mechanism is not currently supported.
+#' 
+#' - The ImageOutline mechanism is not currently supported.
+#' 
+#' - The Geometry element is ignored.
+#' 
+#' The output image will have histogram_bandname metadata if histogram
+#' equalization or normalization is requested.
 #'
 #' Calls the Earth Engine algorithm \code{Image.sldStyle}.
 #'
@@ -5641,8 +5735,9 @@ gee_image_slice <- function(image, start, end = NULL) {
 #'
 #' Computes the spectral/spatial dilation of an image by computing the spectral
 #' distance of each pixel under a structuring kernel from the centroid of all
-#' pixels under the kernel and taking the most distant result.  <p>See
-#' 'Spatial/spectral endmember extraction by multidimensional morphological
+#' pixels under the kernel and taking the most distant result.
+#' 
+#' See 'Spatial/spectral endmember extraction by multidimensional morphological
 #' operations.' IEEE transactions on geoscience and remote sensing 40.9 (2002):
 #' 2025-2041.
 #'
@@ -5715,8 +5810,9 @@ gee_image_spectral_distance <- function(image1, image2, metric = NULL) {
 #'
 #' Computes the spectral/spatial erosion of an image by computing the spectral
 #' distance of each pixel under a structuring kernel from the centroid of all
-#' pixels under the kernel and taking the closest result.  <p>See
-#' 'Spatial/spectral endmember extraction by multidimensional morphological
+#' pixels under the kernel and taking the closest result.
+#' 
+#' See 'Spatial/spectral endmember extraction by multidimensional morphological
 #' operations.' IEEE transactions on geoscience and remote sensing 40.9 (2002):
 #' 2025-2041.
 #'
@@ -5756,9 +5852,11 @@ gee_image_spectral_erosion <- function(image, metric = NULL, kernel = NULL, use_
 #' Computes the spectral gradient over all bands of an image (or the first band
 #' if the image is Array typed) by computing the per-pixel difference between
 #' the spectral erosion and dilation with a given structuring kernel and
-#' distance metric.  <p>See: Plaza, Antonio, et al. 'Spatial/spectral endmember
-#' extraction by multidimensional morphological operations.' IEEE transactions
-#' on geoscience and remote sensing 40.9 (2002): 2025-2041.
+#' distance metric.
+#' 
+#' See: Plaza, Antonio, et al. 'Spatial/spectral endmember extraction by
+#' multidimensional morphological operations.' IEEE transactions on geoscience
+#' and remote sensing 40.9 (2002): 2025-2041.
 #'
 #' Calls the Earth Engine algorithm \code{Image.spectralGradient}.
 #'
@@ -6453,10 +6551,11 @@ gee_image_unit_scale <- function(input, low, high) {
 #' image at all positi...
 #'
 #' Replaces mask and value of the input image with the mask and value of another
-#' image at all positions where the input mask is zero.  <p>The output image
-#' retains the metadata of the input image. By default, the output image also
-#' retains the footprint of the input, but setting sameFootprint to false allows
-#' extending the footprint.
+#' image at all positions where the input mask is zero.
+#' 
+#' The output image retains the metadata of the input image. By default, the
+#' output image also retains the footprint of the input, but setting
+#' sameFootprint to false allows extending the footprint.
 #'
 #' Calls the Earth Engine algorithm \code{Image.unmask}.
 #'
@@ -6596,14 +6695,18 @@ gee_image_visualize <- function(image, bands = NULL, gain = NULL, bias = NULL, m
 
 #' Performs conditional replacement of values
 #'
-#' Performs conditional replacement of values.  <p>For each pixel in each band
-#' of 'input', if the corresponding pixel in 'test' is nonzero, output the
-#' corresponding pixel in value, otherwise output the input pixel.  <p>If at a
-#' given pixel, either test or value is masked, the input value is used. If the
-#' input is masked, nothing is done.  <p>The output bands have the same names as
-#' the input bands. The output type of each band is the larger of the input and
-#' value types. The output image retains the metadata and footprint of the input
-#' image.
+#' Performs conditional replacement of values.
+#' 
+#' For each pixel in each band of 'input', if the corresponding pixel in 'test'
+#' is nonzero, output the corresponding pixel in value, otherwise output the
+#' input pixel.
+#' 
+#' If at a given pixel, either test or value is masked, the input value is used.
+#' If the input is masked, nothing is done.
+#' 
+#' The output bands have the same names as the input bands. The output type of
+#' each band is the larger of the input and value types. The output image
+#' retains the metadata and footprint of the input image.
 #'
 #' Calls the Earth Engine algorithm \code{Image.where}.
 #'

@@ -640,8 +640,9 @@ gee_array_double <- function(input) {
 #' and A columns. Returns an array with A rows and A+1 columns, where each row
 #' contains an eigenvalue in the first column, and the corresponding eigenvector
 #' in the remaining A columns. The rows are sorted by eigenvalue, in descending
-#' order.  <p>This implementation uses DecompositionFactory.eig() from
-#' https://ejml.org.
+#' order.
+#' 
+#' This implementation uses DecompositionFactory.eig() from https://ejml.org.
 #'
 #' Calls the Earth Engine algorithm \code{Array.eigen}.
 #'
@@ -926,10 +927,10 @@ gee_array_gamma <- function(input) {
 }
 
 #' On an element-wise basis, calculates the regularized lower incomplete Gamma
-#' function γ(x,a)
+#' function gamma(x,a)
 #'
 #' On an element-wise basis, calculates the regularized lower incomplete Gamma
-#' function γ(x,a).
+#' function gamma(x,a).
 #'
 #' Calls the Earth Engine algorithm \code{Array.gammainc}.
 #'
@@ -1519,10 +1520,10 @@ gee_array_matrix_inverse <- function(input) {
   )
 }
 
-#' Calculates the LU matrix decomposition such that P×input=L×U, where L is
-#' lower triangular (with u...
+#' Calculates the LU matrix decomposition such that P * input=L * U, where L is
+#' lower triangular (wi...
 #'
-#' Calculates the LU matrix decomposition such that P×input=L×U, where L is
+#' Calculates the LU matrix decomposition such that P * input=L * U, where L is
 #' lower triangular (with unit diagonal terms), U is upper triangular and P is a
 #' partial pivot permutation matrix. The input matrix must be square. Returns a
 #' dictionary with entries named 'L', 'U' and 'P'.
@@ -1617,12 +1618,12 @@ gee_array_matrix_qr_decomposition <- function(array) {
   )
 }
 
-#' Calculates the Singular Value Decomposition of the input matrix into U×S×V',
-#' such that U and V ar...
+#' Calculates the Singular Value Decomposition of the input matrix into U * S *
+#' V', such that U and ...
 #'
-#' Calculates the Singular Value Decomposition of the input matrix into U×S×V',
-#' such that U and V are orthogonal and S is diagonal. Returns a dictionary with
-#' entries named 'U', 'S' and 'V'.
+#' Calculates the Singular Value Decomposition of the input matrix into U * S *
+#' V', such that U and V are orthogonal and S is diagonal. Returns a dictionary
+#' with entries named 'U', 'S' and 'V'.
 #'
 #' Calls the Earth Engine algorithm
 #' \code{Array.matrixSingularValueDecomposition}.
@@ -2009,14 +2010,19 @@ gee_array_project <- function(array, axes) {
 #' specified axis into a s...
 #'
 #' Apply a reducer to an array by collapsing all the input values along each
-#' specified axis into a single output value computed by the reducer. <p>The
-#' output always has the same dimensionality as the input, and the individual
-#' axes are affected as follows: <p><ul><li>The axes specified in the 'axes'
-#' parameter have their length reduced to 1 (by applying the reducer). <li>If
-#' the reducer has multiple inputs or multiple outputs, the axis specified in
-#' 'fieldAxis' will be used to provide the reducer's inputs and store the
-#' reducer's outputs.<li>All other axes are unaffected (independent reductions
-#' are performed).</ul>
+#' specified axis into a single output value computed by the reducer.
+#' 
+#' The output always has the same dimensionality as the input, and the
+#' individual axes are affected as follows:
+#' 
+#' - The axes specified in the 'axes' parameter have their length reduced to 1
+#' (by applying the reducer).
+#' 
+#' - If the reducer has multiple inputs or multiple outputs, the axis specified
+#' in 'fieldAxis' will be used to provide the reducer's inputs and store the
+#' reducer's outputs.
+#' 
+#' - All other axes are unaffected (independent reductions are performed).
 #'
 #' Calls the Earth Engine algorithm \code{Array.reduce}.
 #'

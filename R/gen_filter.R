@@ -41,8 +41,10 @@ gee_filter_area <- function(min, max, max_error = NULL, geometry_selector = NULL
 #' Returns a filter that passes if the object's timestamp falls within the given
 #' range of a calendar field. The `month`, `day_of_year`, `day_of_month`, and
 #' `day_of_week` are 1-based. Times are assumed to be in UTC. Weeks are assumed
-#' to begin on Monday as day 1.  <p>If `end` < `start` then this tests for
-#' `value` >= `start` OR `value` <= `end`, to allow for wrapping.
+#' to begin on Monday as day 1.
+#' 
+#' If `end` < `start` then this tests for `value` >= `start` OR `value` <=
+#' `end`, to allow for wrapping.
 #'
 #' Calls the Earth Engine algorithm \code{Filter.calendarRange}.
 #'

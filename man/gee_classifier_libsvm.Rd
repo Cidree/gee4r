@@ -33,9 +33,10 @@ Optional. Server default: \code{"Voting"}.}
 `ONE_CLASS`, `EPSILON_SVR`, or `NU_SVR`. Optional. Server default:
 \code{"C_SVC"}.}
 
-\item{kernel_type}{(\code{String}) The kernel type. One of LINEAR (u′×v),
-POLY ((γ×u′×v + coef₀)ᵈᵉᵍʳᵉᵉ), RBF (exp(-γ×|u-v|²)), or SIGMOID
-(tanh(γ×u′×v + coef₀)). Optional. Server default: \code{"LINEAR"}.}
+\item{kernel_type}{(\code{String}) The kernel type. One of LINEAR (u' * v),
+POLY ((gamma * u' * v + coef0)^degree), RBF (exp(-gamma * |u-v|^2)), or
+SIGMOID (tanh(gamma * u' * v + coef0)). Optional. Server default:
+\code{"LINEAR"}.}
 
 \item{shrinking}{(\code{Boolean}) Whether to use shrinking heuristics.
 Optional. Server default: \code{true}.}
@@ -47,7 +48,7 @@ kernels. Optional.}
 to the reciprocal of the number of features. Valid for POLY, RBF, and
 SIGMOID kernels. Optional.}
 
-\item{coef0}{(\code{Float}) The coef₀ value in the kernel function. Defaults
+\item{coef0}{(\code{Float}) The coef0 value in the kernel function. Defaults
 to 0. Valid for POLY and SIGMOID kernels. Optional.}
 
 \item{cost}{(\code{Float}) The cost (C) parameter. Defaults to 1. Only valid

@@ -24,10 +24,11 @@ Computes the real eigenvectors and eigenvalues of a square 2D array of A rows
 and A columns. Returns an array with A rows and A+1 columns, where each row
 contains an eigenvalue in the first column, and the corresponding eigenvector
 in the remaining A columns. The rows are sorted by eigenvalue, in descending
-order.  <p>This implementation uses DecompositionFactory.eig() from
-https://ejml.org.
+order.
 }
 \details{
+This implementation uses DecompositionFactory.eig() from https://ejml.org.
+
 Calls the Earth Engine algorithm \code{Array.eigen}.
 }
 \concept{Array algorithms}

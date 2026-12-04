@@ -3,7 +3,7 @@
 \name{gee_array_gammainc}
 \alias{gee_array_gammainc}
 \title{On an element-wise basis, calculates the regularized lower incomplete Gamma
-function γ(x,a)}
+function gamma(x,a)}
 \source{
 Earth Engine API reference
   (\url{https://developers.google.com/earth-engine/apidocs}),
@@ -22,7 +22,7 @@ A lazy Earth Engine object of type \code{Array}.
 }
 \description{
 On an element-wise basis, calculates the regularized lower incomplete Gamma
-function γ(x,a).
+function gamma(x,a).
 }
 \details{
 Calls the Earth Engine algorithm \code{Array.gammainc}.

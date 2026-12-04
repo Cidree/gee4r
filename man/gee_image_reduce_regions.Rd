@@ -52,11 +52,13 @@ A lazy Earth Engine object of type \code{FeatureCollection}.
 }
 \description{
 Apply a reducer over the area of each feature in the given collection.
-<p>The reducer must have the same number of inputs as the input image has
-bands.  <p>Returns the input features, each augmented with the corresponding
-reducer outputs.
 }
 \details{
+The reducer must have the same number of inputs as the input image has bands.
+
+Returns the input features, each augmented with the corresponding reducer
+outputs.
+
 Calls the Earth Engine algorithm \code{Image.reduceRegions}.
 }
 \concept{Image algorithms}

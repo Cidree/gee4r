@@ -26,15 +26,14 @@ and at most the minimum dimension of any band in the collection. Optional.
 Server default: \code{0}.}
 
 \item{drop_masked}{(\code{Boolean}) If false (the default), the mask value of
-  the output pixel is the minimum of the masks of the input pixels. If any
-  image in the collection within the computation bounding box is completely
-  masked at a pixel, that output pixel will be masked. As a result, every
-  unmasked output pixel array will have the same size.
-If true, the mask value of the output pixel is the maximum of the mask of the
-  inputs. Completely masked images at that pixel are ignored and do not
-  contribute data to the output array. The output arrays will therefore not
-  necessarily have the same size for each pixel. Optional. Server default:
-  \code{false}.}
+the output pixel is the minimum of the masks of the input pixels. If any
+image in the collection within the computation bounding box is completely
+masked at a pixel, that output pixel will be masked. As a result, every
+unmasked output pixel array will have the same size. If true, the mask
+value of the output pixel is the maximum of the mask of the inputs.
+Completely masked images at that pixel are ignored and do not contribute
+data to the output array. The output arrays will therefore not necessarily
+have the same size for each pixel. Optional. Server default: \code{false}.}
 }
 \value{
 A lazy Earth Engine object of type \code{Image}.

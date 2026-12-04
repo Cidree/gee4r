@@ -28,11 +28,13 @@ A lazy Earth Engine object of type \code{Image}.
 Gets or sets an image's mask. The output image retains the metadata and
 footprint of the input image. Pixels where the mask changes from zero to
 another value will be filled with zeros, or the values closest to zero within
-the range of the pixel type.  <p>Note: the version that sets a mask will be
-deprecated. To set a mask from an image on previously unmasked pixels, use
-Image.updateMask. To unmask previously masked pixels, use Image.unmask.
+the range of the pixel type.
 }
 \details{
+Note: the version that sets a mask will be deprecated. To set a mask from an
+image on previously unmasked pixels, use Image.updateMask. To unmask
+previously masked pixels, use Image.unmask.
+
 Calls the Earth Engine algorithm \code{Image.mask}.
 }
 \concept{Image algorithms}

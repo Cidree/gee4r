@@ -51,15 +51,16 @@ A lazy Earth Engine object of type \code{Image}.
 }
 \description{
 Creates a subarray by slicing out each position along the given axis from the
-'start' (inclusive) to 'end' (exclusive) by increments of 'step'.  <p>The
-result will have as many dimensions as the input, and the same length in all
-directions except the slicing axis, where the length will be the number of
-positions from 'start' to 'end' by 'step' that are in range of the input
+'start' (inclusive) to 'end' (exclusive) by increments of 'step'.
+}
+\details{
+The result will have as many dimensions as the input, and the same length in
+all directions except the slicing axis, where the length will be the number
+of positions from 'start' to 'end' by 'step' that are in range of the input
 array's length along 'axis'. This means the result can be length 0 along the
 given axis if start=end, or if the start or end values are entirely out of
 range.
-}
-\details{
+
 Calls the Earth Engine algorithm \code{Image.arraySlice}.
 }
 \concept{Image algorithms}

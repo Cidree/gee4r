@@ -9,8 +9,8 @@
 #'
 #' @param blob (\code{Blob})
 #' @param encoding (\code{String}) The character set encoding to use when
-#'   decoding the blob. Options include, but are not limited to:
-#'   <p><ul><li>`US-ASCII`<li>`UTF-8`<li>`UTF-16`</ul> Optional.
+#'   decoding the blob. Options include, but are not limited to: - `US-ASCII` -
+#'   `UTF-8` - `UTF-16` Optional.
 #' @return A lazy Earth Engine object of type \code{String}.
 #' @concept Blob algorithms
 #' @source Earth Engine API reference

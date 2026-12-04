@@ -22,11 +22,14 @@ set contains at least this many points. Optional. Server default: \code{1}.}
 A lazy Earth Engine object of type \code{Classifier}.
 }
 \description{
-Creates an empty CART classifier. See: <p>"Classification and Regression
-Trees," L. Breiman, J. Friedman, R. Olshen, C. Stone. <br>Chapman and Hall,
-1984.
+Creates an empty CART classifier. See:
 }
 \details{
+"Classification and Regression Trees," L. Breiman, J. Friedman, R. Olshen, C.
+Stone.
+
+Chapman and Hall, 1984.
+
 Calls the Earth Engine algorithm \code{Classifier.smileCart}.
 }
 \concept{Classifier algorithms}

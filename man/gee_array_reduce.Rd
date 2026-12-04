@@ -32,16 +32,21 @@ A lazy Earth Engine object of type \code{Array}.
 }
 \description{
 Apply a reducer to an array by collapsing all the input values along each
-specified axis into a single output value computed by the reducer. <p>The
-output always has the same dimensionality as the input, and the individual
-axes are affected as follows: <p><ul><li>The axes specified in the 'axes'
-parameter have their length reduced to 1 (by applying the reducer). <li>If
-the reducer has multiple inputs or multiple outputs, the axis specified in
-'fieldAxis' will be used to provide the reducer's inputs and store the
-reducer's outputs.<li>All other axes are unaffected (independent reductions
-are performed).</ul>
+specified axis into a single output value computed by the reducer.
 }
 \details{
+The output always has the same dimensionality as the input, and the
+individual axes are affected as follows:
+
+- The axes specified in the 'axes' parameter have their length reduced to 1
+(by applying the reducer).
+
+- If the reducer has multiple inputs or multiple outputs, the axis specified
+in 'fieldAxis' will be used to provide the reducer's inputs and store the
+reducer's outputs.
+
+- All other axes are unaffected (independent reductions are performed).
+
 Calls the Earth Engine algorithm \code{Array.reduce}.
 }
 \concept{Array algorithms}

@@ -66,11 +66,12 @@ breakpoint algorithm. This algorithm finds temporal breakpoints in an image
 collection by iteratively fitting harmonic functions to the data. Fit
 coefficients are produced for all input bands, but the bands used for
 breakpoint detection can be specified with the 'breakpointBands' argument.
-<p>For more details, see Zhu, Z. and Woodcock, C.E., 2014. Continuous change
-detection and classification of land cover using all available Landsat data.
-Remote sensing of Environment, 144, pp.152-171.
 }
 \details{
+For more details, see Zhu, Z. and Woodcock, C.E., 2014. Continuous change
+detection and classification of land cover using all available Landsat data.
+Remote sensing of Environment, 144, pp.152-171.
+
 Calls the Earth Engine algorithm \code{TemporalSegmentation.Ccdc}.
 }
 \concept{TemporalSegmentation algorithms}

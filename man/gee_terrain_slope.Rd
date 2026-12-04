@@ -18,11 +18,12 @@ gee_terrain_slope(input)
 A lazy Earth Engine object of type \code{Image}.
 }
 \description{
-Calculates slope in degrees from a terrain DEM.  <p>The local gradient is
-computed using the 4-connected neighbors of each pixel, so missing values
-will occur around the edges of an image.
+Calculates slope in degrees from a terrain DEM.
 }
 \details{
+The local gradient is computed using the 4-connected neighbors of each pixel,
+so missing values will occur around the edges of an image.
+
 Calls the Earth Engine algorithm \code{Terrain.slope}.
 }
 \concept{Terrain algorithms}

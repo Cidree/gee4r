@@ -94,9 +94,10 @@ gee_join_inverted <- function() {
 #' Returns a join that pairs each element from the first collection with a group
 #' of matching elements from the second collection. The list of matches is added
 #' to each result as an additional property. If measureKey is specified, each
-#' match has the value of its join measure attached.  <p>Join measures are
-#' produced when withinDistance or maxDifference filters are used as the join
-#' condition.
+#' match has the value of its join measure attached.
+#' 
+#' Join measures are produced when withinDistance or maxDifference filters are
+#' used as the join condition.
 #'
 #' Calls the Earth Engine algorithm \code{Join.saveAll}.
 #'
@@ -134,9 +135,10 @@ gee_join_save_all <- function(matches_key, ordering = NULL, ascending = NULL, me
 #'
 #' Returns a join that pairs each element from the first collection with a
 #' matching element from the second collection. The match with the best join
-#' measure is added to each result as an additional property.  <p>Join measures
-#' are produced when withinDistance or maxDifference filters are used as the
-#' join condition.
+#' measure is added to each result as an additional property.
+#' 
+#' Join measures are produced when withinDistance or maxDifference filters are
+#' used as the join condition.
 #'
 #' Calls the Earth Engine algorithm \code{Join.saveBest}.
 #'

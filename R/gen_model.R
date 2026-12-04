@@ -184,9 +184,10 @@ gee_model_from_vertex_ai <- function(endpoint, input_properties = NULL, input_ty
 #' Make predictions from pixel tiles of an image
 #'
 #' Make predictions from pixel tiles of an image. The predictions are merged as
-#' bands with the input image. <p>The model will receive 0s in place of masked
-#' pixels. The masks of predicted output bands are the minimum of the masks of
-#' the inputs.
+#' bands with the input image.
+#' 
+#' The model will receive 0s in place of masked pixels. The masks of predicted
+#' output bands are the minimum of the masks of the inputs.
 #'
 #' Calls the Earth Engine algorithm \code{Model.predictImage}.
 #'

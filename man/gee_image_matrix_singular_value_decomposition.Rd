@@ -2,8 +2,8 @@
 % Please edit documentation in R/gen_image.R
 \name{gee_image_matrix_singular_value_decomposition}
 \alias{gee_image_matrix_singular_value_decomposition}
-\title{Calculates the Singular Value Decomposition of the input matrix into U×S×V',
-such that U and V ar...}
+\title{Calculates the Singular Value Decomposition of the input matrix into U * S *
+V', such that U and ...}
 \source{
 Earth Engine API reference
   (\url{https://developers.google.com/earth-engine/apidocs}),
@@ -20,8 +20,8 @@ decomposed.}
 A lazy Earth Engine object of type \code{Image}.
 }
 \description{
-Calculates the Singular Value Decomposition of the input matrix into U×S×V',
-such that U and V are orthogonal and S is diagonal. Returns an image with
+Calculates the Singular Value Decomposition of the input matrix into U * S *
+V', such that U and V are orthogonal and S is diagonal. Returns an image with
 bands named 'U', 'S' and 'V'.
 }
 \details{

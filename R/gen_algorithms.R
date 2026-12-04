@@ -275,10 +275,12 @@ gee_error_margin <- function(value = NULL, unit = NULL) {
 #' they are shadowed
 #'
 #' Creates a shadow band, with output 1 where pixels are illuminated and 0 where
-#' they are shadowed.  <p>Takes as input an elevation band, azimuth and zenith
-#' of the light source in degrees, a neighborhood size, and whether or not to
-#' apply hysteresis when a shadow appears. Currently, this algorithm only works
-#' for Mercator projections, in which light rays are parallel.
+#' they are shadowed.
+#' 
+#' Takes as input an elevation band, azimuth and zenith of the light source in
+#' degrees, a neighborhood size, and whether or not to apply hysteresis when a
+#' shadow appears. Currently, this algorithm only works for Mercator
+#' projections, in which light rays are parallel.
 #'
 #' Calls the Earth Engine algorithm \code{HillShadow}.
 #'
@@ -316,9 +318,11 @@ gee_algorithms_hill_shadow <- function(image, azimuth, zenith, neighborhood_size
 #'
 #' Applies the Hough transform to an image. For every input band, outputs a band
 #' where lines are detected by thresholding the Hough transform with a value of
-#' lineThreshold.  <p>The output band is named [input]_lines, where [input] is
-#' the name of the original band. The defaults provided for the parameters are
-#' intended as a starting point for use with UINT8 images.
+#' lineThreshold.
+#' 
+#' The output band is named [input]_lines, where [input] is the name of the
+#' original band. The defaults provided for the parameters are intended as a
+#' starting point for use with UINT8 images.
 #'
 #' Calls the Earth Engine algorithm \code{HoughTransform}.
 #'
@@ -363,9 +367,9 @@ gee_algorithms_hough_transform <- function(image, grid_size = NULL, input_thresh
 #'
 #' @param condition (\code{Object}) The condition that determines which result
 #'   is returned. If this is not a boolean, it is interpreted as a boolean by
-#'   the following rules:<p><ul> <li>Numbers that are equal to 0 or a NaN are
-#'   false.</li> <li>Empty strings, lists and dictionaries are false.</li>
-#'   <li>Null is false.</li> <li>Everything else is true.</li></ul> Optional.
+#'   the following rules: - Numbers that are equal to 0 or a NaN are false. -
+#'   Empty strings, lists and dictionaries are false. - Null is false. -
+#'   Everything else is true. Optional.
 #' @param true_case (\code{Object}) The result to return if the condition is
 #'   true. Optional.
 #' @param false_case (\code{Object}) The result to return if the condition is
@@ -584,7 +588,8 @@ gee_algorithms_projection_transform <- function(feature, proj = NULL, max_error 
 #' Calculates slope, aspect, and a simple hillshade from a terrain DEM
 #'
 #' Calculates slope, aspect, and a simple hillshade from a terrain DEM.
-#' <p>Expects an image containing either a single band of elevation, measured in
+#' 
+#' Expects an image containing either a single band of elevation, measured in
 #' meters, or if there's more than one band, one named 'elevation'. Adds output
 #' bands named 'slope' and 'aspect' measured in degrees plus an unsigned byte
 #' output band named 'hillshade' for visualization. All other bands and metadata

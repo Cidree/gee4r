@@ -2,8 +2,8 @@
 % Please edit documentation in R/gen_image.R
 \name{gee_image_gammainc}
 \alias{gee_image_gammainc}
-\title{Calculates the regularized lower incomplete Gamma function γ(x,a) for each
-matched pair of bands ...}
+\title{Calculates the regularized lower incomplete Gamma function gamma(x,a) for
+each matched pair of ba...}
 \source{
 Earth Engine API reference
   (\url{https://developers.google.com/earth-engine/apidocs}),
@@ -23,13 +23,13 @@ operand bands are taken.}
 A lazy Earth Engine object of type \code{Image}.
 }
 \description{
-Calculates the regularized lower incomplete Gamma function γ(x,a) for each
-matched pair of bands in image1 and image2. If either image1 or image2 has
-only 1 band, then it is used against all the bands in the other image. If the
-images have the same number of bands, but not the same names, they're used
-pairwise in the natural order. The output bands are named for the longer of
-the two inputs, or if they're equal in length, in image1's order. The type of
-the output pixels is float.
+Calculates the regularized lower incomplete Gamma function gamma(x,a) for
+each matched pair of bands in image1 and image2. If either image1 or image2
+has only 1 band, then it is used against all the bands in the other image. If
+the images have the same number of bands, but not the same names, they're
+used pairwise in the natural order. The output bands are named for the longer
+of the two inputs, or if they're equal in length, in image1's order. The type
+of the output pixels is float.
 }
 \details{
 Calls the Earth Engine algorithm \code{Image.gammainc}.

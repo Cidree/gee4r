@@ -26,13 +26,17 @@ A lazy Earth Engine object of type \code{Image}.
 }
 \description{
 Computes the discrete medial axis of the zero valued pixels of the first band
-of the input. Outputs 4 bands: <p><ol> <li>medial - the medial axis points,
-scaled by the distance.  <li>coverage - the number of points supporting each
-medial axis point.  <li>xlabel - the horizontal distance to the power point
-for each pixel.  <li>ylabel - the vertical distance to the power point for
-each pixel.  </ol>
+of the input. Outputs 4 bands:
 }
 \details{
+- medial - the medial axis points, scaled by the distance.
+
+- coverage - the number of points supporting each medial axis point.
+
+- xlabel - the horizontal distance to the power point for each pixel.
+
+- ylabel - the vertical distance to the power point for each pixel.
+
 Calls the Earth Engine algorithm \code{Image.medialAxis}.
 }
 \concept{Image algorithms}

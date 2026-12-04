@@ -34,10 +34,12 @@ A lazy Earth Engine object of type \code{Image}.
 }
 \description{
 Computes a cumulative cost map based on an image containing costs to traverse
-each pixel and an image containing source locations.  <p>Each output band
-represents the cumulative cost over the corresponding input cost band.
+each pixel and an image containing source locations.
 }
 \details{
+Each output band represents the cumulative cost over the corresponding input
+cost band.
+
 Calls the Earth Engine algorithm \code{Image.cumulativeCost}.
 }
 \concept{Image algorithms}

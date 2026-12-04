@@ -36,10 +36,11 @@ A lazy Earth Engine object of type \code{Image}.
 }
 \description{
 For each zero-valued pixel in the source, get the distance to the nearest
-non-zero pixels in the given direction.  <p>Returns a band of floating point
-distances called distance.
+non-zero pixels in the given direction.
 }
 \details{
+Returns a band of floating point distances called distance.
+
 Calls the Earth Engine algorithm \code{Image.directionalDistanceTransform}.
 }
 \concept{Image algorithms}

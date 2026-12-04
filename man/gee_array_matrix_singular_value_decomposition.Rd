@@ -2,8 +2,8 @@
 % Please edit documentation in R/gen_array.R
 \name{gee_array_matrix_singular_value_decomposition}
 \alias{gee_array_matrix_singular_value_decomposition}
-\title{Calculates the Singular Value Decomposition of the input matrix into U×S×V',
-such that U and V ar...}
+\title{Calculates the Singular Value Decomposition of the input matrix into U * S *
+V', such that U and ...}
 \source{
 Earth Engine API reference
   (\url{https://developers.google.com/earth-engine/apidocs}),
@@ -19,9 +19,9 @@ gee_array_matrix_singular_value_decomposition(array)
 A lazy Earth Engine object of type \code{Dictionary}.
 }
 \description{
-Calculates the Singular Value Decomposition of the input matrix into U×S×V',
-such that U and V are orthogonal and S is diagonal. Returns a dictionary with
-entries named 'U', 'S' and 'V'.
+Calculates the Singular Value Decomposition of the input matrix into U * S *
+V', such that U and V are orthogonal and S is diagonal. Returns a dictionary
+with entries named 'U', 'S' and 'V'.
 }
 \details{
 Calls the Earth Engine algorithm

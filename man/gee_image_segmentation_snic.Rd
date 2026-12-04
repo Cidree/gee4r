@@ -46,11 +46,12 @@ A lazy Earth Engine object of type \code{Image}.
 Superpixel clustering based on SNIC (Simple Non-Iterative Clustering).
 Outputs a band of cluster IDs and the per-cluster averages for each of the
 input bands. If the 'seeds' image isn't provided as input, the output will
-include a 'seeds' band containing the generated seed locations.  <p>See:
-Achanta, Radhakrishna and Susstrunk, Sabine, 'Superpixels and Polygons using
-Simple Non-Iterative Clustering', CVPR, 2017.
+include a 'seeds' band containing the generated seed locations.
 }
 \details{
+See: Achanta, Radhakrishna and Susstrunk, Sabine, 'Superpixels and Polygons
+using Simple Non-Iterative Clustering', CVPR, 2017.
+
 Calls the Earth Engine algorithm \code{Image.Segmentation.SNIC}.
 }
 \concept{Image algorithms}
