@@ -302,6 +302,24 @@ ndvi_2024 <- gee_image("projects/my-project/assets/exports/ndvi_madrid_2024")
 
 Exporting an intermediate result as an asset is a good way to split long computations that time out in interactive requests.
 
+### Managing assets
+
+The `gee_asset_*()` functions organize the assets of your project. Ids can be relative to the assets of the current project (`"exports/ndvi_madrid_2024"`) or full names:
+
+```{r}
+gee_asset_list("exports", recursive = TRUE, size = TRUE)   # data frame: id, type, dates, size
+gee_asset_info("exports/ndvi_madrid_2024")                 # metadata, printed as a tree
+
+gee_asset_create_folder("archive/2024", parents = TRUE)
+gee_asset_move("exports/ndvi_madrid_2024", "archive/2024/ndvi_madrid")
+gee_asset_set_properties("archive/2024/ndvi_madrid", list(sensor = "Sentinel-2"),
+                         start_time = "2024-06-01", end_time = "2024-09-01")
+gee_asset_set_acl("archive/2024/ndvi_madrid", readers = "colleague@example.com")
+
+gee_asset_quota()                                         # assets and bytes used
+gee_asset_delete("exports", recursive = TRUE)
+```
+
 ## Downloading exports: `gee_task_download()`
 
 `gee_task_download()` downloads the files that a completed export wrote to Google Drive or Cloud Storage. It waits for the task to finish first (unless `wait = FALSE`), finds all the files of the export (large images are split into several GeoTIFF tiles), and returns their local paths:

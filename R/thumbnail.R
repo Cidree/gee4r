@@ -149,7 +149,6 @@ gee_filmstrip_thumbnail_url <- function(x, vis = list(), region = NULL, dimensio
 #' for images). For larger data, use [gee_as_terra()], [gee_as_sf()] or an
 #' export task (e.g. [gee_export_image_to_drive()]).
 #'
-#' @inheritParams gee_thumbnail_url
 #' @param x An `Image` or `FeatureCollection`.
 #' @param region,scale,crs,crs_transform,dimensions Images only: area and
 #'   pixel grid of the download (see [gee_thumbnail_url()]). `scale` is

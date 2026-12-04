@@ -39,7 +39,7 @@ Most of the differences below follow from this choice.
 | Maps | `Map$addLayer()` (leaflet) | `gee_map()`, `gee_add_layer()` (mapgl) |
 | Thumbnails and GIFs | `$getThumbURL()`, `ee_utils_gif_creator()` | `gee_thumbnail()`, `gee_thumbnail_url()`, `gee_video_thumbnail_url()` |
 | Export tasks | `ee_image_to_drive()`, `ee_table_to_asset()`, ..., `ee_monitoring()` | `gee_export_image_to_drive()`, `gee_export_table_to_asset()`, ..., `gee_task_wait()` |
-| Asset management | `ee_manage_*()` | Not available yet |
+| Asset management | `ee_manage_*()` | `gee_asset_*()` |
 
 ## Installation and authentication
 
@@ -251,7 +251,7 @@ gee_map(dem, vis = list(min = 0, max = 2500), name = "dem", center = madrid) |>
 
 gee4r is a better fit if you want to avoid managing Python, download data directly into terra, sf or DuckDB, or write Earth Engine code with R conventions (pipes, help pages, autocompletion).
 
-rgee is still the better choice if you depend on asset management (`ee_manage_*()`), uploading large local data as assets, or the packages built on top of it, such as rgeeExtra.
+rgee is still the better choice if you depend on uploading large local data as assets, or on the packages built on top of it, such as rgeeExtra.
 
 ## Translation table
 
@@ -281,4 +281,11 @@ rgee is still the better choice if you depend on asset management (`ee_manage_*(
 | `ee_monitoring()`, `task$status()`, `task$cancel()` | `gee_task_wait()`, `gee_task_status()`, `gee_task_cancel()`, `gee_task_list()` |
 | `ee_drive_to_local()`, `ee_gcs_to_local()` | `gee_task_download()` |
 | `ee_get_date_ic()`, `ee_get_date_img()` | `gee_collection_aggregate_array("system:time_start")` + `gee_get_info()` |
-| `ee_manage_*()` | not available yet |
+| `ee_manage_assetlist()` | `gee_asset_list()` |
+| `ee_manage_asset_size()` | `gee_asset_list(size = TRUE)` |
+| `ee_manage_create()` | `gee_asset_create_folder()`, `gee_asset_create_collection()` |
+| `ee_manage_delete()` | `gee_asset_delete()` |
+| `ee_manage_copy()`, `ee_manage_move()` | `gee_asset_copy()`, `gee_asset_move()` |
+| `ee_manage_set_properties()`, `ee_manage_delete_properties()` | `gee_asset_set_properties()` (`NULL` deletes a property) |
+| `ee_manage_asset_access()` | `gee_asset_acl()`, `gee_asset_set_acl()` |
+| `ee_manage_quota()` | `gee_asset_quota()` |

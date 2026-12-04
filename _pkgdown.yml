@@ -59,6 +59,17 @@ reference:
   - gee_export_table
   - gee_task
   - gee_task_download
+- title: Assets
+  desc: List, organize, share and delete the assets of your project.
+  contents:
+  - gee_asset_list
+  - gee_asset_info
+  - gee_asset_create_folder
+  - gee_asset_copy
+  - gee_asset_set_properties
+  - gee_asset_acl
+  - gee_asset_delete
+  - gee_asset_quota
 - title: Mapping
   contents:
   - gee_map
