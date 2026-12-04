@@ -234,3 +234,38 @@ describe("live: downloading exports", {
     expect_s4_class(terra::rast(files), "SpatRaster")
   })
 })
+
+describe("live: thumbnails and download URLs", {
+  fetch <- function(url) {
+    # The URLs work without credentials.
+    httr2::request(url) |> httr2::req_perform() |> httr2::resp_body_raw()
+  }
+  region <- c(-3.75, 40.4, -3.7, 40.45)
+
+  it("renders PNG thumbnails and GIF animations", {
+    skip_if_no_gee()
+    dem <- gee_image("USGS/SRTMGL1_003")
+    png <- fetch(gee_thumbnail_url(dem, list(min = 500, max = 800, palette = c("black", "white")),
+      region = region, dimensions = 64, format = "png"
+    ))
+    expect_equal(png[2:4], charToRaw("PNG"))
+    s2 <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+      gee_collection_filter_bounds(region) |>
+      gee_collection_filter_date("2024-06-01", "2024-07-01") |>
+      gee_collection_limit(3)
+    gif <- fetch(gee_video_thumbnail_url(s2, list(bands = c("B4", "B3", "B2"), min = 0, max = 3000),
+      region = region, dimensions = 64, frames_per_second = 2
+    ))
+    expect_equal(gif[1:3], charToRaw("GIF"))
+  })
+
+  it("downloads GeoTIFFs and tables", {
+    skip_if_no_gee()
+    f <- withr::local_tempfile(fileext = ".tif")
+    writeBin(fetch(gee_download_url(gee_image("USGS/SRTMGL1_003"), region = region, scale = 90, format = "geotiff")), f)
+    expect_gt(terra::global(terra::rast(f), "max", na.rm = TRUE)[[1]], 500)
+    pts <- gee_feature_collection(list(gee_feature(gee_geometry_point(c(-3.7, 40.4)), list(name = "a"))))
+    csv <- rawToChar(fetch(gee_download_url(pts, selectors = "name")))
+    expect_match(csv, "name")
+  })
+})

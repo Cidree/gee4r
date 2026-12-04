@@ -17,6 +17,7 @@
 * Export tasks: `gee_export_image_to_drive()`, `gee_export_image_to_gcs()`, `gee_export_image_to_asset()`, `gee_export_table_to_drive()`, `gee_export_table_to_gcs()` and `gee_export_table_to_asset()` start batch exports with the same requests as the Python client (`Export.image.toDrive()`, ...). Follow them with `gee_task_status()`, `gee_task_list()`, `gee_task_cancel()` and `gee_task_wait()`.
 * `gee_task_download()` downloads the files of a completed export from Google Drive or Cloud Storage (all GeoTIFF tiles of large images). Drive needs the Drive scope, which `gee_scopes(drive = TRUE)` adds.
 * New client-side helpers from the JavaScript and Python clients: `gee_image_expression()` (`$expression()`) evaluates arithmetic expressions on images, `gee_collection_sort()` (`$sort()`) sorts collections by a property, and `gee_feature_collection_select()` (`$select()` on feature collections) selects and renames feature properties.
+* Thumbnails, animations and download URLs, with the same requests as the Python client: `gee_thumbnail_url()` (`$getThumbURL()`) renders an image as PNG or JPEG, `gee_thumbnail()` downloads and plots it, `gee_video_thumbnail_url()` (`$getVideoThumbURL()`) and `gee_filmstrip_thumbnail_url()` (`$getFilmstripThumbURL()`) turn an image collection into an animated GIF or a filmstrip, and `gee_download_url()` (`$getDownloadURL()`) returns a link to download a small image as GeoTIFF or NumPy, or a feature collection as CSV, GeoJSON, KML or KMZ.
 
 ## BUG FIXES
 
@@ -24,6 +25,7 @@
 
 ## OTHER ENHANCEMENTS
 
+* Requests to Earth Engine are retried on HTTP 502 and 504 errors (as well as 429 and 503).
 * New article on making maps (<https://cidree.github.io/gee4r/articles/maps.html>).
 * New vignette `vignette("rgee-comparison")` comparing gee4r with rgee, with a table to translate rgee code.
 * `vignette("gee4r")` (Get started) rewritten: what the package is for, how to set up a Google Cloud project and credentials, and first steps.

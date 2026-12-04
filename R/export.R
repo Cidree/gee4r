@@ -573,7 +573,7 @@ uuid4 <- function() {
 
 #' Send an export request and return the task
 #'
-#' The `requestId` makes the request idempotent, so retries (HTTP 429/503)
+#' The `requestId` makes the request idempotent, so retries (HTTP 429/502/503/504)
 #' cannot start the same export twice.
 #' @keywords internal
 #' @noRd

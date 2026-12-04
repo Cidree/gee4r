@@ -150,6 +150,76 @@ export_case("table_asset", ee.batch.Export.table.toAsset(
     lsib, description="countries",
     assetId="projects/my-project/assets/countries", maxVertices=500))
 
+# Thumbnail and download requests: the body sent to projects.thumbnails,
+# videoThumbnails, filmstripThumbnails and tables (`create`). The cloud call
+# is stubbed to record the body and return a resource name.
+class _Recorder:
+  def __init__(self, kind):
+    self.kind = kind
+
+  def create(self, parent, fields, body, **kwargs):
+    return {"kind": self.kind, "body": body}
+
+
+class _Projects:
+  def __getattr__(self, kind):
+    return lambda: _Recorder(kind)
+
+
+_calls = []
+
+
+def _execute(call, *args, **kwargs):
+  _calls.append(call)
+  return {"name": "projects/my-project/%s/abc" % call["kind"]}
+
+
+ee.data._get_cloud_projects = lambda: _Projects()
+ee.data._execute_cloud_call = _execute
+
+
+def thumb_case(name, url):
+  call = _calls.pop()
+  body = dict(call["body"])
+  cases["thumb_" + name] = {"endpoint": call["kind"], "body": body, "url": url}
+
+
+dem_vis = {"min": 0, "max": 3000, "palette": ["000000", "ffffff"]}
+thumb_case("image", dem.getThumbURL(dict(
+    dem_vis, region=[-4, 40, -3.5, 40.5], dimensions=256, format="png")))
+thumb_case("image_defaults", dem.getThumbURL())
+thumb_case("image_crs_transform", dem.getThumbURL({
+    "crs": "EPSG:32630", "crs_transform": [30, 0, 400000, 0, -30, 4500000],
+    "dimensions": "100x50", "format": "jpg", "bands": ["elevation"],
+    "min": 0, "max": 2000}))
+thumb_case("image_scale_geometry", dem.getThumbURL(
+    {"region": region, "scale": 500, "crs": "EPSG:3857"}))
+thumb_case("download_defaults", dem.getDownloadURL())
+thumb_case("download_zip", dem.getDownloadURL({
+    "name": "dem", "region": [-4, 40, -3.5, 40.5], "scale": 90,
+    "filePerBand": False}))
+s2 = ee.Image("COPERNICUS/S2_SR_HARMONIZED/20230101T000000_20230101T000000_T30TVK")
+thumb_case("download_per_band", s2.getDownloadURL({
+    "bands": ["B4", "B8"], "region": [-4, 40, -3.5, 40.5], "scale": 20,
+    "crs": "EPSG:32630", "format": "ZIPPED_GEO_TIFF_PER_BAND"}))
+thumb_case("download_geotiff", dem.getDownloadURL({
+    "bands": ["elevation"], "dimensions": [100, 100], "scale": 30,
+    "format": "GEO_TIFF"}))
+thumb_case("download_npy", dem.getDownloadURL({
+    "region": [-4, 40, -3.5, 40.5], "dimensions": 64, "format": "NPY"}))
+s2_ic = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").limit(5)
+thumb_case("video", s2_ic.getVideoThumbURL({
+    "bands": ["B4", "B3", "B2"], "min": 0, "max": 3000,
+    "region": [-4, 40, -3.5, 40.5], "dimensions": 300, "crs": "EPSG:3857",
+    "framesPerSecond": 2}))
+thumb_case("video_defaults", s2_ic.getVideoThumbURL({}))
+thumb_case("filmstrip", s2_ic.getFilmstripThumbURL({
+    "bands": ["B4", "B3", "B2"], "min": 0, "max": 3000,
+    "region": [-4, 40, -3.5, 40.5], "dimensions": 128, "format": "jpg"}))
+thumb_case("table", lsib.getDownloadURL(
+    "geojson", ["country_na", "wld_rgn"], "countries"))
+thumb_case("table_defaults", lsib.getDownloadURL())
+
 with open(sys.argv[3], "w") as f:
   json.dump(cases, f, indent=1, sort_keys=False)
 print(f"Wrote {len(cases)} cases to {sys.argv[3]}")
