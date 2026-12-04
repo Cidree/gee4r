@@ -15,8 +15,8 @@ gee_blob_string(blob, encoding = NULL)
 \item{blob}{(\code{Blob})}
 
 \item{encoding}{(\code{String}) The character set encoding to use when
-decoding the blob. Options include, but are not limited to:
-<p><ul><li>`US-ASCII`<li>`UTF-8`<li>`UTF-16`</ul> Optional.}
+decoding the blob. Options include, but are not limited to: - `US-ASCII` -
+`UTF-8` - `UTF-16` Optional.}
 }
 \value{
 A lazy Earth Engine object of type \code{String}.

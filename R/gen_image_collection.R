@@ -44,9 +44,10 @@ gee_image_collection_cast <- function(collection, band_types, band_order) {
 #' Makes a new collection that is a copy of the images in primary, adding all
 #' the bands from the image in secondary with a matching ID. If there are no
 #' matching IDs, the resulting collection will be empty. This is equivalent to
-#' an inner join on ID with merging of the bands of the result.  <p>Note that
-#' this algorithm assumes that for a matching pair of inputs, both have the same
-#' footprint and metadata.
+#' an inner join on ID with merging of the bands of the result.
+#' 
+#' Note that this algorithm assumes that for a matching pair of inputs, both
+#' have the same footprint and metadata.
 #'
 #' Calls the Earth Engine algorithm \code{ImageCollection.combine}.
 #'
@@ -80,11 +81,13 @@ gee_image_collection_combine <- function(primary, secondary, overwrite = NULL) {
 #' trends of the ratio of the time series and a covariate. The long term trend
 #' is estimated from the linear term of a regression on the full time series.
 #' The short term trend is computed as the windowed minimum over the time
-#' series.  <p>The time series and covariate series are expected to contain a
-#' single band each, and the time series is expected to be evenly spaced in
-#' time. The output is 4 float bands: the long and short term trends, the t-test
-#' of the long term trend against the time series, and the Bruce Hansen test of
-#' parameter stability.
+#' series.
+#' 
+#' The time series and covariate series are expected to contain a single band
+#' each, and the time series is expected to be evenly spaced in time. The output
+#' is 4 float bands: the long and short term trends, the t-test of the long term
+#' trend against the time series, and the Bruce Hansen test of parameter
+#' stability.
 #'
 #' Calls the Earth Engine algorithm \code{ImageCollection.formaTrend}.
 #'
@@ -427,12 +430,11 @@ gee_image_collection_to_array <- function(collection) {
 #'   the output pixel is the minimum of the masks of the input pixels. If any
 #'   image in the collection within the computation bounding box is completely
 #'   masked at a pixel, that output pixel will be masked. As a result, every
-#'   unmasked output pixel array will have the same size.
-#' If true, the mask value of the output pixel is the maximum of the mask of the
-#'   inputs. Completely masked images at that pixel are ignored and do not
-#'   contribute data to the output array. The output arrays will therefore not
-#'   necessarily have the same size for each pixel. Optional. Server default:
-#'   \code{false}.
+#'   unmasked output pixel array will have the same size. If true, the mask
+#'   value of the output pixel is the maximum of the mask of the inputs.
+#'   Completely masked images at that pixel are ignored and do not contribute
+#'   data to the output array. The output arrays will therefore not necessarily
+#'   have the same size for each pixel. Optional. Server default: \code{false}.
 #' @return A lazy Earth Engine object of type \code{Image}.
 #' @concept ImageCollection algorithms
 #' @source Earth Engine API reference
@@ -456,7 +458,9 @@ gee_image_collection_to_array_per_band <- function(collection, axis = NULL, drop
 #' Converts a collection to a single multi-band image containing all of the
 #' bands of every image in the collection. Output bands are named by prefixing
 #' the existing band names with the image id from which it came (e.g.,
-#' 'image1_band1').  <p>Note: The maximum number of bands is 5000.
+#' 'image1_band1').
+#' 
+#' Note: The maximum number of bands is 5000.
 #'
 #' Calls the Earth Engine algorithm \code{ImageCollection.toBands}.
 #'

@@ -152,7 +152,7 @@ gee_reducer_centered_covariance <- function() {
 #' which are expected to...
 #'
 #' Returns a Reducer that computes the (weighted) circular mean of its inputs,
-#' which are expected to be in radians. Output will be in the range (-π to π).
+#' which are expected to be in radians. Output will be in the range (-pi to pi).
 #' Where applicable, the output name is "circularMean".
 #'
 #' Calls the Earth Engine algorithm \code{Reducer.circularMean}.
@@ -212,9 +212,10 @@ gee_reducer_circular_variance <- function() {
 #'
 #' Creates a Reducer that runs two reducers in parallel. The combined reducer's
 #' outputs will be those of reducer1 followed by those of reducer2, where the
-#' output names of reducer2 are prefixed with the given string.<p>If
-#' sharedInputs is true, the reducers must have the same number of inputs, and
-#' the combined reducer's will match them; if it is false, the inputs of the
+#' output names of reducer2 are prefixed with the given string.
+#' 
+#' If sharedInputs is true, the reducers must have the same number of inputs,
+#' and the combined reducer's will match them; if it is false, the inputs of the
 #' combined reducer will be those of reducer1 followed by those of reducer2.
 #'
 #' Calls the Earth Engine algorithm \code{Reducer.combine}.
@@ -563,9 +564,11 @@ gee_reducer_for_each_band <- function(reducer, image) {
 #' array output of the...
 #'
 #' Separately reduces each position in array inputs of equal shape, producing an
-#' array output of the same shape. <p>For example, with the 'sum' reducer
-#' applied to 5 arrays with shape 2x2, the output will be a 2x2 array, where
-#' each position is the sum of the 5 values at that position.
+#' array output of the same shape.
+#' 
+#' For example, with the 'sum' reducer applied to 5 arrays with shape 2x2, the
+#' output will be a 2x2 array, where each position is the sum of the 5 values at
+#' that position.
 #'
 #' Calls the Earth Engine algorithm \code{Reducer.forEachElement}.
 #'
@@ -855,12 +858,15 @@ gee_reducer_linear_fit <- function() {
 #' independent variables...
 #'
 #' Creates a reducer that computes a linear least squares regression with numX
-#' independent variables and numY dependent variables. <p>Each input tuple will
-#' have values for the independent variables followed by the dependent
-#' variables. <p>The first output is a coefficients array with dimensions (numX,
-#' numY); each column contains the coefficients for the corresponding dependent
-#' variable. The second output is a vector of the root mean square of the
-#' residuals of each dependent variable. Both outputs are null if the system is
+#' independent variables and numY dependent variables.
+#' 
+#' Each input tuple will have values for the independent variables followed by
+#' the dependent variables.
+#' 
+#' The first output is a coefficients array with dimensions (numX, numY); each
+#' column contains the coefficients for the corresponding dependent variable.
+#' The second output is a vector of the root mean square of the residuals of
+#' each dependent variable. Both outputs are null if the system is
 #' underdetermined, e.g., the number of inputs is less than or equal to numX.
 #'
 #' Calls the Earth Engine algorithm \code{Reducer.linearRegression}.

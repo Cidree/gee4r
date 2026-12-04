@@ -20,11 +20,14 @@ gee_image_reduce(image, reducer)
 A lazy Earth Engine object of type \code{Image}.
 }
 \description{
-Applies a reducer to all of the bands of an image.  <p>The reducer must have
-a single input and will be called at each pixel to reduce the stack of band
-values.  <p>The output image will have one band for each reducer output.
+Applies a reducer to all of the bands of an image.
 }
 \details{
+The reducer must have a single input and will be called at each pixel to
+reduce the stack of band values.
+
+The output image will have one band for each reducer output.
+
 Calls the Earth Engine algorithm \code{Image.reduce}.
 }
 \concept{Image algorithms}

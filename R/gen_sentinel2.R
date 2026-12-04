@@ -5,10 +5,14 @@
 #'
 #' Computes the Cloud Displacement Index (CDI) from a Sentinel-2 Level 1C image.
 #' CDI is a measure of the optical separation in elevated objects due to sensor
-#' parallax.  <p>Returns a floating point band named "cdi".  <p>See Frantz, D.,
-#' Hass, E., Uhl, A., Stoffels, J., & Hill, J. (2018). Improvement of the Fmask
-#' algorithm for Sentinel-2 images: Separating clouds from bright surfaces based
-#' on parallax effects. Remote sensing of environment, 215, 471-481.
+#' parallax.
+#' 
+#' Returns a floating point band named "cdi".
+#' 
+#' See Frantz, D., Hass, E., Uhl, A., Stoffels, J., & Hill, J. (2018).
+#' Improvement of the Fmask algorithm for Sentinel-2 images: Separating clouds
+#' from bright surfaces based on parallax effects. Remote sensing of
+#' environment, 215, 471-481.
 #'
 #' Calls the Earth Engine algorithm \code{Sentinel2.CDI}.
 #'

@@ -16,7 +16,7 @@
 ^doc$
 ^Meta$
 ^vignettes/\.quarto$
-^vignettes/*_files$
+^vignettes/.*_files$
 ^vignettes/articles$
 ^\.claude$
 ^CLAUDE\.md$

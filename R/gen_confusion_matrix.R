@@ -71,16 +71,16 @@ gee_confusion_matrix_consumers_accuracy <- function(confusion_matrix) {
   )
 }
 
-#' Computes the Fβ-score for the confusion matrix
+#' Computes the Fbeta-score for the confusion matrix
 #'
-#' Computes the Fβ-score for the confusion matrix.
+#' Computes the Fbeta-score for the confusion matrix.
 #'
 #' Calls the Earth Engine algorithm \code{ConfusionMatrix.fscore}.
 #'
 #' @param confusion_matrix (\code{ConfusionMatrix})
 #' @param beta (\code{Float}) A factor indicating how much more important recall
-#'   is than precision. The standard F-score is equivalent to setting β to one.
-#'   Optional. Server default: \code{1}.
+#'   is than precision. The standard F-score is equivalent to setting beta to
+#'   one. Optional. Server default: \code{1}.
 #' @return A lazy Earth Engine object of type \code{Array}.
 #' @concept ConfusionMatrix algorithms
 #' @source Earth Engine API reference

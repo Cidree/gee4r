@@ -15,9 +15,9 @@ gee_algorithms_if(condition = NULL, true_case = NULL, false_case = NULL)
 \arguments{
 \item{condition}{(\code{Object}) The condition that determines which result
 is returned. If this is not a boolean, it is interpreted as a boolean by
-the following rules:<p><ul> <li>Numbers that are equal to 0 or a NaN are
-false.</li> <li>Empty strings, lists and dictionaries are false.</li>
-<li>Null is false.</li> <li>Everything else is true.</li></ul> Optional.}
+the following rules: - Numbers that are equal to 0 or a NaN are false. -
+Empty strings, lists and dictionaries are false. - Null is false. -
+Everything else is true. Optional.}
 
 \item{true_case}{(\code{Object}) The result to return if the condition is
 true. Optional.}

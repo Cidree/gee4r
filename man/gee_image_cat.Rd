@@ -20,12 +20,16 @@ A lazy Earth Engine object of type \code{Image}.
 }
 \description{
 Combines a list of images into a single image which contains all bands from
-all of the images.  <p>If two or more bands share a name, they are suffixed
-with an incrementing index.  <p>The resulting image will have the metadata
-from the first input image, only.  <p>This function will promote constant
-values into constant images.
+all of the images.
 }
 \details{
+If two or more bands share a name, they are suffixed with an incrementing
+index.
+
+The resulting image will have the metadata from the first input image, only.
+
+This function will promote constant values into constant images.
+
 Calls the Earth Engine algorithm \code{Image.cat}.
 }
 \concept{Image algorithms}

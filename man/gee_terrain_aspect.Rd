@@ -18,11 +18,12 @@ gee_terrain_aspect(input)
 A lazy Earth Engine object of type \code{Image}.
 }
 \description{
-Calculates aspect in degrees from a terrain DEM.  <p>The local gradient is
-computed using the 4-connected neighbors of each pixel, so missing values
-will occur around the edges of an image.
+Calculates aspect in degrees from a terrain DEM.
 }
 \details{
+The local gradient is computed using the 4-connected neighbors of each pixel,
+so missing values will occur around the edges of an image.
+
 Calls the Earth Engine algorithm \code{Terrain.aspect}.
 }
 \concept{Terrain algorithms}

@@ -3,9 +3,10 @@
 
 #' Calculates aspect in degrees from a terrain DEM
 #'
-#' Calculates aspect in degrees from a terrain DEM.  <p>The local gradient is
-#' computed using the 4-connected neighbors of each pixel, so missing values
-#' will occur around the edges of an image.
+#' Calculates aspect in degrees from a terrain DEM.
+#' 
+#' The local gradient is computed using the 4-connected neighbors of each pixel,
+#' so missing values will occur around the edges of an image.
 #'
 #' Calls the Earth Engine algorithm \code{Terrain.aspect}.
 #'
@@ -56,10 +57,12 @@ gee_terrain_fill_minima <- function(image, border_value = NULL, neighborhood = N
 #' they are shadowed
 #'
 #' Creates a shadow band, with output 1 where pixels are illuminated and 0 where
-#' they are shadowed.  <p>Takes as input an elevation band, azimuth and zenith
-#' of the light source in degrees, a neighborhood size, and whether or not to
-#' apply hysteresis when a shadow appears. Currently, this algorithm only works
-#' for Mercator projections, in which light rays are parallel.
+#' they are shadowed.
+#' 
+#' Takes as input an elevation band, azimuth and zenith of the light source in
+#' degrees, a neighborhood size, and whether or not to apply hysteresis when a
+#' shadow appears. Currently, this algorithm only works for Mercator
+#' projections, in which light rays are parallel.
 #'
 #' Calls the Earth Engine algorithm \code{Terrain.hillShadow}.
 #'
@@ -124,7 +127,8 @@ gee_terrain_hillshade <- function(input, azimuth = NULL, elevation = NULL) {
 #' Calculates slope, aspect, and a simple hillshade from a terrain DEM
 #'
 #' Calculates slope, aspect, and a simple hillshade from a terrain DEM.
-#' <p>Expects an image containing either a single band of elevation, measured in
+#' 
+#' Expects an image containing either a single band of elevation, measured in
 #' meters, or if there's more than one band, one named 'elevation'. Adds output
 #' bands named 'slope' and 'aspect' measured in degrees plus an unsigned byte
 #' output band named 'hillshade' for visualization. All other bands and metadata
@@ -152,9 +156,10 @@ gee_terrain_products <- function(input) {
 
 #' Calculates slope in degrees from a terrain DEM
 #'
-#' Calculates slope in degrees from a terrain DEM.  <p>The local gradient is
-#' computed using the 4-connected neighbors of each pixel, so missing values
-#' will occur around the edges of an image.
+#' Calculates slope in degrees from a terrain DEM.
+#' 
+#' The local gradient is computed using the 4-connected neighbors of each pixel,
+#' so missing values will occur around the edges of an image.
 #'
 #' Calls the Earth Engine algorithm \code{Terrain.slope}.
 #'

@@ -34,12 +34,18 @@ Interpolates each point in the first band of the input image into the
 piecewise-linear function specified by the x and y arrays. The x values must
 be strictly increasing. If an input point is less than the first or greater
 than the last x value, then the output is specified by the "behavior"
-argument: <ol> <li>"extrapolate" specifies the output value is extrapolated
-from the two nearest points.  <li>"clamp" specifies the output value is taken
-from the nearest point.  <li>"input" specifies the output value is copied
-from the input.  <li>"mask" specifies the output value is masked. </ol>
+argument:
 }
 \details{
+- "extrapolate" specifies the output value is extrapolated from the two
+nearest points.
+
+- "clamp" specifies the output value is taken from the nearest point.
+
+- "input" specifies the output value is copied from the input.
+
+- "mask" specifies the output value is masked.
+
 Calls the Earth Engine algorithm \code{Image.interpolate}.
 }
 \concept{Image algorithms}

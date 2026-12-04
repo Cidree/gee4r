@@ -2,7 +2,7 @@
 % Please edit documentation in R/gen_number.R
 \name{gee_number_gammainc}
 \alias{gee_number_gammainc}
-\title{Calculates the regularized lower incomplete Gamma function γ(x,a)}
+\title{Calculates the regularized lower incomplete Gamma function gamma(x,a)}
 \source{
 Earth Engine API reference
   (\url{https://developers.google.com/earth-engine/apidocs}),
@@ -20,7 +20,7 @@ gee_number_gammainc(left, right)
 A lazy Earth Engine object of type \code{Number}.
 }
 \description{
-Calculates the regularized lower incomplete Gamma function γ(x,a).
+Calculates the regularized lower incomplete Gamma function gamma(x,a).
 }
 \details{
 Calls the Earth Engine algorithm \code{Number.gammainc}.

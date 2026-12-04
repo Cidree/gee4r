@@ -29,6 +29,8 @@
 #' numbers, and functions without an Earth Engine equivalent (e.g. `trunc()`,
 #' `cumsum()`) give an error.
 #'
+#' @returns A lazy Earth Engine `Image`, or a `Number` when no argument is an
+#'   image. Nothing is computed until the result is requested.
 #' @name gee_operators
 #' @examples
 #' \dontrun{

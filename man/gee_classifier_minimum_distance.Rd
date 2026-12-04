@@ -12,12 +12,12 @@ Earth Engine API reference
 gee_classifier_minimum_distance(metric = NULL, k_nearest = NULL)
 }
 \arguments{
-\item{metric}{(\code{String}) The distance metric to use. Options
-are:<br><ul> <li>'euclidean' - Euclidean distance from the unnormalized
-class mean.</li> <li>'cosine' - spectral angle from the unnormalized class
-mean.</li> <li>'mahalanobis' - Mahalanobis distance from the class
-mean.</li> <li>'manhattan' - Manhattan distance from the unnormalized class
-mean.</li></ul> Optional. Server default: \code{"euclidean"}.}
+\item{metric}{(\code{String}) The distance metric to use. Options are: -
+'euclidean' - Euclidean distance from the unnormalized class mean. -
+'cosine' - spectral angle from the unnormalized class mean. - 'mahalanobis'
+- Mahalanobis distance from the class mean. - 'manhattan' - Manhattan
+distance from the unnormalized class mean. Optional. Server default:
+\code{"euclidean"}.}
 
 \item{k_nearest}{(\code{Integer}) If greater than 1, the result will contain
 an array of the k nearest neighbors or distances, based on the output mode

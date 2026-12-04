@@ -3,6 +3,10 @@
 \name{gee_operators}
 \alias{gee_operators}
 \title{Operators and math functions on Earth Engine objects}
+\value{
+A lazy Earth Engine \code{Image}, or a \code{Number} when no argument is an
+image. Nothing is computed until the result is requested.
+}
 \description{
 \code{Image} and \code{Number} objects work with the usual R operators and math
 functions. Each one builds the matching Earth Engine algorithm, so

@@ -21,14 +21,17 @@ A lazy Earth Engine object of type \code{FeatureCollection}.
 }
 \description{
 Merges two collections into one. The result has all the elements that were in
-either collection.  <p>Elements from the first collection will have IDs
-prefixed with "1_" and elements from the second collection will have IDs
-prefixed with "2_".  <p>Note: If many collections need to be merged, consider
-placing them all in a collection and using FeatureCollection.flatten()
-instead. Repeated use of FeatureCollection.merge() will result in
-increasingly long element IDs and reduced performance.
+either collection.
 }
 \details{
+Elements from the first collection will have IDs prefixed with "1_" and
+elements from the second collection will have IDs prefixed with "2_".
+
+Note: If many collections need to be merged, consider placing them all in a
+collection and using FeatureCollection.flatten() instead. Repeated use of
+FeatureCollection.merge() will result in increasingly long element IDs and
+reduced performance.
+
 Calls the Earth Engine algorithm \code{Collection.merge}.
 }
 \concept{Collection algorithms}

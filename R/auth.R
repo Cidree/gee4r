@@ -50,9 +50,9 @@ gee_scopes <- function(drive = FALSE) {
 #'    key);
 #' 3. credentials saved by a previous `gee_auth(client = ...)`;
 #' 4. the credentials of the Earth Engine Python client
-#'    (`~/.config/earthengine/credentials`), when they include their OAuth
-#'    client (created with `earthengine authenticate` in `gcloud` or
-#'    `notebook` mode);
+#'    (`~/.config/earthengine/credentials`, under your user folder on Windows),
+#'    when they include their OAuth client (created with
+#'    `earthengine authenticate` in `gcloud` or `notebook` mode);
 #' 5. gcloud application default credentials.
 #'
 #' The simplest way to get credentials on a computer is the
@@ -154,22 +154,33 @@ cache_path <- function() {
 #' Candidate credential files, in search order
 #' @keywords internal
 #' @noRd
-credential_candidates <- function() {
+credential_candidates <- function(os = .Platform$OS.type) {
   gcloud_dir <- Sys.getenv("CLOUDSDK_CONFIG")
   if (!nzchar(gcloud_dir)) {
-    gcloud_dir <- if (.Platform$OS.type == "windows") {
+    gcloud_dir <- if (os == "windows") {
       file.path(Sys.getenv("APPDATA"), "gcloud")
     } else {
-      file.path(path.expand("~"), ".config", "gcloud")
+      file.path(home_dir(os), ".config", "gcloud")
     }
   }
   c(
     env_gee4r = Sys.getenv("GEE4R_CREDENTIALS"),
     env_google = Sys.getenv("GOOGLE_APPLICATION_CREDENTIALS"),
     cache = cache_path(),
-    earthengine = file.path(path.expand("~"), ".config", "earthengine", "credentials"),
+    earthengine = file.path(home_dir(os), ".config", "earthengine", "credentials"),
     gcloud = file.path(gcloud_dir, "application_default_credentials.json")
   )
+}
+
+#' Home folder as Python and gcloud see it
+#'
+#' On Windows, R's `~` is `R_USER` (usually Documents), but the Python
+#' Earth Engine client writes its credentials under `USERPROFILE`.
+#' @keywords internal
+#' @noRd
+home_dir <- function(os = .Platform$OS.type) {
+  home <- Sys.getenv(if (os == "windows") "USERPROFILE" else "HOME")
+  if (nzchar(home)) home else path.expand("~")
 }
 
 #' Find and parse the first usable credentials

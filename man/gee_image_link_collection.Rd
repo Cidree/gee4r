@@ -37,23 +37,26 @@ as a match criteria. Optional. Server default: \code{"system:index"}.}
 A lazy Earth Engine object of type \code{Image}.
 }
 \description{
-Links the source image to a matching image from an image collection.  <p>Any
-specified bands or metadata will be added to the source image from the image
-found in the collection, and if the bands or metadata are already present
-they will be overwritten. If a matching image is not found, any new or
-updated bands will be fully masked and any new or updated metadata will be
-null. The output footprint will be the same as the source image footprint.
-<p>A match is determined if the source image and an image in the collection
-have a specific equivalent metadata property. If more than one collection
-image would match, the collection image selected is arbitrary. By default,
-images are matched on their 'system:index' metadata property.  <p>This
-linking function is a convenience method for adding bands to a target image
-based on a specified shared metadata property and is intended to support
-linking collections that apply different processing/product generation to the
-same source imagery. For more expressive linking known as 'joining', see
-https://developers.google.com/earth-engine/guides/joins_intro.
+Links the source image to a matching image from an image collection.
 }
 \details{
+Any specified bands or metadata will be added to the source image from the
+image found in the collection, and if the bands or metadata are already
+present they will be overwritten. If a matching image is not found, any new
+or updated bands will be fully masked and any new or updated metadata will be
+null. The output footprint will be the same as the source image footprint.
+
+A match is determined if the source image and an image in the collection have
+a specific equivalent metadata property. If more than one collection image
+would match, the collection image selected is arbitrary. By default, images
+are matched on their 'system:index' metadata property.
+
+This linking function is a convenience method for adding bands to a target
+image based on a specified shared metadata property and is intended to
+support linking collections that apply different processing/product
+generation to the same source imagery. For more expressive linking known as
+'joining', see https://developers.google.com/earth-engine/guides/joins_intro.
+
 Calls the Earth Engine algorithm \code{Image.linkCollection}.
 }
 \concept{Image algorithms}

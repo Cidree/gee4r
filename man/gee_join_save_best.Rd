@@ -27,11 +27,12 @@ A lazy Earth Engine object of type \code{Join}.
 \description{
 Returns a join that pairs each element from the first collection with a
 matching element from the second collection. The match with the best join
-measure is added to each result as an additional property.  <p>Join measures
-are produced when withinDistance or maxDifference filters are used as the
-join condition.
+measure is added to each result as an additional property.
 }
 \details{
+Join measures are produced when withinDistance or maxDifference filters are
+used as the join condition.
+
 Calls the Earth Engine algorithm \code{Join.saveBest}.
 }
 \concept{Join algorithms}

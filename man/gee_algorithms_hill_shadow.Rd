@@ -38,12 +38,14 @@ A lazy Earth Engine object of type \code{Image}.
 }
 \description{
 Creates a shadow band, with output 1 where pixels are illuminated and 0 where
-they are shadowed.  <p>Takes as input an elevation band, azimuth and zenith
-of the light source in degrees, a neighborhood size, and whether or not to
-apply hysteresis when a shadow appears. Currently, this algorithm only works
-for Mercator projections, in which light rays are parallel.
+they are shadowed.
 }
 \details{
+Takes as input an elevation band, azimuth and zenith of the light source in
+degrees, a neighborhood size, and whether or not to apply hysteresis when a
+shadow appears. Currently, this algorithm only works for Mercator
+projections, in which light rays are parallel.
+
 Calls the Earth Engine algorithm \code{HillShadow}.
 }
 \concept{Other algorithms}

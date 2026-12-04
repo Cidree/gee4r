@@ -7,42 +7,68 @@
 #' segments a time series using a piecewise linear fit with the minimum number
 #' of segments required to fit the data within the given maximum root mean
 #' squared error (RMSE).  For each input band, the algorithm returns the
-#' following output bands: <ul> <li><b>changeDate</b> (Array[Double]): The dates
-#' at which changes are detected.  The date format is determined by the
-#' dateFormat argument.  <li><b>value</b> (Array[Double]): Value of the band at
-#' each changeDate.  <li><b>magnitude</b> (Array[Double]): The difference
-#' between the values before and after a change date.  The first magnitude is
-#' always NaN.  <li><b>duration</b> (Array[Double]): The duration of the segment
-#' preceding the change date.  The first duration is always NaN.
-#' <li><b>rate</b> (Array[Double]): Rate of change of the data preceding the
-#' change date. The first rate is always NaN. </ul> If <b>includePostMetrics</b>
-#' is true the following variables are included per-band. <ul>
-#' <li><b>postMagnitude</b> (Array[Double]): The absolute difference between the
+#' following output bands:
+#' 
+#' - \strong{changeDate} (Array[Double]): The dates at which changes are
+#' detected.  The date format is determined by the dateFormat argument.
+#' 
+#' - \strong{value} (Array[Double]): Value of the band at each changeDate.
+#' 
+#' - \strong{magnitude} (Array[Double]): The difference between the values
+#' before and after a change date.  The first magnitude is always NaN.
+#' 
+#' - \strong{duration} (Array[Double]): The duration of the segment preceding
+#' the change date.  The first duration is always NaN.
+#' 
+#' - \strong{rate} (Array[Double]): Rate of change of the data preceding the
+#' change date. The first rate is always NaN.
+#' 
+#' If \strong{includePostMetrics} is true the following variables are included
+#' per-band.
+#' 
+#' - \strong{postMagnitude} (Array[Double]): The absolute difference between the
 #' value at the start of the next segment and the value at the change date.  The
-#' last postMagnitude is always NaN.  <li><b>postDuration</b> (Array[Double]):
-#' The duration of the segment following the change date. The last postDuration
-#' is always NaN.  <li><b>postRate</b> (Array[Double]): The rate of change of
-#' the data following the change date. The last postRate is always NaN. </ul> If
-#' <b>includeRegrowth</b> is true the following variables are included per-band.
-#' <ul> <li><b>indexRegrowth</b> (Array[Double]): The difference between the
-#' value at the change date and the value five data points after.
-#' <li><b>recoveryIndicator</b> (Array[Double]): The ratio of indexRegrowth to
-#' magnitude.  <li><b>regrowth60</b> (Array[Double]): Time difference between
-#' the change date and the data point where the series value is 60\% of the
-#' pre-disturbance value.  <li><b>regrowth80</b> (Array[Double]): Time
-#' difference between the change date and the data point where the series value
-#' is 80\% of the pre-disturbance value.  <li><b>regrowth100</b>
-#' (Array[Double]): Time difference between the change date and the data point
-#' where the series value is 100\% of the pre-disturbance value. </ul> See:
-#' Hermosilla et al. (2015) https://doi.org/10.1016/j.rse.2014.11.005 for
+#' last postMagnitude is always NaN.
+#' 
+#' - \strong{postDuration} (Array[Double]): The duration of the segment
+#' following the change date. The last postDuration is always NaN.
+#' 
+#' - \strong{postRate} (Array[Double]): The rate of change of the data following
+#' the change date. The last postRate is always NaN.
+#' 
+#' If \strong{includeRegrowth} is true the following variables are included
+#' per-band.
+#' 
+#' - \strong{indexRegrowth} (Array[Double]): The difference between the value at
+#' the change date and the value five data points after.
+#' 
+#' - \strong{recoveryIndicator} (Array[Double]): The ratio of indexRegrowth to
+#' magnitude.
+#' 
+#' - \strong{regrowth60} (Array[Double]): Time difference between the change
+#' date and the data point where the series value is 60\% of the pre-disturbance
+#' value.
+#' 
+#' - \strong{regrowth80} (Array[Double]): Time difference between the change
+#' date and the data point where the series value is 80\% of the pre-disturbance
+#' value.
+#' 
+#' - \strong{regrowth100} (Array[Double]): Time difference between the change
+#' date and the data point where the series value is 100\% of the
+#' pre-disturbance value.
+#' 
+#' See: Hermosilla et al. (2015) https://doi.org/10.1016/j.rse.2014.11.005 for
 #' further details on the original algorithm. Algorithm implementation can be
 #' found on GitHub: https://github.com/saveriofrancini/C2C-GEE Acknowledgements:
-#' FORWARDS and NextGenCarbon.  <p>Citation: Txomin Hermosilla, Michael A.
-#' Wulder, Joanne C. White, Nicholas C. Coops, Daniel Coelho, Giovanni Ciatto,
-#' Noel Gorelick, and Saverio Francini. In preparation. Image compositing,
-#' time-series change detection and temporal metrics: Implementation of the
-#' Composite2Change (C2C) algorithm on Google Earth Engine. <p>This algorithm is
-#' in preview and is subject to change.
+#' FORWARDS and NextGenCarbon.
+#' 
+#' Citation: Txomin Hermosilla, Michael A. Wulder, Joanne C. White, Nicholas C.
+#' Coops, Daniel Coelho, Giovanni Ciatto, Noel Gorelick, and Saverio Francini.
+#' In preparation. Image compositing, time-series change detection and temporal
+#' metrics: Implementation of the Composite2Change (C2C) algorithm on Google
+#' Earth Engine.
+#' 
+#' This algorithm is in preview and is subject to change.
 #'
 #' Calls the Earth Engine algorithm \code{TemporalSegmentation.C2c}.
 #'
@@ -130,7 +156,8 @@ gee_temporal_segmentation_c2c <- function(collection, date_format = NULL, max_er
 #' collection by iteratively fitting harmonic functions to the data. Fit
 #' coefficients are produced for all input bands, but the bands used for
 #' breakpoint detection can be specified with the 'breakpointBands' argument.
-#' <p>For more details, see Zhu, Z. and Woodcock, C.E., 2014. Continuous change
+#' 
+#' For more details, see Zhu, Z. and Woodcock, C.E., 2014. Continuous change
 #' detection and classification of land cover using all available Landsat data.
 #' Remote sensing of Environment, 144, pp.152-171.
 #'
@@ -191,18 +218,26 @@ gee_temporal_segmentation_ccdc <- function(collection, breakpoint_bands = NULL, 
 #' subtracts that from the original results. The residuals are then subjected to
 #' Shewhart X-bar charts and an exponentially weighted moving average. Disturbed
 #' pixels are indicated when the charts signal a deviation from the given
-#' control limits.  <p>The output is a 5 band image containing the bands: <ul>
-#' <li>ewma: a 1D array of the EWMA score for each input image. Negative values
+#' control limits.
+#' 
+#' The output is a 5 band image containing the bands:
+#' 
+#' - ewma: a 1D array of the EWMA score for each input image. Negative values
 #' represent disturbance and positive values represent recovery.
-#' <li>harmonicCoefficients: A 1-D array of the computed harmonic coefficient
+#' 
+#' - harmonicCoefficients: A 1-D array of the computed harmonic coefficient
 #' pairs.  The coefficients are ordered as [constant, sin0, cos0, sin1, cos1...]
-#' <li>rmse: the RMSE from the harmonic regression.  <li>rSquared: r-squared
-#' value from the harmonic regression.  <li>residuals: 1D array of residuals
-#' from the harmonic regression. </ul> See: Brooks, E.B., Wynne, R.H., Thomas,
-#' V.A., Blinn, C.E. and Coulston, J.W., 2014. On-the-fly massively
-#' multitemporal change detection using statistical quality control charts and
-#' Landsat data. IEEE Transactions on Geoscience and Remote Sensing, 52(6),
-#' pp.3316-3332.
+#' 
+#' - rmse: the RMSE from the harmonic regression.
+#' 
+#' - rSquared: r-squared value from the harmonic regression.
+#' 
+#' - residuals: 1D array of residuals from the harmonic regression.
+#' 
+#' See: Brooks, E.B., Wynne, R.H., Thomas, V.A., Blinn, C.E. and Coulston, J.W.,
+#' 2014. On-the-fly massively multitemporal change detection using statistical
+#' quality control charts and Landsat data. IEEE Transactions on Geoscience and
+#' Remote Sensing, 52(6), pp.3316-3332.
 #'
 #' Calls the Earth Engine algorithm \code{TemporalSegmentation.Ewmacd}.
 #'
@@ -270,10 +305,12 @@ gee_temporal_segmentation_ewmacd <- function(time_series, vegetation_threshold, 
 #' contains a 1 if the corresponding point was used as a segment vertex or 0 if
 #' not. Any additional fitted bands are appended as rows in the output.
 #' Breakpoint fitting assumes that increasing values represent disturbance and
-#' decreasing values represent recovery.  <p>See: Kennedy, R.E., Yang, Z. and
-#' Cohen, W.B., 2010. Detecting trends in forest disturbance and recovery using
-#' yearly Landsat time series: 1. LandTrendr - Temporal segmentation algorithms.
-#' Remote Sensing of Environment, 114(12), pp.2897-2910.
+#' decreasing values represent recovery.
+#' 
+#' See: Kennedy, R.E., Yang, Z. and Cohen, W.B., 2010. Detecting trends in
+#' forest disturbance and recovery using yearly Landsat time series: 1.
+#' LandTrendr - Temporal segmentation algorithms. Remote Sensing of Environment,
+#' 114(12), pp.2897-2910.
 #'
 #' Calls the Earth Engine algorithm \code{TemporalSegmentation.LandTrendr}.
 #'
@@ -364,25 +401,33 @@ gee_temporal_segmentation_land_trendr_fit <- function(time_series, vertices, spi
 #' Runs breakpoint detection, similar to R's strucchange::breakpoints function
 #'
 #' Runs breakpoint detection, similar to R's strucchange::breakpoints function.
-#' <p>Each pixel is fit by a piecewise linear/harmonic model, of the form Y = A
-#' + B * t + C * cos(2 * pi * season(t)) + D * sin(2 * pi * season(t)) + E *
-#' cos(4 * pi * season(t)) + F * sin(4 * pi * season(t)) + ...  <p>In this
-#' equation, 't' is the start time of the image in the format specified by
-#' 'dateFormat', and 'season(t)' is the fractional year of that start time (see
-#' the description of dateFormat for details). The maximum order of the harmonic
-#' terms is determined by 'seasonalModelOrder'.  <p>The result is an image
-#' containing two bands, plus two bands per band in the input: <ul>
-#' <li>`tStart`, `tEnd`: each of these holds a 1D array, with one entry per
+#' 
+#' Each pixel is fit by a piecewise linear/harmonic model, of the form Y = A + B
+#' * t + C * cos(2 * pi * season(t)) + D * sin(2 * pi * season(t)) + E * cos(4 *
+#' pi * season(t)) + F * sin(4 * pi * season(t)) + ...
+#' 
+#' In this equation, 't' is the start time of the image in the format specified
+#' by 'dateFormat', and 'season(t)' is the fractional year of that start time
+#' (see the description of dateFormat for details). The maximum order of the
+#' harmonic terms is determined by 'seasonalModelOrder'.
+#' 
+#' The result is an image containing two bands, plus two bands per band in the
+#' input:
+#' 
+#' - `tStart`, `tEnd`: each of these holds a 1D array, with one entry per
 #' segment in the piecewise linear fit; each entry contains the start time of
 #' the first or last images in that segment. By default the values here are in
-#' fractional years, for easy use with the coefficients. <li>`coefs_BANDNAME`:
-#' there will be one such output band per input band. Each of these holds a 2D
-#' array, with one row per segment. The values in that row are the coefficients
-#' of the linear fit for that segment - that is, the values of A, B, C, ... for
-#' that segment. As described above, the values here are affected by
-#' 'dateFormat'. <li>`rmse_BANDNAME`: there will be one such output band per
-#' input band. This holds a 1D array, with one entry per segment. The value for
-#' each segment is the RMSE for the linear fit residuals for that segment. </ul>
+#' fractional years, for easy use with the coefficients.
+#' 
+#' - `coefs_BANDNAME`: there will be one such output band per input band. Each
+#' of these holds a 2D array, with one row per segment. The values in that row
+#' are the coefficients of the linear fit for that segment - that is, the values
+#' of A, B, C, ... for that segment. As described above, the values here are
+#' affected by 'dateFormat'.
+#' 
+#' - `rmse_BANDNAME`: there will be one such output band per input band. This
+#' holds a 1D array, with one entry per segment. The value for each segment is
+#' the RMSE for the linear fit residuals for that segment.
 #'
 #' Calls the Earth Engine algorithm
 #' \code{TemporalSegmentation.StructuralChangeBreakpoints}.
@@ -430,14 +475,17 @@ gee_temporal_segmentation_structural_change_breakpoints <- function(collection, 
 #' forest disturbance his...
 #'
 #' Vegetation Change Tracker, an automated approach for reconstructing recent
-#' forest disturbance history using dense Landsat time series stacks.  <p>The
-#' output is a 2D array per pixel containing 6 rows x N years. The output rows
-#' contain: input years, VCT landcover mask, magnitude in terms of the UD
+#' forest disturbance history using dense Landsat time series stacks.
+#' 
+#' The output is a 2D array per pixel containing 6 rows x N years. The output
+#' rows contain: input years, VCT landcover mask, magnitude in terms of the UD
 #' composite, magnitude of disturbance in B4, magnitude of disturbance in NDVI,
-#' magnitude of disturbance in dNBR.  <p>See: Huang, C., Goward, S.N., Masek,
-#' J.G., Thomas, N., Zhu, Z. and Vogelmann, J.E., 2010. An automated approach
-#' for reconstructing recent forest disturbance history using dense Landsat time
-#' series stacks. Remote Sensing of Environment, 114(1), pp.183-198.
+#' magnitude of disturbance in dNBR.
+#' 
+#' See: Huang, C., Goward, S.N., Masek, J.G., Thomas, N., Zhu, Z. and Vogelmann,
+#' J.E., 2010. An automated approach for reconstructing recent forest
+#' disturbance history using dense Landsat time series stacks. Remote Sensing of
+#' Environment, 114(1), pp.183-198.
 #'
 #' Calls the Earth Engine algorithm \code{TemporalSegmentation.VCT}.
 #'
@@ -487,11 +535,14 @@ gee_temporal_segmentation_vct <- function(time_series, land_cover, max_ud = NULL
 #' patches, temporally divides the time series into differently sloped segments,
 #' and then labels those segments as disturbed, stable, or regenerating.
 #' Segmentation at both the spatial and temporal steps are performed using total
-#' variation regularization.  <p>The output consists of a 1D array per pixel
-#' containing the slope of fitted trend lines. Negative values indicate
-#' disturbance and positive values regeneration.  <p>See: Hughes, M.J., Kaylor,
-#' S.D. and Hayes, D.J., 2017. Patch-based forest change detection from Landsat
-#' time series. Forests, 8(5), p.166.
+#' variation regularization.
+#' 
+#' The output consists of a 1D array per pixel containing the slope of fitted
+#' trend lines. Negative values indicate disturbance and positive values
+#' regeneration.
+#' 
+#' See: Hughes, M.J., Kaylor, S.D. and Hayes, D.J., 2017. Patch-based forest
+#' change detection from Landsat time series. Forests, 8(5), p.166.
 #'
 #' Calls the Earth Engine algorithm \code{TemporalSegmentation.Verdet}.
 #'

@@ -20,11 +20,13 @@ A lazy Earth Engine object of type \code{Reducer}.
 }
 \description{
 Separately reduces each position in array inputs of equal shape, producing an
-array output of the same shape. <p>For example, with the 'sum' reducer
-applied to 5 arrays with shape 2x2, the output will be a 2x2 array, where
-each position is the sum of the 5 values at that position.
+array output of the same shape.
 }
 \details{
+For example, with the 'sum' reducer applied to 5 arrays with shape 2x2, the
+output will be a 2x2 array, where each position is the sum of the 5 values at
+that position.
+
 Calls the Earth Engine algorithm \code{Reducer.forEachElement}.
 }
 \concept{Reducer algorithms}

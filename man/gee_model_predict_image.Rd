@@ -21,11 +21,12 @@ A lazy Earth Engine object of type \code{Image}.
 }
 \description{
 Make predictions from pixel tiles of an image. The predictions are merged as
-bands with the input image. <p>The model will receive 0s in place of masked
-pixels. The masks of predicted output bands are the minimum of the masks of
-the inputs.
+bands with the input image.
 }
 \details{
+The model will receive 0s in place of masked pixels. The masks of predicted
+output bands are the minimum of the masks of the inputs.
+
 Calls the Earth Engine algorithm \code{Model.predictImage}.
 }
 \concept{Model algorithms}

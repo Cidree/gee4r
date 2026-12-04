@@ -53,12 +53,14 @@ Performs K-Means clustering on the input image. Outputs a 1-band image
 containing the ID of the cluster that each pixel belongs to. The algorithm
 can work either on a fixed grid of non-overlapping cells (gridSize, which can
 be smaller than a tile) or on tiles with overlap (neighborhoodSize). The
-default is to use tiles with no overlap.  <p>Clusters in one cell or tile are
-unrelated to clusters in another. Any cluster that spans a cell or tile
-boundary may receive two different labels in the two halves. Any input pixels
-with partial masks are fully masked in the output.
+default is to use tiles with no overlap.
 }
 \details{
+Clusters in one cell or tile are unrelated to clusters in another. Any
+cluster that spans a cell or tile boundary may receive two different labels
+in the two halves. Any input pixels with partial masks are fully masked in
+the output.
+
 Calls the Earth Engine algorithm \code{Image.Segmentation.KMeans}.
 }
 \concept{Image algorithms}

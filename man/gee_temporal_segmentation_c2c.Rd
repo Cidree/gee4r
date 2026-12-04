@@ -98,44 +98,70 @@ An implementation of the Composite 2 Change (C2C) algorithm. This algorithm
 segments a time series using a piecewise linear fit with the minimum number
 of segments required to fit the data within the given maximum root mean
 squared error (RMSE).  For each input band, the algorithm returns the
-following output bands: <ul> <li><b>changeDate</b> (Array[Double]): The dates
-at which changes are detected.  The date format is determined by the
-dateFormat argument.  <li><b>value</b> (Array[Double]): Value of the band at
-each changeDate.  <li><b>magnitude</b> (Array[Double]): The difference
-between the values before and after a change date.  The first magnitude is
-always NaN.  <li><b>duration</b> (Array[Double]): The duration of the segment
-preceding the change date.  The first duration is always NaN.
-<li><b>rate</b> (Array[Double]): Rate of change of the data preceding the
-change date. The first rate is always NaN. </ul> If <b>includePostMetrics</b>
-is true the following variables are included per-band. <ul>
-<li><b>postMagnitude</b> (Array[Double]): The absolute difference between the
-value at the start of the next segment and the value at the change date.  The
-last postMagnitude is always NaN.  <li><b>postDuration</b> (Array[Double]):
-The duration of the segment following the change date. The last postDuration
-is always NaN.  <li><b>postRate</b> (Array[Double]): The rate of change of
-the data following the change date. The last postRate is always NaN. </ul> If
-<b>includeRegrowth</b> is true the following variables are included per-band.
-<ul> <li><b>indexRegrowth</b> (Array[Double]): The difference between the
-value at the change date and the value five data points after.
-<li><b>recoveryIndicator</b> (Array[Double]): The ratio of indexRegrowth to
-magnitude.  <li><b>regrowth60</b> (Array[Double]): Time difference between
-the change date and the data point where the series value is 60\% of the
-pre-disturbance value.  <li><b>regrowth80</b> (Array[Double]): Time
-difference between the change date and the data point where the series value
-is 80\% of the pre-disturbance value.  <li><b>regrowth100</b>
-(Array[Double]): Time difference between the change date and the data point
-where the series value is 100\% of the pre-disturbance value. </ul> See:
-Hermosilla et al. (2015) https://doi.org/10.1016/j.rse.2014.11.005 for
-further details on the original algorithm. Algorithm implementation can be
-found on GitHub: https://github.com/saveriofrancini/C2C-GEE Acknowledgements:
-FORWARDS and NextGenCarbon.  <p>Citation: Txomin Hermosilla, Michael A.
-Wulder, Joanne C. White, Nicholas C. Coops, Daniel Coelho, Giovanni Ciatto,
-Noel Gorelick, and Saverio Francini. In preparation. Image compositing,
-time-series change detection and temporal metrics: Implementation of the
-Composite2Change (C2C) algorithm on Google Earth Engine. <p>This algorithm is
-in preview and is subject to change.
+following output bands:
 }
 \details{
+- \strong{changeDate} (Array[Double]): The dates at which changes are
+detected.  The date format is determined by the dateFormat argument.
+
+- \strong{value} (Array[Double]): Value of the band at each changeDate.
+
+- \strong{magnitude} (Array[Double]): The difference between the values
+before and after a change date.  The first magnitude is always NaN.
+
+- \strong{duration} (Array[Double]): The duration of the segment preceding
+the change date.  The first duration is always NaN.
+
+- \strong{rate} (Array[Double]): Rate of change of the data preceding the
+change date. The first rate is always NaN.
+
+If \strong{includePostMetrics} is true the following variables are included
+per-band.
+
+- \strong{postMagnitude} (Array[Double]): The absolute difference between the
+value at the start of the next segment and the value at the change date.  The
+last postMagnitude is always NaN.
+
+- \strong{postDuration} (Array[Double]): The duration of the segment
+following the change date. The last postDuration is always NaN.
+
+- \strong{postRate} (Array[Double]): The rate of change of the data following
+the change date. The last postRate is always NaN.
+
+If \strong{includeRegrowth} is true the following variables are included
+per-band.
+
+- \strong{indexRegrowth} (Array[Double]): The difference between the value at
+the change date and the value five data points after.
+
+- \strong{recoveryIndicator} (Array[Double]): The ratio of indexRegrowth to
+magnitude.
+
+- \strong{regrowth60} (Array[Double]): Time difference between the change
+date and the data point where the series value is 60\% of the pre-disturbance
+value.
+
+- \strong{regrowth80} (Array[Double]): Time difference between the change
+date and the data point where the series value is 80\% of the pre-disturbance
+value.
+
+- \strong{regrowth100} (Array[Double]): Time difference between the change
+date and the data point where the series value is 100\% of the
+pre-disturbance value.
+
+See: Hermosilla et al. (2015) https://doi.org/10.1016/j.rse.2014.11.005 for
+further details on the original algorithm. Algorithm implementation can be
+found on GitHub: https://github.com/saveriofrancini/C2C-GEE Acknowledgements:
+FORWARDS and NextGenCarbon.
+
+Citation: Txomin Hermosilla, Michael A. Wulder, Joanne C. White, Nicholas C.
+Coops, Daniel Coelho, Giovanni Ciatto, Noel Gorelick, and Saverio Francini.
+In preparation. Image compositing, time-series change detection and temporal
+metrics: Implementation of the Composite2Change (C2C) algorithm on Google
+Earth Engine.
+
+This algorithm is in preview and is subject to change.
+
 Calls the Earth Engine algorithm \code{TemporalSegmentation.C2c}.
 }
 \concept{TemporalSegmentation algorithms}

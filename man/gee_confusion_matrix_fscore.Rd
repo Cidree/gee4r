@@ -2,7 +2,7 @@
 % Please edit documentation in R/gen_confusion_matrix.R
 \name{gee_confusion_matrix_fscore}
 \alias{gee_confusion_matrix_fscore}
-\title{Computes the Fβ-score for the confusion matrix}
+\title{Computes the Fbeta-score for the confusion matrix}
 \source{
 Earth Engine API reference
   (\url{https://developers.google.com/earth-engine/apidocs}),
@@ -15,14 +15,14 @@ gee_confusion_matrix_fscore(confusion_matrix, beta = NULL)
 \item{confusion_matrix}{(\code{ConfusionMatrix})}
 
 \item{beta}{(\code{Float}) A factor indicating how much more important recall
-is than precision. The standard F-score is equivalent to setting β to one.
-Optional. Server default: \code{1}.}
+is than precision. The standard F-score is equivalent to setting beta to
+one. Optional. Server default: \code{1}.}
 }
 \value{
 A lazy Earth Engine object of type \code{Array}.
 }
 \description{
-Computes the Fβ-score for the confusion matrix.
+Computes the Fbeta-score for the confusion matrix.
 }
 \details{
 Calls the Earth Engine algorithm \code{ConfusionMatrix.fscore}.

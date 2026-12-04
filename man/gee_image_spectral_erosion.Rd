@@ -38,12 +38,13 @@ A lazy Earth Engine object of type \code{Image}.
 \description{
 Computes the spectral/spatial erosion of an image by computing the spectral
 distance of each pixel under a structuring kernel from the centroid of all
-pixels under the kernel and taking the closest result.  <p>See
-'Spatial/spectral endmember extraction by multidimensional morphological
-operations.' IEEE transactions on geoscience and remote sensing 40.9 (2002):
-2025-2041.
+pixels under the kernel and taking the closest result.
 }
 \details{
+See 'Spatial/spectral endmember extraction by multidimensional morphological
+operations.' IEEE transactions on geoscience and remote sensing 40.9 (2002):
+2025-2041.
+
 Calls the Earth Engine algorithm \code{Image.spectralErosion}.
 }
 \concept{Image algorithms}

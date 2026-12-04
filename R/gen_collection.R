@@ -475,11 +475,13 @@ gee_collection_bounds <- function(collection, max_error = NULL, proj = NULL) {
 #'
 #' Produces a DOUBLE image where each pixel is the distance in meters from the
 #' pixel center to the nearest Point, LineString, or polygonal boundary in the
-#' collection.  <p>Note distance is also measured within interiors of polygons.
-#' Pixels that are not within 'searchRadius' meters of a geometry will be masked
-#' out.  <p>Distances are computed on a sphere, so there is a small error
-#' proportional to the latitude difference between each pixel and the nearest
-#' geometry.
+#' collection.
+#' 
+#' Note distance is also measured within interiors of polygons. Pixels that are
+#' not within 'searchRadius' meters of a geometry will be masked out.
+#' 
+#' Distances are computed on a sphere, so there is a small error proportional to
+#' the latitude difference between each pixel and the nearest geometry.
 #'
 #' Calls the Earth Engine algorithm \code{Collection.distance}.
 #'
@@ -760,12 +762,15 @@ gee_collection_load_table <- function(table_id, geometry_column = NULL, version 
 #' Merges two collections into one
 #'
 #' Merges two collections into one. The result has all the elements that were in
-#' either collection.  <p>Elements from the first collection will have IDs
-#' prefixed with "1_" and elements from the second collection will have IDs
-#' prefixed with "2_".  <p>Note: If many collections need to be merged, consider
-#' placing them all in a collection and using FeatureCollection.flatten()
-#' instead. Repeated use of FeatureCollection.merge() will result in
-#' increasingly long element IDs and reduced performance.
+#' either collection.
+#' 
+#' Elements from the first collection will have IDs prefixed with "1_" and
+#' elements from the second collection will have IDs prefixed with "2_".
+#' 
+#' Note: If many collections need to be merged, consider placing them all in a
+#' collection and using FeatureCollection.flatten() instead. Repeated use of
+#' FeatureCollection.merge() will result in increasingly long element IDs and
+#' reduced performance.
 #'
 #' Calls the Earth Engine algorithm \code{Collection.merge}.
 #'
@@ -793,7 +798,8 @@ gee_collection_merge <- function(collection1, collection2) {
 #' Adds a column of deterministic pseudorandom numbers to a collection. The
 #' outputs are double-precision floating point numbers. When using the 'uniform'
 #' distribution (default), outputs are in the range of [0, 1). Using the
-#' 'normal' distribution, outputs have μ=0, σ=1, but have no explicit limits.
+#' 'normal' distribution, outputs have mu=0, sigma=1, but have no explicit
+#' limits.
 #'
 #' Calls the Earth Engine algorithm \code{Collection.randomColumn}.
 #'
@@ -833,8 +839,9 @@ gee_collection_random_column <- function(collection, column_name = NULL, seed = 
 #' determine the inputs
 #'
 #' Apply a reducer to each element of a collection, using the given selectors to
-#' determine the inputs.  <p>Returns a dictionary of results, keyed with the
-#' output names.
+#' determine the inputs.
+#' 
+#' Returns a dictionary of results, keyed with the output names.
 #'
 #' Calls the Earth Engine algorithm \code{Collection.reduceColumns}.
 #'

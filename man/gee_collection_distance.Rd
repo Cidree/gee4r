@@ -31,13 +31,15 @@ A lazy Earth Engine object of type \code{Image}.
 \description{
 Produces a DOUBLE image where each pixel is the distance in meters from the
 pixel center to the nearest Point, LineString, or polygonal boundary in the
-collection.  <p>Note distance is also measured within interiors of polygons.
-Pixels that are not within 'searchRadius' meters of a geometry will be masked
-out.  <p>Distances are computed on a sphere, so there is a small error
-proportional to the latitude difference between each pixel and the nearest
-geometry.
+collection.
 }
 \details{
+Note distance is also measured within interiors of polygons. Pixels that are
+not within 'searchRadius' meters of a geometry will be masked out.
+
+Distances are computed on a sphere, so there is a small error proportional to
+the latitude difference between each pixel and the nearest geometry.
+
 Calls the Earth Engine algorithm \code{Collection.distance}.
 }
 \concept{Collection algorithms}

@@ -41,11 +41,13 @@ A lazy Earth Engine object of type \code{Image}.
 \description{
 Applies the Hough transform to an image. For every input band, outputs a band
 where lines are detected by thresholding the Hough transform with a value of
-lineThreshold.  <p>The output band is named [input]_lines, where [input] is
-the name of the original band. The defaults provided for the parameters are
-intended as a starting point for use with UINT8 images.
+lineThreshold.
 }
 \details{
+The output band is named [input]_lines, where [input] is the name of the
+original band. The defaults provided for the parameters are intended as a
+starting point for use with UINT8 images.
+
 Calls the Earth Engine algorithm \code{HoughTransform}.
 }
 \concept{Other algorithms}

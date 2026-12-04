@@ -52,10 +52,11 @@ A lazy Earth Engine object of type \code{FeatureCollection}.
 Converts each pixel of an image (at a given scale) that intersects one or
 more regions to a Feature, returning them as a FeatureCollection. Each output
 feature will have one property per band of the input image, as well as any
-specified properties copied from the input feature.  <p>Note that geometries
-will be snapped to pixel centers.
+specified properties copied from the input feature.
 }
 \details{
+Note that geometries will be snapped to pixel centers.
+
 Calls the Earth Engine algorithm \code{Image.sampleRegions}.
 }
 \concept{Image algorithms}

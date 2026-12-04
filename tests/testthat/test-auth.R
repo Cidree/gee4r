@@ -3,6 +3,8 @@ local_no_credentials <- function(env = parent.frame()) {
   home <- withr::local_tempdir(.local_envir = env)
   withr::local_envvar(
     HOME = home,
+    USERPROFILE = home,
+    APPDATA = home,
     GEE4R_CREDENTIALS = "",
     GOOGLE_APPLICATION_CREDENTIALS = "",
     CLOUDSDK_CONFIG = file.path(home, "gcloud"),
@@ -22,6 +24,21 @@ authorized_user <- list(
   type = "authorized_user", client_id = "cid", client_secret = "csec",
   refresh_token = "rtok", quota_project_id = "quota-project"
 )
+
+describe("credential_candidates()", {
+  it("looks in the user folder as Python and gcloud do", {
+    home <- withr::local_tempdir()
+    profile <- withr::local_tempdir()
+    appdata <- withr::local_tempdir()
+    withr::local_envvar(HOME = home, USERPROFILE = profile, APPDATA = appdata, CLOUDSDK_CONFIG = "")
+    unix <- credential_candidates(os = "unix")
+    expect_equal(unname(unix["earthengine"]), file.path(home, ".config", "earthengine", "credentials"))
+    expect_equal(unname(unix["gcloud"]), file.path(home, ".config", "gcloud", "application_default_credentials.json"))
+    win <- credential_candidates(os = "windows")
+    expect_equal(unname(win["earthengine"]), file.path(profile, ".config", "earthengine", "credentials"))
+    expect_equal(unname(win["gcloud"]), file.path(appdata, "gcloud", "application_default_credentials.json"))
+  })
+})
 
 describe("parse_credentials()", {
   it("parses authorized_user and service_account files", {

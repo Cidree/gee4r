@@ -2,8 +2,8 @@
 % Please edit documentation in R/gen_image.R
 \name{gee_image_matrix_lu_decomposition}
 \alias{gee_image_matrix_lu_decomposition}
-\title{Calculates the LU matrix decomposition such that P×input=L×U, where L is
-lower triangular (with u...}
+\title{Calculates the LU matrix decomposition such that P * input=L * U, where L is
+lower triangular (wi...}
 \source{
 Earth Engine API reference
   (\url{https://developers.google.com/earth-engine/apidocs}),
@@ -20,7 +20,7 @@ decomposed.}
 A lazy Earth Engine object of type \code{Image}.
 }
 \description{
-Calculates the LU matrix decomposition such that P×input=L×U, where L is
+Calculates the LU matrix decomposition such that P * input=L * U, where L is
 lower triangular (with unit diagonal terms), U is upper triangular and P is a
 partial pivot permutation matrix. The input matrix must be square. Returns an
 image with bands named 'L', 'U' and 'P'.

@@ -65,6 +65,48 @@ rd_escape <- function(x) {
   x
 }
 
+# Non-ASCII characters in the algorithm descriptions break the PDF manual
+# (pdflatex), so they are written in ASCII.
+ascii_map <- c(
+  "ᵈᵉᵍʳᵉᵉ" = "^degree",
+  "×" = " * ", "γ" = "gamma", "β" = "beta", "σ" = "sigma",
+  "π" = "pi", "μ" = "mu", "≥" = ">=", "≤" = "<=",
+  "−" = "-", "′" = "'", "²" = "^2", "₀" = "0"
+)
+to_ascii <- function(x) {
+  for (k in names(ascii_map)) x <- gsub(k, ascii_map[[k]], x, fixed = TRUE)
+  x <- iconv(x, "UTF-8", "ASCII//TRANSLIT")
+  if (anyNA(x) || any(grepl("[^\\x01-\\x7F]", x, perl = TRUE))) {
+    stop("Non-ASCII text left in an algorithm description: add it to `ascii_map`.")
+  }
+  x
+}
+
+# Description text (HTML from the Earth Engine docs) as Rd: paragraphs for
+# <p>, <br> and lists, "- " for list items, \strong{} for <b>. With
+# `inline = TRUE` (titles, arguments) everything stays on one line. Other
+# "<...>" (types such as <Object>, placeholders) are kept as text.
+rd_text <- function(x, inline = FALSE) {
+  x <- to_ascii(x)
+  x <- gsub("<b>(.*?)</b>", "\001\\1\002", x, perl = TRUE, ignore.case = TRUE)
+  x <- gsub("</?b>", "", x, ignore.case = TRUE)
+  x <- gsub("</li>", "", x, ignore.case = TRUE)
+  x <- gsub("<li>", "\003", x, ignore.case = TRUE)
+  x <- gsub("<(p|br|ul|ol)\\s*/?>|</(p|ul|ol)>", "\004", x, perl = TRUE, ignore.case = TRUE)
+  x <- rd_escape(x)
+  x <- gsub("\001", "\\strong{", gsub("\002", "}", x, fixed = TRUE), fixed = TRUE)
+  if (inline) {
+    x <- gsub("\003", " - ", x, fixed = TRUE)
+    x <- gsub("\004", " ", x, fixed = TRUE)
+    return(trimws(gsub("\\s+", " ", x)))
+  }
+  x <- gsub("\003", "\n\n- ", x, fixed = TRUE)
+  x <- gsub("\004", "\n\n", x, fixed = TRUE)
+  x <- gsub("[ \t]*\n[ \t]*", "\n", x)
+  x <- gsub("\n{3,}", "\n\n", x)
+  trimws(x)
+}
+
 roxy_wrap <- function(text, prefix = "#' ", exdent = 0) {
   lines <- unlist(lapply(strsplit(text, "\n", fixed = TRUE)[[1]], function(par) {
     if (!nzchar(trimws(par))) return("")
@@ -214,16 +256,17 @@ gen_function <- function(name) {
   i <- info[[name]]
   args <- a$args
   r_args <- r_arg_name(vapply(args, `[[`, "", "name"))
-  title <- first_sentence(a$description)
+  plain <- gsub("</?(b|p|br|ul|ol|li)\\s*/?>", " ", to_ascii(a$description), perl = TRUE, ignore.case = TRUE)
+  title <- first_sentence(plain)
   if (!nzchar(title)) title <- name
-  desc <- trimws(a$description)
+  desc <- rd_text(a$description)
   doc <- c(
     roxy_wrap(rd_escape(title)),
     "#'",
-    if (nzchar(desc)) c(roxy_wrap(rd_escape(desc)), "#'"),
+    if (nzchar(desc)) c(roxy_wrap(desc), "#'"),
     roxy_wrap(sprintf("Calls the Earth Engine algorithm \\code{%s}.", name)),
     if (a$deprecated) c("#'", roxy_wrap(paste0(
-      "\\strong{Deprecated}. ", rd_escape(a$deprecation_reason %||% "")
+      "\\strong{Deprecated}. ", rd_text(a$deprecation_reason %||% "", inline = TRUE)
     ))),
     "#'"
   )
@@ -231,7 +274,7 @@ gen_function <- function(name) {
     g <- args[[k]]
     type <- rd_escape(g$type)
     d <- trimws(g$description)
-    d <- if (nzchar(d)) rd_escape(d) else ""
+    d <- if (nzchar(d)) rd_text(d, inline = TRUE) else ""
     opt <- if (g$optional) {
       def <- if (!is.null(g$default)) {
         paste0(" Server default: \\code{", rd_escape(as.character(jsonlite::toJSON(g$default, auto_unbox = TRUE))), "}.")
