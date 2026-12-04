@@ -52,6 +52,7 @@ reference:
   - gee_as_terra
   - gee_as_sf
   - gee_as_duckspatial
+  - gee_extract
 - title: Export tasks
   desc: Batch exports to Google Drive, Cloud Storage or assets, for outputs too large to download.
   contents:

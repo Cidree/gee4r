@@ -1,15 +1,3 @@
-# Mock of table:computeFeatures returning `n` features in pages of `page`.
-mock_features <- function(n, page = 2) {
-  function(req) {
-    body <- request_json(req)
-    start <- as.integer(body$pageToken %||% "0")
-    ids <- seq_len(n)[seq_len(n) > start][seq_len(min(page, max(0, n - start)))]
-    out <- list(type = "FeatureCollection", features = lapply(ids, fake_feature))
-    if (length(ids) > 0 && max(ids) < n) out$nextPageToken <- as.character(max(ids))
-    httr2::response_json(body = out)
-  }
-}
-
 describe("gee_as_sf()", {
   skip_if_not_installed("sf")
 

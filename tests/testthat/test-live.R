@@ -306,3 +306,37 @@ describe("live: assets", {
     expect_false(gee_asset_exists(root))
   })
 })
+
+describe("live: extraction", {
+  it("extracts image values and time series for local features", {
+    skip_if_no_gee()
+    skip_if_not_installed("sf")
+    pts <- sf::st_as_sf(
+      data.frame(site = c("a", "b"), lon = c(-3.70, -4.12), lat = c(40.42, 40.95)),
+      coords = c("lon", "lat"), crs = 4326
+    )
+    polys <- sf::st_buffer(sf::st_transform(pts, 25830), 2000)
+    dem <- gee_image("USGS/SRTMGL1_003")
+
+    out <- gee_extract(dem, polys, scale = 30, quiet = TRUE)
+    expect_equal(out$site, c("a", "b"))
+    expect_equal(sf::st_crs(out), sf::st_crs(25830))
+    check <- gee_get_info(gee_image_reduce_region(dem, gee_reducer_mean(), gee_geometry(polys[1, ]), scale = 30))
+    expect_equal(out$mean[1], check$elevation, tolerance = 1e-6)
+
+    stats <- gee_extract(dem, polys, fun = c("min", "mean", "max"), scale = 30,
+                         geometry = FALSE, quiet = TRUE)
+    expect_setequal(names(stats), c("site", "min", "mean", "max"))
+    expect_true(all(stats$min <= stats$mean & stats$mean <= stats$max))
+    expect_equal(stats$mean, out$mean, tolerance = 1e-6)
+
+    series <- gee_image_collection("MODIS/061/MOD13Q1") |>
+      gee_collection_filter_date("2024-01-01", "2024-03-01") |>
+      gee_image_collection_select("NDVI") |>
+      gee_extract(pts, fun = "first", scale = 250, geometry = FALSE, quiet = TRUE)
+    expect_equal(names(series), c("site", "image_id", "date", "first"))
+    expect_equal(nrow(series), 2 * 4)
+    expect_s3_class(series$date, "POSIXct")
+    expect_false(anyNA(series$first))
+  })
+})

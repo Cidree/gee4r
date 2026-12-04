@@ -232,7 +232,11 @@ geometry_from_geojson <- function(gj, proj = NULL, geodesic = NULL, even_odd = N
   args$crs <- proj
   args$geodesic <- geodesic
   args$evenOdd <- even_odd
-  gee_invoke_list(paste0("GeometryConstructors.", ctor), args)
+  name <- paste0("GeometryConstructors.", ctor)
+  # Some constructors (Point, MultiPoint) take no geodesic/evenOdd argument.
+  accepted <- vapply(.gee_api$algorithms[[name]]$args, function(a) a$name, character(1))
+  args <- args[names(args) %in% accepted]
+  gee_invoke_list(name, args)
 }
 
 #' Constructors for Earth Engine geometries

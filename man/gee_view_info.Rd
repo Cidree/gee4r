@@ -38,6 +38,7 @@ Other download:
 \code{\link[=gee_as_duckspatial]{gee_as_duckspatial()}},
 \code{\link[=gee_as_sf]{gee_as_sf()}},
 \code{\link[=gee_as_terra]{gee_as_terra()}},
+\code{\link[=gee_extract]{gee_extract()}},
 \code{\link[=gee_get_info]{gee_get_info()}}
 }
 \concept{download}
