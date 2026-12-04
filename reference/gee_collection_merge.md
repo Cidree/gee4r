@@ -1,13 +1,7 @@
 # Merges two collections into one
 
 Merges two collections into one. The result has all the elements that
-were in either collection. \<p\>Elements from the first collection will
-have IDs prefixed with "1\_" and elements from the second collection
-will have IDs prefixed with "2\_". \<p\>Note: If many collections need
-to be merged, consider placing them all in a collection and using
-FeatureCollection.flatten() instead. Repeated use of
-FeatureCollection.merge() will result in increasingly long element IDs
-and reduced performance.
+were in either collection.
 
 ## Usage
 
@@ -36,5 +30,13 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `FeatureCollection`.
 
 ## Details
+
+Elements from the first collection will have IDs prefixed with "1\_" and
+elements from the second collection will have IDs prefixed with "2\_".
+
+Note: If many collections need to be merged, consider placing them all
+in a collection and using FeatureCollection.flatten() instead. Repeated
+use of FeatureCollection.merge() will result in increasingly long
+element IDs and reduced performance.
 
 Calls the Earth Engine algorithm `Collection.merge`.

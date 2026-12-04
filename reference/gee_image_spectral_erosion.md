@@ -3,9 +3,6 @@
 Computes the spectral/spatial erosion of an image by computing the
 spectral distance of each pixel under a structuring kernel from the
 centroid of all pixels under the kernel and taking the closest result.
-\<p\>See 'Spatial/spectral endmember extraction by multidimensional
-morphological operations.' IEEE transactions on geoscience and remote
-sensing 40.9 (2002): 2025-2041.
 
 ## Usage
 
@@ -53,5 +50,9 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+See 'Spatial/spectral endmember extraction by multidimensional
+morphological operations.' IEEE transactions on geoscience and remote
+sensing 40.9 (2002): 2025-2041.
 
 Calls the Earth Engine algorithm `Image.spectralErosion`.

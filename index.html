@@ -12,8 +12,8 @@
 <link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Native R Client for the Google Earth Engine REST API">
-<meta name="description" content="A native R client for Google Earth Engine (&lt;https://earthengine.google.com&gt;) that talks directly to its REST API, without Python. Earth Engine objects are lazy expression graphs built from functions generated from the APIs list of algorithms, and are only evaluated on the server when data is requested. Results can be downloaded as terra rasters, sf or duckspatial vector data, or displayed as interactive mapgl' maps.">
-<meta property="og:description" content="A native R client for Google Earth Engine (&lt;https://earthengine.google.com&gt;) that talks directly to its REST API, without Python. Earth Engine objects are lazy expression graphs built from functions generated from the APIs list of algorithms, and are only evaluated on the server when data is requested. Results can be downloaded as terra rasters, sf or duckspatial vector data, or displayed as interactive mapgl' maps.">
+<meta name="description" content="A native R client for Google Earth Engine (&lt;https://earthengine.google.com&gt;) that talks directly to its REST API, without Python. Earth Engine objects are lazy expression graphs built from functions generated from the list of algorithms in the API, and are only evaluated on the server when data is requested. Results can be downloaded as terra rasters, sf or duckspatial vector data, or displayed as interactive mapgl maps.">
+<meta property="og:description" content="A native R client for Google Earth Engine (&lt;https://earthengine.google.com&gt;) that talks directly to its REST API, without Python. Earth Engine objects are lazy expression graphs built from functions generated from the list of algorithms in the API, and are only evaluated on the server when data is requested. Results can be downloaded as terra rasters, sf or duckspatial vector data, or displayed as interactive mapgl maps.">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="index.html">gee4r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -70,7 +70,6 @@
 </h1></div>
 <!-- badges: start -->
 
-<!-- badges: end -->
 <p><strong>{gee4r}</strong> is a native R client for <a href="https://earthengine.google.com" class="external-link">Google Earth Engine</a>. It talks directly to the Earth Engine REST API with <strong>{httr2}</strong>, so there is no Python or <code>reticulate</code> involved, and it connects Earth Engine with R’s spatial ecosystem: <strong>{terra}</strong> for rasters, <strong>{sf}</strong> and <strong>{duckspatial}</strong> for vector data, and <strong>{mapgl}</strong> for interactive maps.</p>
 <div class="section level3">
 <h3 id="how-it-works">How it works<a class="anchor" aria-label="anchor" href="#how-it-works"></a>
@@ -198,7 +197,8 @@
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
 <li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
-<li><a href="https://www.gnu.org/licenses/gpl-3.0" class="external-link"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a></li>
+<li><a href="https://github.com/Cidree/gee4r/blob/main/LICENSE.md" class="external-link"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a></li>
+<li><a href="https://github.com/Cidree/gee4r/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/Cidree/gee4r/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 </ul>
 </div>
 

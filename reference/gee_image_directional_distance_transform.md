@@ -1,8 +1,7 @@
 # For each zero-valued pixel in the source, get the distance to the nearest non-zero pixels in the ...
 
 For each zero-valued pixel in the source, get the distance to the
-nearest non-zero pixels in the given direction. \<p\>Returns a band of
-floating point distances called distance.
+nearest non-zero pixels in the given direction.
 
 ## Usage
 
@@ -48,5 +47,7 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+Returns a band of floating point distances called distance.
 
 Calls the Earth Engine algorithm `Image.directionalDistanceTransform`.

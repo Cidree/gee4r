@@ -3,7 +3,7 @@
 Converts a collection to a single multi-band image containing all of the
 bands of every image in the collection. Output bands are named by
 prefixing the existing band names with the image id from which it came
-(e.g., 'image1_band1'). \<p\>Note: The maximum number of bands is 5000.
+(e.g., 'image1_band1').
 
 ## Usage
 
@@ -28,5 +28,7 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+Note: The maximum number of bands is 5000.
 
 Calls the Earth Engine algorithm `ImageCollection.toBands`.

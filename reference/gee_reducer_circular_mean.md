@@ -2,7 +2,7 @@
 
 Returns a Reducer that computes the (weighted) circular mean of its
 inputs, which are expected to be in radians. Output will be in the range
-(-π to π). Where applicable, the output name is "circularMean".
+(-pi to pi). Where applicable, the output name is "circularMean".
 
 ## Usage
 

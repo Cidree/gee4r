@@ -1,8 +1,6 @@
 # Creates an empty CART classifier
 
-Creates an empty CART classifier. See: \<p\>"Classification and
-Regression Trees," L. Breiman, J. Friedman, R. Olshen, C. Stone.
-\<br\>Chapman and Hall, 1984.
+Creates an empty CART classifier. See:
 
 ## Usage
 
@@ -33,5 +31,10 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Classifier`.
 
 ## Details
+
+"Classification and Regression Trees," L. Breiman, J. Friedman, R.
+Olshen, C. Stone.
+
+Chapman and Hall, 1984.
 
 Calls the Earth Engine algorithm `Classifier.smileCart`.

@@ -1,9 +1,6 @@
 # Apply a reducer to all the pixels in a specific region
 
-Apply a reducer to all the pixels in a specific region. \<p\>Either the
-reducer must have the same number of inputs as the input image has
-bands, or it must have a single input and will be repeated for each
-band. \<p\>Returns a dictionary of the reducer's outputs.
+Apply a reducer to all the pixels in a specific region.
 
 ## Usage
 
@@ -83,5 +80,11 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Dictionary`.
 
 ## Details
+
+Either the reducer must have the same number of inputs as the input
+image has bands, or it must have a single input and will be repeated for
+each band.
+
+Returns a dictionary of the reducer's outputs.
 
 Calls the Earth Engine algorithm `Image.reduceRegion`.

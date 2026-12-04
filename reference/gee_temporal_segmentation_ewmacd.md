@@ -5,19 +5,7 @@ computes a harmonic model for the 'training' portion of the input data
 and subtracts that from the original results. The residuals are then
 subjected to Shewhart X-bar charts and an exponentially weighted moving
 average. Disturbed pixels are indicated when the charts signal a
-deviation from the given control limits. \<p\>The output is a 5 band
-image containing the bands: \<ul\> \<li\>ewma: a 1D array of the EWMA
-score for each input image. Negative values represent disturbance and
-positive values represent recovery. \<li\>harmonicCoefficients: A 1-D
-array of the computed harmonic coefficient pairs. The coefficients are
-ordered as \[constant, sin0, cos0, sin1, cos1...\] \<li\>rmse: the RMSE
-from the harmonic regression. \<li\>rSquared: r-squared value from the
-harmonic regression. \<li\>residuals: 1D array of residuals from the
-harmonic regression. \</ul\> See: Brooks, E.B., Wynne, R.H., Thomas,
-V.A., Blinn, C.E. and Coulston, J.W., 2014. On-the-fly massively
-multitemporal change detection using statistical quality control charts
-and Landsat data. IEEE Transactions on Geoscience and Remote Sensing,
-52(6), pp.3316-3332.
+deviation from the given control limits.
 
 ## Usage
 
@@ -104,5 +92,25 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+The output is a 5 band image containing the bands:
+
+\- ewma: a 1D array of the EWMA score for each input image. Negative
+values represent disturbance and positive values represent recovery.
+
+\- harmonicCoefficients: A 1-D array of the computed harmonic
+coefficient pairs. The coefficients are ordered as \[constant, sin0,
+cos0, sin1, cos1...\]
+
+\- rmse: the RMSE from the harmonic regression.
+
+\- rSquared: r-squared value from the harmonic regression.
+
+\- residuals: 1D array of residuals from the harmonic regression.
+
+See: Brooks, E.B., Wynne, R.H., Thomas, V.A., Blinn, C.E. and Coulston,
+J.W., 2014. On-the-fly massively multitemporal change detection using
+statistical quality control charts and Landsat data. IEEE Transactions
+on Geoscience and Remote Sensing, 52(6), pp.3316-3332.
 
 Calls the Earth Engine algorithm `TemporalSegmentation.Ewmacd`.

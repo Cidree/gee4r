@@ -1,7 +1,7 @@
-# Calculates the regularized lower incomplete Gamma function γ(x,a) for each matched pair of bands ...
+# Calculates the regularized lower incomplete Gamma function gamma(x,a) for each matched pair of ba...
 
-Calculates the regularized lower incomplete Gamma function γ(x,a) for
-each matched pair of bands in image1 and image2. If either image1 or
+Calculates the regularized lower incomplete Gamma function gamma(x,a)
+for each matched pair of bands in image1 and image2. If either image1 or
 image2 has only 1 band, then it is used against all the bands in the
 other image. If the images have the same number of bands, but not the
 same names, they're used pairwise in the natural order. The output bands

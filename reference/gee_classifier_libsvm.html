@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gee4r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -92,9 +92,10 @@ Optional. Server default: <code>"Voting"</code>.</p></dd>
 
 
 <dt id="arg-kernel-type">kernel_type<a class="anchor" aria-label="anchor" href="#arg-kernel-type"></a></dt>
-<dd><p>(<code>String</code>) The kernel type. One of LINEAR (u′×v),
-POLY ((γ×u′×v + coef₀)ᵈᵉᵍʳᵉᵉ), RBF (exp(-γ×|u-v|²)), or SIGMOID
-(tanh(γ×u′×v + coef₀)). Optional. Server default: <code>"LINEAR"</code>.</p></dd>
+<dd><p>(<code>String</code>) The kernel type. One of LINEAR (u' * v),
+POLY ((gamma * u' * v + coef0)^degree), RBF (exp(-gamma * |u-v|^2)), or
+SIGMOID (tanh(gamma * u' * v + coef0)). Optional. Server default:
+<code>"LINEAR"</code>.</p></dd>
 
 
 <dt id="arg-shrinking">shrinking<a class="anchor" aria-label="anchor" href="#arg-shrinking"></a></dt>
@@ -114,7 +115,7 @@ SIGMOID kernels. Optional.</p></dd>
 
 
 <dt id="arg-coef-">coef0<a class="anchor" aria-label="anchor" href="#arg-coef-"></a></dt>
-<dd><p>(<code>Float</code>) The coef₀ value in the kernel function. Defaults
+<dd><p>(<code>Float</code>) The coef0 value in the kernel function. Defaults
 to 0. Valid for POLY and SIGMOID kernels. Optional.</p></dd>
 
 

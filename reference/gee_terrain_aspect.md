@@ -1,8 +1,6 @@
 # Calculates aspect in degrees from a terrain DEM
 
-Calculates aspect in degrees from a terrain DEM. \<p\>The local gradient
-is computed using the 4-connected neighbors of each pixel, so missing
-values will occur around the edges of an image.
+Calculates aspect in degrees from a terrain DEM.
 
 ## Usage
 
@@ -27,5 +25,8 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+The local gradient is computed using the 4-connected neighbors of each
+pixel, so missing values will occur around the edges of an image.
 
 Calls the Earth Engine algorithm `Terrain.aspect`.

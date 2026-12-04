@@ -1,11 +1,7 @@
 # Computes the discrete medial axis of the zero valued pixels of the first band of the input
 
 Computes the discrete medial axis of the zero valued pixels of the first
-band of the input. Outputs 4 bands: \<p\>\<ol\> \<li\>medial - the
-medial axis points, scaled by the distance. \<li\>coverage - the number
-of points supporting each medial axis point. \<li\>xlabel - the
-horizontal distance to the power point for each pixel. \<li\>ylabel -
-the vertical distance to the power point for each pixel. \</ol\>
+band of the input. Outputs 4 bands:
 
 ## Usage
 
@@ -40,5 +36,13 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+\- medial - the medial axis points, scaled by the distance.
+
+\- coverage - the number of points supporting each medial axis point.
+
+\- xlabel - the horizontal distance to the power point for each pixel.
+
+\- ylabel - the vertical distance to the power point for each pixel.
 
 Calls the Earth Engine algorithm `Image.medialAxis`.

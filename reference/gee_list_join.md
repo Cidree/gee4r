@@ -1,9 +1,7 @@
 # Returns a string containing the elements of the list joined together with the specified separator...
 
 Returns a string containing the elements of the list joined together
-with the specified separator between elements.\<p\>Note: The string form
-of list elements which are not strings, numbers, or booleans is
-currently not well-defined and subject to change.
+with the specified separator between elements.
 
 ## Usage
 
@@ -32,5 +30,8 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `String`.
 
 ## Details
+
+Note: The string form of list elements which are not strings, numbers,
+or booleans is currently not well-defined and subject to change.
 
 Calls the Earth Engine algorithm `List.join`.

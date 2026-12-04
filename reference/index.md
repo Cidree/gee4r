@@ -414,8 +414,8 @@ list.
 - [`gee_image_gamma()`](https://cidree.github.io/gee4r/reference/gee_image_gamma.md)
   : Computes the gamma function of the input
 - [`gee_image_gammainc()`](https://cidree.github.io/gee4r/reference/gee_image_gammainc.md)
-  : Calculates the regularized lower incomplete Gamma function γ(x,a)
-  for each matched pair of bands ...
+  : Calculates the regularized lower incomplete Gamma function
+  gamma(x,a) for each matched pair of ba...
 - [`gee_image_geometry()`](https://cidree.github.io/gee4r/reference/gee_image_geometry.md)
   : Returns the geometry of a given feature in a given projection
 - [`gee_image_glcm_texture()`](https://cidree.github.io/gee4r/reference/gee_image_glcm_texture.md)
@@ -499,8 +499,8 @@ list.
 - [`gee_image_matrix_inverse()`](https://cidree.github.io/gee4r/reference/gee_image_matrix_inverse.md)
   : Computes the inverse of the matrix
 - [`gee_image_matrix_lu_decomposition()`](https://cidree.github.io/gee4r/reference/gee_image_matrix_lu_decomposition.md)
-  : Calculates the LU matrix decomposition such that P×input=L×U, where
-  L is lower triangular (with u...
+  : Calculates the LU matrix decomposition such that P \* input=L \* U,
+  where L is lower triangular (wi...
 - [`gee_image_matrix_multiply()`](https://cidree.github.io/gee4r/reference/gee_image_matrix_multiply.md)
   : Returns the matrix multiplication A \* B for each matched pair of
   bands in image1 and image2
@@ -511,7 +511,7 @@ list.
   R such that input = QR, where...
 - [`gee_image_matrix_singular_value_decomposition()`](https://cidree.github.io/gee4r/reference/gee_image_matrix_singular_value_decomposition.md)
   : Calculates the Singular Value Decomposition of the input matrix into
-  U×S×V', such that U and V ar...
+  U \* S \* V', such that U and ...
 - [`gee_image_matrix_solve()`](https://cidree.github.io/gee4r/reference/gee_image_matrix_solve.md)
   : Solves for x in the matrix equation A \* x = B, finding a
   least-squares solution if A is overdeter...
@@ -1458,7 +1458,8 @@ Algorithms for both image and feature collections.
 - [`gee_number_gamma()`](https://cidree.github.io/gee4r/reference/gee_number_gamma.md)
   : Computes the gamma function of the input
 - [`gee_number_gammainc()`](https://cidree.github.io/gee4r/reference/gee_number_gammainc.md)
-  : Calculates the regularized lower incomplete Gamma function γ(x,a)
+  : Calculates the regularized lower incomplete Gamma function
+  gamma(x,a)
 - [`gee_number_gt()`](https://cidree.github.io/gee4r/reference/gee_number_gt.md)
   : Returns 1 if and only if the first value is greater than the second
 - [`gee_number_gte()`](https://cidree.github.io/gee4r/reference/gee_number_gte.md)
@@ -1886,7 +1887,7 @@ Algorithms for both image and feature collections.
   : On an element-wise basis, computes the gamma function of the input
 - [`gee_array_gammainc()`](https://cidree.github.io/gee4r/reference/gee_array_gammainc.md)
   : On an element-wise basis, calculates the regularized lower
-  incomplete Gamma function γ(x,a)
+  incomplete Gamma function gamma(x,a)
 - [`gee_array_get()`](https://cidree.github.io/gee4r/reference/gee_array_get.md)
   : Extracts the value at the given position from the input array
 - [`gee_array_gt()`](https://cidree.github.io/gee4r/reference/gee_array_gt.md)
@@ -1953,8 +1954,8 @@ Algorithms for both image and feature collections.
 - [`gee_array_matrix_inverse()`](https://cidree.github.io/gee4r/reference/gee_array_matrix_inverse.md)
   : Computes the inverse of the matrix
 - [`gee_array_matrix_lu_decomposition()`](https://cidree.github.io/gee4r/reference/gee_array_matrix_lu_decomposition.md)
-  : Calculates the LU matrix decomposition such that P×input=L×U, where
-  L is lower triangular (with u...
+  : Calculates the LU matrix decomposition such that P \* input=L \* U,
+  where L is lower triangular (wi...
 - [`gee_array_matrix_multiply()`](https://cidree.github.io/gee4r/reference/gee_array_matrix_multiply.md)
   : Returns the matrix multiplication A \* B
 - [`gee_array_matrix_pseudo_inverse()`](https://cidree.github.io/gee4r/reference/gee_array_matrix_pseudo_inverse.md)
@@ -1964,7 +1965,7 @@ Algorithms for both image and feature collections.
   R such that input = QR, where...
 - [`gee_array_matrix_singular_value_decomposition()`](https://cidree.github.io/gee4r/reference/gee_array_matrix_singular_value_decomposition.md)
   : Calculates the Singular Value Decomposition of the input matrix into
-  U×S×V', such that U and V ar...
+  U \* S \* V', such that U and ...
 - [`gee_array_matrix_solve()`](https://cidree.github.io/gee4r/reference/gee_array_matrix_solve.md)
   : Solves for x in the matrix equation A \* x = B, finding a
   least-squares solution if A is overdeter...
@@ -2119,15 +2120,13 @@ Algorithms for both image and feature collections.
   : Returns the names of the inputs used by this classifier or null if
   this classifier has not had an...
 - [`gee_classifier_set_output_mode()`](https://cidree.github.io/gee4r/reference/gee_classifier_set_output_mode.md)
-  : Sets a classifier's output format.\<p\>Refer to
-  https://developers.google.com/earth-engine/guides/c...
+  : Sets a classifier's output format
 - [`gee_classifier_smile_cart()`](https://cidree.github.io/gee4r/reference/gee_classifier_smile_cart.md)
   : Creates an empty CART classifier
 - [`gee_classifier_smile_gradient_tree_boost()`](https://cidree.github.io/gee4r/reference/gee_classifier_smile_gradient_tree_boost.md)
   : Creates an empty Gradient Tree Boost classifier
 - [`gee_classifier_smile_knn()`](https://cidree.github.io/gee4r/reference/gee_classifier_smile_knn.md)
-  : Creates an empty k-NN classifier.\<p\>The k-nearest neighbor
-  algorithm (k-NN) is a method for class...
+  : Creates an empty k-NN classifier
 - [`gee_classifier_smile_naive_bayes()`](https://cidree.github.io/gee4r/reference/gee_classifier_smile_naive_bayes.md)
   : Creates an empty Naive Bayes classifier
 - [`gee_classifier_smile_random_forest()`](https://cidree.github.io/gee4r/reference/gee_classifier_smile_random_forest.md)
@@ -2166,7 +2165,7 @@ Algorithms for both image and feature collections.
   : Computes the consumer's accuracy (reliability) of a confusion matrix
   defined as (correct / total)...
 - [`gee_confusion_matrix_fscore()`](https://cidree.github.io/gee4r/reference/gee_confusion_matrix_fscore.md)
-  : Computes the Fβ-score for the confusion matrix
+  : Computes the Fbeta-score for the confusion matrix
 - [`gee_confusion_matrix_kappa()`](https://cidree.github.io/gee4r/reference/gee_confusion_matrix_kappa.md)
   : Computes the Kappa statistic for the confusion matrix
 - [`gee_confusion_matrix_order()`](https://cidree.github.io/gee4r/reference/gee_confusion_matrix_order.md)

@@ -1,9 +1,9 @@
-# Calculates the LU matrix decomposition such that P×input=L×U, where L is lower triangular (with u...
+# Calculates the LU matrix decomposition such that P \* input=L \* U, where L is lower triangular (wi...
 
-Calculates the LU matrix decomposition such that P×input=L×U, where L is
-lower triangular (with unit diagonal terms), U is upper triangular and P
-is a partial pivot permutation matrix. The input matrix must be square.
-Returns an image with bands named 'L', 'U' and 'P'.
+Calculates the LU matrix decomposition such that P \* input=L \* U,
+where L is lower triangular (with unit diagonal terms), U is upper
+triangular and P is a partial pivot permutation matrix. The input matrix
+must be square. Returns an image with bands named 'L', 'U' and 'P'.
 
 ## Usage
 

@@ -1,6 +1,6 @@
-# Computes the Fβ-score for the confusion matrix
+# Computes the Fbeta-score for the confusion matrix
 
-Computes the Fβ-score for the confusion matrix.
+Computes the Fbeta-score for the confusion matrix.
 
 ## Usage
 
@@ -23,7 +23,7 @@ licensed under CC BY 4.0.
 - beta:
 
   (`Float`) A factor indicating how much more important recall is than
-  precision. The standard F-score is equivalent to setting β to one.
+  precision. The standard F-score is equivalent to setting beta to one.
   Optional. Server default: `1`.
 
 ## Value

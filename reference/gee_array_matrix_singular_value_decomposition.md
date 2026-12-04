@@ -1,8 +1,8 @@
-# Calculates the Singular Value Decomposition of the input matrix into U×S×V', such that U and V ar...
+# Calculates the Singular Value Decomposition of the input matrix into U \* S \* V', such that U and ...
 
-Calculates the Singular Value Decomposition of the input matrix into
-U×S×V', such that U and V are orthogonal and S is diagonal. Returns a
-dictionary with entries named 'U', 'S' and 'V'.
+Calculates the Singular Value Decomposition of the input matrix into U
+\* S \* V', such that U and V are orthogonal and S is diagonal. Returns
+a dictionary with entries named 'U', 'S' and 'V'.
 
 ## Usage
 

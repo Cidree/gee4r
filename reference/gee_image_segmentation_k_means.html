@@ -3,17 +3,11 @@
 containing the ID of the cluster that each pixel belongs to. The algorithm
 can work either on a fixed grid of non-overlapping cells (gridSize, which can
 be smaller than a tile) or on tiles with overlap (neighborhoodSize). The
-default is to use tiles with no overlap.  &amp;lt;p&amp;gt;Clusters in one cell or tile are
-unrelated to clusters in another. Any cluster that spans a cell or tile
-boundary may receive two different labels in the two halves. Any input pixels
-with partial masks are fully masked in the output."><meta property="og:description" content="Performs K-Means clustering on the input image. Outputs a 1-band image
+default is to use tiles with no overlap."><meta property="og:description" content="Performs K-Means clustering on the input image. Outputs a 1-band image
 containing the ID of the cluster that each pixel belongs to. The algorithm
 can work either on a fixed grid of non-overlapping cells (gridSize, which can
 be smaller than a tile) or on tiles with overlap (neighborhoodSize). The
-default is to use tiles with no overlap.  &amp;lt;p&amp;gt;Clusters in one cell or tile are
-unrelated to clusters in another. Any cluster that spans a cell or tile
-boundary may receive two different labels in the two halves. Any input pixels
-with partial masks are fully masked in the output."></head><body>
+default is to use tiles with no overlap."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -21,7 +15,7 @@ with partial masks are fully masked in the output."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">gee4r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,10 +60,7 @@ with partial masks are fully masked in the output."></head><body>
 containing the ID of the cluster that each pixel belongs to. The algorithm
 can work either on a fixed grid of non-overlapping cells (gridSize, which can
 be smaller than a tile) or on tiles with overlap (neighborhoodSize). The
-default is to use tiles with no overlap.  &lt;p&gt;Clusters in one cell or tile are
-unrelated to clusters in another. Any cluster that spans a cell or tile
-boundary may receive two different labels in the two halves. Any input pixels
-with partial masks are fully masked in the output.</p>
+default is to use tiles with no overlap.</p>
     </div>
 
     <div class="section level2">
@@ -140,7 +131,11 @@ default: <code>true</code>.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Calls the Earth Engine algorithm <code>Image.Segmentation.KMeans</code>.</p>
+    <p>Clusters in one cell or tile are unrelated to clusters in another. Any
+cluster that spans a cell or tile boundary may receive two different labels
+in the two halves. Any input pixels with partial masks are fully masked in
+the output.</p>
+<p>Calls the Earth Engine algorithm <code>Image.Segmentation.KMeans</code>.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -1,9 +1,6 @@
 # Applies a reducer to all of the bands of an image
 
-Applies a reducer to all of the bands of an image. \<p\>The reducer must
-have a single input and will be called at each pixel to reduce the stack
-of band values. \<p\>The output image will have one band for each
-reducer output.
+Applies a reducer to all of the bands of an image.
 
 ## Usage
 
@@ -32,5 +29,10 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+The reducer must have a single input and will be called at each pixel to
+reduce the stack of band values.
+
+The output image will have one band for each reducer output.
 
 Calls the Earth Engine algorithm `Image.reduce`.

@@ -11,11 +11,7 @@ the estimated segments, and the 4th row contains a 1 if the
 corresponding point was used as a segment vertex or 0 if not. Any
 additional fitted bands are appended as rows in the output. Breakpoint
 fitting assumes that increasing values represent disturbance and
-decreasing values represent recovery. \<p\>See: Kennedy, R.E., Yang, Z.
-and Cohen, W.B., 2010. Detecting trends in forest disturbance and
-recovery using yearly Landsat time series: 1. LandTrendr - Temporal
-segmentation algorithms. Remote Sensing of Environment, 114(12),
-pp.2897-2910.
+decreasing values represent recovery.
 
 ## Usage
 
@@ -96,5 +92,10 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+See: Kennedy, R.E., Yang, Z. and Cohen, W.B., 2010. Detecting trends in
+forest disturbance and recovery using yearly Landsat time series: 1.
+LandTrendr - Temporal segmentation algorithms. Remote Sensing of
+Environment, 114(12), pp.2897-2910.
 
 Calls the Earth Engine algorithm `TemporalSegmentation.LandTrendr`.

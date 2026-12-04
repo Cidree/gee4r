@@ -21,10 +21,9 @@ licensed under CC BY 4.0.
 
   (`Object`) The condition that determines which result is returned. If
   this is not a boolean, it is interpreted as a boolean by the following
-  rules:\<p\>\<ul\> \<li\>Numbers that are equal to 0 or a NaN are
-  false.\</li\> \<li\>Empty strings, lists and dictionaries are
-  false.\</li\> \<li\>Null is false.\</li\> \<li\>Everything else is
-  true.\</li\>\</ul\> Optional.
+  rules: - Numbers that are equal to 0 or a NaN are false. - Empty
+  strings, lists and dictionaries are false. - Null is false. -
+  Everything else is true. Optional.
 
 - true_case:
 

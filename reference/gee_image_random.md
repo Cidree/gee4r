@@ -2,7 +2,7 @@
 
 Generates a random number at each pixel location. When using the
 'uniform' distribution, outputs are in the range of \[0, 1). Using the
-'normal' distribution, the outputs have μ=0, σ=1, but no explicit
+'normal' distribution, the outputs have mu=0, sigma=1, but no explicit
 limits.
 
 ## Usage

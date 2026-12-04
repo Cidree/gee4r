@@ -42,9 +42,10 @@ licensed under CC BY 4.0.
 
 - kernel_type:
 
-  (`String`) The kernel type. One of LINEAR (u′×v), POLY ((γ×u′×v +
-  coef₀)ᵈᵉᵍʳᵉᵉ), RBF (exp(-γ×\|u-v\|²)), or SIGMOID (tanh(γ×u′×v +
-  coef₀)). Optional. Server default: `"LINEAR"`.
+  (`String`) The kernel type. One of LINEAR (u' \* v), POLY ((gamma \*
+  u' \* v + coef0)^degree), RBF (exp(-gamma \* \|u-v\|^2)), or SIGMOID
+  (tanh(gamma \* u' \* v + coef0)). Optional. Server default:
+  `"LINEAR"`.
 
 - shrinking:
 
@@ -64,7 +65,7 @@ licensed under CC BY 4.0.
 
 - coef0:
 
-  (`Float`) The coef₀ value in the kernel function. Defaults to 0. Valid
+  (`Float`) The coef0 value in the kernel function. Defaults to 0. Valid
   for POLY and SIGMOID kernels. Optional.
 
 - cost:

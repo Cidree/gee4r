@@ -1,10 +1,7 @@
 # Replaces mask and value of the input image with the mask and value of another image at all positi...
 
 Replaces mask and value of the input image with the mask and value of
-another image at all positions where the input mask is zero. \<p\>The
-output image retains the metadata of the input image. By default, the
-output image also retains the footprint of the input, but setting
-sameFootprint to false allows extending the footprint.
+another image at all positions where the input mask is zero.
 
 ## Usage
 
@@ -42,5 +39,9 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+The output image retains the metadata of the input image. By default,
+the output image also retains the footprint of the input, but setting
+sameFootprint to false allows extending the footprint.
 
 Calls the Earth Engine algorithm `Image.unmask`.

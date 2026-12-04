@@ -59,9 +59,9 @@ service accounts, the account e-mail).
 3.  credentials saved by a previous `gee_auth(client = ...)`;
 
 4.  the credentials of the Earth Engine Python client
-    (`~/.config/earthengine/credentials`), when they include their OAuth
-    client (created with `earthengine authenticate` in `gcloud` or
-    `notebook` mode);
+    (`~/.config/earthengine/credentials`, under your user folder on
+    Windows), when they include their OAuth client (created with
+    `earthengine authenticate` in `gcloud` or `notebook` mode);
 
 5.  gcloud application default credentials.
 

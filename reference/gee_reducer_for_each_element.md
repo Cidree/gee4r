@@ -1,10 +1,7 @@
 # Separately reduces each position in array inputs of equal shape, producing an array output of the...
 
 Separately reduces each position in array inputs of equal shape,
-producing an array output of the same shape. \<p\>For example, with the
-'sum' reducer applied to 5 arrays with shape 2x2, the output will be a
-2x2 array, where each position is the sum of the 5 values at that
-position.
+producing an array output of the same shape.
 
 ## Usage
 
@@ -29,5 +26,9 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Reducer`.
 
 ## Details
+
+For example, with the 'sum' reducer applied to 5 arrays with shape 2x2,
+the output will be a 2x2 array, where each position is the sum of the 5
+values at that position.
 
 Calls the Earth Engine algorithm `Reducer.forEachElement`.

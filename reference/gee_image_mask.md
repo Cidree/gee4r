@@ -3,10 +3,7 @@
 Gets or sets an image's mask. The output image retains the metadata and
 footprint of the input image. Pixels where the mask changes from zero to
 another value will be filled with zeros, or the values closest to zero
-within the range of the pixel type. \<p\>Note: the version that sets a
-mask will be deprecated. To set a mask from an image on previously
-unmasked pixels, use Image.updateMask. To unmask previously masked
-pixels, use Image.unmask.
+within the range of the pixel type.
 
 ## Usage
 
@@ -40,5 +37,9 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+Note: the version that sets a mask will be deprecated. To set a mask
+from an image on previously unmasked pixels, use Image.updateMask. To
+unmask previously masked pixels, use Image.unmask.
 
 Calls the Earth Engine algorithm `Image.mask`.

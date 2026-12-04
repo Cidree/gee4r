@@ -1,9 +1,7 @@
 # Make predictions from pixel tiles of an image
 
 Make predictions from pixel tiles of an image. The predictions are
-merged as bands with the input image. \<p\>The model will receive 0s in
-place of masked pixels. The masks of predicted output bands are the
-minimum of the masks of the inputs.
+merged as bands with the input image.
 
 ## Usage
 
@@ -32,5 +30,8 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+The model will receive 0s in place of masked pixels. The masks of
+predicted output bands are the minimum of the masks of the inputs.
 
 Calls the Earth Engine algorithm `Model.predictImage`.

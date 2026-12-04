@@ -3,17 +3,11 @@
 piecewise-linear function specified by the x and y arrays. The x values must
 be strictly increasing. If an input point is less than the first or greater
 than the last x value, then the output is specified by the &quot;behavior&quot;
-argument: &amp;lt;ol&amp;gt; &amp;lt;li&amp;gt;&quot;extrapolate&quot; specifies the output value is extrapolated
-from the two nearest points.  &amp;lt;li&amp;gt;&quot;clamp&quot; specifies the output value is taken
-from the nearest point.  &amp;lt;li&amp;gt;&quot;input&quot; specifies the output value is copied
-from the input.  &amp;lt;li&amp;gt;&quot;mask&quot; specifies the output value is masked. &amp;lt;/ol&amp;gt;"><meta property="og:description" content="Interpolates each point in the first band of the input image into the
+argument:"><meta property="og:description" content="Interpolates each point in the first band of the input image into the
 piecewise-linear function specified by the x and y arrays. The x values must
 be strictly increasing. If an input point is less than the first or greater
 than the last x value, then the output is specified by the &quot;behavior&quot;
-argument: &amp;lt;ol&amp;gt; &amp;lt;li&amp;gt;&quot;extrapolate&quot; specifies the output value is extrapolated
-from the two nearest points.  &amp;lt;li&amp;gt;&quot;clamp&quot; specifies the output value is taken
-from the nearest point.  &amp;lt;li&amp;gt;&quot;input&quot; specifies the output value is copied
-from the input.  &amp;lt;li&amp;gt;&quot;mask&quot; specifies the output value is masked. &amp;lt;/ol&amp;gt;"></head><body>
+argument:"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -21,7 +15,7 @@ from the input.  &amp;lt;li&amp;gt;&quot;mask&quot; specifies the output value i
 
     <a class="navbar-brand me-2" href="../index.html">gee4r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,10 +60,7 @@ from the input.  &amp;lt;li&amp;gt;&quot;mask&quot; specifies the output value i
 piecewise-linear function specified by the x and y arrays. The x values must
 be strictly increasing. If an input point is less than the first or greater
 than the last x value, then the output is specified by the "behavior"
-argument: &lt;ol&gt; &lt;li&gt;"extrapolate" specifies the output value is extrapolated
-from the two nearest points.  &lt;li&gt;"clamp" specifies the output value is taken
-from the nearest point.  &lt;li&gt;"input" specifies the output value is copied
-from the input.  &lt;li&gt;"mask" specifies the output value is masked. &lt;/ol&gt;</p>
+argument:</p>
     </div>
 
     <div class="section level2">
@@ -114,7 +105,12 @@ the range of the supplied function. Options are: 'extrapolate', 'clamp',
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Calls the Earth Engine algorithm <code>Image.interpolate</code>.</p>
+    <p>- "extrapolate" specifies the output value is extrapolated from the two
+nearest points.</p>
+<p>- "clamp" specifies the output value is taken from the nearest point.</p>
+<p>- "input" specifies the output value is copied from the input.</p>
+<p>- "mask" specifies the output value is masked.</p>
+<p>Calls the Earth Engine algorithm <code>Image.interpolate</code>.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

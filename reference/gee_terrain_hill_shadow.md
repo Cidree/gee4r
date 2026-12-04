@@ -1,11 +1,7 @@
 # Creates a shadow band, with output 1 where pixels are illuminated and 0 where they are shadowed
 
 Creates a shadow band, with output 1 where pixels are illuminated and 0
-where they are shadowed. \<p\>Takes as input an elevation band, azimuth
-and zenith of the light source in degrees, a neighborhood size, and
-whether or not to apply hysteresis when a shadow appears. Currently,
-this algorithm only works for Mercator projections, in which light rays
-are parallel.
+where they are shadowed.
 
 ## Usage
 
@@ -55,5 +51,10 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+Takes as input an elevation band, azimuth and zenith of the light source
+in degrees, a neighborhood size, and whether or not to apply hysteresis
+when a shadow appears. Currently, this algorithm only works for Mercator
+projections, in which light rays are parallel.
 
 Calls the Earth Engine algorithm `Terrain.hillShadow`.

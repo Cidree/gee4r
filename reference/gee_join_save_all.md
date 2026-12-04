@@ -4,8 +4,6 @@ Returns a join that pairs each element from the first collection with a
 group of matching elements from the second collection. The list of
 matches is added to each result as an additional property. If measureKey
 is specified, each match has the value of its join measure attached.
-\<p\>Join measures are produced when withinDistance or maxDifference
-filters are used as the join condition.
 
 ## Usage
 
@@ -55,5 +53,8 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Join`.
 
 ## Details
+
+Join measures are produced when withinDistance or maxDifference filters
+are used as the join condition.
 
 Calls the Earth Engine algorithm `Join.saveAll`.

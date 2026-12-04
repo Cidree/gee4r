@@ -1,28 +1,7 @@
 # Runs breakpoint detection, similar to R's strucchange::breakpoints function
 
 Runs breakpoint detection, similar to R's strucchange::breakpoints
-function. \<p\>Each pixel is fit by a piecewise linear/harmonic model,
-of the form Y = A + B \* t + C \* cos(2 \* pi \* season(t)) + D \* sin(2
-\* pi \* season(t)) + E \* cos(4 \* pi \* season(t)) + F \* sin(4 \* pi
-\* season(t)) + ... \<p\>In this equation, 't' is the start time of the
-image in the format specified by 'dateFormat', and 'season(t)' is the
-fractional year of that start time (see the description of dateFormat
-for details). The maximum order of the harmonic terms is determined by
-'seasonalModelOrder'. \<p\>The result is an image containing two bands,
-plus two bands per band in the input: \<ul\> \<li\>\`tStart\`, \`tEnd\`:
-each of these holds a 1D array, with one entry per segment in the
-piecewise linear fit; each entry contains the start time of the first or
-last images in that segment. By default the values here are in
-fractional years, for easy use with the coefficients.
-\<li\>\`coefs_BANDNAME\`: there will be one such output band per input
-band. Each of these holds a 2D array, with one row per segment. The
-values in that row are the coefficients of the linear fit for that
-segment - that is, the values of A, B, C, ... for that segment. As
-described above, the values here are affected by 'dateFormat'.
-\<li\>\`rmse_BANDNAME\`: there will be one such output band per input
-band. This holds a 1D array, with one entry per segment. The value for
-each segment is the RMSE for the linear fit residuals for that segment.
-\</ul\>
+function.
 
 ## Usage
 
@@ -86,6 +65,35 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+Each pixel is fit by a piecewise linear/harmonic model, of the form Y =
+A + B \* t + C \* cos(2 \* pi \* season(t)) + D \* sin(2 \* pi \*
+season(t)) + E \* cos(4 \* pi \* season(t)) + F \* sin(4 \* pi \*
+season(t)) + ...
+
+In this equation, 't' is the start time of the image in the format
+specified by 'dateFormat', and 'season(t)' is the fractional year of
+that start time (see the description of dateFormat for details). The
+maximum order of the harmonic terms is determined by
+'seasonalModelOrder'.
+
+The result is an image containing two bands, plus two bands per band in
+the input:
+
+\- \`tStart\`, \`tEnd\`: each of these holds a 1D array, with one entry
+per segment in the piecewise linear fit; each entry contains the start
+time of the first or last images in that segment. By default the values
+here are in fractional years, for easy use with the coefficients.
+
+\- \`coefs_BANDNAME\`: there will be one such output band per input
+band. Each of these holds a 2D array, with one row per segment. The
+values in that row are the coefficients of the linear fit for that
+segment - that is, the values of A, B, C, ... for that segment. As
+described above, the values here are affected by 'dateFormat'.
+
+\- \`rmse_BANDNAME\`: there will be one such output band per input band.
+This holds a 1D array, with one entry per segment. The value for each
+segment is the RMSE for the linear fit residuals for that segment.
 
 Calls the Earth Engine algorithm
 `TemporalSegmentation.StructuralChangeBreakpoints`.

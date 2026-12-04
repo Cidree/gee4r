@@ -4,34 +4,12 @@ computes a harmonic model for the 'training' portion of the input data and
 subtracts that from the original results. The residuals are then subjected to
 Shewhart X-bar charts and an exponentially weighted moving average. Disturbed
 pixels are indicated when the charts signal a deviation from the given
-control limits.  &amp;lt;p&amp;gt;The output is a 5 band image containing the bands: &amp;lt;ul&amp;gt;
-&amp;lt;li&amp;gt;ewma: a 1D array of the EWMA score for each input image. Negative values
-represent disturbance and positive values represent recovery.
-&amp;lt;li&amp;gt;harmonicCoefficients: A 1-D array of the computed harmonic coefficient
-pairs.  The coefficients are ordered as [constant, sin0, cos0, sin1, cos1...]
-&amp;lt;li&amp;gt;rmse: the RMSE from the harmonic regression.  &amp;lt;li&amp;gt;rSquared: r-squared
-value from the harmonic regression.  &amp;lt;li&amp;gt;residuals: 1D array of residuals
-from the harmonic regression. &amp;lt;/ul&amp;gt; See: Brooks, E.B., Wynne, R.H., Thomas,
-V.A., Blinn, C.E. and Coulston, J.W., 2014. On-the-fly massively
-multitemporal change detection using statistical quality control charts and
-Landsat data. IEEE Transactions on Geoscience and Remote Sensing, 52(6),
-pp.3316-3332."><meta property="og:description" content="Exponentially Weighted Moving Average Change Detection. This algorithm
+control limits."><meta property="og:description" content="Exponentially Weighted Moving Average Change Detection. This algorithm
 computes a harmonic model for the 'training' portion of the input data and
 subtracts that from the original results. The residuals are then subjected to
 Shewhart X-bar charts and an exponentially weighted moving average. Disturbed
 pixels are indicated when the charts signal a deviation from the given
-control limits.  &amp;lt;p&amp;gt;The output is a 5 band image containing the bands: &amp;lt;ul&amp;gt;
-&amp;lt;li&amp;gt;ewma: a 1D array of the EWMA score for each input image. Negative values
-represent disturbance and positive values represent recovery.
-&amp;lt;li&amp;gt;harmonicCoefficients: A 1-D array of the computed harmonic coefficient
-pairs.  The coefficients are ordered as [constant, sin0, cos0, sin1, cos1...]
-&amp;lt;li&amp;gt;rmse: the RMSE from the harmonic regression.  &amp;lt;li&amp;gt;rSquared: r-squared
-value from the harmonic regression.  &amp;lt;li&amp;gt;residuals: 1D array of residuals
-from the harmonic regression. &amp;lt;/ul&amp;gt; See: Brooks, E.B., Wynne, R.H., Thomas,
-V.A., Blinn, C.E. and Coulston, J.W., 2014. On-the-fly massively
-multitemporal change detection using statistical quality control charts and
-Landsat data. IEEE Transactions on Geoscience and Remote Sensing, 52(6),
-pp.3316-3332."></head><body>
+control limits."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -39,7 +17,7 @@ pp.3316-3332."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">gee4r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,18 +63,7 @@ computes a harmonic model for the 'training' portion of the input data and
 subtracts that from the original results. The residuals are then subjected to
 Shewhart X-bar charts and an exponentially weighted moving average. Disturbed
 pixels are indicated when the charts signal a deviation from the given
-control limits.  &lt;p&gt;The output is a 5 band image containing the bands: &lt;ul&gt;
-&lt;li&gt;ewma: a 1D array of the EWMA score for each input image. Negative values
-represent disturbance and positive values represent recovery.
-&lt;li&gt;harmonicCoefficients: A 1-D array of the computed harmonic coefficient
-pairs.  The coefficients are ordered as [constant, sin0, cos0, sin1, cos1...]
-&lt;li&gt;rmse: the RMSE from the harmonic regression.  &lt;li&gt;rSquared: r-squared
-value from the harmonic regression.  &lt;li&gt;residuals: 1D array of residuals
-from the harmonic regression. &lt;/ul&gt; See: Brooks, E.B., Wynne, R.H., Thomas,
-V.A., Blinn, C.E. and Coulston, J.W., 2014. On-the-fly massively
-multitemporal change detection using statistical quality control charts and
-Landsat data. IEEE Transactions on Geoscience and Remote Sensing, 52(6),
-pp.3316-3332.</p>
+control limits.</p>
     </div>
 
     <div class="section level2">
@@ -188,7 +155,19 @@ consider a change. Optional. Server default: <code>3</code>.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Calls the Earth Engine algorithm <code>TemporalSegmentation.Ewmacd</code>.</p>
+    <p>The output is a 5 band image containing the bands:</p>
+<p>- ewma: a 1D array of the EWMA score for each input image. Negative values
+represent disturbance and positive values represent recovery.</p>
+<p>- harmonicCoefficients: A 1-D array of the computed harmonic coefficient
+pairs.  The coefficients are ordered as [constant, sin0, cos0, sin1, cos1...]</p>
+<p>- rmse: the RMSE from the harmonic regression.</p>
+<p>- rSquared: r-squared value from the harmonic regression.</p>
+<p>- residuals: 1D array of residuals from the harmonic regression.</p>
+<p>See: Brooks, E.B., Wynne, R.H., Thomas, V.A., Blinn, C.E. and Coulston, J.W.,
+2014. On-the-fly massively multitemporal change detection using statistical
+quality control charts and Landsat data. IEEE Transactions on Geoscience and
+Remote Sensing, 52(6), pp.3316-3332.</p>
+<p>Calls the Earth Engine algorithm <code>TemporalSegmentation.Ewmacd</code>.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

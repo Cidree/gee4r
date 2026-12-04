@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">gee4r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,15 +85,14 @@ Server default: <code>0</code>.</p></dd>
 
 <dt id="arg-drop-masked">drop_masked<a class="anchor" aria-label="anchor" href="#arg-drop-masked"></a></dt>
 <dd><p>(<code>Boolean</code>) If false (the default), the mask value of
-  the output pixel is the minimum of the masks of the input pixels. If any
-  image in the collection within the computation bounding box is completely
-  masked at a pixel, that output pixel will be masked. As a result, every
-  unmasked output pixel array will have the same size.
-If true, the mask value of the output pixel is the maximum of the mask of the
-  inputs. Completely masked images at that pixel are ignored and do not
-  contribute data to the output array. The output arrays will therefore not
-  necessarily have the same size for each pixel. Optional. Server default:
-  <code>false</code>.</p></dd>
+the output pixel is the minimum of the masks of the input pixels. If any
+image in the collection within the computation bounding box is completely
+masked at a pixel, that output pixel will be masked. As a result, every
+unmasked output pixel array will have the same size. If true, the mask
+value of the output pixel is the maximum of the mask of the inputs.
+Completely masked images at that pixel are ignored and do not contribute
+data to the output array. The output arrays will therefore not necessarily
+have the same size for each pixel. Optional. Server default: <code>false</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">

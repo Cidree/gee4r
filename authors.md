@@ -14,13 +14,13 @@ Source:
 [`DESCRIPTION`](https://github.com/Cidree/gee4r/blob/main/DESCRIPTION)
 
 Cidre González A (2026). *gee4r: Native R Client for the 'Google Earth
-Engine' REST API*. R package version 0.0.0.9000,
+Engine' REST API*. R package version 0.1.0,
 <https://cidree.github.io/gee4r/>.
 
     @Manual{,
       title = {gee4r: Native R Client for the 'Google Earth Engine' REST API},
       author = {Adrián {Cidre González}},
       year = {2026},
-      note = {R package version 0.0.0.9000},
+      note = {R package version 0.1.0},
       url = {https://cidree.github.io/gee4r/},
     }

@@ -2,14 +2,7 @@
 
 Vegetation Change Tracker, an automated approach for reconstructing
 recent forest disturbance history using dense Landsat time series
-stacks. \<p\>The output is a 2D array per pixel containing 6 rows x N
-years. The output rows contain: input years, VCT landcover mask,
-magnitude in terms of the UD composite, magnitude of disturbance in B4,
-magnitude of disturbance in NDVI, magnitude of disturbance in dNBR.
-\<p\>See: Huang, C., Goward, S.N., Masek, J.G., Thomas, N., Zhu, Z. and
-Vogelmann, J.E., 2010. An automated approach for reconstructing recent
-forest disturbance history using dense Landsat time series stacks.
-Remote Sensing of Environment, 114(1), pp.183-198.
+stacks.
 
 ## Usage
 
@@ -68,5 +61,15 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+The output is a 2D array per pixel containing 6 rows x N years. The
+output rows contain: input years, VCT landcover mask, magnitude in terms
+of the UD composite, magnitude of disturbance in B4, magnitude of
+disturbance in NDVI, magnitude of disturbance in dNBR.
+
+See: Huang, C., Goward, S.N., Masek, J.G., Thomas, N., Zhu, Z. and
+Vogelmann, J.E., 2010. An automated approach for reconstructing recent
+forest disturbance history using dense Landsat time series stacks.
+Remote Sensing of Environment, 114(1), pp.183-198.
 
 Calls the Earth Engine algorithm `TemporalSegmentation.VCT`.

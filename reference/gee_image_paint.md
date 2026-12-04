@@ -3,11 +3,6 @@
 Paints the geometries of a collection onto an image, using the given
 'color' value to replace each band's values where any geometry covers
 the image (or, if a line width is specified, where the perimeters do).
-\<p\>This algorithm is most suitable for converting categorical data
-from feature properties to pixels in an image; if you wish to visualize
-a collection, consider using FeatureCollection.style instead, which
-supports RGB colors whereas this algorithm is strictly 'monochrome'
-(using single numeric values).
 
 ## Usage
 
@@ -50,5 +45,11 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+This algorithm is most suitable for converting categorical data from
+feature properties to pixels in an image; if you wish to visualize a
+collection, consider using FeatureCollection.style instead, which
+supports RGB colors whereas this algorithm is strictly 'monochrome'
+(using single numeric values).
 
 Calls the Earth Engine algorithm `Image.paint`.

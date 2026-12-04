@@ -1,11 +1,12 @@
 # Changelog
 
-## gee4r 0.0.0.9000
+## gee4r 0.1.0
+
+- Initial CRAN release.
 
 ### NEW FEATURES
 
-- First version of the package: a native R client for the Google Earth
-  Engine REST API.
+- A native R client for the Google Earth Engine REST API.
 - [`gee_initialize()`](https://cidree.github.io/gee4r/reference/gee_initialize.md),
   [`gee_auth()`](https://cidree.github.io/gee4r/reference/gee_auth.md),
   [`gee_deauth()`](https://cidree.github.io/gee4r/reference/gee_deauth.md)
@@ -16,7 +17,7 @@
 - Lazy Earth Engine objects as S7 classes, serialized exactly as the
   official Python client does
   ([`gee_serialize()`](https://cidree.github.io/gee4r/reference/gee_serialize.md)).
-- 874 functions generated from the Earth Engine algorithm list
+- 873 functions generated from the Earth Engine algorithm list
   (e.g. [`gee_image_normalized_difference()`](https://cidree.github.io/gee4r/reference/gee_image_normalized_difference.md)),
   `$` methods with the JavaScript/Python names, the `gee` namespace
   (`gee$Reducer$mean()`), and

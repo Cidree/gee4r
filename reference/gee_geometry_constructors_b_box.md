@@ -1,10 +1,6 @@
 # Constructs a rectangle whose edges are lines of latitude and longitude
 
 Constructs a rectangle whose edges are lines of latitude and longitude.
-\<p\>The result is a planar WGS84 rectangle. \<p\>If (east - west) ≥ 360
-then the longitude range will be normalized to -180 to +180; otherwise
-they will be treated as designating points on a circle (e.g., east may
-be numerically less than west).
 
 ## Usage
 
@@ -44,5 +40,11 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Geometry`.
 
 ## Details
+
+The result is a planar WGS84 rectangle.
+
+If (east - west) \>= 360 then the longitude range will be normalized to
+-180 to +180; otherwise they will be treated as designating points on a
+circle (e.g., east may be numerically less than west).
 
 Calls the Earth Engine algorithm `GeometryConstructors.BBox`.

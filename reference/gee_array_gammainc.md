@@ -1,7 +1,7 @@
-# On an element-wise basis, calculates the regularized lower incomplete Gamma function γ(x,a)
+# On an element-wise basis, calculates the regularized lower incomplete Gamma function gamma(x,a)
 
 On an element-wise basis, calculates the regularized lower incomplete
-Gamma function γ(x,a).
+Gamma function gamma(x,a).
 
 ## Usage
 

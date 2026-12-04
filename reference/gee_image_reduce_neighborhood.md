@@ -4,12 +4,6 @@ Applies the given reducer to the neighborhood around each pixel, as
 determined by the given kernel. If the reducer has a single input, it
 will be applied separately to each band of the collection; otherwise it
 must have the same number of inputs as the input image has bands.
-\<p\>The reducer output names determine the names of the output bands:
-\<ul\> \<li\>Reducers with multiple inputs will use the output names
-directly. \<li\>Reducers with a single input will prefix the output name
-with the input band name (e.g., '10_mean', '20_mean'). \</ul\>
-\<p\>Reducers with weighted inputs can have the input weight based on
-the input mask, the kernel value, or the smaller of those two.
 
 ## Usage
 
@@ -69,5 +63,15 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+The reducer output names determine the names of the output bands:
+
+\- Reducers with multiple inputs will use the output names directly.
+
+\- Reducers with a single input will prefix the output name with the
+input band name (e.g., '10_mean', '20_mean').
+
+Reducers with weighted inputs can have the input weight based on the
+input mask, the kernel value, or the smaller of those two.
 
 Calls the Earth Engine algorithm `Image.reduceNeighborhood`.

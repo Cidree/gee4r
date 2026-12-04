@@ -2,10 +2,7 @@
 
 Turns the neighborhood of a pixel into a set of bands. The neighborhood
 is specified using a Kernel and only non-zero-weight kernel values are
-used. The weights of the kernel are otherwise ignored. \<p\>Each input
-band produces x \* y output bands. Each output band is named 'input_x_y'
-where x and y indicate the pixel's location in the kernel. For example,
-a 3x3 kernel operating on a 2-band image produces 18 output bands.
+used. The weights of the kernel are otherwise ignored.
 
 ## Usage
 
@@ -35,5 +32,10 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+Each input band produces x \* y output bands. Each output band is named
+'input_x_y' where x and y indicate the pixel's location in the kernel.
+For example, a 3x3 kernel operating on a 2-band image produces 18 output
+bands.
 
 Calls the Earth Engine algorithm `Image.neighborhoodToBands`.

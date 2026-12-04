@@ -1,14 +1,7 @@
 # Creates a reducer that computes a linear least squares regression with numX independent variables...
 
 Creates a reducer that computes a linear least squares regression with
-numX independent variables and numY dependent variables. \<p\>Each input
-tuple will have values for the independent variables followed by the
-dependent variables. \<p\>The first output is a coefficients array with
-dimensions (numX, numY); each column contains the coefficients for the
-corresponding dependent variable. The second output is a vector of the
-root mean square of the residuals of each dependent variable. Both
-outputs are null if the system is underdetermined, e.g., the number of
-inputs is less than or equal to numX.
+numX independent variables and numY dependent variables.
 
 ## Usage
 
@@ -38,5 +31,15 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Reducer`.
 
 ## Details
+
+Each input tuple will have values for the independent variables followed
+by the dependent variables.
+
+The first output is a coefficients array with dimensions (numX, numY);
+each column contains the coefficients for the corresponding dependent
+variable. The second output is a vector of the root mean square of the
+residuals of each dependent variable. Both outputs are null if the
+system is underdetermined, e.g., the number of inputs is less than or
+equal to numX.
 
 Calls the Earth Engine algorithm `Reducer.linearRegression`.

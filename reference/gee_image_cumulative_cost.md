@@ -1,9 +1,7 @@
 # Computes a cumulative cost map based on an image containing costs to traverse each pixel and an i...
 
 Computes a cumulative cost map based on an image containing costs to
-traverse each pixel and an image containing source locations. \<p\>Each
-output band represents the cumulative cost over the corresponding input
-cost band.
+traverse each pixel and an image containing source locations.
 
 ## Usage
 
@@ -48,5 +46,8 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+Each output band represents the cumulative cost over the corresponding
+input cost band.
 
 Calls the Earth Engine algorithm `Image.cumulativeCost`.

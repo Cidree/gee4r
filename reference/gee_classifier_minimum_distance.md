@@ -21,12 +21,11 @@ licensed under CC BY 4.0.
 
 - metric:
 
-  (`String`) The distance metric to use. Options are:\<br\>\<ul\>
-  \<li\>'euclidean' - Euclidean distance from the unnormalized class
-  mean.\</li\> \<li\>'cosine' - spectral angle from the unnormalized
-  class mean.\</li\> \<li\>'mahalanobis' - Mahalanobis distance from the
-  class mean.\</li\> \<li\>'manhattan' - Manhattan distance from the
-  unnormalized class mean.\</li\>\</ul\> Optional. Server default:
+  (`String`) The distance metric to use. Options are: - 'euclidean' -
+  Euclidean distance from the unnormalized class mean. - 'cosine' -
+  spectral angle from the unnormalized class mean. - 'mahalanobis' -
+  Mahalanobis distance from the class mean. - 'manhattan' - Manhattan
+  distance from the unnormalized class mean. Optional. Server default:
   `"euclidean"`.
 
 - k_nearest:

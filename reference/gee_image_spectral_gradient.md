@@ -3,10 +3,7 @@
 Computes the spectral gradient over all bands of an image (or the first
 band if the image is Array typed) by computing the per-pixel difference
 between the spectral erosion and dilation with a given structuring
-kernel and distance metric. \<p\>See: Plaza, Antonio, et al.
-'Spatial/spectral endmember extraction by multidimensional morphological
-operations.' IEEE transactions on geoscience and remote sensing 40.9
-(2002): 2025-2041.
+kernel and distance metric.
 
 ## Usage
 
@@ -54,5 +51,9 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+See: Plaza, Antonio, et al. 'Spatial/spectral endmember extraction by
+multidimensional morphological operations.' IEEE transactions on
+geoscience and remote sensing 40.9 (2002): 2025-2041.
 
 Calls the Earth Engine algorithm `Image.spectralGradient`.

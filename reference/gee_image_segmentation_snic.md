@@ -4,9 +4,7 @@ Superpixel clustering based on SNIC (Simple Non-Iterative Clustering).
 Outputs a band of cluster IDs and the per-cluster averages for each of
 the input bands. If the 'seeds' image isn't provided as input, the
 output will include a 'seeds' band containing the generated seed
-locations. \<p\>See: Achanta, Radhakrishna and Susstrunk, Sabine,
-'Superpixels and Polygons using Simple Non-Iterative Clustering', CVPR,
-2017.
+locations.
 
 ## Usage
 
@@ -67,5 +65,8 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+See: Achanta, Radhakrishna and Susstrunk, Sabine, 'Superpixels and
+Polygons using Simple Non-Iterative Clustering', CVPR, 2017.
 
 Calls the Earth Engine algorithm `Image.Segmentation.SNIC`.

@@ -1,11 +1,7 @@
 # Convert an image to a feature collection by reducing homogeneous regions
 
 Convert an image to a feature collection by reducing homogeneous
-regions. \<p\>Given an image containing a band of labeled segments and
-zero or more additional bands, runs a reducer over the pixels in each
-segment producing a feature per segment. \<p\>Either the reducer must
-have one fewer inputs than the image has bands, or it must have a single
-input and will be repeated for each band.
+regions.
 
 ## Usage
 
@@ -116,5 +112,12 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `FeatureCollection`.
 
 ## Details
+
+Given an image containing a band of labeled segments and zero or more
+additional bands, runs a reducer over the pixels in each segment
+producing a feature per segment.
+
+Either the reducer must have one fewer inputs than the image has bands,
+or it must have a single input and will be repeated for each band.
 
 Calls the Earth Engine algorithm `Image.reduceToVectors`.

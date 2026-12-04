@@ -1,8 +1,7 @@
 # Apply a reducer to each element of a collection, using the given selectors to determine the inputs
 
 Apply a reducer to each element of a collection, using the given
-selectors to determine the inputs. \<p\>Returns a dictionary of results,
-keyed with the output names.
+selectors to determine the inputs.
 
 ## Usage
 
@@ -45,5 +44,7 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Dictionary`.
 
 ## Details
+
+Returns a dictionary of results, keyed with the output names.
 
 Calls the Earth Engine algorithm `Collection.reduceColumns`.

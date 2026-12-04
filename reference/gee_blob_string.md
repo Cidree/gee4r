@@ -23,9 +23,8 @@ licensed under CC BY 4.0.
 - encoding:
 
   (`String`) The character set encoding to use when decoding the blob.
-  Options include, but are not limited to:
-  \<p\>\<ul\>\<li\>\`US-ASCII\`\<li\>\`UTF-8\`\<li\>\`UTF-16\`\</ul\>
-  Optional.
+  Options include, but are not limited to: - \`US-ASCII\` - \`UTF-8\` -
+  \`UTF-16\` Optional.
 
 ## Value
 

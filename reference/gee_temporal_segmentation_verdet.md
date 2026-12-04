@@ -8,11 +8,6 @@ index image into patches, temporally divides the time series into
 differently sloped segments, and then labels those segments as
 disturbed, stable, or regenerating. Segmentation at both the spatial and
 temporal steps are performed using total variation regularization.
-\<p\>The output consists of a 1D array per pixel containing the slope of
-fitted trend lines. Negative values indicate disturbance and positive
-values regeneration. \<p\>See: Hughes, M.J., Kaylor, S.D. and Hayes,
-D.J., 2017. Patch-based forest change detection from Landsat time
-series. Forests, 8(5), p.166.
 
 ## Usage
 
@@ -58,5 +53,12 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+The output consists of a 1D array per pixel containing the slope of
+fitted trend lines. Negative values indicate disturbance and positive
+values regeneration.
+
+See: Hughes, M.J., Kaylor, S.D. and Hayes, D.J., 2017. Patch-based
+forest change detection from Landsat time series. Forests, 8(5), p.166.
 
 Calls the Earth Engine algorithm `TemporalSegmentation.Verdet`.

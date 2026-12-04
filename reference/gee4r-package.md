@@ -3,8 +3,8 @@
 A native R client for 'Google Earth Engine'
 (<https://earthengine.google.com>) that talks directly to its REST API,
 without 'Python'. Earth Engine objects are lazy expression graphs built
-from functions generated from the API's list of algorithms, and are only
-evaluated on the server when data is requested. Results can be
+from functions generated from the list of algorithms in the API, and are
+only evaluated on the server when data is requested. Results can be
 downloaded as 'terra' rasters, 'sf' or 'duckspatial' vector data, or
 displayed as interactive 'mapgl' maps.
 

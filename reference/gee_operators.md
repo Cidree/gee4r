@@ -33,6 +33,11 @@ numbers, and functions without an Earth Engine equivalent (e.g.
 [`trunc()`](https://rdrr.io/r/base/Round.html),
 [`cumsum()`](https://rdrr.io/r/base/cumsum.html)) give an error.
 
+## Value
+
+A lazy Earth Engine `Image`, or a `Number` when no argument is an image.
+Nothing is computed until the result is requested.
+
 ## Examples
 
 ``` r

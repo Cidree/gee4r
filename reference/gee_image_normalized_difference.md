@@ -2,12 +2,7 @@
 
 Computes the normalized difference between two bands. If the bands to
 use are not specified, uses the first two bands. The normalized
-difference is computed as (first − second) / (first + second). \<p\>Note
-that the returned image band name is 'nd', the input image properties
-are not retained in the output image, and a negative pixel value in
-either input band will cause the output pixel to be masked. To avoid
-masking negative input values, use \`ee.Image.expression()\` to compute
-normalized difference.
+difference is computed as (first - second) / (first + second).
 
 ## Usage
 
@@ -37,5 +32,11 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Image`.
 
 ## Details
+
+Note that the returned image band name is 'nd', the input image
+properties are not retained in the output image, and a negative pixel
+value in either input band will cause the output pixel to be masked. To
+avoid masking negative input values, use \`ee.Image.expression()\` to
+compute normalized difference.
 
 Calls the Earth Engine algorithm `Image.normalizedDifference`.

@@ -1,6 +1,6 @@
-# Calculates the regularized lower incomplete Gamma function γ(x,a)
+# Calculates the regularized lower incomplete Gamma function gamma(x,a)
 
-Calculates the regularized lower incomplete Gamma function γ(x,a).
+Calculates the regularized lower incomplete Gamma function gamma(x,a).
 
 ## Usage
 

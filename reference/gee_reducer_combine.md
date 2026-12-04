@@ -3,10 +3,7 @@
 Creates a Reducer that runs two reducers in parallel. The combined
 reducer's outputs will be those of reducer1 followed by those of
 reducer2, where the output names of reducer2 are prefixed with the given
-string.\<p\>If sharedInputs is true, the reducers must have the same
-number of inputs, and the combined reducer's will match them; if it is
-false, the inputs of the combined reducer will be those of reducer1
-followed by those of reducer2.
+string.
 
 ## Usage
 
@@ -50,5 +47,10 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `Reducer`.
 
 ## Details
+
+If sharedInputs is true, the reducers must have the same number of
+inputs, and the combined reducer's will match them; if it is false, the
+inputs of the combined reducer will be those of reducer1 followed by
+those of reducer2.
 
 Calls the Earth Engine algorithm `Reducer.combine`.

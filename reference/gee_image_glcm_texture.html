@@ -4,58 +4,12 @@ pixel of every band. The GLCM is a tabulation of how often different
 combinations of pixel brightness values (grey levels) occur in an image. It
 counts the number of times a pixel of value X lies next to a pixel of value
 Y, in a particular direction and distance, and then derives statistics from
-this tabulation.  &amp;lt;p&amp;gt;This implementation computes the 14 GLCM metrics
-proposed by Haralick, and 4 additional metrics from Conners. Inputs are
-required to be integer valued.  &amp;lt;p&amp;gt;The output consists of 18 bands per input
-band if directional averaging is on and 18 bands per directional pair in the
-kernel, if not: &amp;lt;ul&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;ASM:&amp;lt;/b&amp;gt; f1, Angular Second Moment; measures the
-number of repeated pairs&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;CONTRAST:&amp;lt;/b&amp;gt; f2, Contrast; measures the
-local contrast of an image&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;CORR:&amp;lt;/b&amp;gt; f3, Correlation; measures
-the correlation between pairs of pixels&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;VAR:&amp;lt;/b&amp;gt; f4, Variance;
-measures how spread out the distribution of gray-levels is&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;IDM:&amp;lt;/b&amp;gt; f5, Inverse Difference Moment; measures the homogeneity&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;SAVG:&amp;lt;/b&amp;gt; f6, Sum Average&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;SVAR:&amp;lt;/b&amp;gt; f7, Sum Variance&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;SENT:&amp;lt;/b&amp;gt; f8, Sum Entropy&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;ENT:&amp;lt;/b&amp;gt; f9, Entropy. Measures
-the randomness of a gray-level distribution&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;DVAR:&amp;lt;/b&amp;gt; f10,
-Difference variance&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;DENT:&amp;lt;/b&amp;gt; f11, Difference entropy&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;IMCORR1:&amp;lt;/b&amp;gt; f12, Information Measure of Corr. 1&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;IMCORR2:&amp;lt;/b&amp;gt; f13, Information Measure of Corr. 2&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;MAXCORR:&amp;lt;/b&amp;gt; f14, Max Corr. Coefficient. (not computed)&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;DISS:&amp;lt;/b&amp;gt; Dissimilarity&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;INERTIA:&amp;lt;/b&amp;gt; Inertia&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;SHADE:&amp;lt;/b&amp;gt; Cluster Shade&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;PROM:&amp;lt;/b&amp;gt; Cluster prominence&amp;lt;/li&amp;gt;
-&amp;lt;/ul&amp;gt; More information can be found in the two papers: Haralick et. al,
-'Textural Features for Image Classification',
-https://doi.org/10.1109/TSMC.1973.4309314 and Conners, et al, 'Segmentation
-of a high-resolution urban scene using texture operators',
-https://doi.org/10.1016/0734-189X(84)90197-X."><meta property="og:description" content="Computes texture metrics from the Gray Level Co-occurrence Matrix around each
+this tabulation."><meta property="og:description" content="Computes texture metrics from the Gray Level Co-occurrence Matrix around each
 pixel of every band. The GLCM is a tabulation of how often different
 combinations of pixel brightness values (grey levels) occur in an image. It
 counts the number of times a pixel of value X lies next to a pixel of value
 Y, in a particular direction and distance, and then derives statistics from
-this tabulation.  &amp;lt;p&amp;gt;This implementation computes the 14 GLCM metrics
-proposed by Haralick, and 4 additional metrics from Conners. Inputs are
-required to be integer valued.  &amp;lt;p&amp;gt;The output consists of 18 bands per input
-band if directional averaging is on and 18 bands per directional pair in the
-kernel, if not: &amp;lt;ul&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;ASM:&amp;lt;/b&amp;gt; f1, Angular Second Moment; measures the
-number of repeated pairs&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;CONTRAST:&amp;lt;/b&amp;gt; f2, Contrast; measures the
-local contrast of an image&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;CORR:&amp;lt;/b&amp;gt; f3, Correlation; measures
-the correlation between pairs of pixels&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;VAR:&amp;lt;/b&amp;gt; f4, Variance;
-measures how spread out the distribution of gray-levels is&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;IDM:&amp;lt;/b&amp;gt; f5, Inverse Difference Moment; measures the homogeneity&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;SAVG:&amp;lt;/b&amp;gt; f6, Sum Average&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;SVAR:&amp;lt;/b&amp;gt; f7, Sum Variance&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;SENT:&amp;lt;/b&amp;gt; f8, Sum Entropy&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;ENT:&amp;lt;/b&amp;gt; f9, Entropy. Measures
-the randomness of a gray-level distribution&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;DVAR:&amp;lt;/b&amp;gt; f10,
-Difference variance&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;DENT:&amp;lt;/b&amp;gt; f11, Difference entropy&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;IMCORR1:&amp;lt;/b&amp;gt; f12, Information Measure of Corr. 1&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;IMCORR2:&amp;lt;/b&amp;gt; f13, Information Measure of Corr. 2&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;MAXCORR:&amp;lt;/b&amp;gt; f14, Max Corr. Coefficient. (not computed)&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;DISS:&amp;lt;/b&amp;gt; Dissimilarity&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;INERTIA:&amp;lt;/b&amp;gt; Inertia&amp;lt;/li&amp;gt;
-&amp;lt;li&amp;gt;&amp;lt;b&amp;gt;SHADE:&amp;lt;/b&amp;gt; Cluster Shade&amp;lt;/li&amp;gt; &amp;lt;li&amp;gt;&amp;lt;b&amp;gt;PROM:&amp;lt;/b&amp;gt; Cluster prominence&amp;lt;/li&amp;gt;
-&amp;lt;/ul&amp;gt; More information can be found in the two papers: Haralick et. al,
-'Textural Features for Image Classification',
-https://doi.org/10.1109/TSMC.1973.4309314 and Conners, et al, 'Segmentation
-of a high-resolution urban scene using texture operators',
-https://doi.org/10.1016/0734-189X(84)90197-X."></head><body>
+this tabulation."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -63,7 +17,7 @@ https://doi.org/10.1016/0734-189X(84)90197-X."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">gee4r</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -109,30 +63,7 @@ pixel of every band. The GLCM is a tabulation of how often different
 combinations of pixel brightness values (grey levels) occur in an image. It
 counts the number of times a pixel of value X lies next to a pixel of value
 Y, in a particular direction and distance, and then derives statistics from
-this tabulation.  &lt;p&gt;This implementation computes the 14 GLCM metrics
-proposed by Haralick, and 4 additional metrics from Conners. Inputs are
-required to be integer valued.  &lt;p&gt;The output consists of 18 bands per input
-band if directional averaging is on and 18 bands per directional pair in the
-kernel, if not: &lt;ul&gt; &lt;li&gt;&lt;b&gt;ASM:&lt;/b&gt; f1, Angular Second Moment; measures the
-number of repeated pairs&lt;/li&gt; &lt;li&gt;&lt;b&gt;CONTRAST:&lt;/b&gt; f2, Contrast; measures the
-local contrast of an image&lt;/li&gt; &lt;li&gt;&lt;b&gt;CORR:&lt;/b&gt; f3, Correlation; measures
-the correlation between pairs of pixels&lt;/li&gt; &lt;li&gt;&lt;b&gt;VAR:&lt;/b&gt; f4, Variance;
-measures how spread out the distribution of gray-levels is&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;IDM:&lt;/b&gt; f5, Inverse Difference Moment; measures the homogeneity&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;SAVG:&lt;/b&gt; f6, Sum Average&lt;/li&gt; &lt;li&gt;&lt;b&gt;SVAR:&lt;/b&gt; f7, Sum Variance&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;SENT:&lt;/b&gt; f8, Sum Entropy&lt;/li&gt; &lt;li&gt;&lt;b&gt;ENT:&lt;/b&gt; f9, Entropy. Measures
-the randomness of a gray-level distribution&lt;/li&gt; &lt;li&gt;&lt;b&gt;DVAR:&lt;/b&gt; f10,
-Difference variance&lt;/li&gt; &lt;li&gt;&lt;b&gt;DENT:&lt;/b&gt; f11, Difference entropy&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;IMCORR1:&lt;/b&gt; f12, Information Measure of Corr. 1&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;IMCORR2:&lt;/b&gt; f13, Information Measure of Corr. 2&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;MAXCORR:&lt;/b&gt; f14, Max Corr. Coefficient. (not computed)&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;DISS:&lt;/b&gt; Dissimilarity&lt;/li&gt; &lt;li&gt;&lt;b&gt;INERTIA:&lt;/b&gt; Inertia&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;SHADE:&lt;/b&gt; Cluster Shade&lt;/li&gt; &lt;li&gt;&lt;b&gt;PROM:&lt;/b&gt; Cluster prominence&lt;/li&gt;
-&lt;/ul&gt; More information can be found in the two papers: Haralick et. al,
-'Textural Features for Image Classification',
-https://doi.org/10.1109/TSMC.1973.4309314 and Conners, et al, 'Segmentation
-of a high-resolution urban scene using texture operators',
-https://doi.org/10.1016/0734-189X(84)90197-X.</p>
+this tabulation.</p>
     </div>
 
     <div class="section level2">
@@ -184,7 +115,37 @@ metric are averaged. Optional. Server default: <code>true</code>.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Calls the Earth Engine algorithm <code>Image.glcmTexture</code>.</p>
+    <p>This implementation computes the 14 GLCM metrics proposed by Haralick, and 4
+additional metrics from Conners. Inputs are required to be integer valued.</p>
+<p>The output consists of 18 bands per input band if directional averaging is on
+and 18 bands per directional pair in the kernel, if not:</p>
+<p>- <strong>ASM:</strong> f1, Angular Second Moment; measures the number of repeated
+pairs</p>
+<p>- <strong>CONTRAST:</strong> f2, Contrast; measures the local contrast of an image</p>
+<p>- <strong>CORR:</strong> f3, Correlation; measures the correlation between pairs of
+pixels</p>
+<p>- <strong>VAR:</strong> f4, Variance; measures how spread out the distribution of
+gray-levels is</p>
+<p>- <strong>IDM:</strong> f5, Inverse Difference Moment; measures the homogeneity</p>
+<p>- <strong>SAVG:</strong> f6, Sum Average</p>
+<p>- <strong>SVAR:</strong> f7, Sum Variance</p>
+<p>- <strong>SENT:</strong> f8, Sum Entropy</p>
+<p>- <strong>ENT:</strong> f9, Entropy. Measures the randomness of a gray-level
+distribution</p>
+<p>- <strong>DVAR:</strong> f10, Difference variance</p>
+<p>- <strong>DENT:</strong> f11, Difference entropy</p>
+<p>- <strong>IMCORR1:</strong> f12, Information Measure of Corr. 1</p>
+<p>- <strong>IMCORR2:</strong> f13, Information Measure of Corr. 2</p>
+<p>- <strong>MAXCORR:</strong> f14, Max Corr. Coefficient. (not computed)</p>
+<p>- <strong>DISS:</strong> Dissimilarity</p>
+<p>- <strong>INERTIA:</strong> Inertia</p>
+<p>- <strong>SHADE:</strong> Cluster Shade</p>
+<p>- <strong>PROM:</strong> Cluster prominence</p>
+<p>More information can be found in the two papers: Haralick et. al, 'Textural
+Features for Image Classification', https://doi.org/10.1109/TSMC.1973.4309314
+and Conners, et al, 'Segmentation of a high-resolution urban scene using
+texture operators', https://doi.org/10.1016/0734-189X(84)90197-X.</p>
+<p>Calls the Earth Engine algorithm <code>Image.glcmTexture</code>.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

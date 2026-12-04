@@ -4,7 +4,6 @@ Converts each pixel of an image (at a given scale) that intersects one
 or more regions to a Feature, returning them as a FeatureCollection.
 Each output feature will have one property per band of the input image,
 as well as any specified properties copied from the input feature.
-\<p\>Note that geometries will be snapped to pixel centers.
 
 ## Usage
 
@@ -69,5 +68,7 @@ licensed under CC BY 4.0.
 A lazy Earth Engine object of type `FeatureCollection`.
 
 ## Details
+
+Note that geometries will be snapped to pixel centers.
 
 Calls the Earth Engine algorithm `Image.sampleRegions`.
