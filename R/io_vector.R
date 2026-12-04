@@ -63,6 +63,23 @@ gee_as_duckspatial <- function(x, max_features = Inf, page_size = 1000, quiet = 
 #' @noRd
 download_features <- function(x, max_features = Inf, page_size = 1000, quiet = FALSE,
                               call = rlang::caller_env()) {
+  features <- fetch_features(x, max_features, page_size, quiet = quiet, call = call)
+  if (length(features) == 0) return(NULL)
+
+  dir <- file.path(tempdir(), "gee4r")
+  dir.create(dir, showWarnings = FALSE, recursive = TRUE)
+  path <- tempfile("features_", tmpdir = dir, fileext = ".geojson")
+  writeLines(to_json(list(type = "FeatureCollection", features = features)), path, useBytes = TRUE)
+  path
+}
+
+#' Compute the features of a collection, page by page
+#'
+#' @returns A list of GeoJSON features (parsed JSON).
+#' @keywords internal
+#' @noRd
+fetch_features <- function(x, max_features = Inf, page_size = 1000, quiet = FALSE,
+                           call = rlang::caller_env()) {
   assert_number(max_features, positive = TRUE, call = call)
   assert_number(page_size, positive = TRUE, call = call)
   page_size <- as.integer(min(page_size, 1000))
@@ -88,14 +105,7 @@ download_features <- function(x, max_features = Inf, page_size = 1000, quiet = F
     token <- page$nextPageToken
     if (is.null(token) || !nzchar(token)) break
   }
-  features <- do.call(c, pages)
-  if (length(features) == 0) return(NULL)
-
-  dir <- file.path(tempdir(), "gee4r")
-  dir.create(dir, showWarnings = FALSE, recursive = TRUE)
-  path <- tempfile("features_", tmpdir = dir, fileext = ".geojson")
-  writeLines(to_json(list(type = "FeatureCollection", features = features)), path, useBytes = TRUE)
-  path
+  do.call(c, pages)
 }
 
 #' @keywords internal
