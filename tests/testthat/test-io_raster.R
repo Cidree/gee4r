@@ -123,7 +123,7 @@ describe("gee_as_terra()", {
       bands = "b1", na_value = -9999, file = out, quiet = TRUE
     )
     expect_true(file.exists(out))
-    expect_equal(terra::sources(r), out)
+    expect_equal(normalizePath(terra::sources(r)), normalizePath(out))
     expect_equal(dim(r)[1:2], c(10, 10))
     px <- bodies[[2]]
     expect_equal(px$fileFormat, "GEO_TIFF")
