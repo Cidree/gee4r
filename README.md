@@ -1,7 +1,7 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# gee4r
+# gee4r <a href="https://cidree.github.io/gee4r/"><img src="man/figures/logo.png" align="right" height="139" alt="gee4r website" /></a>
 
 <!-- badges: start -->
 
