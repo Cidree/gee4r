@@ -141,6 +141,9 @@ rgee](https://cidree.github.io/gee4r/articles/rgee-comparison.html).
 
 - gee4r is not affiliated with, endorsed or sponsored by Google. Google
   Earth Engine is a trademark of Google LLC.
+- gee4r collects no data: requests go only to Google APIs (and to the
+  public dataset catalogs when searching), with your own credentials and
+  Cloud project.
 - Using Earth Engine requires a Google Cloud project registered for
   Earth Engine, and is subject to the [Earth Engine terms of
   service](https://earthengine.google.com/terms/), including the
