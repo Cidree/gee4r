@@ -20,7 +20,7 @@ Description: A native R client for 'Google Earth Engine'
             algorithms in the API, and are only evaluated on the server when
             data is requested. Results can be downloaded as 'terra' rasters, 'sf' or
             'duckspatial' vector data, or displayed as interactive 'mapgl'
-            maps.
+            maps. Not affiliated with or endorsed by Google.
 URL: https://cidree.github.io/gee4r/, https://github.com/Cidree/gee4r
 BugReports: https://github.com/Cidree/gee4r/issues
 License: GPL (>= 3)
