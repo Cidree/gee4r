@@ -296,6 +296,19 @@ describe("gee_asset_acl() and gee_asset_set_acl()", {
     expect_error(gee_asset_set_acl("img"), "Nothing to change")
     expect_error(gee_asset_set_acl("img", readers = 1), "character")
   })
+
+  it("keeps bindings of other roles", {
+    local_gee_session()
+    custom <- list(role = "roles/custom", members = list("user:c@x.com"))
+    p2 <- policy
+    p2$bindings <- c(p2$bindings, list(custom))
+    store <- local_asset_store(list("projects/test-project/assets/img" = "IMAGE"), policy = p2)
+    gee_asset_set_acl("img", readers = character(0))
+    sent <- request_json(last_req(store))$policy$bindings
+    expect_true(any(vapply(sent, identical, logical(1), custom)))
+    viewers <- Filter(function(b) identical(b$role, "roles/viewer"), sent)
+    expect_equal(viewers[[1]]$members, list("allUsers"))
+  })
 })
 
 describe("gee_asset_quota()", {

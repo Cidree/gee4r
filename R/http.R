@@ -4,8 +4,8 @@
 
 #' @keywords internal
 #' @noRd
-gee_base_url <- function() {
-  gee_option("base_url", "https://earthengine.googleapis.com")
+gee_base_url <- function(call = rlang::caller_env()) {
+  gee_url_option("base_url", "https://earthengine.googleapis.com", call = call)
 }
 
 #' @keywords internal
@@ -44,7 +44,7 @@ gee_request <- function(endpoint, body = NULL, query = list(), call = rlang::cal
 gee_request_resource <- function(name, body = NULL, query = list(), method = NULL,
                                  call = rlang::caller_env()) {
   project <- gee_project(call = call)
-  req <- httr2::request(gee_base_url()) |>
+  req <- httr2::request(gee_base_url(call = call)) |>
     httr2::req_url_path_append("v1", name) |>
     httr2::req_auth_bearer_token(gee_token(call = call)) |>
     httr2::req_headers(`x-goog-user-project` = project) |>

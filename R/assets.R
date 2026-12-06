@@ -326,6 +326,10 @@ gee_asset_set_acl <- function(id, readers = NULL, writers = NULL, all_users_can_
   if (!is.null(writers)) acl$writers <- member_names(writers)
   if (!is.null(all_users_can_read)) acl$all_users_can_read <- all_users_can_read
   new_policy <- acl_to_policy(acl)
+  # Keep bindings of other roles (and conditional ones) untouched.
+  managed <- c("roles/owner", "roles/editor", "roles/viewer")
+  others <- Filter(function(b) !(b$role %in% managed) || !is.null(b$condition), policy$bindings %||% list())
+  if (length(others) > 0) new_policy$bindings <- c(new_policy$bindings, others)
   if (!is.null(policy$etag)) new_policy$etag <- policy$etag
   res <- gee_request_resource(paste0(name, ":setIamPolicy"), body = list(policy = new_policy)) |>
     gee_perform_json()

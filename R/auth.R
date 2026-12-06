@@ -239,6 +239,9 @@ read_json_file <- function(path) {
 #' @keywords internal
 #' @noRd
 parse_credentials <- function(x, source) {
+  if (!is.null(x$token_uri) && !is_https_url(x$token_uri)) {
+    return(list(source = source, problem = "`token_uri` must be an https URL."))
+  }
   type <- x$type %||% (if (!is.null(x$refresh_token)) "authorized_user" else "unknown")
   if (identical(type, "service_account")) {
     if (is.null(x$client_email) || is.null(x$private_key)) {
@@ -295,6 +298,9 @@ auth_browser <- function(client, scopes, cache, call = rlang::caller_env()) {
   if (is.null(inst$client_id) || is.null(inst$client_secret)) {
     cli::cli_abort("{.path {client}} is not an OAuth client file (no `client_id`/`client_secret`).", call = call)
   }
+  if (!is.null(inst$token_uri) && !is_https_url(inst$token_uri)) {
+    cli::cli_abort("The `token_uri` of {.path {client}} must be an https URL.", call = call)
+  }
   oauth_client <- httr2::oauth_client(
     id = inst$client_id,
     secret = inst$client_secret,
@@ -322,7 +328,10 @@ auth_browser <- function(client, scopes, cache, call = rlang::caller_env()) {
   source <- "<browser login>"
   if (cache) {
     path <- cache_path()
-    dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE)
+    # Owner-only from the start: the file holds a refresh token.
+    old_umask <- Sys.umask("077")
+    on.exit(Sys.umask(old_umask), add = TRUE)
+    dir.create(dirname(path), recursive = TRUE, showWarnings = FALSE, mode = "0700")
     writeLines(to_json(stored, pretty = TRUE), path)
     Sys.chmod(path, "0600")
     source <- path

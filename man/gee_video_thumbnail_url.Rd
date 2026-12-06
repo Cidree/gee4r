@@ -60,7 +60,8 @@ A URL (character string).
 frames of an animated GIF, and \code{gee_filmstrip_thumbnail_url()} as one
 image with the frames stacked vertically, like \code{getVideoThumbURL()} and
 \code{getFilmstripThumbURL()} in the JavaScript and Python clients. The URL can
-be opened without credentials.
+be opened without credentials. Anyone with the URL can use it, and the
+requests are billed to your project: share it only with people you trust.
 }
 \details{
 The visualization and region are applied to every image. The frames must

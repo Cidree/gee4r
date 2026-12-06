@@ -13,6 +13,10 @@
 #' (`.../tiles/{z}/{x}/{y}`), which can be used with any web map library.
 #' Used by [gee_add_layer()].
 #'
+#' The tiles can be fetched without credentials while the map is valid:
+#' anyone with the URL, or with a saved map widget that
+#' contains it, can load them, and the requests are billed to your project.
+#'
 #' @param x An `Image`, `ImageCollection` (mosaicked), `FeatureCollection`,
 #'   `Feature` or `Geometry`.
 #' @param vis Named list of visualization parameters. For images: `bands`

@@ -17,6 +17,16 @@ describe("gee_request()", {
     expect_match(gee_request("maps")$url, "^https://earthengine-highvolume")
   })
 
+  it("refuses URL options that would send the token unencrypted", {
+    local_gee_session()
+    withr::local_options(gee4r.base_url = "http://example.com")
+    expect_error(gee_request("maps"), "https URL")
+    withr::local_options(gee4r.drive_url = "http://example.com/drive")
+    expect_error(drive_request("files"), "https URL")
+    withr::local_options(gee4r.base_url = "http://localhost:8080")
+    expect_match(gee_request("maps")$url, "^http://localhost:8080/v1/")
+  })
+
   it("surfaces Google error messages", {
     local_gee_session()
     httr2::local_mocked_responses(function(req) {

@@ -24,6 +24,11 @@ Creates an Earth Engine map and returns its XYZ tile URL template
 (\code{.../tiles/{z}/{x}/{y}}), which can be used with any web map library.
 Used by \code{\link[=gee_add_layer]{gee_add_layer()}}.
 }
+\details{
+The tiles can be fetched without credentials while the map is valid:
+anyone with the URL, or with a saved map widget that
+contains it, can load them, and the requests are billed to your project.
+}
 \examples{
 \dontshow{if (gee_is_initialized()) withAutoprint(\{ # examplesIf}
 gee_image("USGS/SRTMGL1_003") |>

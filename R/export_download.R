@@ -237,7 +237,7 @@ format_bytes <- function(x) {
 #' @noRd
 drive_request <- function(path, call = rlang::caller_env()) {
   google_request(
-    paste0(gee_option("drive_url", "https://www.googleapis.com/drive/v3"), "/", path),
+    paste0(gee_url_option("drive_url", "https://www.googleapis.com/drive/v3", call = call), "/", path),
     api = "Google Drive",
     call = call
   )
@@ -280,7 +280,7 @@ drive_list_files <- function(folder_id) {
 #' @noRd
 gcs_request <- function(path, call = rlang::caller_env()) {
   google_request(
-    paste0(gee_option("storage_url", "https://storage.googleapis.com/storage/v1"), "/", path),
+    paste0(gee_url_option("storage_url", "https://storage.googleapis.com/storage/v1", call = call), "/", path),
     api = "Cloud Storage",
     call = call
   )

@@ -9,8 +9,10 @@
 #' Renders an image (or a mosaic of an image collection, or drawn features)
 #' as a PNG or JPEG and returns a URL to it, like `getThumbURL()` in the
 #' JavaScript and Python clients. The URL can be opened without credentials,
-#' for example in a browser or with [utils::download.file()]. Use
-#' [gee_thumbnail()] to download and plot it in one step.
+#' for example in a browser or with [utils::download.file()]. Anyone with
+#' the URL can use it, and the requests are billed to your project: share it
+#' only with people you trust. Use [gee_thumbnail()] to download and plot it
+#' in one step.
 #'
 #' Thumbnails are meant for quick looks: Earth Engine limits them to about
 #' 32 MB and 10000 pixels per side. Use [gee_as_terra()] to download data.
@@ -82,7 +84,8 @@ gee_thumbnail_url <- function(x, vis = list(), region = NULL, dimensions = NULL,
 #' frames of an animated GIF, and `gee_filmstrip_thumbnail_url()` as one
 #' image with the frames stacked vertically, like `getVideoThumbURL()` and
 #' `getFilmstripThumbURL()` in the JavaScript and Python clients. The URL can
-#' be opened without credentials.
+#' be opened without credentials. Anyone with the URL can use it, and the
+#' requests are billed to your project: share it only with people you trust.
 #'
 #' The visualization and region are applied to every image. The frames must
 #' be RGB images: give three `bands`, or one band with a `palette`. Limit the
@@ -143,7 +146,8 @@ gee_filmstrip_thumbnail_url <- function(x, vis = list(), region = NULL, dimensio
 #' Returns a URL to download a small image as GeoTIFF or NumPy files, or a
 #' feature collection as CSV, GeoJSON, KML or KMZ, like `getDownloadURL()`
 #' in the JavaScript and Python clients. The URL can be opened without
-#' credentials.
+#' credentials. Anyone with the URL can use it, and the requests are billed
+#' to your project: share it only with people you trust.
 #'
 #' Earth Engine limits these downloads to 32 MB (and 10000 pixels per side
 #' for images). For larger data, use [gee_as_terra()], [gee_as_sf()] or an

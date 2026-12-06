@@ -6,6 +6,8 @@
 \alias{gee4r-package}
 \title{gee4r: Native R Client for the 'Google Earth Engine' REST API}
 \description{
+\if{html}{\figure{logo.svg}{options: style='float: right' alt='logo' width='120'}}
+
 A native R client for 'Google Earth Engine' (\url{https://earthengine.google.com}) that talks directly to its REST API, without 'Python'. Earth Engine objects are lazy expression graphs built from functions generated from the list of algorithms in the API, and are only evaluated on the server when data is requested. Results can be downloaded as 'terra' rasters, 'sf' or 'duckspatial' vector data, or displayed as interactive 'mapgl' maps.
 }
 \seealso{

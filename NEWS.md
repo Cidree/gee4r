@@ -27,6 +27,7 @@
 
 * `gee_feature_collection()` and `gee_geometry()` work with points in a projected CRS. Before, `geodesic` was sent to `GeometryConstructors.Point`, which does not accept it, and the conversion failed.
 * `gee_image_clip()` (and `$clip()`) converts its `geometry` with `gee_geometry()`, as the Python client does, so bounding boxes and sf objects work. Before, they were sent as plain lists and Earth Engine rejected them.
+* Security hardening: the credentials cache written by `gee_auth(client = ...)` is created readable only by its owner (and its folder too); credentials and OAuth client files whose `token_uri` is not https are rejected; the `gee4r.base_url`, `gee4r.drive_url` and `gee4r.storage_url` options must be https URLs, since requests send the access token to them; `gee_asset_set_acl()` keeps the IAM bindings of roles other than owner, editor and viewer. The documentation of `gee_tile_url()`, `gee_thumbnail_url()` and `gee_download_url()` now warns that their URLs work without credentials.
 
 ## OTHER ENHANCEMENTS
 

@@ -49,8 +49,10 @@ A URL (character string).
 Renders an image (or a mosaic of an image collection, or drawn features)
 as a PNG or JPEG and returns a URL to it, like \code{getThumbURL()} in the
 JavaScript and Python clients. The URL can be opened without credentials,
-for example in a browser or with \code{\link[utils:download.file]{utils::download.file()}}. Use
-\code{\link[=gee_thumbnail]{gee_thumbnail()}} to download and plot it in one step.
+for example in a browser or with \code{\link[utils:download.file]{utils::download.file()}}. Anyone with
+the URL can use it, and the requests are billed to your project: share it
+only with people you trust. Use \code{\link[=gee_thumbnail]{gee_thumbnail()}} to download and plot it
+in one step.
 }
 \details{
 Thumbnails are meant for quick looks: Earth Engine limits them to about

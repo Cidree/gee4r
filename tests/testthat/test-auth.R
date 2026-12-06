@@ -68,6 +68,10 @@ describe("parse_credentials()", {
     expect_match(parse_credentials(list(type = "external_account"), "z")$problem, "unsupported")
     expect_match(parse_credentials(list(type = "service_account"), "z")$problem, "client_email")
     expect_match(parse_credentials(list(type = "authorized_user"), "z")$problem, "refresh_token")
+    expect_match(
+      parse_credentials(c(authorized_user, token_uri = "http://evil.example/token"), "z")$problem,
+      "https"
+    )
   })
 })
 
@@ -154,6 +158,18 @@ describe("gee_auth() and gee_deauth()", {
     expect_equal(cached$project, "proj")
     expect_equal(.gee_env$token$access_token, "at")
     expect_equal(.gee_env$auth$source, cache_path())
+    skip_on_os("windows")
+    expect_equal(format(file.mode(cache_path())), "600")
+  })
+
+  it("rejects OAuth clients with a non-https token_uri", {
+    local_clean_session()
+    home <- local_no_credentials()
+    client <- write_json_file(
+      list(installed = list(client_id = "cid", client_secret = "csec", token_uri = "http://evil.example/token")),
+      file.path(home, "client.json")
+    )
+    expect_error(gee_auth(client = client, quiet = TRUE), "https")
   })
 })
 

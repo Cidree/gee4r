@@ -75,6 +75,31 @@ gee_option <- function(name, default = NULL) {
   getOption(paste0("gee4r.", name), default)
 }
 
+#' Is `x` an https URL (or http on localhost, for test servers)?
+#' @keywords internal
+#' @noRd
+is_https_url <- function(x) {
+  is.character(x) && length(x) == 1 && !is.na(x) &&
+    grepl("^(https://|http://(localhost|127\\.0\\.0\\.1)(:[0-9]+)?(/|$))", x)
+}
+
+#' A URL option that receives the access token: it must use https
+#' @keywords internal
+#' @noRd
+gee_url_option <- function(name, default, call = rlang::caller_env()) {
+  url <- gee_option(name, default)
+  if (!is_https_url(url)) {
+    cli::cli_abort(
+      c(
+        "Option {.code gee4r.{name}} must be an https URL, not {.val {url}}.",
+        "i" = "Requests send your access token to it."
+      ),
+      call = call
+    )
+  }
+  sub("/+$", "", url)
+}
+
 #' Is gee4r in quiet mode?
 #' @keywords internal
 #' @noRd
