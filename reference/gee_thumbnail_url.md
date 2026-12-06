@@ -5,7 +5,8 @@ as a PNG or JPEG and returns a URL to it, like `getThumbURL()` in the
 JavaScript and Python clients. The URL can be opened without
 credentials, for example in a browser or with
 [`utils::download.file()`](https://rdrr.io/r/utils/download.file.html).
-Use
+Anyone with the URL can use it, and the requests are billed to your
+project: share it only with people you trust. Use
 [`gee_thumbnail()`](https://cidree.github.io/gee4r/reference/gee_thumbnail.md)
 to download and plot it in one step.
 

@@ -4,7 +4,9 @@
 frames of an animated GIF, and `gee_filmstrip_thumbnail_url()` as one
 image with the frames stacked vertically, like `getVideoThumbURL()` and
 `getFilmstripThumbURL()` in the JavaScript and Python clients. The URL
-can be opened without credentials.
+can be opened without credentials. Anyone with the URL can use it, and
+the requests are billed to your project: share it only with people you
+trust.
 
 ## Usage
 

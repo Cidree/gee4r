@@ -3,7 +3,7 @@
 (.../tiles/{z}/{x}/{y}), which can be used with any web map library.
 Used by gee_add_layer()."><meta property="og:description" content="Creates an Earth Engine map and returns its XYZ tile URL template
 (.../tiles/{z}/{x}/{y}), which can be used with any web map library.
-Used by gee_add_layer()."></head><body>
+Used by gee_add_layer()."><meta property="og:image" content="https://cidree.github.io/gee4r/logo.svg"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -45,8 +45,7 @@ Used by gee_add_layer()."></head><body>
 </nav><div class="container template-reference-topic">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
-
-      <h1>Tile URL of an Earth Engine object</h1>
+      <img src="../logo.svg" class="logo" alt=""><h1>Tile URL of an Earth Engine object</h1>
       <small class="dont-index">Source: <a href="https://github.com/Cidree/gee4r/blob/main/R/map.R" class="external-link"><code>R/map.R</code></a></small>
       <div class="d-none name"><code>gee_tile_url.Rd</code></div>
     </div>
@@ -82,6 +81,12 @@ Used by <code><a href="gee_add_layer.html">gee_add_layer()</a></code>.</p>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A string with the tile URL template.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>The tiles can be fetched without credentials while the map is valid:
+anyone with the URL, or with a saved map widget that
+contains it, can load them, and the requests are billed to your project.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

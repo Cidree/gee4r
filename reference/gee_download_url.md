@@ -3,7 +3,8 @@
 Returns a URL to download a small image as GeoTIFF or NumPy files, or a
 feature collection as CSV, GeoJSON, KML or KMZ, like `getDownloadURL()`
 in the JavaScript and Python clients. The URL can be opened without
-credentials.
+credentials. Anyone with the URL can use it, and the requests are billed
+to your project: share it only with people you trust.
 
 ## Usage
 

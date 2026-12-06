@@ -30,6 +30,12 @@ gee_tile_url(x, vis = list())
 
 A string with the tile URL template.
 
+## Details
+
+The tiles can be fetched without credentials while the map is valid:
+anyone with the URL, or with a saved map widget that contains it, can
+load them, and the requests are billed to your project.
+
 ## See also
 
 Other mapping:

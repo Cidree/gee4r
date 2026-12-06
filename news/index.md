@@ -164,6 +164,20 @@
   [`gee_geometry()`](https://cidree.github.io/gee4r/reference/gee_geometry.md),
   as the Python client does, so bounding boxes and sf objects work.
   Before, they were sent as plain lists and Earth Engine rejected them.
+- Security hardening: the credentials cache written by
+  `gee_auth(client = ...)` is created readable only by its owner (and
+  its folder too); credentials and OAuth client files whose `token_uri`
+  is not https are rejected; the `gee4r.base_url`, `gee4r.drive_url` and
+  `gee4r.storage_url` options must be https URLs, since requests send
+  the access token to them;
+  [`gee_asset_set_acl()`](https://cidree.github.io/gee4r/reference/gee_asset_acl.md)
+  keeps the IAM bindings of roles other than owner, editor and viewer.
+  The documentation of
+  [`gee_tile_url()`](https://cidree.github.io/gee4r/reference/gee_tile_url.md),
+  [`gee_thumbnail_url()`](https://cidree.github.io/gee4r/reference/gee_thumbnail_url.md)
+  and
+  [`gee_download_url()`](https://cidree.github.io/gee4r/reference/gee_download_url.md)
+  now warns that their URLs work without credentials.
 
 ### OTHER ENHANCEMENTS
 
