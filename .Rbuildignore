@@ -21,3 +21,4 @@
 ^\.claude$
 ^CLAUDE\.md$
 ^test_feat\.R$
+internal/*
