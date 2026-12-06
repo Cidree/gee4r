@@ -1,6 +1,10 @@
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+```
+Duration: 50.2s
+
+0 errors ✔ | 0 warnings ✔ | 0 notes ✔
+```
 
 * This is a new release.
 
