@@ -138,9 +138,105 @@ describe("gee_as_terra()", {
 
   it("validates input", {
     local_gee_session()
-    expect_error(gee_as_terra(gee_image_collection("X"), c(0, 0, 1, 1), scale = 10), "reduce it")
     expect_error(gee_as_terra(gee_image("X"), c(0, 0, 1, 1)), "scale")
     expect_error(gee_as_terra(gee_number(1), c(0, 0, 1, 1), scale = 10), "Image")
+  })
+})
+
+describe("gee_as_terra() with an image collection", {
+  skip_if_not_installed("sf")
+  skip_if_not_installed("terra")
+
+  # Image "a" has the values of fake_geotiff(); the others add 1000.
+  mock_collection <- function(images, env = parent.frame()) {
+    seen <- new.env()
+    seen$pixels <- 0
+    httr2::local_mocked_responses(function(req) {
+      body <- request_json(req)
+      if (endpoint_of(req) == "value:compute") {
+        return(httr2::response_json(body = list(result = lapply(images, function(im) {
+          types <- lapply(im$names, function(n) list(type = "PixelType", precision = "float"))
+          im$types <- stats::setNames(types, im$names)
+          im$names <- as.list(im$names)
+          Filter(Negate(is.null), im)
+        }))))
+      }
+      seen$pixels <- seen$pixels + 1
+      # The image id is a constant of the expression (filter by system:index).
+      txt <- jsonlite::toJSON(body$expression, auto_unbox = TRUE)
+      id <- Filter(function(id) grepl(paste0('"', id, '"'), txt, fixed = TRUE), vapply(images, `[[`, "", "id"))
+      im <- images[[match(id, vapply(images, `[[`, "", "id"))]]
+      raw <- fake_geotiff(body, length(im$names))
+      if (id != "img_a") {
+        f <- withr::local_tempfile(fileext = ".tif")
+        g <- withr::local_tempfile(fileext = ".tif")
+        writeBin(raw, f)
+        terra::writeRaster(terra::rast(f) + 1000, g, datatype = "FLT8S")
+        raw <- readBin(g, "raw", file.size(g))
+      }
+      httr2::response(status_code = 200, headers = list(`Content-Type` = "image/tiff"), body = raw)
+    }, env = env)
+    seen
+  }
+  img <- function(id, names = "b1", date = 1719831600000) list(id = id, names = names, date = date)
+  region <- c(0, 0, 1, 1)
+  col <- gee_image_collection("X")
+
+  it("returns one layer per image and band, with dates", {
+    local_gee_session()
+    mock_collection(list(img("img_a", c("b1", "b2")), img("img_b", date = 1719918000000)))
+    r <- gee_as_terra(col, region, resolution = 0.1, quiet = TRUE)
+    expect_equal(names(r), c("img_a_b1", "img_a_b2", "img_b_b1"))
+    expect_equal(
+      terra::time(r),
+      as.POSIXct(c("2024-07-01 11:00:00", "2024-07-01 11:00:00", "2024-07-02 11:00:00"), tz = "UTC")
+    )
+    v <- terra::values(r)
+    expect_equal(unname(v[, 3]), unname(v[, 1]) + 1000)
+  })
+
+  it("keeps chunks with their image and writes files", {
+    local_gee_session()
+    images <- list(img("img_a"), img("img_b"))
+    mock_collection(images)
+    single <- gee_as_terra(col, region, resolution = 0.02, quiet = TRUE)
+    withr::local_options(gee4r.max_request_mb = 4 * 20^2 / 1024^2)
+    seen <- mock_collection(images)
+    out <- withr::local_tempfile(fileext = ".tif")
+    multi <- gee_as_terra(col, region, resolution = 0.02, file = out, quiet = TRUE)
+    expect_gt(seen$pixels, 2)
+    expect_equal(terra::values(multi), terra::values(single))
+    saved <- terra::rast(out)
+    expect_equal(names(saved), names(single))
+    expect_equal(terra::time(saved), terra::time(single))
+  })
+
+  it("applies bands and na_value to every image", {
+    local_gee_session()
+    mock_collection(list(img("img_a"), img("img_b")))
+    r <- gee_as_terra(col, region, resolution = 0.1, bands = "b1", na_value = -9999, quiet = TRUE)
+    expect_equal(terra::NAflag(r), c(-9999, -9999))
+  })
+
+  it("leaves dates unset when an image has none", {
+    local_gee_session()
+    mock_collection(list(img("img_a"), img("img_b", date = NULL)))
+    expect_message(
+      expect_message(
+        r <- gee_as_terra(col, region, resolution = 0.1),
+        "2 images, 2 layers"
+      ),
+      "1 of 2 images"
+    )
+    expect_true(all(is.na(terra::time(r))))
+  })
+
+  it("rejects empty collections and repeated ids", {
+    local_gee_session()
+    mock_collection(list())
+    expect_error(gee_as_terra(col, region, scale = 10), "no images")
+    mock_collection(list(img("img_a"), img("img_a")))
+    expect_error(gee_as_terra(col, region, scale = 10), "img_a")
   })
 })
 

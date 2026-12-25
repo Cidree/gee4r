@@ -137,7 +137,6 @@ describe("table export requests match the Python client", {
 
 describe("export arguments", {
   it("validates inputs", {
-    expect_error(export_image_request(gee_image_collection("X"), "d", "drive", list()), "reduce it")
     expect_error(export_image_request(lsib, "d", "drive", list()), "Image")
     expect_error(export_image_request(dem, "d", "drive", list(), crs_transform = c(1, 0, 0, 0, 1, 0)), "crs")
     expect_error(export_image_request(dem, "d", "drive", list(), crs = "EPSG:4326", crs_transform = 1:3), "6 numbers")
@@ -224,6 +223,81 @@ describe("starting exports", {
     expect_true(seen$fileExportOptions$geoTiffOptions$cloudOptimized)
     gee_export_table_to_drive(lsib, prefix = "x")
     expect_equal(seen$fileExportOptions$driveDestination$filenamePrefix, "x")
+  })
+})
+
+describe("exporting image collections", {
+  s2 <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED")
+  mock_exports <- function(ids, env = parent.frame()) {
+    seen <- new.env()
+    seen$bodies <- list()
+    httr2::local_mocked_responses(function(req) {
+      body <- request_json(req)
+      if (endpoint_of(req) == "value:compute") {
+        return(httr2::response_json(body = list(result = as.list(ids))))
+      }
+      seen$bodies[[length(seen$bodies) + 1]] <- body
+      op <- operation()
+      op$metadata$description <- body$description
+      httr2::response_json(body = op)
+    }, env = env)
+    seen
+  }
+
+  it("starts one task per image, named by image id", {
+    local_gee_session()
+    withr::local_options(gee4r.quiet = TRUE)
+    seen <- mock_exports(c("a", "b"))
+    tasks <- gee_export_image_to_drive(s2, "s2", folder = "gee4r", region = region, scale = 10)
+    expect_named(tasks, c("a", "b"))
+    expect_s3_class(tasks$b, "gee_task")
+    expect_equal(tasks$b$description, "s2_b")
+    expect_equal(tasks$b$destination, list(type = "drive", prefix = "s2_b"))
+    drive <- lapply(seen$bodies, function(b) b$fileExportOptions$driveDestination)
+    expect_equal(drive, list(
+      list(folder = "gee4r", filenamePrefix = "s2_a"),
+      list(folder = "gee4r", filenamePrefix = "s2_b")
+    ))
+    # Each task exports its own image.
+    seen$bodies[[2]]$requestId <- NULL
+    image_b <- gee_collection_first(gee_collection_filter(s2, gee_filter_eq("system:index", "b")))
+    expect_equal(
+      seen$bodies[[2]],
+      request_body(export_image_request(
+        image_b, "s2_b", "drive", list(folder = "gee4r", prefix = "s2_b"),
+        region = region, scale = 10
+      ))
+    )
+  })
+
+  it("uses the prefix, bucket and asset collection", {
+    local_gee_session()
+    withr::local_options(gee4r.quiet = TRUE)
+    seen <- mock_exports("a")
+    task <- gee_export_image_to_gcs(s2, "my-bucket", "s2", prefix = "dir/img")[[1]]
+    expect_equal(task$destination, list(type = "gcs", bucket = "my-bucket", prefix = "dir/img_a"))
+    expect_equal(
+      seen$bodies[[1]]$fileExportOptions$cloudStorageDestination,
+      list(bucket = "my-bucket", filenamePrefix = "dir/img_a")
+    )
+    gee_export_image_to_asset(s2, "exports/s2/")
+    expect_equal(
+      seen$bodies[[2]]$assetExportOptions$earthEngineDestination$name,
+      "projects/test-project/assets/exports/s2/a"
+    )
+  })
+
+  it("starts no task when something is wrong", {
+    local_gee_session()
+    seen <- mock_exports(c("a", "b"))
+    expect_error(gee_export_image_to_drive(s2, "s2", priority = 10000), "between 0 and 9999")
+    expect_error(gee_export_image_to_drive(s2, 1), "description")
+    expect_error(gee_export_image_to_asset(s2, 1), "asset_id")
+    mock_exports(character(0))
+    expect_error(gee_export_image_to_drive(s2, "s2"), "no images")
+    mock_exports(c("a", "a"))
+    expect_error(gee_export_image_to_drive(s2, "s2"), "same")
+    expect_length(seen$bodies, 0)
   })
 })
 

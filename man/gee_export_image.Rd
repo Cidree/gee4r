@@ -64,8 +64,7 @@ gee_export_image_to_asset(
 )
 }
 \arguments{
-\item{x}{An \code{Image}. Reduce an \code{ImageCollection} to one image first (e.g.
-with \code{gee_image_collection_median()}).}
+\item{x}{An \code{Image} or \code{ImageCollection}.}
 
 \item{description}{Task name, shown in the task list.}
 
@@ -129,7 +128,8 @@ e.g. \code{c(.default = "mean", landcover = "mode")}.}
 \item{overwrite}{Logical. Overwrite the asset if it exists?}
 }
 \value{
-A \code{gee_task} object (see \code{\link[=gee_task_status]{gee_task_status()}}).
+A \code{gee_task} object (see \code{\link[=gee_task_status]{gee_task_status()}}), or a list of them
+named by image id for an \code{ImageCollection}.
 }
 \description{
 Starts a batch task that computes an image on the Earth Engine servers and
@@ -146,6 +146,13 @@ client does: \code{crs} and \code{crs_transform} reproject it
 given), and \code{region}, \code{scale} and \code{dimensions} clip and resample it
 (\code{Image.clipToBoundsAndScale()}, or \code{Image.clip()} when only \code{region} is
 given).
+
+For an \code{ImageCollection}, one task is started per image. The id of the image
+(its \code{system:index}) is added to the description and to the file name
+prefix (\verb{<prefix>_<image id>}). In \code{gee_export_image_to_asset()},
+\code{asset_id} is the image collection to write to, which must exist (see
+\code{\link[=gee_asset_create_collection]{gee_asset_create_collection()}}), and each image is saved as
+\verb{<asset_id>/<image id>}.
 }
 \examples{
 \dontshow{if (gee_is_initialized()) withAutoprint(\{ # examplesIf}
@@ -159,6 +166,15 @@ task <- gee_export_image_to_drive(
 )
 task
 gee_task_wait(task)
+
+# One task per image of a collection
+region <- c(-3.72, 40.40, -3.68, 40.43)
+tasks <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(region) |>
+  gee_collection_filter_date("2024-07-01", "2024-07-10") |>
+  gee_image_collection_select(c("B4", "B8")) |>
+  gee_export_image_to_drive("s2", folder = "gee4r", region = region, scale = 10)
+lapply(tasks, gee_task_wait)
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -83,6 +83,30 @@ describe("live: rasters", {
   })
 })
 
+describe("live: image collections", {
+  it("downloads one layer per image, equal to the single images", {
+    skip_if_no_gee()
+    skip_if_not_installed("terra")
+    region <- c(-3.71, 40.40, -3.70, 40.41)
+    ndvi <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+      gee_collection_filter_bounds(region) |>
+      gee_collection_filter_date("2024-07-01", "2024-07-10") |>
+      gee_collection_map(\(img) {
+        img$normalizedDifference(c("B8", "B4"))$
+          rename("ndvi")$
+          copyProperties(img, list("system:time_start"))
+      })
+    r <- gee_as_terra(ndvi, region = region, scale = 50, na_value = -9999, quiet = TRUE)
+    ids <- gee_get_info(gee_collection_aggregate_array(ndvi, "system:index"))
+    expect_equal(names(r), paste0(ids, "_ndvi"))
+    expect_equal(format(terra::time(r), "%Y%m%d"), substr(ids, 1, 8))
+    last <- gee_image(paste0("COPERNICUS/S2_SR_HARMONIZED/", ids[length(ids)]))$
+      normalizedDifference(c("B8", "B4")) |>
+      gee_as_terra(region = region, scale = 50, na_value = -9999, quiet = TRUE)
+    expect_equal(unname(terra::values(r[[length(ids)]])), unname(terra::values(last)))
+  })
+})
+
 describe("live: vectors", {
   it("downloads features as sf and duckspatial", {
     skip_if_no_gee()

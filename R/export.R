@@ -23,8 +23,14 @@
 #' (`Image.clipToBoundsAndScale()`, or `Image.clip()` when only `region` is
 #' given).
 #'
-#' @param x An `Image`. Reduce an `ImageCollection` to one image first (e.g.
-#'   with `gee_image_collection_median()`).
+#' For an `ImageCollection`, one task is started per image. The id of the image
+#' (its `system:index`) is added to the description and to the file name
+#' prefix (`<prefix>_<image id>`). In `gee_export_image_to_asset()`,
+#' `asset_id` is the image collection to write to, which must exist (see
+#' [gee_asset_create_collection()]), and each image is saved as
+#' `<asset_id>/<image id>`.
+#'
+#' @param x An `Image` or `ImageCollection`.
 #' @param description Task name, shown in the task list.
 #' @param folder Name of a Drive folder to write to (created if it does not
 #'   exist). Defaults to the root of your Drive.
@@ -67,7 +73,8 @@
 #' @param priority Optional task priority within the project, an integer
 #'   between 0 and 9999 (default 100).
 #'
-#' @returns A `gee_task` object (see [gee_task_status()]).
+#' @returns A `gee_task` object (see [gee_task_status()]), or a list of them
+#'   named by image id for an `ImageCollection`.
 #' @family export
 #' @name gee_export_image
 #' @examplesIf gee_is_initialized()
@@ -81,6 +88,15 @@
 #' )
 #' task
 #' gee_task_wait(task)
+#'
+#' # One task per image of a collection
+#' region <- c(-3.72, 40.40, -3.68, 40.43)
+#' tasks <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+#'   gee_collection_filter_bounds(region) |>
+#'   gee_collection_filter_date("2024-07-01", "2024-07-10") |>
+#'   gee_image_collection_select(c("B4", "B8")) |>
+#'   gee_export_image_to_drive("s2", folder = "gee4r", region = region, scale = 10)
+#' lapply(tasks, gee_task_wait)
 NULL
 
 #' @rdname gee_export_image
@@ -92,7 +108,7 @@ gee_export_image_to_drive <- function(x, description = "myExportImageTask", fold
                                       skip_empty_tiles = FALSE, shard_size = NULL, priority = NULL) {
   assert_string(folder, null_ok = TRUE)
   assert_string(prefix, null_ok = TRUE)
-  request <- export_image_request(
+  export_image(
     x, description, "drive",
     destination = list(folder = folder, prefix = prefix),
     region = region, scale = scale, crs = crs, crs_transform = crs_transform,
@@ -100,7 +116,6 @@ gee_export_image_to_drive <- function(x, description = "myExportImageTask", fold
     cloud_optimized = cloud_optimized, no_data = no_data, file_dimensions = file_dimensions,
     skip_empty_tiles = skip_empty_tiles, shard_size = shard_size, priority = priority
   )
-  start_export("image:export", request, list(type = "drive", prefix = prefix %||% description))
 }
 
 #' @rdname gee_export_image
@@ -113,7 +128,7 @@ gee_export_image_to_gcs <- function(x, bucket, description = "myExportImageTask"
   rlang::check_required(bucket)
   assert_string(bucket)
   assert_string(prefix, null_ok = TRUE)
-  request <- export_image_request(
+  export_image(
     x, description, "gcs",
     destination = list(bucket = bucket, prefix = prefix),
     region = region, scale = scale, crs = crs, crs_transform = crs_transform,
@@ -121,7 +136,6 @@ gee_export_image_to_gcs <- function(x, bucket, description = "myExportImageTask"
     cloud_optimized = cloud_optimized, no_data = no_data, file_dimensions = file_dimensions,
     skip_empty_tiles = skip_empty_tiles, shard_size = shard_size, priority = priority
   )
-  start_export("image:export", request, list(type = "gcs", bucket = bucket, prefix = prefix %||% description))
 }
 
 #' @rdname gee_export_image
@@ -132,7 +146,7 @@ gee_export_image_to_asset <- function(x, asset_id, description = "myExportImageT
                                       dimensions = NULL, max_pixels = NULL, shard_size = NULL,
                                       priority = NULL) {
   rlang::check_required(asset_id)
-  request <- export_image_request(
+  export_image(
     x, description, "asset",
     destination = list(
       asset_id = asset_id, overwrite = overwrite, pyramiding_policy = pyramiding_policy
@@ -141,7 +155,6 @@ gee_export_image_to_asset <- function(x, asset_id, description = "myExportImageT
     dimensions = dimensions, max_pixels = max_pixels, shard_size = shard_size,
     priority = priority
   )
-  start_export("image:export", request, list(type = "asset"))
 }
 
 #' Export a table to Google Drive, Cloud Storage or an Earth Engine asset
@@ -226,6 +239,50 @@ gee_export_table_to_asset <- function(x, asset_id, description = "myExportTableT
 
 # -- Request bodies ------------------------------------------------------------
 
+#' Export an image, or every image of a collection (one task per image)
+#'
+#' All the requests are built before starting the first task, so invalid
+#' arguments do not leave a collection half exported.
+#' @param ... Arguments of `export_image_request()`.
+#' @keywords internal
+#' @noRd
+export_image <- function(x, description, to, destination, ..., call = rlang::caller_env()) {
+  rlang::check_required(x, call = call)
+  start <- function(request, destination) {
+    info <- list(type = to)
+    if (to != "asset") {
+      info$bucket <- destination$bucket
+      info$prefix <- destination$prefix %||% request$description
+    }
+    start_export("image:export", request, info, call = call)
+  }
+  if (!gee_is(x, "ImageCollection")) {
+    return(start(export_image_request(x, description, to, destination, ..., call = call), destination))
+  }
+
+  assert_string(description, call = call)
+  if (to == "asset") assert_string(destination$asset_id, arg = "asset_id", call = call)
+  ids <- gee_collection_aggregate_array(x, "system:index") |>
+    gee_get_info() |>
+    unlist() |>
+    check_image_ids(call = call)
+  destinations <- lapply(ids, function(id) {
+    if (to == "asset") {
+      destination$asset_id <- paste0(sub("/$", "", destination$asset_id), "/", id)
+    } else {
+      destination$prefix <- paste0(destination$prefix %||% description, "_", id)
+    }
+    destination
+  })
+  requests <- Map(function(id, dest) {
+    export_image_request(
+      collection_image(x, id), paste0(description, "_", id), to, dest, ..., call = call
+    )
+  }, ids, destinations)
+  tasks <- Map(start, requests, destinations)
+  invisible(stats::setNames(tasks, ids))
+}
+
 #' Build an `ExportImageRequest` (without `requestId`)
 #'
 #' Port of `_prepare_image_export_config()` in `ee/batch.py`.
@@ -236,16 +293,6 @@ export_image_request <- function(x, description, to, destination, region = NULL,
                                  max_pixels = NULL, file_format = "GeoTIFF", cloud_optimized = FALSE,
                                  no_data = NULL, file_dimensions = NULL, skip_empty_tiles = FALSE,
                                  shard_size = NULL, priority = NULL, call = rlang::caller_env()) {
-  rlang::check_required(x, call = call)
-  if (gee_is(x, "ImageCollection")) {
-    cli::cli_abort(
-      c(
-        "{.arg x} is an {.cls ImageCollection}; reduce it to one image first.",
-        "i" = "For example with {.fn gee_image_collection_median} or {.fn gee_image_collection_mosaic}."
-      ),
-      call = call
-    )
-  }
   assert_gee(x, "Image", call = call)
   assert_string(description, call = call)
   assert_number(scale, null_ok = TRUE, positive = TRUE, call = call)

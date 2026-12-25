@@ -19,9 +19,7 @@ gee_as_terra(
 )
 }
 \arguments{
-\item{x}{An Earth Engine \code{Image}. For an \code{ImageCollection}, reduce it first
-(e.g. with \code{\link[=gee_image_collection_median]{gee_image_collection_median()}}, \code{\link[=gee_image_collection_mosaic]{gee_image_collection_mosaic()}}
-or \code{\link[=gee_collection_first]{gee_collection_first()}}).}
+\item{x}{An Earth Engine \code{Image} or \code{ImageCollection}.}
 
 \item{region}{Area to download: an sf/sfc object, a bounding box
 (\code{sf::st_bbox()}, \code{terra::SpatExtent} or \code{c(xmin, ymin, xmax, ymax)} in
@@ -52,7 +50,8 @@ masked pixels are set to this value on the server and flagged as \code{NA}.}
 \item{quiet}{Logical. Suppress the progress bar and messages?}
 }
 \value{
-A \code{terra::SpatRaster}.
+A \code{terra::SpatRaster}, with one layer per band, or per image and
+band for an \code{ImageCollection}.
 }
 \description{
 Computes the pixels of an Earth Engine image over a region and returns a
@@ -60,11 +59,34 @@ Computes the pixels of an Earth Engine image over a region and returns a
 limits of the Earth Engine \code{computePixels} endpoint (48 MB and 32K pixels
 per side), downloaded in parallel, and assembled into one raster.
 }
+\details{
+For an \code{ImageCollection}, every image is downloaded over the same grid and
+the result has one layer per image and band, named
+\verb{<image id>_<band>} (the image id is its \code{system:index}). The dates of the
+images (\code{system:time_start}, in UTC) are set as the \code{\link[terra:time]{terra::time()}} of the
+layers when all the images have one. Functions that compute new images,
+such as \code{normalizedDifference()}, drop the date: keep it with
+\code{\link[=gee_element_copy_properties]{gee_element_copy_properties()}} (see the examples). Filter the collection
+by \code{region} and dates first, since each image takes at least one request.
+}
 \examples{
 \dontshow{if (gee_is_initialized()) withAutoprint(\{ # examplesIf}
 dem <- gee_image("USGS/SRTMGL1_003")
 r <- gee_as_terra(dem, region = c(-4, 40, -3.5, 40.5), scale = 90)
 terra::plot(r)
+
+# NDVI time series: one layer per image, with dates
+region <- c(-3.72, 40.40, -3.68, 40.43)
+ndvi <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(region) |>
+  gee_collection_filter_date("2024-07-01", "2024-07-10") |>
+  gee_collection_map(\(img) {
+    img$normalizedDifference(c("B8", "B4"))$
+      rename("ndvi")$
+      copyProperties(img, list("system:time_start"))
+  }) |>
+  gee_as_terra(region = region, scale = 20)
+terra::time(ndvi)
 \dontshow{\}) # examplesIf}
 }
 \seealso{

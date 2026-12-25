@@ -16,9 +16,16 @@
 #' limits of the Earth Engine `computePixels` endpoint (48 MB and 32K pixels
 #' per side), downloaded in parallel, and assembled into one raster.
 #'
-#' @param x An Earth Engine `Image`. For an `ImageCollection`, reduce it first
-#'   (e.g. with [gee_image_collection_median()], [gee_image_collection_mosaic()]
-#'   or [gee_collection_first()]).
+#' For an `ImageCollection`, every image is downloaded over the same grid and
+#' the result has one layer per image and band, named
+#' `<image id>_<band>` (the image id is its `system:index`). The dates of the
+#' images (`system:time_start`, in UTC) are set as the [terra::time()] of the
+#' layers when all the images have one. Functions that compute new images,
+#' such as `normalizedDifference()`, drop the date: keep it with
+#' [gee_element_copy_properties()] (see the examples). Filter the collection
+#' by `region` and dates first, since each image takes at least one request.
+#'
+#' @param x An Earth Engine `Image` or `ImageCollection`.
 #' @param region Area to download: an sf/sfc object, a bounding box
 #'   (`sf::st_bbox()`, `terra::SpatExtent` or `c(xmin, ymin, xmax, ymax)` in
 #'   longitude/latitude), a `duckspatial_df`, or an Earth Engine geometry,
@@ -38,28 +45,34 @@
 #' @param max_active Maximum number of parallel requests.
 #' @param quiet Logical. Suppress the progress bar and messages?
 #'
-#' @returns A `terra::SpatRaster`.
+#' @returns A `terra::SpatRaster`, with one layer per band, or per image and
+#'   band for an `ImageCollection`.
 #' @family download
 #' @export
 #' @examplesIf gee_is_initialized()
 #' dem <- gee_image("USGS/SRTMGL1_003")
 #' r <- gee_as_terra(dem, region = c(-4, 40, -3.5, 40.5), scale = 90)
 #' terra::plot(r)
+#'
+#' # NDVI time series: one layer per image, with dates
+#' region <- c(-3.72, 40.40, -3.68, 40.43)
+#' ndvi <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+#'   gee_collection_filter_bounds(region) |>
+#'   gee_collection_filter_date("2024-07-01", "2024-07-10") |>
+#'   gee_collection_map(\(img) {
+#'     img$normalizedDifference(c("B8", "B4"))$
+#'       rename("ndvi")$
+#'       copyProperties(img, list("system:time_start"))
+#'   }) |>
+#'   gee_as_terra(region = region, scale = 20)
+#' terra::time(ndvi)
 gee_as_terra <- function(x, region, scale = NULL, resolution = NULL, crs = NULL, bands = NULL,
                          na_value = NULL, file = NULL, overwrite = FALSE,
                          max_active = gee_option("max_active", 4L), quiet = NULL) {
   rlang::check_installed(c("terra", "sf"), reason = "to download rasters.")
   quiet <- gee_quiet(quiet)
-  if (gee_is(x, "ImageCollection")) {
-    cli::cli_abort(
-      c(
-        "{.arg x} is an {.cls ImageCollection}; reduce it to one image first.",
-        "i" = "For example with {.fn gee_image_collection_median}, {.fn gee_image_collection_mosaic} or {.fn gee_collection_first}."
-      ),
-      call = NULL
-    )
-  }
-  assert_gee(x, "Image")
+  assert_gee(x, c("Image", "ImageCollection"))
+  is_collection <- gee_is(x, "ImageCollection")
   rlang::check_required(region)
   assert_number(scale, null_ok = TRUE, positive = TRUE)
   assert_number(resolution, null_ok = TRUE, positive = TRUE)
@@ -76,49 +89,58 @@ gee_as_terra <- function(x, region, scale = NULL, resolution = NULL, crs = NULL,
     cli::cli_abort("{.path {file}} already exists. Use {.code overwrite = TRUE}.", call = NULL)
   }
 
-  if (!is.null(bands)) x <- gee_image_select(x, bands)
+  if (!is.null(bands)) {
+    x <- if (is_collection) gee_image_collection_select(x, bands) else gee_image_select(x, bands)
+  }
   if (!is.null(na_value)) {
-    x <- gee_image_unmask(x, value = na_value, same_footprint = FALSE)
+    unmask <- function(img) gee_image_unmask(img, value = na_value, same_footprint = FALSE)
+    x <- if (is_collection) gee_collection_map(x, unmask) else unmask(x)
   }
 
   target <- resolve_region(region, crs)
   res <- resolution %||% scale_to_resolution(scale, target$crs)
   grid <- snap_grid(target$bbox, res)
 
-  meta <- gee_get_info(gee_dictionary(list(
-    names = gee_image_band_names(x),
-    types = gee_image_band_types(x)
-  )), simplify = FALSE) |>
-    unclass()
-  band_names <- unlist(meta$names)
-  if (length(band_names) == 0) {
-    cli::cli_abort("The image has no bands.", call = NULL)
+  images <- if (is_collection) collection_images(x) else list(c(list(image = x), image_bands(x)))
+  n_bands <- lengths(lapply(images, `[[`, "names"))
+  if (any(n_bands == 0)) {
+    cli::cli_abort("{cli::qty(length(images))}{?The image has/Some images have} no bands.", call = NULL)
   }
-  bytes <- max(vapply(meta$types, pixel_type_bytes, numeric(1))) * length(band_names)
+  bytes <- max(vapply(images, function(im) {
+    max(vapply(im$types, pixel_type_bytes, numeric(1))) * length(im$names)
+  }, numeric(1)))
   chunks <- plan_chunks(
     grid$width, grid$height,
     bytes_per_pixel = bytes,
     max_bytes = gee_option("max_request_mb", 32) * 1024^2
   )
 
+  n_requests <- nrow(chunks) * length(images)
   if (!quiet) {
+    what <- if (is_collection) {
+      cli::pluralize("{length(images)} image{?s}, {sum(n_bands)} layer{?s}")
+    } else {
+      cli::pluralize("{n_bands} band{?s}")
+    }
     cli::cli_inform(
-      "Downloading {grid$width} x {grid$height} pixels ({length(band_names)} band{?s}) in {nrow(chunks)} request{?s}."
+      "Downloading {grid$width} x {grid$height} pixels ({what}) in {n_requests} request{?s}."
     )
   }
 
-  expression <- gee_encode(x)
   dir <- file.path(tempdir(), "gee4r")
   dir.create(dir, showWarnings = FALSE, recursive = TRUE)
-  paths <- tempfile("chunk_", tmpdir = dir, fileext = rep(".tif", nrow(chunks)))
-  reqs <- lapply(seq_len(nrow(chunks)), function(i) {
-    ch <- chunks[i, ]
-    gee_request("image:computePixels", body = list(
-      expression = expression,
-      fileFormat = "GEO_TIFF",
-      grid = pixel_grid(grid, res, ch, target)
-    ))
+  paths <- tempfile("chunk_", tmpdir = dir, fileext = rep(".tif", n_requests))
+  reqs <- lapply(images, function(im) {
+    expression <- gee_encode(im$image)
+    lapply(seq_len(nrow(chunks)), function(i) {
+      gee_request("image:computePixels", body = list(
+        expression = expression,
+        fileFormat = "GEO_TIFF",
+        grid = pixel_grid(grid, res, chunks[i, ], target)
+      ))
+    })
   })
+  reqs <- unlist(reqs, recursive = FALSE)
   resps <- if (length(reqs) == 1) {
     list(httr2::req_perform(reqs[[1]], path = paths[1]))
   } else {
@@ -132,17 +154,94 @@ gee_as_terra <- function(x, region, scale = NULL, resolution = NULL, crs = NULL,
   }
   save_bodies(resps, paths)
 
-  r <- if (length(paths) == 1) {
-    terra::rast(paths)
-  } else {
-    terra::vrt(paths, filename = tempfile("mosaic_", tmpdir = dir, fileext = ".vrt"))
+  # The requests are ordered by image, then by chunk.
+  rasters <- lapply(split(paths, rep(seq_along(images), each = nrow(chunks))), function(p) {
+    r <- if (length(p) == 1) {
+      terra::rast(p)
+    } else {
+      terra::vrt(p, filename = tempfile("mosaic_", tmpdir = dir, fileext = ".vrt"))
+    }
+    if (!is.null(na_value)) terra::NAflag(r) <- na_value
+    r
+  })
+  r <- if (is_collection) terra::rast(unname(rasters)) else rasters[[1]]
+  layer_names <- unlist(lapply(images, function(im) {
+    if (is_collection) paste(im$id, im$names, sep = "_") else im$names
+  }))
+  names(r) <- layer_names
+  if (is_collection) {
+    dates <- vapply(images, function(im) as.numeric(im$date %||% NA), numeric(1))
+    if (!anyNA(dates)) {
+      terra::time(r) <- as.POSIXct(rep(dates, n_bands) / 1000, origin = "1970-01-01", tz = "UTC")
+    } else if (!quiet) {
+      cli::cli_inform(c(
+        "!" = "Layer dates not set: {sum(is.na(dates))} of {length(dates)} image{?s} {?has/have} no {.field system:time_start}.",
+        "i" = "Computed images lose it; copy it with {.fn gee_element_copy_properties}."
+      ))
+    }
   }
-  if (!is.null(na_value)) terra::NAflag(r) <- na_value
-  names(r) <- band_names
   if (!is.null(file)) {
-    r <- terra::writeRaster(r, file, overwrite = overwrite, names = band_names)
+    r <- terra::writeRaster(r, file, overwrite = overwrite, names = layer_names)
   }
   r
+}
+
+#' Names and pixel types of the bands of an image
+#' @keywords internal
+#' @noRd
+image_bands <- function(x) {
+  meta <- gee_get_info(gee_dictionary(list(
+    names = gee_image_band_names(x),
+    types = gee_image_band_types(x)
+  )), simplify = FALSE)
+  list(names = unlist(meta$names), types = meta$types)
+}
+
+#' Images of a collection, with their id, date (ms) and bands
+#' @keywords internal
+#' @noRd
+collection_images <- function(x, call = rlang::caller_env()) {
+  describe <- function(e) {
+    img <- gee_cast(e, "Image")
+    gee_dictionary(list(
+      id = gee_element_get(img, "system:index"),
+      date = gee_element_get(img, "system:time_start"),
+      names = gee_image_band_names(img),
+      types = gee_image_band_types(img)
+    ))
+  }
+  info <- gee_collection_to_list(x, gee_collection_size(x)) |>
+    gee_list_map(gee_function(describe)) |>
+    gee_get_info(simplify = FALSE) |>
+    unclass()
+  check_image_ids(vapply(info, `[[`, "", "id"), call = call)
+  lapply(info, function(im) {
+    list(
+      image = collection_image(x, im$id),
+      id = im$id, date = im$date, names = unlist(im$names), types = im$types
+    )
+  })
+}
+
+#' Image of a collection with a given `system:index`
+#' @keywords internal
+#' @noRd
+collection_image <- function(x, id) {
+  gee_collection_first(gee_collection_filter(x, gee_filter_eq("system:index", id)))
+}
+
+#' Images are looked up by id, so there must be some, with unique ids
+#' @keywords internal
+#' @noRd
+check_image_ids <- function(ids, call = rlang::caller_env()) {
+  if (length(ids) == 0) {
+    cli::cli_abort("The collection has no images.", call = call)
+  }
+  dup <- unique(ids[duplicated(ids)])
+  if (length(dup) > 0) {
+    cli::cli_abort("Several images of the collection have the same {.field system:index}: {.val {dup}}.", call = call)
+  }
+  invisible(ids)
 }
 
 #' Write response bodies that are still in memory (e.g. mocked responses)
