@@ -176,6 +176,33 @@ gee_map(hillshade, vis = list(min = 0, max = 255), name = "Hillshade", center = 
 
 Layers can be hidden at the start with `visible = FALSE`, and inserted below an existing layer with `before_id`.
 
+## 3D terrain
+
+`gee_add_terrain()` raises the map with the elevations of an Earth Engine image, and all the layers are draped over it. `pitch` and `bearing` tilt and rotate the view, and `exaggeration` makes the relief stand out. Here, Sentinel-2 images of summer 2024 over the Picos de Europa:
+
+```{r}
+picos <- c(-4.95, 43.1, -4.65, 43.3)
+
+s2_picos <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(picos) |>
+  gee_collection_filter_date("2024-06-01", "2024-10-01") |>
+  gee_collection_map(mask_clouds) |>
+  gee_image_collection_median()
+
+gee_map(
+  s2_picos,
+  vis = list(bands = c("B4", "B3", "B2"), min = 0, max = 2500),
+  center = picos,
+  pitch = 60,
+  bearing = 20
+) |>
+  gee_add_terrain(dem, exaggeration = 1.5)
+```
+
+![Tilted 3D view of the Picos de Europa in natural colour](images/maps-terrain.jpg)
+
+Any elevation model in meters works, including your own assets, and collections are mosaicked. The terrain does not work with Shiny proxies: add it when the map is created.
+
 ## Any mapgl map
 
 `gee_add_layer()` works with any map created with mapgl, so Earth Engine layers can be combined with the rest of mapgl's features: other base styles, vector layers from sf, legends, or Shiny apps (with `mapgl::maplibre_proxy()`). `fit = TRUE` zooms the map to the layer:

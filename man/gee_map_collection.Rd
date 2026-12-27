@@ -92,6 +92,7 @@ gee_image_collection("MODIS/061/MOD13Q1") |>
 \seealso{
 Other mapping:
 \code{\link[=gee_add_layer]{gee_add_layer()}},
+\code{\link[=gee_add_terrain]{gee_add_terrain()}},
 \code{\link[=gee_map]{gee_map()}},
 \code{\link[=gee_tile_url]{gee_tile_url()}}
 }

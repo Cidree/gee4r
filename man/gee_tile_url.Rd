@@ -51,6 +51,7 @@ gee_image("USGS/SRTMGL1_003") |>
 \seealso{
 Other mapping:
 \code{\link[=gee_add_layer]{gee_add_layer()}},
+\code{\link[=gee_add_terrain]{gee_add_terrain()}},
 \code{\link[=gee_map]{gee_map()}},
 \code{\link[=gee_map_collection]{gee_map_collection()}}
 }

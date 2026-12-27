@@ -102,6 +102,7 @@ if (nzchar(Sys.getenv("MAPBOX_PUBLIC_TOKEN"))) {
 }
 \seealso{
 Other mapping:
+\code{\link[=gee_add_terrain]{gee_add_terrain()}},
 \code{\link[=gee_map]{gee_map()}},
 \code{\link[=gee_map_collection]{gee_map_collection()}},
 \code{\link[=gee_tile_url]{gee_tile_url()}}

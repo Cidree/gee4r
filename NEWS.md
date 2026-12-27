@@ -16,6 +16,10 @@
 
 * `vis = list(classes = )` draws images with classes, such as land cover, from a data frame with the value, color and label of each class.
 
+* `gee_add_terrain()` shows a map in 3D, with the elevations of any Earth Engine image.
+
+* `gee_map()` keeps the `pitch` and `bearing` of the map when it zooms to `center`.
+
 * `gee_dataset_vis()` returns the visualization that Google recommends for a dataset of the Earth Engine catalog, with the classes of land cover and similar datasets.
 
 # gee4r 0.1.0

@@ -140,6 +140,24 @@ describe("live: maps", {
   })
 })
 
+describe("live: terrain", {
+  it("encodes elevations that the browser can decode", {
+    skip_if_no_gee()
+    skip_if_not_installed("terra")
+    # Picos de Europa: the highest peak is at 2650 m
+    url <- create_tiles(encode_elevation(gee_image("USGS/SRTMGL1_003")), format = "PNG")
+    resp <- httr2::request(sub("{z}/{x}/{y}", "12/1993/1503", url, fixed = TRUE)) |>
+      httr2::req_perform()
+    expect_equal(httr2::resp_content_type(resp), "image/png")
+    f <- withr::local_tempfile(fileext = ".png")
+    writeBin(httr2::resp_body_raw(resp), f)
+    v <- terra::values(suppressWarnings(terra::rast(f)))
+    elevation <- -10000 + (v[, 1] * 256^2 + v[, 2] * 256 + v[, 3]) * 0.1
+    expect_true(all(elevation > 0 & elevation < 2700))
+    expect_gt(max(elevation), 1500)
+  })
+})
+
 describe("live: map styles", {
   it("computes the percentile stretch of one or several images", {
     skip_if_no_gee()

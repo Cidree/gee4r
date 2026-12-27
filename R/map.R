@@ -50,8 +50,15 @@ gee_tile_url <- function(x, vis = list(), region = NULL) {
     cli::cli_abort("{.arg vis} must be a named list.", call = NULL)
   }
   vis <- stretch_vis(list(x), vis, region)
-  img <- visualize_for_map(x, vis)
-  body <- list(expression = gee_encode(img), fileFormat = "AUTO_JPEG_PNG")
+  create_tiles(visualize_for_map(x, vis))
+}
+
+#' Create an Earth Engine map and return its tile URL template
+#' @param img Image to draw, already visualized.
+#' @keywords internal
+#' @noRd
+create_tiles <- function(img, format = "AUTO_JPEG_PNG") {
+  body <- list(expression = gee_encode(img), fileFormat = format)
   res <- gee_request("maps", body = body, query = list(fields = "name")) |>
     gee_perform_json()
   sprintf("%s/v1/%s/tiles/{z}/{x}/{y}", gee_base_url(), res$name)
@@ -139,6 +146,75 @@ gee_add_layer <- function(map, x, vis = list(), name = NULL, opacity = 1, visibl
     )
   if (legend) map <- add_vis_legend(map, vis, title = name %||% vis$bands %||% id, layer_id = id)
   fit_map(map, bbox)
+}
+
+#' Add 3D terrain from an Earth Engine elevation model
+#'
+#' Raises the surface of a mapgl map with the elevations of an Earth Engine
+#' image, so that all the layers of the map are draped over it. Tilt the map
+#' with the `pitch` argument of [gee_map()], or with the right mouse button.
+#'
+#' The elevations are encoded by Earth Engine as colors, in steps of 0.1 m,
+#' and read by the browser as the map moves. As with any other layer, these
+#' tiles are billed to your project (see [gee_tile_url()]).
+#'
+#' A map has only one terrain: a second call replaces the first one.
+#'
+#' @param map A map created with [gee_map()], [mapgl::maplibre()] or
+#'   [mapgl::mapboxgl()]. Shiny proxies are not supported.
+#' @param x An `Image`, or an `ImageCollection` (mosaicked), with elevations in
+#'   meters in its first band. Pixels without data are drawn at 0 m.
+#' @param exaggeration Vertical exaggeration: 1 is the real scale.
+#'
+#' @returns The map, with the terrain added.
+#' @family mapping
+#' @export
+#' @examplesIf gee_is_initialized() && rlang::is_installed("mapgl")
+#' dem <- gee_image("USGS/SRTMGL1_003")
+#' gee_map(
+#'   dem,
+#'   vis = list(min = 500, max = 2500, palette = c("darkgreen", "khaki", "brown", "white")),
+#'   center = c(-4.95, 43.1, -4.65, 43.3),
+#'   pitch = 60
+#' ) |>
+#'   gee_add_terrain(dem, exaggeration = 1.5)
+gee_add_terrain <- function(map, x, exaggeration = 1) {
+  rlang::check_installed("mapgl", reason = "to make maps.")
+  if (!inherits(map, c("maplibregl", "mapboxgl"))) {
+    cli::cli_abort("{.arg map} must be a mapgl map, not {.obj_type_friendly {map}}.")
+  }
+  assert_gee(x, c("Image", "ImageCollection"))
+  assert_number(exaggeration, positive = TRUE)
+  # PNG: the compression of JPEG would change the encoded elevations.
+  url <- create_tiles(encode_elevation(x), format = "PNG")
+  # mapgl only passes the `url` of raster-dem sources to the browser, not
+  # `tiles`, so the tiles are described by an inline TileJSON.
+  tilejson <- sprintf('{"tilejson":"2.2.0","tiles":["%s"]}', url)
+  id <- paste0(next_layer_id(), "-terrain")
+  map |>
+    mapgl::add_raster_dem_source(
+      id = id,
+      url = paste0("data:application/json,", utils::URLencode(tilejson, reserved = TRUE)),
+      tileSize = 256,
+      # shortcut: about 10 m per pixel, add an argument if finer models need more.
+      maxzoom = 14
+    ) |>
+    mapgl::set_terrain(id, exaggeration = exaggeration)
+}
+
+#' Elevations as colors, in the Terrain-RGB encoding that web maps read
+#'
+#' `elevation = -10000 + (R * 256^2 + G * 256 + B) * 0.1`
+#' @keywords internal
+#' @noRd
+encode_elevation <- function(x) {
+  if (gee_is(x, "ImageCollection")) x <- gee_invoke("ImageCollection.mosaic", collection = x)
+  value <- x$select(0)$unmask(0)$add(10000)$multiply(10)$round()$max(0)$toInt()
+  value$rightShift(16)$
+    addBands(value$rightShift(8)$bitwiseAnd(255))$
+    addBands(value$bitwiseAnd(255))$
+    toUint8()$
+    rename(c("r", "g", "b"))
 }
 
 #' Map Earth Engine objects with mapgl
@@ -308,7 +384,9 @@ fit_map <- function(map, bbox) {
   if (is.null(bbox)) return(map)
   bbox[2] <- max(bbox[2], -85)
   bbox[4] <- min(bbox[4], 85)
-  mapgl::fit_bounds(map, bbox)
+  # Zooming resets the view of tilted or rotated maps unless it is repeated.
+  view <- map$x[intersect(c("pitch", "bearing"), names(map$x))]
+  do.call(mapgl::fit_bounds, c(list(map, bbox), view))
 }
 
 #' Replace `stretch` in `vis` by the `min` and `max` computed on the server

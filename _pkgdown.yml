@@ -77,6 +77,7 @@ reference:
   - gee_map
   - gee_map_collection
   - gee_add_layer
+  - gee_add_terrain
   - gee_tile_url
 - title: Thumbnails and download URLs
   desc: Static images, animated GIFs and download links rendered by Earth Engine.

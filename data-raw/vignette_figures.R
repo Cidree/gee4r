@@ -146,6 +146,22 @@ gee_map(hillshade, vis = list(min = 0, max = 255), name = "Hillshade", center = 
   mapgl::add_layers_control(collapsible = TRUE) |>
   snap(dir_articles, "maps-layers")
 
+picos <- c(-4.95, 43.1, -4.65, 43.3)
+s2_picos <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(picos) |>
+  gee_collection_filter_date("2024-06-01", "2024-10-01") |>
+  gee_collection_map(mask_clouds) |>
+  gee_image_collection_median()
+gee_map(
+  s2_picos,
+  vis = list(bands = c("B4", "B3", "B2"), min = 0, max = 2500),
+  center = picos,
+  pitch = 60,
+  bearing = 20
+) |>
+  gee_add_terrain(dem, exaggeration = 1.5) |>
+  snap(dir_articles, "maps-terrain", delay = 40)
+
 mapgl::maplibre(style = mapgl::carto_style("dark-matter")) |>
   gee_add_layer(ndvi_maps, vis = list(min = 0, max = 0.8, palette = c("black", "#7fbc41", "#4d9221")), fit = TRUE) |>
   mapgl::add_continuous_legend(

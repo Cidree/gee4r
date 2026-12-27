@@ -338,3 +338,47 @@ describe("gee_map_collection()", {
     expect_error(gee_map_collection(gee_image_collection("X")), "no images")
   })
 })
+
+describe("gee_add_terrain()", {
+  skip_if_not_installed("mapgl")
+
+  it("adds the elevations as PNG tiles and sets the terrain", {
+    local_gee_session()
+    bodies <- list()
+    httr2::local_mocked_responses(function(req) {
+      bodies[[length(bodies) + 1]] <<- request_json(req)
+      httr2::response_json(body = list(name = "projects/test-project/maps/abc-123"))
+    })
+    m <- mapgl::maplibre() |> gee_add_terrain(gee_image("X"), exaggeration = 2)
+    expect_length(bodies, 1)
+    expect_equal(bodies[[1]]$fileFormat, "PNG")
+    src <- m$x$sources[[1]]
+    expect_equal(src$type, "raster-dem")
+    expect_equal(m$x$terrain, list(source = src$id, exaggeration = 2))
+    # The browser reads the tiles from an inline TileJSON
+    expect_match(src$url, "^data:application/json,")
+    tilejson <- jsonlite::parse_json(utils::URLdecode(sub("^data:application/json,", "", src$url)))
+    expect_match(tilejson$tiles[[1]], "maps/abc-123/tiles/{z}/{x}/{y}", fixed = TRUE)
+
+    # A second terrain replaces the first one
+    m <- gee_add_terrain(m, gee_image_collection("Y"))
+    expect_equal(m$x$terrain$source, m$x$sources[[2]]$id)
+    expect_false(m$x$sources[[2]]$id == src$id)
+  })
+
+  it("validates its arguments", {
+    local_gee_session()
+    m <- mapgl::maplibre()
+    expect_error(gee_add_terrain(gee_image("X"), gee_image("X")), "map")
+    expect_error(gee_add_terrain(structure(list(), class = "maplibre_proxy"), gee_image("X")), "map")
+    expect_error(gee_add_terrain(m, gee_feature_collection("T")), "Image")
+    expect_error(gee_add_terrain(m, gee_image("X"), exaggeration = 0), "exaggeration")
+  })
+
+  it("keeps the tilt and rotation of maps when zooming", {
+    local_gee_session()
+    m <- gee_map(center = c(0, 0, 1, 1), pitch = 60, bearing = 20)
+    expect_equal(m$x$fitBounds$options$pitch, 60)
+    expect_equal(m$x$fitBounds$options$bearing, 20)
+  })
+})
