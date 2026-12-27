@@ -26,7 +26,12 @@ gee_map_collection(
 
 For images, \code{stretch = "percentile"} sets \code{min} and \code{max} to the 2nd and
 98th percentiles of the pixels in \code{region} (one extra request). All the
-bands share the same range.}
+bands share the same range.
+
+For images with classes, such as land cover, \code{classes} is a data frame
+with the columns \code{value}, \code{color} and, optionally, \code{label} (used in
+legends). It replaces \code{palette}, \code{min} and \code{max}. Pixels with other values
+are transparent.}
 
 \item{center}{Zoom to \code{x}? \code{TRUE} computes the bounds of \code{x} on the server
 (one extra request); \code{FALSE} shows the whole world. Can also be an sf
@@ -47,8 +52,9 @@ or \code{"mapbox"} (Mapbox GL JS, needs a Mapbox access token in the
 \code{MAPBOX_PUBLIC_TOKEN} environment variable or the \code{access_token}
 argument).}
 
-\item{legend}{Logical. Add a continuous legend built from \code{vis}, shared by
-all the images? It needs a \code{palette}, and \code{min} and \code{max} (or \code{stretch}).}
+\item{legend}{Logical. Add a legend built from \code{vis}, shared by all the
+images? It needs \code{classes}, or a \code{palette}, and \code{min} and \code{max} (or
+\code{stretch}).}
 
 \item{...}{Further arguments passed to \code{\link[mapgl:maplibre]{mapgl::maplibre()}} or
 \code{\link[mapgl:mapboxgl]{mapgl::mapboxgl()}}.}

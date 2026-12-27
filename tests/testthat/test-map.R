@@ -156,6 +156,50 @@ fake_image <- function(id, date = NULL) {
   out
 }
 
+describe("classes", {
+  classes <- data.frame(value = c(10, 95), color = c("darkgreen", "#00cf75"), label = c("Trees (<5m)", "Mangroves"))
+
+  it("numbers the classes and draws each one with its color", {
+    v <- visualize_for_map(gee_image("X"), list(bands = "Map", classes = classes, opacity = 0.5))
+    expect_equal(v@node$fn, "Image.visualize")
+    expect_equal(v@node$args[c("min", "max", "opacity")], list(min = 0, max = 1, opacity = 0.5))
+    expect_equal(unlist(v@node$args$palette), c("006400", "00cf75"))
+    expect_null(v@node$args$bands)
+    json <- as.character(jsonlite::toJSON(gee_encode(v), auto_unbox = TRUE))
+    expect_match(json, '"functionName":"Image.remap"', fixed = TRUE)
+    expect_match(json, "[10,95]", fixed = TRUE)
+    expect_match(json, "[0,1]", fixed = TRUE)
+    one <- visualize_for_map(gee_image("X"), list(classes = classes[1, ]))
+    expect_equal(one@node$args$max, 1)
+  })
+
+  it("adds a legend with the labels, or the values without labels", {
+    skip_if_not_installed("mapgl")
+    local_gee_session()
+    httr2::local_mocked_responses(mock_maps)
+    m <- gee_map(gee_image("X"), vis = list(classes = classes), name = "Cover", legend = TRUE)
+    expect_match(m$x$legend_html, ">Cover</h2>.*#006400.*>Trees \\(&lt;5m\\)<.*#00cf75.*>Mangroves<")
+    expect_match(m$x$legend_html, 'data-layer-id="Cover"', fixed = TRUE)
+    m <- gee_map(gee_image("X"), vis = list(classes = classes[c("value", "color")]), legend = TRUE)
+    expect_match(m$x$legend_html, ">10</span>.*>95</span>")
+  })
+
+  it("validates the classes", {
+    draw <- function(...) visualize_for_map(gee_image("X"), list(...))
+    expect_error(draw(classes = c(a = 1)), "data frame")
+    expect_error(draw(classes = classes["value"]), "data frame")
+    expect_error(draw(classes = classes[0, ]), "data frame")
+    expect_error(draw(classes = classes[c(1, 1), ]), "unique numbers")
+    expect_error(draw(classes = transform(classes, color = NA)), "missing")
+    expect_error(draw(classes = classes, min = 0, palette = "red"), "not both")
+    expect_error(draw(classes = classes, bands = c("a", "b")), "one band")
+    expect_error(
+      stretch_vis(list(gee_image("X")), list(stretch = "percentile", classes = classes)),
+      "not both"
+    )
+  })
+})
+
 describe("percentile stretch", {
   it("replaces stretch by one range for all the bands", {
     local_gee_session()

@@ -8,11 +8,15 @@
 
 * `gee_map_collection()` maps the images of a collection as layers named by date, with a control to show them one at a time.
 
-* `gee_map()` and `gee_add_layer()` gain a `legend` argument that adds a legend built from the palette and range in `vis`.
+* `gee_map()` and `gee_add_layer()` gain a `legend` argument that adds a legend built from the palette and range, or the classes, in `vis`.
 
 * `vis = list(stretch = "percentile")` computes `min` and `max` from the pixels in the area of the map. `gee_add_layer()` and `gee_tile_url()` gain a `region` argument to choose that area.
 
-* `gee_dataset_vis()` returns the visualization that Google recommends for a dataset of the Earth Engine catalog.
+* `vis = list(stretch = "percentile")` also works in `gee_thumbnail()`, `gee_thumbnail_url()`, `gee_video_thumbnail_url()` and `gee_filmstrip_thumbnail_url()`.
+
+* `vis = list(classes = )` draws images with classes, such as land cover, from a data frame with the value, color and label of each class.
+
+* `gee_dataset_vis()` returns the visualization that Google recommends for a dataset of the Earth Engine catalog, with the classes of land cover and similar datasets.
 
 # gee4r 0.1.0
 

@@ -21,7 +21,8 @@
 #'   `Feature` or `Geometry` (drawn).
 #' @param vis Named list of visualization parameters, as in [gee_add_layer()].
 #'   For images: `bands`, `min`, `max`, `gain`, `bias`, `gamma`, `palette`,
-#'   `opacity`, `force_rgb_output`. For features: `color`, `point_radius`,
+#'   `opacity`, `force_rgb_output`, `classes`, and `stretch` (computed in
+#'   `region`). For features: `color`, `point_radius`,
 #'   `stroke_width`.
 #' @param region Area to render: an sf/sfc object, a bounding box
 #'   (`c(xmin, ymin, xmax, ymax)` in longitude/latitude, `sf::st_bbox()`,
@@ -55,6 +56,7 @@ gee_thumbnail_url <- function(x, vis = list(), region = NULL, dimensions = NULL,
   format <- rlang::arg_match(format)
   assert_spatial_args(scale, crs, crs_transform)
   region <- thumb_region(region)
+  vis <- stretch_vis(list(x), vis, region)
   if (gee_is(x, c("FeatureCollection", "Feature", "Geometry"))) {
     # Features are drawn first: the result is an image.
     img <- visualize_for_map(x, vis)
@@ -96,7 +98,9 @@ gee_thumbnail_url <- function(x, vis = list(), region = NULL, dimensions = NULL,
 #' @inheritParams gee_thumbnail_url
 #' @param x An `ImageCollection`.
 #' @param vis Named list of visualization parameters (`bands`, `min`, `max`,
-#'   `gain`, `bias`, `gamma`, `palette`, `opacity`, `force_rgb_output`).
+#'   `gain`, `bias`, `gamma`, `palette`, `opacity`, `force_rgb_output`,
+#'   `classes`). With `stretch = "percentile"`, all the frames share one
+#'   range, computed in `region`, as in [gee_map_collection()].
 #' @param frames_per_second Animation speed (frames per second).
 #' @param format Image format of the filmstrip: `"png"` or `"jpg"`.
 #'
@@ -281,7 +285,7 @@ call_with_params <- function(fn, x, args) {
   }
   fmls <- names(formals(fn))
   if ("vis" %in% fmls) {
-    vis_names <- c(.vis_image_params, .vis_feature_params)
+    vis_names <- c(.vis_image_params, .vis_feature_params, "stretch")
     is_vis <- names(args) %in% vis_names | to_camel(names(args)) %in% vis_names
     vis <- c(args$vis, args[is_vis])
     args <- args[!is_vis & names(args) != "vis"]
@@ -363,6 +367,10 @@ prepare_collection_for_thumbnail <- function(x, vis, region, dimensions, scale, 
   nothing <- length(vis) == 0 && is.null(region) && is.null(dimensions) && is.null(scale) &&
     is.null(crs) && is.null(crs_transform)
   if (nothing) return(x)
+  if (!is.null(vis$stretch)) {
+    images <- lapply(collection_images(x, call = call), `[[`, "image")
+    vis <- stretch_vis(images, vis, region %||% x, call = call)
+  }
   gee_collection_map(x, function(img) {
     img <- prepare_image_for_export(img, region, scale, crs, crs_transform, dimensions)
     visualize_for_map(img, vis)

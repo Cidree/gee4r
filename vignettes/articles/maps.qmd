@@ -59,6 +59,36 @@ gee_map(
 gee_map(dem, vis = gee_dataset_vis("USGS/SRTMGL1_003"), center = c(-4.5, 40, -3, 41))
 ```
 
+## Classes
+
+Land cover and other images with classes need one colour per value. For datasets of the catalog, `gee_dataset_vis()` returns the classes with their colours and labels, which are also used in the legend:
+
+```{r}
+gee_map(
+  gee_image("ESA/WorldCover/v200/2021"),
+  vis = gee_dataset_vis("ESA/WorldCover/v200"),
+  name = "Land cover",
+  center = c(-4.5, 40, -3, 41),
+  legend = TRUE
+)
+```
+
+![Land cover of the Sierra de Guadarrama and Madrid, with a legend of the classes](images/maps-classes.jpg)
+
+For your own classifications, give `classes` as a data frame with the columns `value`, `color` and `label`. Pixels with other values are transparent:
+
+```{r}
+high <- dem$gt(1500)
+
+gee_map(
+  high,
+  vis = list(classes = data.frame(value = 1, color = "firebrick", label = "Above 1500 m")),
+  name = "Elevation",
+  center = c(-4.5, 40, -3, 41),
+  legend = TRUE
+)
+```
+
 ## Computed images
 
 Any computation can be mapped: Earth Engine computes the tiles that are visible at each zoom level. Here, a hillshade computed from the elevation model:

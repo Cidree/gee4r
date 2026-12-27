@@ -164,6 +164,31 @@ describe("gee_dataset_vis()", {
     expect_equal(gee_dataset_vis("X/Y")$palette, c("#008000", "#008080", "ff0000"))
   })
 
+  it("returns the classes of the band", {
+    cls <- function(value, color, description) list(value = value, color = color, description = description)
+    long <- "Barren: at least 60% of\narea is non-vegetated barren (sand, rock, soil) or snow."
+    style <- band_style("A", bands = list("a"), min = list(1), max = list(9), palette = list("red"))
+    styles <- function(classes) {
+      meta <- list(summaries = list(
+        `eo:bands` = list(list(name = "b"), list(name = "a", `gee:classes` = classes)),
+        `gee:visualizations` = list(style)
+      ))
+      dataset_styles(meta, "X/Y")$A
+    }
+    expect_equal(
+      styles(list(cls(1, "green", "Trees > 2m"), cls(9, "ff0000", long))),
+      list(bands = "a", classes = data.frame(
+        value = c(1, 9), color = c("#008000", "ff0000"), label = c("Trees > 2m", "Barren")
+      ))
+    )
+    # Labels that would be the same are not shortened
+    same <- styles(list(cls(1, "red", long), cls(2, "blue", paste(long, "B"))))
+    expect_match(same$classes$label, "at least 60% of area")
+    # Without colors, or with too many classes, the style does not change
+    expect_equal(styles(list(cls(1, NULL, "a")))$max, 9)
+    expect_equal(styles(lapply(1:257, cls, "red", "a"))$max, 9)
+  })
+
   it("fails without style, dataset or connection", {
     local_dataset(list(display_name = "T", table_visualization = list(color = "red")))
     expect_error(gee_dataset_vis("X/Y"), "no image style")

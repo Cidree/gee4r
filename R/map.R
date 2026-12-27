@@ -3,7 +3,8 @@
 # -----------------------------------------------------------------------------
 
 .vis_image_params <- c(
-  "bands", "gain", "bias", "min", "max", "gamma", "opacity", "palette", "forceRgbOutput"
+  "bands", "gain", "bias", "min", "max", "gamma", "opacity", "palette", "forceRgbOutput",
+  "classes"
 )
 .vis_feature_params <- c("color", "pointRadius", "strokeWidth")
 
@@ -28,6 +29,11 @@
 #'   For images, `stretch = "percentile"` sets `min` and `max` to the 2nd and
 #'   98th percentiles of the pixels in `region` (one extra request). All the
 #'   bands share the same range.
+#'
+#'   For images with classes, such as land cover, `classes` is a data frame
+#'   with the columns `value`, `color` and, optionally, `label` (used in
+#'   legends). It replaces `palette`, `min` and `max`. Pixels with other values
+#'   are transparent.
 #' @param region Area used by `stretch`: a bounding box
 #'   `c(xmin, ymin, xmax, ymax)` in degrees, an sf or terra object, or an
 #'   Earth Engine geometry. Defaults to the bounds of `x`.
@@ -63,9 +69,9 @@ gee_tile_url <- function(x, vis = list(), region = NULL) {
 #'   below.
 #' @param fit Logical. Zoom the map to the bounds of `x`? The bounds are
 #'   computed on the server (one extra request).
-#' @param legend Logical. Add a continuous legend built from `vis`? Only for
-#'   images drawn with a `palette`, and `min` and `max` (or `stretch`). Its
-#'   title is `name`, or the band when there is no name.
+#' @param legend Logical. Add a legend built from `vis`? Only for images drawn
+#'   with `classes`, or with a `palette`, and `min` and `max` (or `stretch`).
+#'   Its title is `name`, or the band when there is no name.
 #'
 #' @returns The map, with the layer added.
 #' @family mapping
@@ -82,6 +88,18 @@ gee_tile_url <- function(x, vis = list(), region = NULL) {
 #'     vis = list(stretch = "percentile", palette = c("darkgreen", "khaki", "brown")),
 #'     region = c(-4.5, 40, -3, 41),
 #'     name = "Elevation (m)",
+#'     legend = TRUE
+#'   )
+#'
+#' # Classes, with their colors and labels
+#' forest <- data.frame(
+#'   value = c(10, 95), color = c("darkgreen", "turquoise"), label = c("Trees", "Mangroves")
+#' )
+#' mapgl::maplibre(bounds = c(-4.5, 40, -3, 41)) |>
+#'   gee_add_layer(
+#'     gee_image("ESA/WorldCover/v200/2021"),
+#'     vis = list(classes = forest),
+#'     name = "Forest",
 #'     legend = TRUE
 #'   )
 #'
@@ -189,8 +207,9 @@ gee_map <- function(x = NULL, vis = list(), name = NULL, center = TRUE, style = 
 #' @param max_images Maximum number of images to map. Each image needs one
 #'   request. If the collection has more, only the first ones are mapped, with
 #'   a warning.
-#' @param legend Logical. Add a continuous legend built from `vis`, shared by
-#'   all the images? It needs a `palette`, and `min` and `max` (or `stretch`).
+#' @param legend Logical. Add a legend built from `vis`, shared by all the
+#'   images? It needs `classes`, or a `palette`, and `min` and `max` (or
+#'   `stretch`).
 #'
 #' @returns A mapgl map (htmlwidget).
 #' @family mapping
@@ -306,7 +325,7 @@ stretch_vis <- function(images, vis, region = NULL, call = rlang::caller_env()) 
   if (!identical(vis$stretch, "percentile")) {
     cli::cli_abort("{.field stretch} must be {.val percentile}.", call = call)
   }
-  clash <- intersect(names(vis), c("min", "max", "gain", "bias"))
+  clash <- intersect(names(vis), c("min", "max", "gain", "bias", "classes"))
   if (length(clash) > 0) {
     cli::cli_abort("Use either {.field stretch} or {.field {clash}} in {.arg vis}, not both.", call = call)
   }
@@ -339,24 +358,40 @@ stretch_vis <- function(images, vis, region = NULL, call = rlang::caller_env()) 
   vis
 }
 
-#' A legend needs an image drawn with a palette over a known range
+#' A legend needs an image drawn with classes, or a palette over a known range
 #' @keywords internal
 #' @noRd
 check_legend_vis <- function(x, vis, call = rlang::caller_env()) {
   has_range <- length(vis$min) == 1 && length(vis$max) == 1
-  if (!gee_is(x, c("Image", "ImageCollection")) || is.null(vis$palette) || !has_range) {
+  has_colors <- !is.null(vis$classes) || (!is.null(vis$palette) && has_range)
+  if (!gee_is(x, c("Image", "ImageCollection")) || !has_colors) {
     cli::cli_abort(
-      "{.code legend = TRUE} needs an image and {.arg vis} with {.field palette}, {.field min} and {.field max}.",
+      "{.code legend = TRUE} needs an image and {.arg vis} with {.field classes}, or with {.field palette}, {.field min} and {.field max}.",
       call = call
     )
   }
 }
 
-#' Add a continuous legend with the palette and range of `vis`
+#' Add a legend with the classes, or the palette and range, of `vis`
 #' @param layer_id Layer that shows and hides the legend, if any.
 #' @keywords internal
 #' @noRd
 add_vis_legend <- function(map, vis, title, layer_id = NULL) {
+  if (!is.null(vis$classes)) {
+    labels <- as.character(vis$classes[["label"]] %||% vis$classes$value)
+    # mapgl writes the labels as HTML, and some have "<" (e.g. "Cover <10%").
+    labels <- gsub("&", "&amp;", labels, fixed = TRUE)
+    labels <- gsub("<", "&lt;", labels, fixed = TRUE)
+    return(mapgl::add_categorical_legend(
+      map,
+      legend_title = title,
+      values = labels,
+      colors = paste0("#", unlist(hex_colors(vis$classes$color))),
+      position = "bottom-left",
+      layer_id = layer_id,
+      add = TRUE
+    ))
+  }
   colors <- paste0("#", unlist(hex_colors(vis$palette)))
   mapgl::add_continuous_legend(
     map,
@@ -369,6 +404,32 @@ add_vis_legend <- function(map, vis, title, layer_id = NULL) {
     layer_id = layer_id,
     add = TRUE
   )
+}
+
+#' Check the `classes` of `vis`
+#' @keywords internal
+#' @noRd
+assert_classes <- function(vis, call = rlang::caller_env()) {
+  classes <- vis$classes
+  if (!is.data.frame(classes) || nrow(classes) == 0 || !all(c("value", "color") %in% names(classes))) {
+    cli::cli_abort(
+      "{.field classes} must be a data frame with the columns {.field value} and {.field color}.",
+      call = call
+    )
+  }
+  if (!is.numeric(classes$value) || anyNA(classes$value) || anyDuplicated(classes$value) > 0) {
+    cli::cli_abort("The {.field value} of {.field classes} must be unique numbers.", call = call)
+  }
+  if (anyNA(classes$color)) {
+    cli::cli_abort("The {.field color} of {.field classes} cannot be missing.", call = call)
+  }
+  clash <- intersect(names(vis), c("min", "max", "gain", "bias", "gamma", "palette"))
+  if (length(clash) > 0) {
+    cli::cli_abort("Use either {.field classes} or {.field {clash}} in {.arg vis}, not both.", call = call)
+  }
+  if (length(vis$bands) > 1) {
+    cli::cli_abort("{.field classes} needs only one band in {.field bands}.", call = call)
+  }
 }
 
 #' Image to send to maps.create, with visualization parameters applied
@@ -408,6 +469,19 @@ visualize_for_map <- function(x, vis, call = rlang::caller_env()) {
     cli::cli_abort("Unknown visualization parameter{?s}: {.arg {unknown}}.", call = call)
   }
   if (length(vis) == 0) return(x)
+  if (!is.null(vis$classes)) {
+    assert_classes(vis, call = call)
+    # Class values can have gaps: number them so that each one gets its color.
+    n <- nrow(vis$classes)
+    x <- gee_image_remap(
+      x, as.list(vis$classes$value), as.list(seq_len(n) - 1),
+      band_name = vis$bands
+    )
+    vis$palette <- vis$classes$color
+    vis$min <- 0
+    vis$max <- max(n - 1, 1)
+    vis$bands <- vis$classes <- NULL
+  }
   if (!is.null(vis$palette)) vis$palette <- hex_colors(vis$palette)
   if (!is.null(vis$bands)) vis$bands <- as.list(vis$bands)
   gee_invoke_list("Image.visualize", c(list(image = x), vis))

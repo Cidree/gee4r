@@ -21,7 +21,8 @@ gee_thumbnail_url(
 
 \item{vis}{Named list of visualization parameters, as in \code{\link[=gee_add_layer]{gee_add_layer()}}.
 For images: \code{bands}, \code{min}, \code{max}, \code{gain}, \code{bias}, \code{gamma}, \code{palette},
-\code{opacity}, \code{force_rgb_output}. For features: \code{color}, \code{point_radius},
+\code{opacity}, \code{force_rgb_output}, \code{classes}, and \code{stretch} (computed in
+\code{region}). For features: \code{color}, \code{point_radius},
 \code{stroke_width}.}
 
 \item{region}{Area to render: an sf/sfc object, a bounding box

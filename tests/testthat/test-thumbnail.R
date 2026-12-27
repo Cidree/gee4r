@@ -131,6 +131,53 @@ describe("gee_video_thumbnail_url() and gee_filmstrip_thumbnail_url()", {
   })
 })
 
+describe("stretch in thumbnails", {
+  # Answers percentiles, bounds and image listings; keeps the other requests.
+  local_stretch_mock <- function(stats, env = parent.frame()) {
+    calls <- new.env()
+    calls$text <- character()
+    httr2::local_mocked_responses(function(req) {
+      text <- as.character(jsonlite::toJSON(request_json(req), auto_unbox = TRUE))
+      calls$text <- c(calls$text, text)
+      result <- if (endpoint_of(req) != "value:compute") {
+        return(httr2::response_json(body = list(name = "projects/my-project/x/abc")))
+      } else if (grepl("Reducer.percentile", text, fixed = TRUE)) {
+        stats
+      } else if (grepl("Collection.toList", text, fixed = TRUE)) {
+        lapply(c("i1", "i2"), function(id) list(id = id, names = list("b"), types = list(b = list())))
+      } else {
+        list(type = "Polygon", coordinates = list(list(
+          list(-4, 40), list(-3.5, 40), list(-3.5, 40.5), list(-4, 40.5), list(-4, 40)
+        )))
+      }
+      httr2::response_json(body = list(result = result))
+    }, env = env)
+    calls
+  }
+  vis <- list(palette = c("black", "white"), stretch = "percentile")
+
+  it("sets the range of an image", {
+    local_gee_session()
+    calls <- local_stretch_mock(list(list(b_p2 = 11, b_p98 = 222)))
+    gee_thumbnail_url(dem, vis, region = bbox)
+    last <- calls$text[length(calls$text)]
+    expect_match(last, '"min":\\{"constantValue":11\\}')
+    expect_match(last, '"max":\\{"constantValue":222\\}')
+    dem$getThumbURL(c(vis, list(region = bbox)))
+    expect_equal(calls$text[length(calls$text)], last)
+  })
+
+  it("uses one range for all the frames", {
+    local_gee_session()
+    calls <- local_stretch_mock(list(list(b_p2 = 11, b_p98 = 200), list(b_p2 = 5, b_p98 = 222)))
+    gee_video_thumbnail_url(s2_ic, vis, region = bbox)
+    last <- calls$text[length(calls$text)]
+    expect_match(last, '"min":\\{"constantValue":5\\}')
+    expect_match(last, '"max":\\{"constantValue":222\\}')
+    expect_no_error(gee_filmstrip_thumbnail_url(s2_ic, vis))
+  })
+})
+
 describe("gee_download_url()", {
   it("matches the Python client for images", {
     local_gee_session()

@@ -155,6 +155,34 @@ describe("live: map styles", {
     expect_equal(two$max, 2 * one$max, tolerance = 0.01)
   })
 
+  it("draws the classes of a dataset", {
+    skip_if_no_gee()
+    vis <- gee_dataset_vis("ESA/WorldCover/v200")
+    expect_equal(nrow(vis$classes), 11)
+    # The colors must be the ones that Earth Engine stores in the image.
+    region <- c(-3.8, 40.4, -3.7, 40.5)
+    img <- gee_image("ESA/WorldCover/v200/2021")
+    pixels <- function(vis) {
+      f <- gee_thumbnail(img, vis = vis, region = region, dimensions = 100, plot = FALSE)
+      terra::values(suppressWarnings(terra::rast(f)))[, 1:3]
+    }
+    expect_equal(pixels(vis), pixels(list(bands = "Map")), ignore_attr = TRUE)
+  })
+
+  it("stretches thumbnails and animations", {
+    skip_if_no_gee()
+    vis <- list(stretch = "percentile", palette = c("white", "darkgreen"))
+    region <- c(-4.5, 40, -3, 41)
+    f <- gee_thumbnail(gee_image("USGS/SRTMGL1_003"), vis = vis, region = region, dimensions = 100, plot = FALSE)
+    expect_gt(file.size(f), 1000)
+    url <- gee_image_collection("MODIS/061/MOD13Q1") |>
+      gee_collection_filter_date("2024-01-01", "2024-02-01") |>
+      gee_image_collection_select("NDVI") |>
+      gee_video_thumbnail_url(vis = vis, region = region, dimensions = 100)
+    resp <- httr2::req_perform(httr2::request(url))
+    expect_equal(httr2::resp_content_type(resp), "image/gif")
+  })
+
   it("maps a collection with the recommended style", {
     skip_if_no_gee()
     skip_if_not_installed("mapgl", "0.5.2")

@@ -31,7 +31,9 @@ gee_filmstrip_thumbnail_url(
 \item{x}{An \code{ImageCollection}.}
 
 \item{vis}{Named list of visualization parameters (\code{bands}, \code{min}, \code{max},
-\code{gain}, \code{bias}, \code{gamma}, \code{palette}, \code{opacity}, \code{force_rgb_output}).}
+\code{gain}, \code{bias}, \code{gamma}, \code{palette}, \code{opacity}, \code{force_rgb_output},
+\code{classes}). With \code{stretch = "percentile"}, all the frames share one
+range, computed in \code{region}, as in \code{\link[=gee_map_collection]{gee_map_collection()}}.}
 
 \item{region}{Area to render: an sf/sfc object, a bounding box
 (\code{c(xmin, ymin, xmax, ymax)} in longitude/latitude, \code{sf::st_bbox()},

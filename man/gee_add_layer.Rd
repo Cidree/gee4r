@@ -32,7 +32,12 @@ or a proxy in Shiny.}
 
 For images, \code{stretch = "percentile"} sets \code{min} and \code{max} to the 2nd and
 98th percentiles of the pixels in \code{region} (one extra request). All the
-bands share the same range.}
+bands share the same range.
+
+For images with classes, such as land cover, \code{classes} is a data frame
+with the columns \code{value}, \code{color} and, optionally, \code{label} (used in
+legends). It replaces \code{palette}, \code{min} and \code{max}. Pixels with other values
+are transparent.}
 
 \item{name}{Layer id (shown in layer controls). Generated when \code{NULL}.}
 
@@ -46,9 +51,9 @@ below.}
 \item{fit}{Logical. Zoom the map to the bounds of \code{x}? The bounds are
 computed on the server (one extra request).}
 
-\item{legend}{Logical. Add a continuous legend built from \code{vis}? Only for
-images drawn with a \code{palette}, and \code{min} and \code{max} (or \code{stretch}). Its
-title is \code{name}, or the band when there is no name.}
+\item{legend}{Logical. Add a legend built from \code{vis}? Only for images drawn
+with \code{classes}, or with a \code{palette}, and \code{min} and \code{max} (or \code{stretch}).
+Its title is \code{name}, or the band when there is no name.}
 
 \item{region}{Area used by \code{stretch}: a bounding box
 \code{c(xmin, ymin, xmax, ymax)} in degrees, an sf or terra object, or an
@@ -73,6 +78,18 @@ mapgl::maplibre(bounds = c(-4.5, 40, -3, 41)) |>
     vis = list(stretch = "percentile", palette = c("darkgreen", "khaki", "brown")),
     region = c(-4.5, 40, -3, 41),
     name = "Elevation (m)",
+    legend = TRUE
+  )
+
+# Classes, with their colors and labels
+forest <- data.frame(
+  value = c(10, 95), color = c("darkgreen", "turquoise"), label = c("Trees", "Mangroves")
+)
+mapgl::maplibre(bounds = c(-4.5, 40, -3, 41)) |>
+  gee_add_layer(
+    gee_image("ESA/WorldCover/v200/2021"),
+    vis = list(classes = forest),
+    name = "Forest",
     legend = TRUE
   )
 

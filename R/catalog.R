@@ -80,9 +80,12 @@ gee_search_datasets <- function(pattern = NULL, source = c("official", "communit
 #' The styles come from the catalog metadata published by Google
 #' (<https://storage.googleapis.com/earthengine-stac/catalog/catalog.json>).
 #' They apply to the original bands and values of the dataset, so they may not
-#' suit computed images. Some of them only have `bands`, without a range:
-#' datasets with classes, such as `"ESA/WorldCover/v200"`, are drawn with the
-#' colors stored in the image.
+#' suit computed images.
+#'
+#' Datasets with classes, such as `"ESA/WorldCover/v200"`, return `classes`: a
+#' data frame with the value, color and label of each class. Long descriptions
+#' are shortened to their first part. Datasets with more than 256 classes, or
+#' without class colors, keep the style of the catalog.
 #'
 #' @param id Dataset ID, e.g. `"USGS/SRTMGL1_003"` (see
 #'   [gee_search_datasets()]). Community datasets are not included.
@@ -95,6 +98,9 @@ gee_search_datasets <- function(pattern = NULL, source = c("official", "communit
 #' @examplesIf interactive()
 #' gee_dataset_vis("USGS/SRTMGL1_003")
 #' gee_dataset_vis("ECMWF/ERA5/DAILY", style = "Daily mean surface pressure")
+#'
+#' # Classes, to draw the map and its legend
+#' gee_dataset_vis("ESA/WorldCover/v200")$classes
 #'
 #' # Change some of the parameters
 #' vis <- gee_dataset_vis("MODIS/061/MOD13Q1")
@@ -190,13 +196,39 @@ dataset_styles <- function(meta, id) {
       }
       vis$gain <- vis$bias <- NULL
     }
-    if (!is.null(vis$palette)) {
-      css <- vis$palette %in% names(.css_colors)
-      vis$palette[css] <- .css_colors[vis$palette[css]]
-    }
+    if (!is.null(vis$palette)) vis$palette <- css_colors(vis$palette)
+    band <- Find(function(b) identical(b$name, vis$bands), meta$summaries[["eo:bands"]])
+    classes <- dataset_classes(band[["gee:classes"]])
+    if (!is.null(classes)) vis <- list(bands = vis$bands, classes = classes)
     styles[[s$display_name]] <- styles[[s$display_name]] %||% vis
   }
   styles
+}
+
+#' Classes of a band as a data frame, or `NULL` when they cannot be drawn
+#' @keywords internal
+#' @noRd
+dataset_classes <- function(x) {
+  # Some LANDFIRE datasets have thousands of classes: too many to send or read.
+  if (length(x) == 0 || length(x) > 256) return(NULL)
+  if (any(vapply(x, function(cl) is.null(cl$color), NA))) return(NULL)
+  label <- vapply(x, function(cl) trimws(gsub("\\s+", " ", cl$description %||% cl$value)), "")
+  # "Barren: at least 60% of area is ..." -> "Barren"
+  short <- ifelse(nchar(label) > 60, sub("(: | - |[.] ).*$", "", label), label)
+  data.frame(
+    value = vapply(x, function(cl) as.numeric(cl$value), 0),
+    color = css_colors(vapply(x, `[[`, "", "color")),
+    label = if (anyDuplicated(short) > 0) label else short
+  )
+}
+
+#' CSS color names to colors that R reads in the same way
+#' @keywords internal
+#' @noRd
+css_colors <- function(x) {
+  css <- x %in% names(.css_colors)
+  x[css] <- .css_colors[x[css]]
+  x
 }
 
 #' Load a dataset catalog from memory, the disk cache or the network

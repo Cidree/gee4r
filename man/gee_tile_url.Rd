@@ -18,7 +18,12 @@ gee_tile_url(x, vis = list(), region = NULL)
 
 For images, \code{stretch = "percentile"} sets \code{min} and \code{max} to the 2nd and
 98th percentiles of the pixels in \code{region} (one extra request). All the
-bands share the same range.}
+bands share the same range.
+
+For images with classes, such as land cover, \code{classes} is a data frame
+with the columns \code{value}, \code{color} and, optionally, \code{label} (used in
+legends). It replaces \code{palette}, \code{min} and \code{max}. Pixels with other values
+are transparent.}
 
 \item{region}{Area used by \code{stretch}: a bounding box
 \code{c(xmin, ymin, xmax, ymax)} in degrees, an sf or terra object, or an

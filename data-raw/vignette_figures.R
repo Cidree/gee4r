@@ -107,6 +107,15 @@ gee_map(
 ) |>
   snap(dir_articles, "maps-legend")
 
+gee_map(
+  gee_image("ESA/WorldCover/v200/2021"),
+  vis = gee_dataset_vis("ESA/WorldCover/v200"),
+  name = "Land cover",
+  center = c(-4.5, 40, -3, 41),
+  legend = TRUE
+) |>
+  snap(dir_articles, "maps-classes")
+
 gee_image_collection("MODIS/061/MOD13Q1") |>
   gee_collection_filter_date("2024-01-01", "2024-06-01") |>
   gee_map_collection(

@@ -26,14 +26,20 @@ image collection of the Earth Engine public data catalog, ready for the
 The styles come from the catalog metadata published by Google
 (\url{https://storage.googleapis.com/earthengine-stac/catalog/catalog.json}).
 They apply to the original bands and values of the dataset, so they may not
-suit computed images. Some of them only have \code{bands}, without a range:
-datasets with classes, such as \code{"ESA/WorldCover/v200"}, are drawn with the
-colors stored in the image.
+suit computed images.
+
+Datasets with classes, such as \code{"ESA/WorldCover/v200"}, return \code{classes}: a
+data frame with the value, color and label of each class. Long descriptions
+are shortened to their first part. Datasets with more than 256 classes, or
+without class colors, keep the style of the catalog.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 gee_dataset_vis("USGS/SRTMGL1_003")
 gee_dataset_vis("ECMWF/ERA5/DAILY", style = "Daily mean surface pressure")
+
+# Classes, to draw the map and its legend
+gee_dataset_vis("ESA/WorldCover/v200")$classes
 
 # Change some of the parameters
 vis <- gee_dataset_vis("MODIS/061/MOD13Q1")
