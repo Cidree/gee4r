@@ -6,7 +6,8 @@ without 'Python'. Earth Engine objects are lazy expression graphs built
 from functions generated from the list of algorithms in the API, and are
 only evaluated on the server when data is requested. Results can be
 downloaded as 'terra' rasters, 'sf' or 'duckspatial' vector data, or
-displayed as interactive 'mapgl' maps.
+displayed as interactive 'mapgl' maps. Not affiliated with or endorsed
+by Google.
 
 ## See also
 

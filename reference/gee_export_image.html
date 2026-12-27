@@ -129,8 +129,7 @@ for <code><a href="gee_as_terra.html">gee_as_terra()</a></code>. The task starts
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>An <code>Image</code>. Reduce an <code>ImageCollection</code> to one image first (e.g.
-with <code><a href="gee_image_collection_median.html">gee_image_collection_median()</a></code>).</p></dd>
+<dd><p>An <code>Image</code> or <code>ImageCollection</code>.</p></dd>
 
 
 <dt id="arg-description">description<a class="anchor" aria-label="anchor" href="#arg-description"></a></dt>
@@ -236,7 +235,8 @@ e.g. <code>c(.default = "mean", landcover = "mode")</code>.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code>gee_task</code> object (see <code><a href="gee_task.html">gee_task_status()</a></code>).</p>
+    <p>A <code>gee_task</code> object (see <code><a href="gee_task.html">gee_task_status()</a></code>), or a list of them
+named by image id for an <code>ImageCollection</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -246,6 +246,12 @@ client does: <code>crs</code> and <code>crs_transform</code> reproject it
 given), and <code>region</code>, <code>scale</code> and <code>dimensions</code> clip and resample it
 (<code>Image.clipToBoundsAndScale()</code>, or <code>Image.clip()</code> when only <code>region</code> is
 given).</p>
+<p>For an <code>ImageCollection</code>, one task is started per image. The id of the image
+(its <code>system:index</code>) is added to the description and to the file name
+prefix (<code>&lt;prefix&gt;_&lt;image id&gt;</code>). In <code>gee_export_image_to_asset()</code>,
+<code>asset_id</code> is the image collection to write to, which must exist (see
+<code><a href="gee_asset_create_folder.html">gee_asset_create_collection()</a></code>), and each image is saved as
+<code>&lt;asset_id&gt;/&lt;image id&gt;</code>.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -268,6 +274,15 @@ given).</p>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">task</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="gee_task.html">gee_task_wait</a></span><span class="op">(</span><span class="va">task</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># One task per image of a collection</span></span></span>
+<span class="r-in"><span><span class="va">region</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3.72</span>, <span class="fl">40.40</span>, <span class="op">-</span><span class="fl">3.68</span>, <span class="fl">40.43</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">tasks</span> <span class="op">&lt;-</span> <span class="fu"><a href="gee_image_collection.html">gee_image_collection</a></span><span class="op">(</span><span class="st">"COPERNICUS/S2_SR_HARMONIZED"</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="gee_collection_filter_bounds.html">gee_collection_filter_bounds</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="gee_collection_filter_date.html">gee_collection_filter_date</a></span><span class="op">(</span><span class="st">"2024-07-01"</span>, <span class="st">"2024-07-10"</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="gee_image_collection_select.html">gee_image_collection_select</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B4"</span>, <span class="st">"B8"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">gee_export_image_to_drive</span><span class="op">(</span><span class="st">"s2"</span>, folder <span class="op">=</span> <span class="st">"gee4r"</span>, region <span class="op">=</span> <span class="va">region</span>, scale <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">tasks</span>, <span class="va">gee_task_wait</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
     </div>

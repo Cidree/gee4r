@@ -28,12 +28,7 @@ gee_as_terra(
 
 - x:
 
-  An Earth Engine `Image`. For an `ImageCollection`, reduce it first
-  (e.g. with
-  [`gee_image_collection_median()`](https://cidree.github.io/gee4r/reference/gee_image_collection_median.md),
-  [`gee_image_collection_mosaic()`](https://cidree.github.io/gee4r/reference/gee_image_collection_mosaic.md)
-  or
-  [`gee_collection_first()`](https://cidree.github.io/gee4r/reference/gee_collection_first.md)).
+  An Earth Engine `Image` or `ImageCollection`.
 
 - region:
 
@@ -88,7 +83,21 @@ gee_as_terra(
 ## Value
 
 A
-[`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html).
+[`terra::SpatRaster`](https://rspatial.github.io/terra/reference/SpatRaster-class.html),
+with one layer per band, or per image and band for an `ImageCollection`.
+
+## Details
+
+For an `ImageCollection`, every image is downloaded over the same grid
+and the result has one layer per image and band, named
+`<image id>_<band>` (the image id is its `system:index`). The dates of
+the images (`system:time_start`, in UTC) are set as the
+[`terra::time()`](https://rspatial.github.io/terra/reference/time.html)
+of the layers when all the images have one. Functions that compute new
+images, such as `normalizedDifference()`, drop the date: keep it with
+[`gee_element_copy_properties()`](https://cidree.github.io/gee4r/reference/gee_element_copy_properties.md)
+(see the examples). Filter the collection by `region` and dates first,
+since each image takes at least one request.
 
 ## See also
 
@@ -106,5 +115,18 @@ if (FALSE) { # gee_is_initialized()
 dem <- gee_image("USGS/SRTMGL1_003")
 r <- gee_as_terra(dem, region = c(-4, 40, -3.5, 40.5), scale = 90)
 terra::plot(r)
+
+# NDVI time series: one layer per image, with dates
+region <- c(-3.72, 40.40, -3.68, 40.43)
+ndvi <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(region) |>
+  gee_collection_filter_date("2024-07-01", "2024-07-10") |>
+  gee_collection_map(\(img) {
+    img$normalizedDifference(c("B8", "B4"))$
+      rename("ndvi")$
+      copyProperties(img, list("system:time_start"))
+  }) |>
+  gee_as_terra(region = region, scale = 20)
+terra::time(ndvi)
 }
 ```

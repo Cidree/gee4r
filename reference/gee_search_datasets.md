@@ -59,6 +59,11 @@ geemap also uses. They are updated regularly but are not maintained by
 Google. They are downloaded once and cached for 7 days in
 `tools::R_user_dir("gee4r", "cache")`.
 
+## See also
+
+Other catalog:
+[`gee_dataset_vis()`](https://cidree.github.io/gee4r/reference/gee_dataset_vis.md)
+
 ## Examples
 
 ``` r

@@ -58,7 +58,7 @@ Used by <code><a href="gee_add_layer.html">gee_add_layer()</a></code>.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gee_tile_url</span><span class="op">(</span><span class="va">x</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">gee_tile_url</span><span class="op">(</span><span class="va">x</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>, region <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -75,7 +75,20 @@ Used by <code><a href="gee_add_layer.html">gee_add_layer()</a></code>.</p>
 (one or three band names), <code>min</code>, <code>max</code>, <code>gain</code>, <code>bias</code>, <code>gamma</code>,
 <code>palette</code> (R colors or hex codes, for one-band images), <code>opacity</code> and
 <code>force_rgb_output</code>. For features: <code>color</code>, <code>point_radius</code> and
-<code>stroke_width</code>. Names can also be given in camelCase.</p></dd>
+<code>stroke_width</code>. Names can also be given in camelCase.</p>
+<p>For images, <code>stretch = "percentile"</code> sets <code>min</code> and <code>max</code> to the 2nd and
+98th percentiles of the pixels in <code>region</code> (one extra request). All the
+bands share the same range.</p>
+<p>For images with classes, such as land cover, <code>classes</code> is a data frame
+with the columns <code>value</code>, <code>color</code> and, optionally, <code>label</code> (used in
+legends). It replaces <code>palette</code>, <code>min</code> and <code>max</code>. Pixels with other values
+are transparent.</p></dd>
+
+
+<dt id="arg-region">region<a class="anchor" aria-label="anchor" href="#arg-region"></a></dt>
+<dd><p>Area used by <code>stretch</code>: a bounding box
+<code>c(xmin, ymin, xmax, ymax)</code> in degrees, an sf or terra object, or an
+Earth Engine geometry. Defaults to the bounds of <code>x</code>.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -92,7 +105,9 @@ contains it, can load them, and the requests are billed to your project.</p>
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other mapping:
 <code><a href="gee_add_layer.html">gee_add_layer()</a></code>,
-<code><a href="gee_map.html">gee_map()</a></code></p></div>
+<code><a href="gee_add_terrain.html">gee_add_terrain()</a></code>,
+<code><a href="gee_map.html">gee_map()</a></code>,
+<code><a href="gee_map_collection.html">gee_map_collection()</a></code></p></div>
     </div>
 
     <div class="section level2">

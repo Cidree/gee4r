@@ -13,6 +13,7 @@
 <url><loc>https://cidree.github.io/gee4r/reference/gee.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee4r-package.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_add_layer.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_add_terrain.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_algorithms.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_algorithms_canny_edge_detector.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_algorithms_cross_correlation.html</loc></url>
@@ -231,6 +232,7 @@
 <url><loc>https://cidree.github.io/gee4r/reference/gee_confusion_matrix_kappa.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_confusion_matrix_order.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_confusion_matrix_producers_accuracy.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_dataset_vis.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_date_advance.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_date_difference.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_date_format.html</loc></url>
@@ -725,6 +727,7 @@
 <url><loc>https://cidree.github.io/gee4r/reference/gee_list_unzip.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_list_zip.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_map.html</loc></url>
+<url><loc>https://cidree.github.io/gee4r/reference/gee_map_collection.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_model_from_ai_platform_predictor.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_model_from_vertex_ai.html</loc></url>
 <url><loc>https://cidree.github.io/gee4r/reference/gee_model_predict_image.html</loc></url>

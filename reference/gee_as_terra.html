@@ -81,9 +81,7 @@ per side), downloaded in parallel, and assembled into one raster.</p>
 
 
 <dl><dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>An Earth Engine <code>Image</code>. For an <code>ImageCollection</code>, reduce it first
-(e.g. with <code><a href="gee_image_collection_median.html">gee_image_collection_median()</a></code>, <code><a href="gee_image_collection_mosaic.html">gee_image_collection_mosaic()</a></code>
-or <code><a href="gee_collection_first.html">gee_collection_first()</a></code>).</p></dd>
+<dd><p>An Earth Engine <code>Image</code> or <code>ImageCollection</code>.</p></dd>
 
 
 <dt id="arg-region">region<a class="anchor" aria-label="anchor" href="#arg-region"></a></dt>
@@ -136,7 +134,19 @@ masked pixels are set to this value on the server and flagged as <code>NA</code>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A <code><a href="https://rspatial.github.io/terra/reference/SpatRaster-class.html" class="external-link">terra::SpatRaster</a></code>.</p>
+    <p>A <code><a href="https://rspatial.github.io/terra/reference/SpatRaster-class.html" class="external-link">terra::SpatRaster</a></code>, with one layer per band, or per image and
+band for an <code>ImageCollection</code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>For an <code>ImageCollection</code>, every image is downloaded over the same grid and
+the result has one layer per image and band, named
+<code>&lt;image id&gt;_&lt;band&gt;</code> (the image id is its <code>system:index</code>). The dates of the
+images (<code>system:time_start</code>, in UTC) are set as the <code><a href="https://rspatial.github.io/terra/reference/time.html" class="external-link">terra::time()</a></code> of the
+layers when all the images have one. Functions that compute new images,
+such as <code>normalizedDifference()</code>, drop the date: keep it with
+<code><a href="gee_element_copy_properties.html">gee_element_copy_properties()</a></code> (see the examples). Filter the collection
+by <code>region</code> and dates first, since each image takes at least one request.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
@@ -154,6 +164,19 @@ masked pixels are set to this value on the server and flagged as <code>NA</code>
 <span class="r-in"><span><span class="va">dem</span> <span class="op">&lt;-</span> <span class="fu"><a href="gee_image.html">gee_image</a></span><span class="op">(</span><span class="st">"USGS/SRTMGL1_003"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">r</span> <span class="op">&lt;-</span> <span class="fu">gee_as_terra</span><span class="op">(</span><span class="va">dem</span>, region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3.5</span>, <span class="fl">40.5</span><span class="op">)</span>, scale <span class="op">=</span> <span class="fl">90</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">r</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># NDVI time series: one layer per image, with dates</span></span></span>
+<span class="r-in"><span><span class="va">region</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">3.72</span>, <span class="fl">40.40</span>, <span class="op">-</span><span class="fl">3.68</span>, <span class="fl">40.43</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">ndvi</span> <span class="op">&lt;-</span> <span class="fu"><a href="gee_image_collection.html">gee_image_collection</a></span><span class="op">(</span><span class="st">"COPERNICUS/S2_SR_HARMONIZED"</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="gee_collection_filter_bounds.html">gee_collection_filter_bounds</a></span><span class="op">(</span><span class="va">region</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="gee_collection_filter_date.html">gee_collection_filter_date</a></span><span class="op">(</span><span class="st">"2024-07-01"</span>, <span class="st">"2024-07-10"</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu"><a href="gee_collection_map.html">gee_collection_map</a></span><span class="op">(</span>\<span class="op">(</span><span class="va">img</span><span class="op">)</span> <span class="op">{</span></span></span>
+<span class="r-in"><span>    <span class="va">img</span><span class="op">$</span><span class="fu">normalizedDifference</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B8"</span>, <span class="st">"B4"</span><span class="op">)</span><span class="op">)</span><span class="op">$</span></span></span>
+<span class="r-in"><span>      <span class="fu">rename</span><span class="op">(</span><span class="st">"ndvi"</span><span class="op">)</span><span class="op">$</span></span></span>
+<span class="r-in"><span>      <span class="fu">copyProperties</span><span class="op">(</span><span class="va">img</span>, <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"system:time_start"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">gee_as_terra</span><span class="op">(</span>region <span class="op">=</span> <span class="va">region</span>, scale <span class="op">=</span> <span class="fl">20</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/time.html" class="external-link">time</a></span><span class="op">(</span><span class="va">ndvi</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
     </div>

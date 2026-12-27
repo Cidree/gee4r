@@ -43,7 +43,10 @@ gee_filmstrip_thumbnail_url(
 - vis:
 
   Named list of visualization parameters (`bands`, `min`, `max`, `gain`,
-  `bias`, `gamma`, `palette`, `opacity`, `force_rgb_output`).
+  `bias`, `gamma`, `palette`, `opacity`, `force_rgb_output`, `classes`).
+  With `stretch = "percentile"`, all the frames share one range,
+  computed in `region`, as in
+  [`gee_map_collection()`](https://cidree.github.io/gee4r/reference/gee_map_collection.md).
 
 - region:
 

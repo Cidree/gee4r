@@ -65,6 +65,7 @@ any mapgl function.</p>
 <span>  center <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  style <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  engine <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"maplibre"</span>, <span class="st">"mapbox"</span><span class="op">)</span>,</span>
+<span>  legend <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -82,7 +83,14 @@ any mapgl function.</p>
 (one or three band names), <code>min</code>, <code>max</code>, <code>gain</code>, <code>bias</code>, <code>gamma</code>,
 <code>palette</code> (R colors or hex codes, for one-band images), <code>opacity</code> and
 <code>force_rgb_output</code>. For features: <code>color</code>, <code>point_radius</code> and
-<code>stroke_width</code>. Names can also be given in camelCase.</p></dd>
+<code>stroke_width</code>. Names can also be given in camelCase.</p>
+<p>For images, <code>stretch = "percentile"</code> sets <code>min</code> and <code>max</code> to the 2nd and
+98th percentiles of the pixels in <code>region</code> (one extra request). All the
+bands share the same range.</p>
+<p>For images with classes, such as land cover, <code>classes</code> is a data frame
+with the columns <code>value</code>, <code>color</code> and, optionally, <code>label</code> (used in
+legends). It replaces <code>palette</code>, <code>min</code> and <code>max</code>. Pixels with other values
+are transparent.</p></dd>
 
 
 <dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
@@ -93,7 +101,8 @@ any mapgl function.</p>
 <dd><p>Zoom to <code>x</code>? <code>TRUE</code> computes the bounds of <code>x</code> on the server
 (one extra request); <code>FALSE</code> shows the whole world. Can also be an sf
 object or bbox, or a bounding box <code>c(xmin, ymin, xmax, ymax)</code> (or terra
-<code>SpatExtent</code>) in degrees, to zoom to.</p></dd>
+<code>SpatExtent</code>) in degrees, to zoom to. It is also the area used by
+<code>stretch</code> (see <code>vis</code>).</p></dd>
 
 
 <dt id="arg-style">style<a class="anchor" aria-label="anchor" href="#arg-style"></a></dt>
@@ -109,6 +118,12 @@ or <code>"mapbox"</code> (Mapbox GL JS, needs a Mapbox access token in the
 argument).</p></dd>
 
 
+<dt id="arg-legend">legend<a class="anchor" aria-label="anchor" href="#arg-legend"></a></dt>
+<dd><p>Logical. Add a legend built from <code>vis</code>? Only for images drawn
+with <code>classes</code>, or with a <code>palette</code>, and <code>min</code> and <code>max</code> (or <code>stretch</code>).
+Its title is <code>name</code>, or the band when there is no name.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Further arguments passed to <code><a href="https://walker-data.com/mapgl/reference/maplibre.html" class="external-link">mapgl::maplibre()</a></code> or
 <code><a href="https://walker-data.com/mapgl/reference/mapboxgl.html" class="external-link">mapgl::mapboxgl()</a></code>.</p></dd>
@@ -122,6 +137,8 @@ argument).</p></dd>
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other mapping:
 <code><a href="gee_add_layer.html">gee_add_layer()</a></code>,
+<code><a href="gee_add_terrain.html">gee_add_terrain()</a></code>,
+<code><a href="gee_map_collection.html">gee_map_collection()</a></code>,
 <code><a href="gee_tile_url.html">gee_tile_url()</a></code></p></div>
     </div>
 

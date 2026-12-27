@@ -46,10 +46,27 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="gee4r-development-version">gee4r (development version)<a class="anchor" aria-label="anchor" href="#gee4r-development-version"></a></h2>
+<div class="section level3">
+<h3 id="new-features-development-version">NEW FEATURES<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<ul><li><p><code><a href="../reference/gee_as_terra.html">gee_as_terra()</a></code> accepts an <code>ImageCollection</code> and returns one layer per image and band, with the image dates in <code><a href="https://rspatial.github.io/terra/reference/time.html" class="external-link">terra::time()</a></code>.</p></li>
+<li><p><code><a href="../reference/gee_export_image.html">gee_export_image_to_drive()</a></code>, <code><a href="../reference/gee_export_image.html">gee_export_image_to_gcs()</a></code> and <code><a href="../reference/gee_export_image.html">gee_export_image_to_asset()</a></code> accept an <code>ImageCollection</code> and start one task per image.</p></li>
+<li><p><code><a href="../reference/gee_map_collection.html">gee_map_collection()</a></code> maps the images of a collection as layers named by date, with a control to show them one at a time.</p></li>
+<li><p><code><a href="../reference/gee_map.html">gee_map()</a></code> and <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> gain a <code>legend</code> argument that adds a legend built from the palette and range, or the classes, in <code>vis</code>.</p></li>
+<li><p><code>vis = list(stretch = "percentile")</code> computes <code>min</code> and <code>max</code> from the pixels in the area of the map. <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> and <code><a href="../reference/gee_tile_url.html">gee_tile_url()</a></code> gain a <code>region</code> argument to choose that area.</p></li>
+<li><p><code>vis = list(stretch = "percentile")</code> also works in <code><a href="../reference/gee_thumbnail.html">gee_thumbnail()</a></code>, <code><a href="../reference/gee_thumbnail_url.html">gee_thumbnail_url()</a></code>, <code><a href="../reference/gee_video_thumbnail_url.html">gee_video_thumbnail_url()</a></code> and <code><a href="../reference/gee_video_thumbnail_url.html">gee_filmstrip_thumbnail_url()</a></code>.</p></li>
+<li><p><code>vis = list(classes = )</code> draws images with classes, such as land cover, from a data frame with the value, color and label of each class.</p></li>
+<li><p><code><a href="../reference/gee_add_terrain.html">gee_add_terrain()</a></code> shows a map in 3D, with the elevations of any Earth Engine image.</p></li>
+<li><p><code><a href="../reference/gee_map.html">gee_map()</a></code> keeps the <code>pitch</code> and <code>bearing</code> of the map when it zooms to <code>center</code>.</p></li>
+<li><p><code><a href="../reference/gee_dataset_vis.html">gee_dataset_vis()</a></code> returns the visualization that Google recommends for a dataset of the Earth Engine catalog, with the classes of land cover and similar datasets.</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="gee4r-010">gee4r 0.1.0<a class="anchor" aria-label="anchor" href="#gee4r-010"></a></h2>
 <ul><li>Initial CRAN release.</li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

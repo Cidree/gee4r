@@ -187,6 +187,8 @@ tracker](https://github.com/Cidree/gee4r/issues).
 
 - [`gee_search_datasets()`](https://cidree.github.io/gee4r/reference/gee_search_datasets.md)
   : Search the Earth Engine dataset catalog
+- [`gee_dataset_vis()`](https://cidree.github.io/gee4r/reference/gee_dataset_vis.md)
+  : Recommended visualization of a dataset
 
 ## Constructors
 
@@ -295,8 +297,12 @@ List, organize, share and delete the assets of your project.
 
 - [`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md) :
   Map Earth Engine objects with mapgl
+- [`gee_map_collection()`](https://cidree.github.io/gee4r/reference/gee_map_collection.md)
+  : Map the images of a collection one at a time
 - [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md)
   : Add an Earth Engine layer to a mapgl map
+- [`gee_add_terrain()`](https://cidree.github.io/gee4r/reference/gee_add_terrain.md)
+  : Add 3D terrain from an Earth Engine elevation model
 - [`gee_tile_url()`](https://cidree.github.io/gee4r/reference/gee_tile_url.md)
   : Tile URL of an Earth Engine object
 

@@ -107,11 +107,63 @@
 <figcaption>Elevation of the Iberian Peninsula, from green lowlands to red and white mountains, with the sea transparent</figcaption></figure>
 </div>
 <p>Masked pixels (here, values of 0 or less) are transparent. Global images such as the SRTM elevation model cover the whole world, so <code>center</code> zooms to a bounding box <code>c(xmin, ymin, xmax, ymax)</code> instead. It also accepts sf objects and terra extents. With the default <code>center = TRUE</code>, gee4r computes the bounds of the object on the Earth Engine servers.</p>
+</section><section class="level2"><h2 id="range-legend-and-recommended-styles">Range, legend and recommended styles<a class="anchor" aria-label="anchor" href="#range-legend-and-recommended-styles"></a>
+</h2>
+<p>If you do not know the range of the values, <code>stretch = "percentile"</code> sets <code>min</code> and <code>max</code> to the 2nd and 98th percentiles of the pixels in the area of the map. <code>legend = TRUE</code> adds a legend with the same palette and range:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span></span>
+<span>  <span class="va">dem</span>,</span>
+<span>  vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>stretch <span class="op">=</span> <span class="st">"percentile"</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#1a9850"</span>, <span class="st">"#fee08b"</span>, <span class="st">"#d73027"</span>, <span class="st">"white"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"Elevation (m)"</span>,</span>
+<span>  center <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.5</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3</span>, <span class="fl">41</span><span class="op">)</span>,</span>
+<span>  legend <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-legend.jpg"></p>
+<figcaption>Elevation of the Sierra de Guadarrama, with a legend of the computed range</figcaption></figure>
+</div>
+<p><code><a href="../reference/gee_dataset_vis.html">gee_dataset_vis()</a></code> returns the visualization that Google recommends for a dataset of the Earth Engine catalog, ready for <code>vis</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span><span class="va">dem</span>, vis <span class="op">=</span> <span class="fu"><a href="../reference/gee_dataset_vis.html">gee_dataset_vis</a></span><span class="op">(</span><span class="st">"USGS/SRTMGL1_003"</span><span class="op">)</span>, center <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.5</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3</span>, <span class="fl">41</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
+</section><section class="level2"><h2 id="classes">Classes<a class="anchor" aria-label="anchor" href="#classes"></a>
+</h2>
+<p>Land cover and other images with classes need one colour per value. For datasets of the catalog, <code><a href="../reference/gee_dataset_vis.html">gee_dataset_vis()</a></code> returns the classes with their colours and labels, which are also used in the legend:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span></span>
+<span>  <span class="fu"><a href="../reference/gee_image.html">gee_image</a></span><span class="op">(</span><span class="st">"ESA/WorldCover/v200/2021"</span><span class="op">)</span>,</span>
+<span>  vis <span class="op">=</span> <span class="fu"><a href="../reference/gee_dataset_vis.html">gee_dataset_vis</a></span><span class="op">(</span><span class="st">"ESA/WorldCover/v200"</span><span class="op">)</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"Land cover"</span>,</span>
+<span>  center <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.5</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3</span>, <span class="fl">41</span><span class="op">)</span>,</span>
+<span>  legend <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-classes.jpg"></p>
+<figcaption>Land cover of the Sierra de Guadarrama and Madrid, with a legend of the classes</figcaption></figure>
+</div>
+<p>For your own classifications, give <code>classes</code> as a data frame with the columns <code>value</code>, <code>color</code> and <code>label</code>. Pixels with other values are transparent:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">high</span> <span class="op">&lt;-</span> <span class="va">dem</span><span class="op">$</span><span class="fu">gt</span><span class="op">(</span><span class="fl">1500</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span></span>
+<span>  <span class="va">high</span>,</span>
+<span>  vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>classes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>value <span class="op">=</span> <span class="fl">1</span>, color <span class="op">=</span> <span class="st">"firebrick"</span>, label <span class="op">=</span> <span class="st">"Above 1500 m"</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  name <span class="op">=</span> <span class="st">"Elevation"</span>,</span>
+<span>  center <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.5</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3</span>, <span class="fl">41</span><span class="op">)</span>,</span>
+<span>  legend <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+</div>
 </section><section class="level2"><h2 id="computed-images">Computed images<a class="anchor" aria-label="anchor" href="#computed-images"></a>
 </h2>
 <p>Any computation can be mapped: Earth Engine computes the tiles that are visible at each zoom level. Here, a hillshade computed from the elevation model:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">hillshade</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_terrain_hillshade.html">gee_terrain_hillshade</a></span><span class="op">(</span><span class="va">dem</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span><span class="va">hillshade</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">255</span><span class="op">)</span>, center <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.5</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3</span>, <span class="fl">41</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
@@ -124,7 +176,7 @@
 </h2>
 <p>For multiband images, <code>bands</code> selects three bands for the red, green and blue channels. This is a cloud-free median of the Sentinel-2 images of summer 2024 around Madrid, in natural colour:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mask_clouds</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">img</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">scl</span> <span class="op">&lt;-</span> <span class="va">img</span><span class="op">$</span><span class="fu">select</span><span class="op">(</span><span class="st">"SCL"</span><span class="op">)</span></span>
 <span>  <span class="va">img</span><span class="op">$</span><span class="fu">updateMask</span><span class="op">(</span><span class="va">scl</span><span class="op">$</span><span class="fu">neq</span><span class="op">(</span><span class="fl">3</span><span class="op">)</span><span class="op">$</span><span class="fu">And</span><span class="op">(</span><span class="va">scl</span><span class="op">$</span><span class="fu">neq</span><span class="op">(</span><span class="fl">8</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="fu">And</span><span class="op">(</span><span class="va">scl</span><span class="op">$</span><span class="fu">neq</span><span class="op">(</span><span class="fl">9</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="fu">And</span><span class="op">(</span><span class="va">scl</span><span class="op">$</span><span class="fu">neq</span><span class="op">(</span><span class="fl">10</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
@@ -145,11 +197,28 @@
 <figcaption>Natural-colour Sentinel-2 composite of Madrid in summer 2024</figcaption></figure>
 </div>
 <p>Image collections are mosaicked before mapping (the last image of the collection on top), so reduce them first, e.g. with <code><a href="../reference/gee_image_collection_median.html">gee_image_collection_median()</a></code>, to control how they are combined.</p>
+</section><section class="level2"><h2 id="images-by-date">Images by date<a class="anchor" aria-label="anchor" href="#images-by-date"></a>
+</h2>
+<p><code><a href="../reference/gee_map_collection.html">gee_map_collection()</a></code> adds each image of a collection as a layer named by its date, and a control to show them one at a time. It needs mapgl 0.5.2 or later. Each image is one request, so filter the collection first (<code>max_images</code> is 20 by default):</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_image_collection.html">gee_image_collection</a></span><span class="op">(</span><span class="st">"MODIS/061/MOD13Q1"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_filter_date.html">gee_collection_filter_date</a></span><span class="op">(</span><span class="st">"2024-01-01"</span>, <span class="st">"2024-06-01"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_map_collection.html">gee_map_collection</a></span><span class="op">(</span></span>
+<span>    vis <span class="op">=</span> <span class="fu"><a href="../reference/gee_dataset_vis.html">gee_dataset_vis</a></span><span class="op">(</span><span class="st">"MODIS/061/MOD13Q1"</span><span class="op">)</span>,</span>
+<span>    center <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">10</span>, <span class="fl">36</span>, <span class="fl">4</span>, <span class="fl">44</span><span class="op">)</span>,</span>
+<span>    legend <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span>  <span class="op">)</span></span></code></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-collection.jpg"></p>
+<figcaption>MODIS NDVI of the Iberian Peninsula on 1 January 2024, with a layers control and a legend</figcaption></figure>
+</div>
 </section><section class="level2"><h2 id="vector-data">Vector data<a class="anchor" aria-label="anchor" href="#vector-data"></a>
 </h2>
 <p>Feature collections, features and geometries are drawn by Earth Engine too, with <code>color</code>, <code>stroke_width</code> and, for points, <code>point_radius</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">countries</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_feature_collection.html">gee_feature_collection</a></span><span class="op">(</span><span class="st">"USDOS/LSIB_SIMPLE/2017"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_collection_filter.html">gee_collection_filter</a></span><span class="op">(</span><span class="fu"><a href="../reference/gee_filters.html">gee_filter_eq</a></span><span class="op">(</span><span class="st">"wld_rgn"</span>, <span class="st">"Europe"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -164,7 +233,7 @@
 </h2>
 <p><code><a href="../reference/gee_map.html">gee_map()</a></code> returns a mapgl map, and <code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> adds more Earth Engine layers to it. Layers are drawn in order, and <code>opacity</code> blends them. <code>name</code> sets the layer id, which is shown in mapgl’s layers control:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span><span class="va">hillshade</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">255</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"Hillshade"</span>, center <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.5</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3</span>, <span class="fl">41</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_add_layer.html">gee_add_layer</a></span><span class="op">(</span></span>
 <span>    <span class="va">land</span>,</span>
@@ -179,11 +248,38 @@
 <figcaption>Elevation colours blended over a hillshade, with a collapsed layers control</figcaption></figure>
 </div>
 <p>Layers can be hidden at the start with <code>visible = FALSE</code>, and inserted below an existing layer with <code>before_id</code>.</p>
+</section><section class="level2"><h2 id="d-terrain">3D terrain<a class="anchor" aria-label="anchor" href="#d-terrain"></a>
+</h2>
+<p><code><a href="../reference/gee_add_terrain.html">gee_add_terrain()</a></code> raises the map with the elevations of an Earth Engine image, and all the layers are draped over it. <code>pitch</code> and <code>bearing</code> tilt and rotate the view, and <code>exaggeration</code> makes the relief stand out. Here, Sentinel-2 images of summer 2024 over the Picos de Europa:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">picos</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.95</span>, <span class="fl">43.1</span>, <span class="op">-</span><span class="fl">4.65</span>, <span class="fl">43.3</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">s2_picos</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_image_collection.html">gee_image_collection</a></span><span class="op">(</span><span class="st">"COPERNICUS/S2_SR_HARMONIZED"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_filter_bounds.html">gee_collection_filter_bounds</a></span><span class="op">(</span><span class="va">picos</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_filter_date.html">gee_collection_filter_date</a></span><span class="op">(</span><span class="st">"2024-06-01"</span>, <span class="st">"2024-10-01"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_collection_map.html">gee_collection_map</a></span><span class="op">(</span><span class="va">mask_clouds</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_image_collection_median.html">gee_image_collection_median</a></span><span class="op">(</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span></span>
+<span>  <span class="va">s2_picos</span>,</span>
+<span>  vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>bands <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B4"</span>, <span class="st">"B3"</span>, <span class="st">"B2"</span><span class="op">)</span>, min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">2500</span><span class="op">)</span>,</span>
+<span>  center <span class="op">=</span> <span class="va">picos</span>,</span>
+<span>  pitch <span class="op">=</span> <span class="fl">60</span>,</span>
+<span>  bearing <span class="op">=</span> <span class="fl">20</span></span>
+<span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="../reference/gee_add_terrain.html">gee_add_terrain</a></span><span class="op">(</span><span class="va">dem</span>, exaggeration <span class="op">=</span> <span class="fl">1.5</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="images/maps-terrain.jpg"></p>
+<figcaption>Tilted 3D view of the Picos de Europa in natural colour</figcaption></figure>
+</div>
+<p>Any elevation model in meters works, including your own assets, and collections are mosaicked. The terrain does not work with Shiny proxies: add it when the map is created.</p>
 </section><section class="level2"><h2 id="any-mapgl-map">Any mapgl map<a class="anchor" aria-label="anchor" href="#any-mapgl-map"></a>
 </h2>
 <p><code><a href="../reference/gee_add_layer.html">gee_add_layer()</a></code> works with any map created with mapgl, so Earth Engine layers can be combined with the rest of mapgl’s features: other base styles, vector layers from sf, legends, or Shiny apps (with <code><a href="https://walker-data.com/mapgl/reference/maplibre_proxy.html" class="external-link">mapgl::maplibre_proxy()</a></code>). <code>fit = TRUE</code> zooms the map to the layer:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ndvi</span> <span class="op">&lt;-</span> <span class="va">s2</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_image_clip.html">gee_image_clip</a></span><span class="op">(</span><span class="va">madrid</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/gee_image_normalized_difference.html">gee_image_normalized_difference</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B8"</span>, <span class="st">"B4"</span><span class="op">)</span><span class="op">)</span></span>
@@ -205,7 +301,7 @@
 </h2>
 <p><code>gee_map(engine = "mapbox")</code> creates a Mapbox GL map instead of a MapLibre one. Mapbox needs an access token, read from the <code>MAPBOX_PUBLIC_TOKEN</code> environment variable (see <code><a href="https://walker-data.com/mapgl/reference/mapboxgl.html" class="external-link">mapgl::mapboxgl()</a></code>). Its satellite style is a good background for Earth Engine layers:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/gee_map.html">gee_map</a></span><span class="op">(</span></span>
 <span>  <span class="va">ndvi</span>,</span>
 <span>  vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0.3</span>, max <span class="op">=</span> <span class="fl">0.8</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#ffffcc"</span>, <span class="st">"#41ab5d"</span>, <span class="st">"#004529"</span><span class="op">)</span>, opacity <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span>,</span>
@@ -222,7 +318,7 @@
 </h2>
 <p><code><a href="../reference/gee_tile_url.html">gee_tile_url()</a></code> returns the XYZ tile URL of an Earth Engine object, which works with any web mapping library. For example, with leaflet:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">url</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gee_tile_url.html">gee_tile_url</a></span><span class="op">(</span><span class="va">land</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">2500</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#1a9850"</span>, <span class="st">"#fee08b"</span>, <span class="st">"#d73027"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">leaflet</span><span class="fu">::</span><span class="fu">leaflet</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>

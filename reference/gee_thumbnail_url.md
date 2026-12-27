@@ -37,8 +37,8 @@ gee_thumbnail_url(
   Named list of visualization parameters, as in
   [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md).
   For images: `bands`, `min`, `max`, `gain`, `bias`, `gamma`, `palette`,
-  `opacity`, `force_rgb_output`. For features: `color`, `point_radius`,
-  `stroke_width`.
+  `opacity`, `force_rgb_output`, `classes`, and `stretch` (computed in
+  `region`). For features: `color`, `point_radius`, `stroke_width`.
 
 - region:
 

@@ -47,6 +47,79 @@ zooms to a bounding box `c(xmin, ymin, xmax, ymax)` instead. It also
 accepts sf objects and terra extents. With the default `center = TRUE`,
 gee4r computes the bounds of the object on the Earth Engine servers.
 
+## Range, legend and recommended styles
+
+If you do not know the range of the values, `stretch = "percentile"`
+sets `min` and `max` to the 2nd and 98th percentiles of the pixels in
+the area of the map. `legend = TRUE` adds a legend with the same palette
+and range:
+
+``` r
+
+gee_map(
+  dem,
+  vis = list(stretch = "percentile", palette = c("#1a9850", "#fee08b", "#d73027", "white")),
+  name = "Elevation (m)",
+  center = c(-4.5, 40, -3, 41),
+  legend = TRUE
+)
+```
+
+![](images/maps-legend.jpg)
+
+Elevation of the Sierra de Guadarrama, with a legend of the computed
+range
+
+[`gee_dataset_vis()`](https://cidree.github.io/gee4r/reference/gee_dataset_vis.md)
+returns the visualization that Google recommends for a dataset of the
+Earth Engine catalog, ready for `vis`:
+
+``` r
+
+gee_map(dem, vis = gee_dataset_vis("USGS/SRTMGL1_003"), center = c(-4.5, 40, -3, 41))
+```
+
+## Classes
+
+Land cover and other images with classes need one colour per value. For
+datasets of the catalog,
+[`gee_dataset_vis()`](https://cidree.github.io/gee4r/reference/gee_dataset_vis.md)
+returns the classes with their colours and labels, which are also used
+in the legend:
+
+``` r
+
+gee_map(
+  gee_image("ESA/WorldCover/v200/2021"),
+  vis = gee_dataset_vis("ESA/WorldCover/v200"),
+  name = "Land cover",
+  center = c(-4.5, 40, -3, 41),
+  legend = TRUE
+)
+```
+
+![](images/maps-classes.jpg)
+
+Land cover of the Sierra de Guadarrama and Madrid, with a legend of the
+classes
+
+For your own classifications, give `classes` as a data frame with the
+columns `value`, `color` and `label`. Pixels with other values are
+transparent:
+
+``` r
+
+high <- dem$gt(1500)
+
+gee_map(
+  high,
+  vis = list(classes = data.frame(value = 1, color = "firebrick", label = "Above 1500 m")),
+  name = "Elevation",
+  center = c(-4.5, 40, -3, 41),
+  legend = TRUE
+)
+```
+
 ## Computed images
 
 Any computation can be mapped: Earth Engine computes the tiles that are
@@ -96,6 +169,30 @@ Image collections are mosaicked before mapping (the last image of the
 collection on top), so reduce them first, e.g. with
 [`gee_image_collection_median()`](https://cidree.github.io/gee4r/reference/gee_image_collection_median.md),
 to control how they are combined.
+
+## Images by date
+
+[`gee_map_collection()`](https://cidree.github.io/gee4r/reference/gee_map_collection.md)
+adds each image of a collection as a layer named by its date, and a
+control to show them one at a time. It needs mapgl 0.5.2 or later. Each
+image is one request, so filter the collection first (`max_images` is 20
+by default):
+
+``` r
+
+gee_image_collection("MODIS/061/MOD13Q1") |>
+  gee_collection_filter_date("2024-01-01", "2024-06-01") |>
+  gee_map_collection(
+    vis = gee_dataset_vis("MODIS/061/MOD13Q1"),
+    center = c(-10, 36, 4, 44),
+    legend = TRUE
+  )
+```
+
+![](images/maps-collection.jpg)
+
+MODIS NDVI of the Iberian Peninsula on 1 January 2024, with a layers
+control and a legend
 
 ## Vector data
 
@@ -147,6 +244,42 @@ control
 
 Layers can be hidden at the start with `visible = FALSE`, and inserted
 below an existing layer with `before_id`.
+
+## 3D terrain
+
+[`gee_add_terrain()`](https://cidree.github.io/gee4r/reference/gee_add_terrain.md)
+raises the map with the elevations of an Earth Engine image, and all the
+layers are draped over it. `pitch` and `bearing` tilt and rotate the
+view, and `exaggeration` makes the relief stand out. Here, Sentinel-2
+images of summer 2024 over the Picos de Europa:
+
+``` r
+
+picos <- c(-4.95, 43.1, -4.65, 43.3)
+
+s2_picos <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(picos) |>
+  gee_collection_filter_date("2024-06-01", "2024-10-01") |>
+  gee_collection_map(mask_clouds) |>
+  gee_image_collection_median()
+
+gee_map(
+  s2_picos,
+  vis = list(bands = c("B4", "B3", "B2"), min = 0, max = 2500),
+  center = picos,
+  pitch = 60,
+  bearing = 20
+) |>
+  gee_add_terrain(dem, exaggeration = 1.5)
+```
+
+![](images/maps-terrain.jpg)
+
+Tilted 3D view of the Picos de Europa in natural colour
+
+Any elevation model in meters works, including your own assets, and
+collections are mosaicked. The terrain does not work with Shiny proxies:
+add it when the map is created.
 
 ## Any mapgl map
 

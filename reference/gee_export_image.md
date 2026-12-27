@@ -75,8 +75,7 @@ gee_export_image_to_asset(
 
 - x:
 
-  An `Image`. Reduce an `ImageCollection` to one image first (e.g. with
-  [`gee_image_collection_median()`](https://cidree.github.io/gee4r/reference/gee_image_collection_median.md)).
+  An `Image` or `ImageCollection`.
 
 - description:
 
@@ -186,7 +185,8 @@ gee_export_image_to_asset(
 ## Value
 
 A `gee_task` object (see
-[`gee_task_status()`](https://cidree.github.io/gee4r/reference/gee_task.md)).
+[`gee_task_status()`](https://cidree.github.io/gee4r/reference/gee_task.md)),
+or a list of them named by image id for an `ImageCollection`.
 
 ## Details
 
@@ -196,6 +196,13 @@ client does: `crs` and `crs_transform` reproject it
 is given), and `region`, `scale` and `dimensions` clip and resample it
 (`Image.clipToBoundsAndScale()`, or `Image.clip()` when only `region` is
 given).
+
+For an `ImageCollection`, one task is started per image. The id of the
+image (its `system:index`) is added to the description and to the file
+name prefix (`<prefix>_<image id>`). In `gee_export_image_to_asset()`,
+`asset_id` is the image collection to write to, which must exist (see
+[`gee_asset_create_collection()`](https://cidree.github.io/gee4r/reference/gee_asset_create_folder.md)),
+and each image is saved as `<asset_id>/<image id>`.
 
 ## See also
 
@@ -218,5 +225,14 @@ task <- gee_export_image_to_drive(
 )
 task
 gee_task_wait(task)
+
+# One task per image of a collection
+region <- c(-3.72, 40.40, -3.68, 40.43)
+tasks <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(region) |>
+  gee_collection_filter_date("2024-07-01", "2024-07-10") |>
+  gee_image_collection_select(c("B4", "B8")) |>
+  gee_export_image_to_drive("s2", folder = "gee4r", region = region, scale = 10)
+lapply(tasks, gee_task_wait)
 }
 ```

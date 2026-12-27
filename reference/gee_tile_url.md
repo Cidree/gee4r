@@ -8,7 +8,7 @@ Used by
 ## Usage
 
 ``` r
-gee_tile_url(x, vis = list())
+gee_tile_url(x, vis = list(), region = NULL)
 ```
 
 ## Arguments
@@ -26,6 +26,21 @@ gee_tile_url(x, vis = list())
   `force_rgb_output`. For features: `color`, `point_radius` and
   `stroke_width`. Names can also be given in camelCase.
 
+  For images, `stretch = "percentile"` sets `min` and `max` to the 2nd
+  and 98th percentiles of the pixels in `region` (one extra request).
+  All the bands share the same range.
+
+  For images with classes, such as land cover, `classes` is a data frame
+  with the columns `value`, `color` and, optionally, `label` (used in
+  legends). It replaces `palette`, `min` and `max`. Pixels with other
+  values are transparent.
+
+- region:
+
+  Area used by `stretch`: a bounding box `c(xmin, ymin, xmax, ymax)` in
+  degrees, an sf or terra object, or an Earth Engine geometry. Defaults
+  to the bounds of `x`.
+
 ## Value
 
 A string with the tile URL template.
@@ -40,7 +55,9 @@ load them, and the requests are billed to your project.
 
 Other mapping:
 [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md),
-[`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md)
+[`gee_add_terrain()`](https://cidree.github.io/gee4r/reference/gee_add_terrain.md),
+[`gee_map()`](https://cidree.github.io/gee4r/reference/gee_map.md),
+[`gee_map_collection()`](https://cidree.github.io/gee4r/reference/gee_map_collection.md)
 
 ## Examples
 

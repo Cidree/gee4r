@@ -60,7 +60,9 @@
 <span>  opacity <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  visible <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  before_id <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  fit <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  fit <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  legend <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  region <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -83,7 +85,14 @@ or a proxy in Shiny.</p></dd>
 (one or three band names), <code>min</code>, <code>max</code>, <code>gain</code>, <code>bias</code>, <code>gamma</code>,
 <code>palette</code> (R colors or hex codes, for one-band images), <code>opacity</code> and
 <code>force_rgb_output</code>. For features: <code>color</code>, <code>point_radius</code> and
-<code>stroke_width</code>. Names can also be given in camelCase.</p></dd>
+<code>stroke_width</code>. Names can also be given in camelCase.</p>
+<p>For images, <code>stretch = "percentile"</code> sets <code>min</code> and <code>max</code> to the 2nd and
+98th percentiles of the pixels in <code>region</code> (one extra request). All the
+bands share the same range.</p>
+<p>For images with classes, such as land cover, <code>classes</code> is a data frame
+with the columns <code>value</code>, <code>color</code> and, optionally, <code>label</code> (used in
+legends). It replaces <code>palette</code>, <code>min</code> and <code>max</code>. Pixels with other values
+are transparent.</p></dd>
 
 
 <dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
@@ -107,6 +116,18 @@ below.</p></dd>
 <dd><p>Logical. Zoom the map to the bounds of <code>x</code>? The bounds are
 computed on the server (one extra request).</p></dd>
 
+
+<dt id="arg-legend">legend<a class="anchor" aria-label="anchor" href="#arg-legend"></a></dt>
+<dd><p>Logical. Add a legend built from <code>vis</code>? Only for images drawn
+with <code>classes</code>, or with a <code>palette</code>, and <code>min</code> and <code>max</code> (or <code>stretch</code>).
+Its title is <code>name</code>, or the band when there is no name.</p></dd>
+
+
+<dt id="arg-region">region<a class="anchor" aria-label="anchor" href="#arg-region"></a></dt>
+<dd><p>Area used by <code>stretch</code>: a bounding box
+<code>c(xmin, ymin, xmax, ymax)</code> in degrees, an sf or terra object, or an
+Earth Engine geometry. Defaults to the bounds of <code>x</code>.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -115,7 +136,9 @@ computed on the server (one extra request).</p></dd>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p>Other mapping:
+<code><a href="gee_add_terrain.html">gee_add_terrain()</a></code>,
 <code><a href="gee_map.html">gee_map()</a></code>,
+<code><a href="gee_map_collection.html">gee_map_collection()</a></code>,
 <code><a href="gee_tile_url.html">gee_tile_url()</a></code></p></div>
     </div>
 
@@ -125,6 +148,28 @@ computed on the server (one extra request).</p></dd>
 <span class="r-in"><span><span class="va">dem</span> <span class="op">&lt;-</span> <span class="fu"><a href="gee_image.html">gee_image</a></span><span class="op">(</span><span class="st">"USGS/SRTMGL1_003"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">mapgl</span><span class="fu">::</span><span class="fu"><a href="https://walker-data.com/mapgl/reference/maplibre.html" class="external-link">maplibre</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">gee_add_layer</span><span class="op">(</span><span class="va">dem</span>, vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>min <span class="op">=</span> <span class="fl">0</span>, max <span class="op">=</span> <span class="fl">3000</span><span class="op">)</span>, name <span class="op">=</span> <span class="st">"dem"</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Range computed from the pixels in an area, and a legend</span></span></span>
+<span class="r-in"><span><span class="fu">mapgl</span><span class="fu">::</span><span class="fu"><a href="https://walker-data.com/mapgl/reference/maplibre.html" class="external-link">maplibre</a></span><span class="op">(</span>bounds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.5</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3</span>, <span class="fl">41</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">gee_add_layer</span><span class="op">(</span></span></span>
+<span class="r-in"><span>    <span class="va">dem</span>,</span></span>
+<span class="r-in"><span>    vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>stretch <span class="op">=</span> <span class="st">"percentile"</span>, palette <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"darkgreen"</span>, <span class="st">"khaki"</span>, <span class="st">"brown"</span><span class="op">)</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    region <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.5</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3</span>, <span class="fl">41</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    name <span class="op">=</span> <span class="st">"Elevation (m)"</span>,</span></span>
+<span class="r-in"><span>    legend <span class="op">=</span> <span class="cn">TRUE</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># Classes, with their colors and labels</span></span></span>
+<span class="r-in"><span><span class="va">forest</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  value <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">95</span><span class="op">)</span>, color <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"darkgreen"</span>, <span class="st">"turquoise"</span><span class="op">)</span>, label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Trees"</span>, <span class="st">"Mangroves"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">mapgl</span><span class="fu">::</span><span class="fu"><a href="https://walker-data.com/mapgl/reference/maplibre.html" class="external-link">maplibre</a></span><span class="op">(</span>bounds <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="fl">4.5</span>, <span class="fl">40</span>, <span class="op">-</span><span class="fl">3</span>, <span class="fl">41</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">gee_add_layer</span><span class="op">(</span></span></span>
+<span class="r-in"><span>    <span class="fu"><a href="gee_image.html">gee_image</a></span><span class="op">(</span><span class="st">"ESA/WorldCover/v200/2021"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    vis <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>classes <span class="op">=</span> <span class="va">forest</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>    name <span class="op">=</span> <span class="st">"Forest"</span>,</span></span>
+<span class="r-in"><span>    legend <span class="op">=</span> <span class="cn">TRUE</span></span></span>
+<span class="r-in"><span>  <span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Any mapgl map, e.g. Mapbox (needs a Mapbox access token)</span></span></span>
 <span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nchar.html" class="external-link">nzchar</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"MAPBOX_PUBLIC_TOKEN"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span></span>

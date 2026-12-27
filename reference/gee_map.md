@@ -18,6 +18,7 @@ gee_map(
   center = TRUE,
   style = NULL,
   engine = c("maplibre", "mapbox"),
+  legend = FALSE,
   ...
 )
 ```
@@ -37,6 +38,15 @@ gee_map(
   `force_rgb_output`. For features: `color`, `point_radius` and
   `stroke_width`. Names can also be given in camelCase.
 
+  For images, `stretch = "percentile"` sets `min` and `max` to the 2nd
+  and 98th percentiles of the pixels in `region` (one extra request).
+  All the bands share the same range.
+
+  For images with classes, such as land cover, `classes` is a data frame
+  with the columns `value`, `color` and, optionally, `label` (used in
+  legends). It replaces `palette`, `min` and `max`. Pixels with other
+  values are transparent.
+
 - name:
 
   Layer id (shown in layer controls). Generated when `NULL`.
@@ -46,7 +56,8 @@ gee_map(
   Zoom to `x`? `TRUE` computes the bounds of `x` on the server (one
   extra request); `FALSE` shows the whole world. Can also be an sf
   object or bbox, or a bounding box `c(xmin, ymin, xmax, ymax)` (or
-  terra `SpatExtent`) in degrees, to zoom to.
+  terra `SpatExtent`) in degrees, to zoom to. It is also the area used
+  by `stretch` (see `vis`).
 
 - style:
 
@@ -64,6 +75,12 @@ gee_map(
   `MAPBOX_PUBLIC_TOKEN` environment variable or the `access_token`
   argument).
 
+- legend:
+
+  Logical. Add a legend built from `vis`? Only for images drawn with
+  `classes`, or with a `palette`, and `min` and `max` (or `stretch`).
+  Its title is `name`, or the band when there is no name.
+
 - ...:
 
   Further arguments passed to
@@ -79,6 +96,8 @@ A mapgl map (htmlwidget).
 
 Other mapping:
 [`gee_add_layer()`](https://cidree.github.io/gee4r/reference/gee_add_layer.md),
+[`gee_add_terrain()`](https://cidree.github.io/gee4r/reference/gee_add_terrain.md),
+[`gee_map_collection()`](https://cidree.github.io/gee4r/reference/gee_map_collection.md),
 [`gee_tile_url()`](https://cidree.github.io/gee4r/reference/gee_tile_url.md)
 
 ## Examples

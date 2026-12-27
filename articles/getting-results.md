@@ -127,26 +127,31 @@ r <- gee_as_terra(
 )
 ```
 
-An `ImageCollection` must be reduced to a single image first, for
-example with
-[`gee_image_collection_median()`](https://cidree.github.io/gee4r/reference/gee_image_collection_median.md),
-[`gee_image_collection_mosaic()`](https://cidree.github.io/gee4r/reference/gee_image_collection_mosaic.md)
-or
-[`gee_collection_first()`](https://cidree.github.io/gee4r/reference/gee_collection_first.md).
-To download several images of a collection, map over them in R:
+From an `ImageCollection`,
+[`gee_as_terra()`](https://cidree.github.io/gee4r/reference/gee_as_terra.md)
+returns a raster time series: one layer per image and band, named
+`<image id>_<band>`, with the dates of the images in
+[`terra::time()`](https://rspatial.github.io/terra/reference/time.html).
+Filter the collection by area and dates first, since each image takes at
+least one request:
 
 ``` r
 
-s2 <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+ndvi_series <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
   gee_collection_filter_bounds(madrid) |>
-  gee_collection_filter_date("2024-07-01", "2024-07-15")
+  gee_collection_filter_date("2024-07-01", "2024-07-15") |>
+  gee_collection_map(\(img) {
+    img$normalizedDifference(c("B8", "B4"))$
+      rename("ndvi")$
+      copyProperties(img, list("system:time_start"))
+  }) |>
+  gee_as_terra(region = madrid, scale = 20)
 
-ids <- s2 |> gee_collection_aggregate_array("system:index") |> gee_get_info()
-rasters <- lapply(ids, \(id) {
-  gee_image(paste0("COPERNICUS/S2_SR_HARMONIZED/", id)) |>
-    gee_as_terra(region = madrid, scale = 20, bands = c("B4", "B8"))
-})
+terra::time(ndvi_series)
 ```
+
+`normalizedDifference()` returns a new image without the date of the
+original one, so `copyProperties()` is needed to keep it.
 
 ## Vector data: `gee_as_sf()` and `gee_as_duckspatial()`
 
@@ -406,6 +411,25 @@ gee_export_image_to_gcs(ndvi, bucket = "my-bucket", description = "ndvi_madrid_2
 
 gee_export_image_to_asset(ndvi, asset_id = "exports/ndvi_madrid_2024",
                           region = madrid, scale = 10)
+```
+
+From an `ImageCollection`, the same functions start one task per image
+and return a list of tasks. The image id is added to the description and
+the file name. For assets, `asset_id` is an existing image collection:
+
+``` r
+
+s2 <- gee_image_collection("COPERNICUS/S2_SR_HARMONIZED") |>
+  gee_collection_filter_bounds(madrid) |>
+  gee_collection_filter_date("2024-07-01", "2024-07-15") |>
+  gee_image_collection_select(c("B4", "B8"))
+
+tasks <- gee_export_image_to_drive(s2, description = "s2_madrid", folder = "gee4r",
+                                   region = madrid, scale = 10)
+lapply(tasks, gee_task_wait)
+
+gee_asset_create_collection("exports/s2_madrid", parents = TRUE)
+gee_export_image_to_asset(s2, asset_id = "exports/s2_madrid", region = madrid, scale = 10)
 ```
 
 ### Exporting tables
