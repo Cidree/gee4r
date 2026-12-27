@@ -12,7 +12,9 @@ gee_add_layer(
   opacity = 1,
   visible = TRUE,
   before_id = NULL,
-  fit = FALSE
+  fit = FALSE,
+  legend = FALSE,
+  region = NULL
 )
 }
 \arguments{
@@ -26,7 +28,11 @@ or a proxy in Shiny.}
 (one or three band names), \code{min}, \code{max}, \code{gain}, \code{bias}, \code{gamma},
 \code{palette} (R colors or hex codes, for one-band images), \code{opacity} and
 \code{force_rgb_output}. For features: \code{color}, \code{point_radius} and
-\code{stroke_width}. Names can also be given in camelCase.}
+\code{stroke_width}. Names can also be given in camelCase.
+
+For images, \code{stretch = "percentile"} sets \code{min} and \code{max} to the 2nd and
+98th percentiles of the pixels in \code{region} (one extra request). All the
+bands share the same range.}
 
 \item{name}{Layer id (shown in layer controls). Generated when \code{NULL}.}
 
@@ -39,6 +45,14 @@ below.}
 
 \item{fit}{Logical. Zoom the map to the bounds of \code{x}? The bounds are
 computed on the server (one extra request).}
+
+\item{legend}{Logical. Add a continuous legend built from \code{vis}? Only for
+images drawn with a \code{palette}, and \code{min} and \code{max} (or \code{stretch}). Its
+title is \code{name}, or the band when there is no name.}
+
+\item{region}{Area used by \code{stretch}: a bounding box
+\code{c(xmin, ymin, xmax, ymax)} in degrees, an sf or terra object, or an
+Earth Engine geometry. Defaults to the bounds of \code{x}.}
 }
 \value{
 The map, with the layer added.
@@ -52,6 +66,16 @@ dem <- gee_image("USGS/SRTMGL1_003")
 mapgl::maplibre() |>
   gee_add_layer(dem, vis = list(min = 0, max = 3000), name = "dem")
 
+# Range computed from the pixels in an area, and a legend
+mapgl::maplibre(bounds = c(-4.5, 40, -3, 41)) |>
+  gee_add_layer(
+    dem,
+    vis = list(stretch = "percentile", palette = c("darkgreen", "khaki", "brown")),
+    region = c(-4.5, 40, -3, 41),
+    name = "Elevation (m)",
+    legend = TRUE
+  )
+
 # Any mapgl map, e.g. Mapbox (needs a Mapbox access token)
 if (nzchar(Sys.getenv("MAPBOX_PUBLIC_TOKEN"))) {
   mapgl::mapboxgl(style = mapgl::mapbox_style("satellite")) |>
@@ -62,6 +86,7 @@ if (nzchar(Sys.getenv("MAPBOX_PUBLIC_TOKEN"))) {
 \seealso{
 Other mapping:
 \code{\link[=gee_map]{gee_map()}},
+\code{\link[=gee_map_collection]{gee_map_collection()}},
 \code{\link[=gee_tile_url]{gee_tile_url()}}
 }
 \concept{mapping}

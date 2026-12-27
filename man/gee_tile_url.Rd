@@ -4,7 +4,7 @@
 \alias{gee_tile_url}
 \title{Tile URL of an Earth Engine object}
 \usage{
-gee_tile_url(x, vis = list())
+gee_tile_url(x, vis = list(), region = NULL)
 }
 \arguments{
 \item{x}{An \code{Image}, \code{ImageCollection} (mosaicked), \code{FeatureCollection},
@@ -14,7 +14,15 @@ gee_tile_url(x, vis = list())
 (one or three band names), \code{min}, \code{max}, \code{gain}, \code{bias}, \code{gamma},
 \code{palette} (R colors or hex codes, for one-band images), \code{opacity} and
 \code{force_rgb_output}. For features: \code{color}, \code{point_radius} and
-\code{stroke_width}. Names can also be given in camelCase.}
+\code{stroke_width}. Names can also be given in camelCase.
+
+For images, \code{stretch = "percentile"} sets \code{min} and \code{max} to the 2nd and
+98th percentiles of the pixels in \code{region} (one extra request). All the
+bands share the same range.}
+
+\item{region}{Area used by \code{stretch}: a bounding box
+\code{c(xmin, ymin, xmax, ymax)} in degrees, an sf or terra object, or an
+Earth Engine geometry. Defaults to the bounds of \code{x}.}
 }
 \value{
 A string with the tile URL template.
@@ -38,6 +46,7 @@ gee_image("USGS/SRTMGL1_003") |>
 \seealso{
 Other mapping:
 \code{\link[=gee_add_layer]{gee_add_layer()}},
-\code{\link[=gee_map]{gee_map()}}
+\code{\link[=gee_map]{gee_map()}},
+\code{\link[=gee_map_collection]{gee_map_collection()}}
 }
 \concept{mapping}

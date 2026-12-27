@@ -35,6 +35,7 @@ reference:
 - title: Dataset catalog
   contents:
   - gee_search_datasets
+  - gee_dataset_vis
 - title: Constructors
   desc: Create Earth Engine objects from asset ids, values and spatial data.
   contents:
@@ -74,6 +75,7 @@ reference:
 - title: Mapping
   contents:
   - gee_map
+  - gee_map_collection
   - gee_add_layer
   - gee_tile_url
 - title: Thumbnails and download URLs

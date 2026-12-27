@@ -37,6 +37,28 @@ gee_map(
 
 Masked pixels (here, values of 0 or less) are transparent. Global images such as the SRTM elevation model cover the whole world, so `center` zooms to a bounding box `c(xmin, ymin, xmax, ymax)` instead. It also accepts sf objects and terra extents. With the default `center = TRUE`, gee4r computes the bounds of the object on the Earth Engine servers.
 
+## Range, legend and recommended styles
+
+If you do not know the range of the values, `stretch = "percentile"` sets `min` and `max` to the 2nd and 98th percentiles of the pixels in the area of the map. `legend = TRUE` adds a legend with the same palette and range:
+
+```{r}
+gee_map(
+  dem,
+  vis = list(stretch = "percentile", palette = c("#1a9850", "#fee08b", "#d73027", "white")),
+  name = "Elevation (m)",
+  center = c(-4.5, 40, -3, 41),
+  legend = TRUE
+)
+```
+
+![Elevation of the Sierra de Guadarrama, with a legend of the computed range](images/maps-legend.jpg)
+
+`gee_dataset_vis()` returns the visualization that Google recommends for a dataset of the Earth Engine catalog, ready for `vis`:
+
+```{r}
+gee_map(dem, vis = gee_dataset_vis("USGS/SRTMGL1_003"), center = c(-4.5, 40, -3, 41))
+```
+
 ## Computed images
 
 Any computation can be mapped: Earth Engine computes the tiles that are visible at each zoom level. Here, a hillshade computed from the elevation model:
@@ -73,6 +95,22 @@ gee_map(s2, vis = list(bands = c("B4", "B3", "B2"), min = 0, max = 3000, gamma =
 ![Natural-colour Sentinel-2 composite of Madrid in summer 2024](images/maps-s2-rgb.jpg)
 
 Image collections are mosaicked before mapping (the last image of the collection on top), so reduce them first, e.g. with `gee_image_collection_median()`, to control how they are combined.
+
+## Images by date
+
+`gee_map_collection()` adds each image of a collection as a layer named by its date, and a control to show them one at a time. It needs mapgl 0.5.2 or later. Each image is one request, so filter the collection first (`max_images` is 20 by default):
+
+```{r}
+gee_image_collection("MODIS/061/MOD13Q1") |>
+  gee_collection_filter_date("2024-01-01", "2024-06-01") |>
+  gee_map_collection(
+    vis = gee_dataset_vis("MODIS/061/MOD13Q1"),
+    center = c(-10, 36, 4, 44),
+    legend = TRUE
+  )
+```
+
+![MODIS NDVI of the Iberian Peninsula on 1 January 2024, with a layers control and a legend](images/maps-collection.jpg)
 
 ## Vector data
 

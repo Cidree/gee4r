@@ -54,4 +54,8 @@ gee_search_datasets("elevation", type = "image")
 gee_search_datasets("canopy height", source = "all")
 \dontshow{\}) # examplesIf}
 }
+\seealso{
+Other catalog:
+\code{\link[=gee_dataset_vis]{gee_dataset_vis()}}
+}
 \concept{catalog}

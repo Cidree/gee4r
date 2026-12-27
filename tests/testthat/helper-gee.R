@@ -28,7 +28,7 @@ local_gee_session <- function(env = parent.frame()) {
 
 # Clean session state (no credentials).
 local_clean_session <- function(env = parent.frame()) {
-  vars <- c("auth", "token", "project", "initialized", "live_algorithms", "catalog")
+  vars <- c("auth", "token", "project", "initialized", "live_algorithms", "catalog", "dataset_vis")
   old <- mget(vars, envir = .gee_env, ifnotfound = rep(list(NULL), length(vars)))
   for (v in vars) {
     if (exists(v, envir = .gee_env, inherits = FALSE)) rm(list = v, envir = .gee_env)

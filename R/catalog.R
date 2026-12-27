@@ -70,6 +70,135 @@ gee_search_datasets <- function(pattern = NULL, source = c("official", "communit
   catalog
 }
 
+#' Recommended visualization of a dataset
+#'
+#' Returns the visualization parameters that Google recommends for an image or
+#' image collection of the Earth Engine public data catalog, ready for the
+#' `vis` argument of [gee_map()] and [gee_add_layer()]. It does not need
+#' [gee_initialize()].
+#'
+#' The styles come from the catalog metadata published by Google
+#' (<https://storage.googleapis.com/earthengine-stac/catalog/catalog.json>).
+#' They apply to the original bands and values of the dataset, so they may not
+#' suit computed images. Some of them only have `bands`, without a range:
+#' datasets with classes, such as `"ESA/WorldCover/v200"`, are drawn with the
+#' colors stored in the image.
+#'
+#' @param id Dataset ID, e.g. `"USGS/SRTMGL1_003"` (see
+#'   [gee_search_datasets()]). Community datasets are not included.
+#' @param style Name of the style, for datasets with several of them. By
+#'   default, the first one, with a message that lists the others.
+#'
+#' @returns A named list of visualization parameters.
+#' @family catalog
+#' @export
+#' @examplesIf interactive()
+#' gee_dataset_vis("USGS/SRTMGL1_003")
+#' gee_dataset_vis("ECMWF/ERA5/DAILY", style = "Daily mean surface pressure")
+#'
+#' # Change some of the parameters
+#' vis <- gee_dataset_vis("MODIS/061/MOD13Q1")
+#' modifyList(vis, list(max = 9000))
+gee_dataset_vis <- function(id, style = NULL) {
+  assert_string(id)
+  assert_string(style, null_ok = TRUE)
+  styles <- .gee_env$dataset_vis[[id]]
+  if (is.null(styles)) {
+    styles <- dataset_styles(dataset_metadata(id), id)
+    .gee_env$dataset_vis[[id]] <- styles
+  }
+  if (length(styles) == 0) {
+    cli::cli_abort("The catalog has no image style for {.val {id}}.")
+  }
+  if (is.null(style)) {
+    if (length(styles) > 1) {
+      cli::cli_inform(c(
+        "Using the style {.val {names(styles)[1]}}.",
+        "i" = "Other styles: {.val {names(styles)[-1]}}."
+      ))
+    }
+    return(styles[[1]])
+  }
+  if (!style %in% names(styles)) {
+    cli::cli_abort(c(
+      "{.val {id}} has no style {.val {style}}.",
+      "i" = "Available styles: {.val {names(styles)}}."
+    ))
+  }
+  styles[[style]]
+}
+
+#' Metadata (STAC) of a dataset in Google's catalog
+#' @keywords internal
+#' @noRd
+dataset_metadata <- function(id, call = rlang::caller_env()) {
+  # Datasets are grouped by the first part of the ID, or by project.
+  parts <- strsplit(id, "/", fixed = TRUE)[[1]]
+  folder <- if (parts[1] == "projects" && length(parts) > 1) parts[2] else parts[1]
+  if (folder == "openet") folder <- "OpenET"
+  url <- sprintf(
+    "https://storage.googleapis.com/earthengine-stac/catalog/%s/%s.json",
+    utils::URLencode(folder, reserved = TRUE),
+    utils::URLencode(gsub("/", "_", id, fixed = TRUE), reserved = TRUE)
+  )
+  tryCatch(
+    httr2::request(url) |>
+      httr2::req_user_agent(gee_user_agent()) |>
+      httr2::req_retry(max_tries = 3) |>
+      httr2::req_perform() |>
+      httr2::resp_body_json(check_type = FALSE),
+    error = function(e) {
+      if (inherits(e, "httr2_http_404")) {
+        cli::cli_abort(c(
+          "Dataset {.val {id}} not found in the Earth Engine catalog.",
+          "i" = "Find dataset IDs with {.fn gee_search_datasets}."
+        ), call = call)
+      }
+      cli::cli_abort("Could not download the metadata of {.val {id}}.", parent = e, call = call)
+    }
+  )
+}
+
+# CSS colors that R does not have, or has with another value.
+.css_colors <- c(
+  green = "#008000", purple = "#800080", maroon = "#800000", olive = "#808000", teal = "#008080"
+)
+
+#' Image styles in the metadata of a dataset, as named `vis` lists
+#' @keywords internal
+#' @noRd
+dataset_styles <- function(meta, id) {
+  styles <- list()
+  for (s in meta$summaries[["gee:visualizations"]]) {
+    image <- s$image_visualization
+    if (is.null(image)) next
+    v <- image$band_vis %||% image
+    vis <- lapply(
+      list(
+        bands = v$bands %||% v$band_names, min = v$min, max = v$max,
+        gain = v$gain, bias = v$bias, gamma = v$gamma, palette = v$palette
+      ),
+      unlist
+    )
+    vis <- vis[lengths(vis) > 0]
+    if (!is.null(vis$min) || !is.null(vis$max)) {
+      # Earth Engine takes a range or a gain, not both. The range is in raw
+      # values, except in WorldClim 1, where it is already scaled.
+      if (startsWith(id, "WORLDCLIM/V1/") && !is.null(vis$gain)) {
+        vis$min <- vis$min / vis$gain
+        vis$max <- vis$max / vis$gain
+      }
+      vis$gain <- vis$bias <- NULL
+    }
+    if (!is.null(vis$palette)) {
+      css <- vis$palette %in% names(.css_colors)
+      vis$palette[css] <- .css_colors[vis$palette[css]]
+    }
+    styles[[s$display_name]] <- styles[[s$display_name]] %||% vis
+  }
+  styles
+}
+
 #' Load a dataset catalog from memory, the disk cache or the network
 #'
 #' @keywords internal

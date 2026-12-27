@@ -127,7 +127,7 @@ All functions start with `gee_`. They fall into a few families:
 | Constructors | `gee_image()`, `gee_image_collection()`, `gee_feature_collection()`, `gee_geometry()`, `gee_number()` | Create Earth Engine objects from asset IDs or R values |
 | Algorithms | `gee_image_*()`, `gee_image_collection_*()`, `gee_collection_*()`, `gee_reducer_*()`, `gee_filter_*()`, ... | Process data on the servers |
 | Results | `gee_get_info()`, `gee_as_terra()`, `gee_as_sf()`, `gee_as_duckspatial()` | Bring results into R |
-| Maps | `gee_map()`, `gee_add_layer()` | Interactive maps |
+| Maps | `gee_map()`, `gee_map_collection()`, `gee_add_layer()` | Interactive maps |
 | Exports | `gee_export_image_to_drive()`, ..., `gee_task_wait()`, `gee_task_download()` | Large outputs as batch tasks |
 
 The algorithm functions are generated from the list of Earth Engine algorithms, and named after them in snake_case: `Image.normalizedDifference` is `gee_image_normalized_difference()`, `ImageCollection.median` is `gee_image_collection_median()`, and `Reducer.mean` is `gee_reducer_mean()`. Their first argument is the object they work on, so they chain with the native pipe `|>`. Every one has a help page, and `gee_algorithms()` searches them:

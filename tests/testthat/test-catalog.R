@@ -106,3 +106,71 @@ describe("gee_search_datasets()", {
     expect_error(gee_search_datasets(regex = NA), "TRUE")
   })
 })
+
+# Mocks the metadata of a dataset; the requested URLs are kept in `$urls`.
+local_dataset <- function(..., env = parent.frame()) {
+  local_clean_session(env)
+  seen <- new.env()
+  httr2::local_mocked_responses(function(req) {
+    seen$urls <- c(seen$urls, req$url)
+    httr2::response_json(body = list(summaries = list(`gee:visualizations` = list(...))))
+  }, env = env)
+  seen
+}
+band_style <- function(name, ...) {
+  list(display_name = name, image_visualization = list(band_vis = list(...)))
+}
+
+describe("gee_dataset_vis()", {
+  it("returns the recommended style and caches it", {
+    seen <- local_dataset(band_style(
+      "Elevation",
+      bands = list("elevation"), min = list(0), max = list(6000), gamma = list(1.6)
+    ))
+    vis <- gee_dataset_vis("USGS/SRTMGL1_003")
+    expect_equal(vis, list(bands = "elevation", min = 0, max = 6000, gamma = 1.6))
+    gee_dataset_vis("USGS/SRTMGL1_003")
+    expect_length(seen$urls, 1)
+    expect_match(seen$urls, "/catalog/USGS/USGS_SRTMGL1_003.json$")
+  })
+
+  it("finds datasets stored in projects", {
+    seen <- local_dataset(band_style("A", bands = list("a")))
+    gee_dataset_vis("projects/sat-io/open-datasets/x")
+    gee_dataset_vis("projects/openet/assets/y")
+    expect_match(seen$urls[1], "/catalog/sat-io/projects_sat-io_open-datasets_x.json$")
+    expect_match(seen$urls[2], "/catalog/OpenET/projects_openet_assets_y.json$")
+  })
+
+  it("chooses between several styles", {
+    local_dataset(band_style("A", bands = list("a")), band_style("B", bands = list("b")))
+    expect_message(vis <- gee_dataset_vis("X/Y"), "Other styles")
+    expect_equal(vis$bands, "a")
+    expect_no_message(vis <- gee_dataset_vis("X/Y", style = "B"))
+    expect_equal(vis$bands, "b")
+    expect_error(gee_dataset_vis("X/Y", style = "C"), "no style")
+  })
+
+  it("keeps the range in raw values and drops the gain", {
+    ndvi <- band_style("A", bands = list("NDVI"), min = list(0), max = list(8000), gain = list(1e-4))
+    local_dataset(ndvi)
+    expect_equal(gee_dataset_vis("MODIS/X"), list(bands = "NDVI", min = 0, max = 8000))
+    local_dataset(band_style("A", bands = list("bio01"), min = list(-23), max = list(30), gain = list(0.1)))
+    expect_equal(gee_dataset_vis("WORLDCLIM/V1/BIO"), list(bands = "bio01", min = -230, max = 300))
+  })
+
+  it("converts CSS colors", {
+    local_dataset(band_style("A", bands = list("a"), palette = list("green", "teal", "ff0000")))
+    expect_equal(gee_dataset_vis("X/Y")$palette, c("#008000", "#008080", "ff0000"))
+  })
+
+  it("fails without style, dataset or connection", {
+    local_dataset(list(display_name = "T", table_visualization = list(color = "red")))
+    expect_error(gee_dataset_vis("X/Y"), "no image style")
+    httr2::local_mocked_responses(function(req) httr2::response(status_code = 404))
+    expect_error(gee_dataset_vis("X/Z"), "^Dataset .* not found")
+    httr2::local_mocked_responses(function(req) httr2::response(status_code = 403))
+    expect_error(gee_dataset_vis("X/Z"), "Could not download")
+    expect_error(gee_dataset_vis(1), "string")
+  })
+})

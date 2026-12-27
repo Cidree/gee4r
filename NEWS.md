@@ -6,6 +6,14 @@
 
 * `gee_export_image_to_drive()`, `gee_export_image_to_gcs()` and `gee_export_image_to_asset()` accept an `ImageCollection` and start one task per image.
 
+* `gee_map_collection()` maps the images of a collection as layers named by date, with a control to show them one at a time.
+
+* `gee_map()` and `gee_add_layer()` gain a `legend` argument that adds a legend built from the palette and range in `vis`.
+
+* `vis = list(stretch = "percentile")` computes `min` and `max` from the pixels in the area of the map. `gee_add_layer()` and `gee_tile_url()` gain a `region` argument to choose that area.
+
+* `gee_dataset_vis()` returns the visualization that Google recommends for a dataset of the Earth Engine catalog.
+
 # gee4r 0.1.0
 
 * Initial CRAN release.

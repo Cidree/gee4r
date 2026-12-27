@@ -140,6 +140,31 @@ describe("live: maps", {
   })
 })
 
+describe("live: map styles", {
+  it("computes the percentile stretch of one or several images", {
+    skip_if_no_gee()
+    dem <- gee_image("USGS/SRTMGL1_003")
+    vis <- list(stretch = "percentile")
+    region <- c(-4.5, 40, -3, 41)
+    one <- stretch_vis(list(dem), vis, region)
+    expect_gt(one$min, 300)
+    expect_lt(one$max, 2430)
+    expect_gt(one$max, one$min)
+    two <- stretch_vis(list(dem, dem$multiply(2)), vis, region)
+    expect_equal(two$min, one$min, tolerance = 0.01)
+    expect_equal(two$max, 2 * one$max, tolerance = 0.01)
+  })
+
+  it("maps a collection with the recommended style", {
+    skip_if_no_gee()
+    skip_if_not_installed("mapgl", "0.5.2")
+    m <- gee_image_collection("MODIS/061/MOD13Q1") |>
+      gee_collection_filter_date("2024-01-01", "2024-02-01") |>
+      gee_map_collection(vis = gee_dataset_vis("MODIS/061/MOD13Q1"), center = FALSE, legend = TRUE)
+    expect_equal(vapply(m$x$layers, `[[`, "", "id"), c("2024-01-01", "2024-01-17"))
+  })
+})
+
 describe("live: catalog", {
   it("finds datasets in the public catalog", {
     skip_on_cran()

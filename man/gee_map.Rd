@@ -11,6 +11,7 @@ gee_map(
   center = TRUE,
   style = NULL,
   engine = c("maplibre", "mapbox"),
+  legend = FALSE,
   ...
 )
 }
@@ -21,14 +22,19 @@ gee_map(
 (one or three band names), \code{min}, \code{max}, \code{gain}, \code{bias}, \code{gamma},
 \code{palette} (R colors or hex codes, for one-band images), \code{opacity} and
 \code{force_rgb_output}. For features: \code{color}, \code{point_radius} and
-\code{stroke_width}. Names can also be given in camelCase.}
+\code{stroke_width}. Names can also be given in camelCase.
+
+For images, \code{stretch = "percentile"} sets \code{min} and \code{max} to the 2nd and
+98th percentiles of the pixels in \code{region} (one extra request). All the
+bands share the same range.}
 
 \item{name}{Layer id (shown in layer controls). Generated when \code{NULL}.}
 
 \item{center}{Zoom to \code{x}? \code{TRUE} computes the bounds of \code{x} on the server
 (one extra request); \code{FALSE} shows the whole world. Can also be an sf
 object or bbox, or a bounding box \code{c(xmin, ymin, xmax, ymax)} (or terra
-\code{SpatExtent}) in degrees, to zoom to.}
+\code{SpatExtent}) in degrees, to zoom to. It is also the area used by
+\code{stretch} (see \code{vis}).}
 
 \item{style}{Map style passed to \code{\link[mapgl:maplibre]{mapgl::maplibre()}} or
 \code{\link[mapgl:mapboxgl]{mapgl::mapboxgl()}}, e.g. \code{mapgl::carto_style("positron")} or
@@ -38,6 +44,10 @@ object or bbox, or a bounding box \code{c(xmin, ymin, xmax, ymax)} (or terra
 or \code{"mapbox"} (Mapbox GL JS, needs a Mapbox access token in the
 \code{MAPBOX_PUBLIC_TOKEN} environment variable or the \code{access_token}
 argument).}
+
+\item{legend}{Logical. Add a continuous legend built from \code{vis}? Only for
+images drawn with a \code{palette}, and \code{min} and \code{max} (or \code{stretch}). Its
+title is \code{name}, or the band when there is no name.}
 
 \item{...}{Further arguments passed to \code{\link[mapgl:maplibre]{mapgl::maplibre()}} or
 \code{\link[mapgl:mapboxgl]{mapgl::mapboxgl()}}.}
@@ -63,6 +73,7 @@ if (nzchar(Sys.getenv("MAPBOX_PUBLIC_TOKEN"))) {
 \seealso{
 Other mapping:
 \code{\link[=gee_add_layer]{gee_add_layer()}},
+\code{\link[=gee_map_collection]{gee_map_collection()}},
 \code{\link[=gee_tile_url]{gee_tile_url()}}
 }
 \concept{mapping}

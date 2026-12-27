@@ -129,3 +129,168 @@ describe("gee_add_layer() and gee_map()", {
     expect_error(mapgl::maplibre() |> gee_add_layer(gee_image("X"), fit = NA), "fit")
   })
 })
+
+# Mocks for maps, bounds, collection listings and percentiles. The bodies of
+# the value:compute requests are kept in `$bodies`.
+local_map_mocks <- function(stats = list(list(b_p2 = 10, b_p98 = 200)), images = NULL, env = parent.frame()) {
+  seen <- new.env()
+  seen$bodies <- list()
+  httr2::local_mocked_responses(function(req) {
+    if (endpoint_of(req) == "maps") return(mock_maps(req))
+    text <- as.character(jsonlite::toJSON(request_json(req), auto_unbox = TRUE))
+    seen$bodies <- c(seen$bodies, text)
+    if (grepl("Reducer.percentile", text, fixed = TRUE)) {
+      httr2::response_json(body = list(result = stats))
+    } else if (grepl("Collection.toList", text, fixed = TRUE)) {
+      httr2::response_json(body = list(result = images))
+    } else {
+      mock_maps(req)
+    }
+  }, env = env)
+  seen
+}
+
+fake_image <- function(id, date = NULL) {
+  out <- list(id = id, names = list("b"), types = list(b = list(type = "PixelType", precision = "float")))
+  if (!is.null(date)) out$date <- as.numeric(as.POSIXct(date, tz = "UTC")) * 1000
+  out
+}
+
+describe("percentile stretch", {
+  it("replaces stretch by one range for all the bands", {
+    local_gee_session()
+    seen <- local_map_mocks(list(list(B4_p2 = 100, B4_p98 = 900, B3_p2 = 50, B3_p98 = 800)))
+    vis <- stretch_vis(
+      list(gee_image("X")), list(bands = c("B4", "B3"), stretch = "percentile"), c(0, 0, 1, 1)
+    )
+    expect_equal(vis, list(bands = c("B4", "B3"), min = 50, max = 900))
+    # A region makes the request of the bounds unnecessary
+    expect_length(seen$bodies, 1)
+  })
+
+  it("uses the bounds of the image without region", {
+    local_gee_session()
+    seen <- local_map_mocks()
+    vis <- stretch_vis(list(gee_image("X")), list(stretch = "percentile"))
+    expect_equal(vis, list(min = 10, max = 200))
+    expect_length(seen$bodies, 2)
+  })
+
+  it("leaves vis unchanged without stretch", {
+    vis <- list(min = 0, max = 1)
+    expect_identical(stretch_vis(list(gee_image("X")), vis), vis)
+  })
+
+  it("reads the area of `center` once in gee_map()", {
+    skip_if_not_installed("mapgl")
+    local_gee_session()
+    seen <- local_map_mocks()
+    m <- gee_map(gee_image("X"), vis = list(stretch = "percentile"))
+    expect_length(seen$bodies, 2)
+    expect_equal(unlist(m$x$fitBounds$bounds), c(-4, 40, -3, 41))
+  })
+
+  it("fails with wrong parameters or no usable data", {
+    local_gee_session()
+    stretch <- function(vis, x = gee_image("X")) gee_tile_url(x, vis, region = c(0, 0, 1, 1))
+    expect_error(stretch(list(stretch = "sigma")), "percentile")
+    expect_error(stretch(list(stretch = "percentile", min = 0)), "not both")
+    expect_error(stretch(list(stretch = "percentile"), gee_feature_collection("T")), "for features")
+    local_map_mocks(list(list(a_p2 = 1, a_p98 = 2, b_p2 = 1, b_p98 = 2)))
+    expect_error(stretch(list(stretch = "percentile")), "needs .*bands")
+    local_map_mocks(list(list(b_p2 = NULL, b_p98 = NULL)))
+    expect_error(stretch(list(stretch = "percentile")), "no data")
+    local_map_mocks(list(list(b_p2 = 1, b_p98 = 1)))
+    expect_error(stretch(list(stretch = "percentile")), "single value")
+  })
+})
+
+describe("legend = TRUE", {
+  skip_if_not_installed("mapgl")
+
+  it("adds a legend with the palette and range of vis", {
+    local_gee_session()
+    httr2::local_mocked_responses(mock_maps)
+    vis <- list(min = 0, max = 1675, palette = c("white", "darkgreen"))
+    m <- gee_map(gee_image("X"), vis = vis, name = "dem", legend = TRUE)
+    html <- m$x$legend_html
+    expect_match(html, "#ffffff, #006400")
+    expect_match(html, ">0</span>")
+    expect_match(html, ">1675</span>")
+    expect_match(html, ">dem</h2>")
+    expect_match(html, "data-layer-id=\"dem\"")
+    # Legends add up
+    m <- gee_add_layer(m, gee_image("Y"), vis = c(vis, bands = "B1"), legend = TRUE)
+    expect_match(m$x$legend_html, ">dem</h2>.*>B1</h2>")
+    expect_null(gee_map(gee_image("X"), vis = vis)$x$legend_html)
+  })
+
+  it("shows the range of the stretch", {
+    local_gee_session()
+    local_map_mocks()
+    m <- gee_map(gee_image("X"), vis = list(stretch = "percentile", palette = "red"), legend = TRUE)
+    expect_match(m$x$legend_html, ">10</span>.*>200</span>")
+    expect_match(m$x$legend_html, "#ff0000, #ff0000")
+  })
+
+  it("needs a palette and a range", {
+    local_gee_session()
+    httr2::local_mocked_responses(mock_maps)
+    legend <- function(vis, x = gee_image("X")) gee_map(x, vis = vis, legend = TRUE)
+    expect_error(legend(list(min = 0, max = 1)), "palette")
+    expect_error(legend(list(palette = "red")), "palette")
+    expect_error(legend(list(color = "red"), gee_feature_collection("T")), "needs an image")
+    expect_error(gee_map(gee_image("X"), legend = NA), "legend")
+  })
+})
+
+describe("gee_map_collection()", {
+  skip_if_not_installed("mapgl", "0.5.2")
+
+  it("adds one layer per image and shows the first one", {
+    local_gee_session()
+    local_map_mocks(
+      stats = list(list(b_p2 = 10, b_p98 = 200), list(b_p2 = 5, b_p98 = 100)),
+      images = list(fake_image("i1", "2024-01-01"), fake_image("i2", "2024-02-01"))
+    )
+    m <- gee_map_collection(
+      gee_image_collection("X"),
+      vis = list(stretch = "percentile", palette = c("white", "red")), legend = TRUE
+    )
+    expect_equal(vapply(m$x$layers, `[[`, "", "id"), c("2024-01-01", "2024-02-01"))
+    expect_equal(vapply(m$x$layers, \(l) l$layout$visibility, ""), c("visible", "none"))
+    expect_equal(m$x$layers_control$mode, "single")
+    expect_match(m$x$legend_html, ">5</span>.*>200</span>")
+    expect_equal(unlist(m$x$fitBounds$bounds), c(-4, 40, -3, 41))
+  })
+
+  it("names layers by date and id", {
+    images <- list(
+      fake_image("a", "2024-01-01"), fake_image("b", "2024-01-01"),
+      fake_image("c", "2024-01-02"), fake_image("d"), fake_image("e")
+    )
+    expect_equal(
+      collection_layer_names(images),
+      c("2024-01-01 (a)", "2024-01-01 (b)", "2024-01-02", "d", "e")
+    )
+  })
+
+  it("limits the number of images", {
+    local_gee_session()
+    local_map_mocks(images = list(fake_image("i1"), fake_image("i2")))
+    expect_warning(
+      m <- gee_map_collection(gee_image_collection("X"), center = FALSE, max_images = 1),
+      "only the first 1"
+    )
+    expect_length(m$x$layers, 1)
+  })
+
+  it("validates its inputs", {
+    local_gee_session()
+    expect_error(gee_map_collection(gee_image("X")), "ImageCollection")
+    expect_error(gee_map_collection(gee_image_collection("X"), max_images = 0), "positive")
+    expect_error(gee_map_collection(gee_image_collection("X"), legend = NA), "legend")
+    local_map_mocks(images = list())
+    expect_error(gee_map_collection(gee_image_collection("X")), "no images")
+  })
+})

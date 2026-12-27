@@ -98,6 +98,24 @@ gee_map(
 ) |>
   snap(dir_articles, "maps-dem")
 
+gee_map(
+  dem,
+  vis = list(stretch = "percentile", palette = c("#1a9850", "#fee08b", "#d73027", "white")),
+  name = "Elevation (m)",
+  center = c(-4.5, 40, -3, 41),
+  legend = TRUE
+) |>
+  snap(dir_articles, "maps-legend")
+
+gee_image_collection("MODIS/061/MOD13Q1") |>
+  gee_collection_filter_date("2024-01-01", "2024-06-01") |>
+  gee_map_collection(
+    vis = gee_dataset_vis("MODIS/061/MOD13Q1"),
+    center = c(-10, 36, 4, 44),
+    legend = TRUE
+  ) |>
+  snap(dir_articles, "maps-collection")
+
 gee_map(hillshade, vis = list(min = 0, max = 255), center = c(-4.5, 40, -3, 41)) |>
   snap(dir_articles, "maps-hillshade")
 
